@@ -1,5 +1,191 @@
 [
   {
+    "id": "rank-menu-real-optimum",
+    "category": "formulas",
+    "title": "The first B ranks cover the greatest total length of possible real partners",
+    "impact": "For a fixed smaller coordinate p, the maximum length is 2√(3pB) up through B = 3p. Beyond that point it is (3p+B)/2 + √(3pB).",
+    "scope": "Any list of B different ranks. The partner ranges over every nonnegative real number before restrictions on balance, bit width, membership in the ratio band, or primality.",
+    "detail": "An individual rank gives at most two intervals. Their combined length decreases with the rank, including where the lower interval disappears at zero.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioMenuLength.lean",
+        "label": "Exact intervals and maximum"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Continuous and prime comparisons"
+      }
+    ]
+  },
+  {
+    "id": "fixed-family-prime-upper",
+    "category": "limits",
+    "title": "Fewer than one in 2³⁴⁷ eligible pairs is reached by the fixed family of rational intervals",
+    "impact": "The same upper bound includes genuine weighted sums reached through the second root. The earlier upper bound was one in 2³⁴⁶ under RH.",
+    "scope": "Sorted 1,024-bit prime pairs with a 2,048-bit product and the specified fixed family of weights and intervals. Other allocations of the weights are outside the count.",
+    "detail": "Eight groups of centers limit the smaller-prime range in different ways. The theorem takes the unconditional Table 14 and Brun–Titchmarsh estimates as explicit premises.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioFamilyPrimeUpper.lean",
+        "label": "Eight-group prime bound"
+      },
+      {
+        "href": "discoveries/how-many-prime-pairs-a-ratio-scan-can-reach.md",
+        "label": "Bounds and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "rank-prefix-prediction",
+    "category": "limits",
+    "title": "The leading 503 bits miss the stopping position by at least 24,430 on more than one in 700 covered inputs",
+    "impact": "Early and late products can share the same leading bits and even the same smaller prime. At radius 15/2⁵⁰⁵ the leading 501 bits miss by at least 257,463 on more than one in 1,050 covered inputs.",
+    "scope": "Uniform prime pairs directly inside the respective fixed 3:2 bands. The bounds use the RH mean-square estimate and two published unconditional prime estimates.",
+    "detail": "The prediction may be any function of the stated leading bits. It may also use the smaller prime. The rank counts consecutive integer labels before screening.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPrefixPrediction.lean",
+        "label": "Error fractions"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioProductPrefix.lean",
+        "label": "Why one side has the same bits"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Population and inputs"
+      }
+    ]
+  },
+  {
+    "id": "rank-prefix-toy",
+    "category": "cases",
+    "title": "Two 32-bit products share five leading bits and the smaller prime, yet their true sums occur first and twentieth",
+    "impact": "Both products start with 10001 and have smaller prime 40,009. Their larger primes are 60,013 and 58,511.",
+    "scope": "Deliberately selected partners below 3p/2. The example uses radius 1/16 and a 32-bit analogue.",
+    "detail": "Lean checks primality, both products, the common five-bit prefix and the exact ranks. The sixth bits differ.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPrefixExample.lean",
+        "label": "Checked examples"
+      },
+      {
+        "href": "#prefix-rank-one-32",
+        "label": "Rank-one product"
+      },
+      {
+        "href": "#prefix-rank-twenty-32",
+        "label": "Rank-twenty product"
+      }
+    ]
+  },
+  {
+    "id": "rank-conditional-mean",
+    "category": "limits",
+    "title": "Even among directly covered inputs, the average search needs more than 453 checks in the narrow 3:2 band",
+    "impact": "At the wider radius the average exceeds 3,791 checks. Each check tests the next consecutive integer until the genuine sum first appears.",
+    "scope": "Uniform eligible pairs whose ratios are inside 5/2⁵⁰⁵ or 15/2⁵⁰⁵ of 3/2. Uses the stated RH mean-square and unconditional prime estimates.",
+    "detail": "The lower bounds sum the work from both sides of the center and divide by an upper bound for all directly covered pairs.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioRankAverage.lean",
+        "label": "Weighted rank and mean bounds"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioCoveredDenominator.lean",
+        "label": "Covered population"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Interpretation"
+      }
+    ]
+  },
+  {
+    "id": "rank-disjoint-populations",
+    "category": "cases",
+    "title": "More than 2¹⁵¹⁷ distinct covered products first succeed between checks 51,201 and 84,261",
+    "impact": "In either narrow band, more than 2¹⁵¹¹ products succeed first and more than 2¹⁵¹⁶ within 586 checks. In the wider band more than 2¹⁵¹⁸ first succeed between checks 524,289 and 758,346.",
+    "scope": "2,048-bit products of two 1,024-bit primes. Uses a published RH mean-square estimate and unconditional prime-supply estimate.",
+    "detail": "The first-position group is contained in the first 586. The middle and late groups are disjoint from the early group and each other.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioRankPopulation.lean",
+        "label": "Distinct products in each rank interval"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioShiftedMembership.lean",
+        "label": "Ranks from partner displacement"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Rank table"
+      }
+    ]
+  },
+  {
+    "id": "rank-early-budget-frequency",
+    "category": "limits",
+    "title": "Testing the first 65,536 sums reaches fewer than one in 2⁴⁹⁹ eligible prime pairs",
+    "impact": "Testing only the first sum reaches fewer than one in 2⁵⁰⁷. The prime-count bounds behind both upper estimates are unconditional in the literature.",
+    "scope": "The denominator is all sorted eligible pairs, including inputs outside the band. Rank is measured before congruence filters.",
+    "detail": "For a budget of s² consecutive labels the upper share is s/2⁵⁰⁷ when 1 ≤ s ≤ 2⁵⁰⁰. An elementary bound gives s/2⁴⁹⁴ with no analytic premise.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioBudgetFrequency.lean",
+        "label": "Budget and finite examples"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Comparison with covered inputs"
+      }
+    ]
+  },
+  {
+    "id": "rank-menu-spacing",
+    "category": "limits",
+    "title": "Any list of 65,536 ranks reaches fewer than one in 2⁴⁹⁹ eligible pairs",
+    "impact": "For a list of at most s² ranks, the upper share is s/2⁵⁰⁷ using two published unconditional prime estimates. An elementary argument gives one in 2⁴⁸⁶ at 65,536 ranks.",
+    "scope": "Each smaller prime uses one list for all its possible partners, across the specified fixed 3:2 bands. The bound counts the genuine label.",
+    "detail": "Square-root increments bound the spread of integer partners for each tested rank. Summing them bounds the coverage of the entire list.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioMenuPrimeSpacing.lean",
+        "label": "Prime frequency for arbitrary lists"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioMenuSpacing.lean",
+        "label": "Arbitrary lists and integer spacing"
+      },
+      {
+        "href": "discoveries/how-long-before-the-three-to-two-sum-appears.md",
+        "label": "Skipping ahead"
+      }
+    ]
+  },
+  {
+    "id": "fixed-interval-union-prime-transfer",
+    "category": "limits",
+    "title": "A fixed list of overlapping ratio intervals has an elementary prime-coverage bound",
+    "impact": "The bound depends on the actual length of the union and its number of intervals. For the previously studied list of rational centers, the share of eligible pairs is below one in 2³³⁷ even including reflected genuine sums.",
+    "scope": "The same interval list is used for every product. Closed endpoints and singleton intervals are included. The result uses no external prime-count hypothesis.",
+    "detail": "Overlapping intervals can be merged without increasing their count. The proof then counts possible prime partners in each component.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioMergedSieve.lean",
+        "label": "Bound for a union"
+      },
+      {
+        "href": "PrimeFactors/FiniteRatioComponents.lean",
+        "label": "Merging closed components"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioFamilySieve.lean",
+        "label": "Concrete elementary bound"
+      }
+    ]
+  },
+  {
     "id": "fixed-three-two-certified-ranks",
     "category": "cases",
     "title": "The true weighted sums are first and 30,528th on two certified 2,048-bit examples",

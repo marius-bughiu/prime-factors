@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On products inside the narrow 3:2 band, the mean unscreened rank exceeds 453 under the stated prime estimates. More than $2^{1517}$ full-size products have ranks from 51,201 to 84,261. The leading 503 product bits can be identical for early and late partners of the same smaller prime. [Stopping time and prefix ambiguity](how-long-before-the-three-to-two-sum-appears.md)
+
 One fixed 3:2 band leaves at most 1,843,200 possible weighted sums at full size, while ordinary Fermat needs more than $2^{1017}$ midpoint increments on every input in that band. Its share of eligible prime pairs is below $2^{-487}$ unconditionally and above $2^{-508}$ under the stated RH interval estimates. [Work, counts and a small example](a-fixed-three-to-two-band-at-2048-bits.md)
 
 At the wider radius $2^{-38}$, a published unconditional estimate guarantees more than $2^{1983}$ prime pairs. Any nonzero weight choice still leaves more than $2^{942}$ candidate sums. Two previously constructed inputs lie in even the narrower $5/2^{505}$ band, where their genuine sums occur first and 30,528th. [Widening the band, with and without RH](what-widening-the-three-to-two-band-buys.md)

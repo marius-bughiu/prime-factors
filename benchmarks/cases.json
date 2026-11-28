@@ -1,5 +1,31 @@
 [
   {
+    "id": "prefix-rank-one-32",
+    "description": "Ordinary Fermat baseline for the selected 32-bit common-prefix pair whose 3:2 sum has rank 1",
+    "n": "2401060117",
+    "max_steps": 1011,
+    "status": "complete",
+    "factors": [
+      "40009",
+      "60013"
+    ],
+    "remaining": [],
+    "fermat_steps": 1011
+  },
+  {
+    "id": "prefix-rank-twenty-32",
+    "description": "Ordinary Fermat baseline for the selected 32-bit common-prefix pair whose 3:2 sum has rank 20",
+    "n": "2340966599",
+    "max_steps": 877,
+    "status": "complete",
+    "factors": [
+      "40009",
+      "58511"
+    ],
+    "remaining": [],
+    "fermat_steps": 877
+  },
+  {
     "id": "fixed-ratio-band-25807",
     "description": "Ordinary Fermat baseline for a small analogue of the fixed 3:2 ratio band, with weighted sum 787",
     "n": "25807",

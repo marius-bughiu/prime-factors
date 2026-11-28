@@ -118,10 +118,8 @@ theorem many_first (estimate : SelbergEstimate) (primeCount : 2^1009<InteriorBat
     rfl
 
 open FixedRatioBandUnconditionalIntervals FixedRatioBandPopulationShare in
-/-- The unconditional Table 14 endpoints supply the macroscopic prime count.
-The separate Selberg estimate is the published RH-dependent input. -/
-theorem many_first_of_table (estimate : SelbergEstimate) (A : RangeTable) :
-    2^1509<firstProducts.card := by
+/-- The unconditional Table 14 endpoints supply the macroscopic prime count. -/
+theorem anchor_supply (A : RangeTable) : 2^1009+2^554<InteriorBatchPopulation.interior.card := by
   let a := 79*(U/128)
   let b := 82*(U/128)
   have l : (2:ℝ)^1023≤a := by norm_num [a,U]
@@ -134,10 +132,16 @@ theorem many_first_of_table (estimate : SelbergEstimate) (A : RangeTable) :
     obtain ⟨pr,ql,qh⟩ := segment_spec qm
     rw [InteriorBatchPopulation.interior,firstPrimes]
     exact mem_filter.mpr ⟨mem_Icc.mpr ⟨by exact_mod_cast ql.le,by exact_mod_cast qh⟩,pr⟩
-  apply many_first estimate
-  have numeric : (2:ℝ)^1009*710≤(1-2/10^12)*b-(1+2/10^12)*a := by norm_num [a,b,U]
+  have numeric : ((2:ℝ)^1009+2^554)*710≤(1-2/10^12)*b-(1+2/10^12)*a := by norm_num [a,b,U]
   have cards := lt_of_mul_lt_mul_right (numeric.trans_lt diff) (by norm_num : (0:ℝ)≤710)
-  exact (show 2^1009<(FixedRatioBandUnconditionalIntervals.segment a b).card by exact_mod_cast cards).trans_le (card_le_card within)
+  exact (show 2^1009+2^554<(FixedRatioBandUnconditionalIntervals.segment a b).card by exact_mod_cast cards).trans_le (card_le_card within)
+
+theorem anchor_count (A : FixedRatioBandPopulationShare.RangeTable) : 2^1009<InteriorBatchPopulation.interior.card :=
+  (Nat.le_add_right _ _).trans_lt (anchor_supply A)
+
+/-- The Selberg estimate supplies the separate short-interval input. -/
+theorem many_first_of_table (estimate : SelbergEstimate) (A : FixedRatioBandPopulationShare.RangeTable) :
+    2^1509<firstProducts.card := many_first estimate (anchor_count A)
 
 /-- An elementary upper bound for the fraction of eligible pairs whose
 unscreened first integer in the narrow band is the genuine sum. -/

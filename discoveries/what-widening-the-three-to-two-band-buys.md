@@ -21,6 +21,8 @@ An estimate of how primes are distributed *on average* gives a stronger first-po
 
 The first few labels can be studied without enumerating them. Let $z=3p+2q$ and let $B$ be a budget between zero and $z$. Once the band contains the genuine label and the stationary point survives rounding, the sum occurs within the first $B$ integers exactly when $(3p-2q)^2+B^2<2Bz$. This is a statement about the hidden prime pair. Its value here is that a count of prime pairs in a given range of $|3p-2q|$ can be converted into a count of early successes. [Exact early-stop criterion](../PrimeFactors/FixedRatioBandRanks.lean)
 
+A count across both sides of the center raises the first-position population in the narrow band above $2^{1511}$ using the same mean-square and prime-supply estimates. More than $2^{1517}$ covered products take between 51,201 and 84,261 unscreened labels. [Distribution of the stopping position](how-long-before-the-three-to-two-sum-appears.md)
+
 ## Could different weights make the wider band cheap?
 
 At radius $2^{-38}$, **every nonzero choice of nonnegative integer weights leaves more than $2^{942}$ integer sums** on every 2,048-bit product. This includes weights chosen after reading the entire product. The estimate counts the full integer interval before any arithmetic tests. A particular input may still succeed near its start. [Width and weight comparison](../PrimeFactors/FixedRatioWeightSeparation.lean)
