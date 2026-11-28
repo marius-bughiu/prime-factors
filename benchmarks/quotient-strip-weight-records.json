@@ -1,0 +1,519 @@
+{
+  "rules": "Enumerate reduced a/b in [1,2] by increasing b then a, and retain the first tie. The record menu uses ordinary convergents plus 1/1 and 2/1. All square-root comparisons use rational enclosures.",
+  "ideal": "Before either rounding, minimize the continuous width divided by sqrt(N). The midpoint heuristics choose the nearest rational ratio under the same denominator cap.",
+  "rounded": "40 fixed synthetic products and 32 public bins, denominator cap 10. First round x endpoints inward; the effective center is N/(xlo*xhi). Then count all integers between the ceiling of the trace minimum and the floor of its maximum, inclusively.",
+  "frontier_sample": "At denominator cap 80 use first bin [1,1+1/2^e] and, separately, [low,2/low] with low=(floor(sqrt(2)*2^e)-1)/2^e.",
+  "ideal_grid": {
+    "6": {
+      "bins": 32,
+      "exhaustive_rows": 416,
+      "record_rows": 100,
+      "arithmetic_optimal": 28,
+      "geometric_optimal": 28,
+      "different_nearest_weights": 0
+    },
+    "16": {
+      "bins": 32,
+      "exhaustive_rows": 2592,
+      "record_rows": 126,
+      "arithmetic_optimal": 20,
+      "geometric_optimal": 20,
+      "different_nearest_weights": 0
+    },
+    "40": {
+      "bins": 32,
+      "exhaustive_rows": 15712,
+      "record_rows": 148,
+      "arithmetic_optimal": 2,
+      "geometric_optimal": 1,
+      "different_nearest_weights": 6
+    }
+  },
+  "frontier": {
+    "3": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "9/8"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          17,
+          16
+        ],
+        "nearest_geometric": [
+          35,
+          33
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "5/4",
+          "8/5"
+        ],
+        "winner": [
+          3,
+          2
+        ],
+        "nearest_arithmetic": [
+          57,
+          40
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    },
+    "5": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "33/32"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          65,
+          64
+        ],
+        "nearest_geometric": [
+          66,
+          65
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "11/8",
+          "16/11"
+        ],
+        "winner": [
+          7,
+          5
+        ],
+        "nearest_arithmetic": [
+          58,
+          41
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    },
+    "7": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "129/128"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          1,
+          1
+        ],
+        "nearest_geometric": [
+          1,
+          1
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "45/32",
+          "64/45"
+        ],
+        "winner": [
+          17,
+          12
+        ],
+        "nearest_arithmetic": [
+          99,
+          70
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    },
+    "9": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "513/512"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          1,
+          1
+        ],
+        "nearest_geometric": [
+          1,
+          1
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "723/512",
+          "1024/723"
+        ],
+        "winner": [
+          41,
+          29
+        ],
+        "nearest_arithmetic": [
+          99,
+          70
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    },
+    "11": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "2049/2048"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          1,
+          1
+        ],
+        "nearest_geometric": [
+          1,
+          1
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "2895/2048",
+          "4096/2895"
+        ],
+        "winner": [
+          41,
+          29
+        ],
+        "nearest_arithmetic": [
+          99,
+          70
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    },
+    "13": {
+      "near_equality": {
+        "bin": [
+          "1",
+          "8193/8192"
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "nearest_arithmetic": [
+          1,
+          1
+        ],
+        "nearest_geometric": [
+          1,
+          1
+        ]
+      },
+      "centered_at_sqrt2": {
+        "bin": [
+          "181/128",
+          "256/181"
+        ],
+        "winner": [
+          99,
+          70
+        ],
+        "nearest_arithmetic": [
+          99,
+          70
+        ],
+        "nearest_geometric": [
+          99,
+          70
+        ]
+      }
+    }
+  },
+  "rounded_all_bins": {
+    "bins": 1280,
+    "exhaustive_rows": 42240,
+    "record_rows": 4480,
+    "minimum_integer_labels": 4259,
+    "minimum_real_row_extra_label": 2,
+    "best_record_extra_label": 0
+  },
+  "rounded_factor_bins": {
+    "bins": 40,
+    "exhaustive_rows": 1320,
+    "record_rows": 131,
+    "minimum_integer_labels": 179,
+    "minimum_real_row_extra_label": 0,
+    "best_record_extra_label": 0
+  },
+  "rounded_minimum_label_histogram": {
+    "all_bins": {
+      "2": 299,
+      "6": 91,
+      "10": 4,
+      "5": 142,
+      "4": 172,
+      "3": 240,
+      "1": 213,
+      "7": 54,
+      "0": 24,
+      "8": 25,
+      "12": 2,
+      "9": 6,
+      "11": 8
+    },
+    "factor_bins": {
+      "5": 9,
+      "3": 5,
+      "6": 4,
+      "1": 3,
+      "2": 5,
+      "7": 5,
+      "4": 7,
+      "8": 1,
+      "11": 1
+    }
+  },
+  "expected_factors": {
+    "74346719": [
+      "7541",
+      "9859"
+    ],
+    "24630121": [
+      "4357",
+      "5653"
+    ],
+    "18367619": [
+      "4099",
+      "4481"
+    ],
+    "52893109": [
+      "6047",
+      "8747"
+    ],
+    "115260367": [
+      "9767",
+      "11801"
+    ],
+    "19793843": [
+      "3499",
+      "5657"
+    ],
+    "16006247": [
+      "3389",
+      "4723"
+    ],
+    "58894169": [
+      "6841",
+      "8609"
+    ],
+    "125102401": [
+      "10601",
+      "11801"
+    ],
+    "11787989": [
+      "3329",
+      "3541"
+    ],
+    "48021307": [
+      "6691",
+      "7177"
+    ],
+    "74455921": [
+      "8219",
+      "9059"
+    ],
+    "105541769": [
+      "10091",
+      "10459"
+    ],
+    "93369487": [
+      "9511",
+      "9817"
+    ],
+    "31626611": [
+      "4093",
+      "7727"
+    ],
+    "57714143": [
+      "5879",
+      "9817"
+    ],
+    "91031873": [
+      "8863",
+      "10271"
+    ],
+    "23130577": [
+      "4289",
+      "5393"
+    ],
+    "41590163": [
+      "6053",
+      "6871"
+    ],
+    "91826099": [
+      "7951",
+      "11549"
+    ],
+    "119322251": [
+      "10691",
+      "11161"
+    ],
+    "59662601": [
+      "7129",
+      "8369"
+    ],
+    "56558969": [
+      "6763",
+      "8363"
+    ],
+    "50927099": [
+      "5153",
+      "9883"
+    ],
+    "30629693": [
+      "5099",
+      "6007"
+    ],
+    "94974067": [
+      "9133",
+      "10399"
+    ],
+    "70518857": [
+      "7793",
+      "9049"
+    ],
+    "106897759": [
+      "9547",
+      "11197"
+    ],
+    "61876949": [
+      "7243",
+      "8543"
+    ],
+    "21370399": [
+      "4241",
+      "5039"
+    ],
+    "31361201": [
+      "5501",
+      "5701"
+    ],
+    "23690159": [
+      "4657",
+      "5087"
+    ],
+    "104119649": [
+      "9739",
+      "10691"
+    ],
+    "102234593": [
+      "9413",
+      "10861"
+    ],
+    "50201161": [
+      "5897",
+      "8513"
+    ],
+    "11626207": [
+      "3209",
+      "3623"
+    ],
+    "88857641": [
+      "9209",
+      "9649"
+    ],
+    "105875801": [
+      "9859",
+      "10739"
+    ],
+    "78616267": [
+      "8069",
+      "9743"
+    ],
+    "37805401": [
+      "4513",
+      "8377"
+    ]
+  },
+  "postselected_rounding_counterexample": {
+    "x": [
+      209,
+      219
+    ],
+    "effective_center": "54227/45771",
+    "menu": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "continuous_winner": [
+      6,
+      5
+    ],
+    "integer_winner": [
+      7,
+      6
+    ],
+    "integer_record": [
+      1,
+      1
+    ],
+    "winning_labels": [
+      3019,
+      3019
+    ],
+    "record_labels": [
+      467,
+      468
+    ],
+    "n": "54227",
+    "expected_factors": [
+      "211",
+      "257"
+    ],
+    "bin": [
+      "9/8",
+      "5/4"
+    ],
+    "selection": "Identified after a bounded search over pairs of distinct primes below 1000 and ratio bin widths 1/2 through 1/32. The replay selects weights before checking the factor pair."
+  }
+}

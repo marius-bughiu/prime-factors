@@ -1,5 +1,187 @@
 [
   {
+    "id": "ratio-clue-one-weighted-sum",
+    "category": "cases",
+    "title": "A ratio clue of width 2⁻⁶⁸² determines one exact weighted sum",
+    "impact": "If the supplied interval contains the true ratio of two balanced primes, weights chosen from its endpoints leave just their true weighted sum. A quadratic then has at most two possible smaller factors.",
+    "scope": "Any interval within [1,2] at 2,048 bits. Its location must be supplied.",
+    "detail": "At twice this width, at most two integer sums remain. The weights work for every product at this scale.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripAdaptiveTrace.lean",
+        "label": "Weights, precision and true-sum proof"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-cover-dedup-cost",
+    "category": "limits",
+    "title": "A complete scan still costs more than 2⁶⁷³ after sharing identical sums",
+    "impact": "Count each interval visit and each distinct triple of two weights and their possible sum. Every complete cover of the real factor-ratio interval exceeds this charge at 2,048 bits.",
+    "scope": "Arbitrary overlapping intervals and one nonzero nonnegative pair of weights per interval, before arithmetic screening. The theorem counts a complete scan.",
+    "detail": "An irredundant subcover has at most two intervals per point. Each fixed triple occurs at at most two real ratios.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripDistinctTraces.lean",
+        "label": "Lower bound with shared sums"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripThinCover.lean",
+        "label": "Thinning the cover"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-cover-parity-cost",
+    "category": "limits",
+    "title": "Keeping just the correct parity still leaves more than 2⁶⁷² visits and distinct sums",
+    "impact": "Two odd factors force the parity of their weighted sum to be the parity of a+b. Keeping only those integers in every bin still leaves this many visits and distinct weight-and-sum triples in a complete cover.",
+    "scope": "All 2,048-bit products in the stated geometric model, one nonzero nonnegative integer row per bin. The parity choice preserves the true sum when the factors are odd.",
+    "detail": "More generally, if each bin retains a single residue modulo m, then m times the surviving charge exceeds 2⁶⁷³. Other screens and early stopping are outside this count.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripCoverScreen.lean",
+        "label": "Arbitrary residue-class bound and parity"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Cost model and its limits"
+      }
+    ]
+  },
+  {
+    "id": "ratio-cover-cube-root",
+    "category": "limits",
+    "title": "Cube-root growth is unavoidable for a complete one-sum interval scan",
+    "impact": "Counting a visit and every enclosed integer sum, any complete cover with charge T satisfies N ≤ 1,281,593 T³. A uniform grid achieves T³ ≤ 512 N.",
+    "scope": "The cost counts interval visits and integer labels with multiplicity. It excludes setup, other arithmetic screens and early stopping.",
+    "detail": "At full size, 2⁶⁸¹ equal bins with at most two labels apiece give an upper bound of 3 × 2⁶⁸¹.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripCoverLower.lean",
+        "label": "Lower bound for every cover"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripCoverUpper.lean",
+        "label": "Matching order of growth"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-clue-prime-population",
+    "category": "limits",
+    "title": "A 2⁻⁶⁵⁰ ratio interval isolates one sum for fewer than one in 2⁶⁰ prime pairs",
+    "impact": "Even someone who knows both primes and chooses both endpoints and weights cannot isolate an integer sum at this width on a larger fraction of eligible products.",
+    "scope": "All equally weighted pairs of distinct 1,024-bit primes with a 2,048-bit product. The interval must contain their ratio.",
+    "detail": "At width 2⁻⁶⁶⁹ or greater, the corresponding fraction is still below one eighth.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripNarrowTracePopulation.lean",
+        "label": "Prime-pair count"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-clue-pell-width",
+    "category": "limits",
+    "title": "Around √2, every weighting leaves five or more integer labels at width 2⁻⁶⁷⁶",
+    "impact": "For positive ratio endpoints with product two, both the curvature and the difficulty of approximating √2 force a minimum span for the weighted sum.",
+    "scope": "Intervals inside [1,2], product width 2,048 bits and nonzero nonnegative integer weights. Labels need only satisfy the bounds.",
+    "detail": "The lower bound keeps both rounding steps and has the same width exponent as the general upper bound.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripPellWidth.lean",
+        "label": "Centered lower bound"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-weight-shortlist",
+    "category": "gains",
+    "title": "374 candidate weights matched the best real widths from 18,720",
+    "impact": "On 96 comparisons the continued-fraction shortlist attained every continuous minimum. On inward-rounded factor intervals, Lean proves that the shortlist suffices for this continuous objective.",
+    "scope": "32 small bins and three denominator caps for the comparison. The formal shortlist result uses a rational equal-endpoint ratio in [1,2].",
+    "detail": "Choosing the nearest fraction to the arithmetic or geometric midpoint reached the minimum in only 50 or 49 comparisons, respectively.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripWidthDominance.lean",
+        "label": "Continuous width and rounding"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRecordChoice.lean",
+        "label": "Shortlist proof"
+      },
+      {
+        "href": "benchmarks/quotient-strip-weight-records.json",
+        "label": "Reproducible comparison"
+      }
+    ]
+  },
+  {
+    "id": "ratio-weight-integer-counterexample",
+    "category": "cases",
+    "title": "A weight outside the shortlist leaves just one integer for 54,227",
+    "impact": "In the supplied ratio interval [9/8,5/4], weights (7,6) leave only 3,019. Every shortlisted pair of weights leaves at least two candidate integers.",
+    "scope": "Selected after a bounded search over small prime pairs. Denominator cap ten. The factors are 211 and 257.",
+    "detail": "Minimizing real width can cost one extra integer. In a separate fixed cohort, the full shortlist achieved the best integer count in all 1,280 bins.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-weight-records.json",
+        "label": "Selected example and cohort"
+      },
+      {
+        "href": "#adaptive-nonrecord-54227",
+        "label": "Checked factors"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "ratio-cover-grid-cost",
+    "category": "gains",
+    "title": "On 40 small products, 64 bins cost 5,365 visits and labels",
+    "impact": "On the same grid, keeping the ordinary sum cost 37,876 units. Sharing repeated weighted sums reduced the adaptive charge to 5,039. Supplying the occupied bin cost 111 units across the cohort.",
+    "scope": "Six grid sizes on 40 fixed 24–27-bit synthetic products. Weights were chosen from the product and bin endpoints before checking the true factors.",
+    "detail": "The 64-bin adaptive choice evaluated 10,158 possible trace ranges. With 1,024 bins per product, only 79 labels remained but visits rose to 40,960.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-cover-cost.json",
+        "label": "Counts at six depths"
+      },
+      {
+        "href": "experiments/quotient_strip_cover_cost.py",
+        "label": "Replay and independent checks"
+      },
+      {
+        "href": "discoveries/how-precisely-must-we-know-the-factor-ratio.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
     "id": "trace-false-full-width",
     "category": "limits",
     "title": "At full size, at least 2¹⁹⁷⁶ wrong pairs pass the product test in every bin",

@@ -1,5 +1,18 @@
 [
   {
+    "id": "adaptive-nonrecord-54227",
+    "description": "Ordinary Fermat baseline for the supplied-bin example where an extra weight leaves one integer sum",
+    "n": "54227",
+    "max_steps": 2,
+    "status": "complete",
+    "factors": [
+      "211",
+      "257"
+    ],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "circle-projection-1189",
     "description": "Small-prime baseline for the 1,120-point circle in the anonymous-sampling comparison",
     "n": "1189",
