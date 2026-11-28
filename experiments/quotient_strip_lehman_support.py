@@ -69,7 +69,7 @@ def dense_columns(r, gap, work):
         yield k
 
 
-def heap_columns(r, gap, work):
+def heap_columns(r, gap, work, *, grouped=False):
     """Merge increasing coprime rows, opening each only when its first product is due."""
     heap = []
     next_b = 1
@@ -99,7 +99,7 @@ def heap_columns(r, gap, work):
             equal.append(heapq.heappop(heap))
         work['heap_pops'] += len(equal)
         work['duplicate_products'] += len(equal)-1
-        yield k
+        yield (k,equal) if grouped else k
         # A caller that found the factor avoids preparing these successors.
         for _,a,b,last in equal:
             for candidate in range(a+1,last+1):
@@ -110,12 +110,18 @@ def heap_columns(r, gap, work):
                     break
 
 
-def first_split(n, partner_cap, screen, solver):
+def first_split(n, partner_cap, screen, solver, *, primitive_sum=False, root_reader=None):
+    """An optional primitive-gap reader is prepared lazily on the first surviving label."""
     work = Counter()
     r = cube_root(n,work)
     gap = public_gap(n,r,partner_cap,screen,work)
-    columns = (dense_columns if solver == 'dense' else heap_columns)(r,gap,work)
-    for k in columns:
+    if root_reader is not None and (solver != 'heap' or not primitive_sum):
+        raise ValueError('An allocation-aware root reader requires the heap and coprime sums')
+    columns = (dense_columns(r,gap,work) if solver == 'dense'
+               else heap_columns(r,gap,work,grouped=root_reader is not None))
+    for column in columns:
+        k = column if root_reader is None else column[0]
+        read = None
         product = k*n
         rad = 4*product
         denominator = 8*k*(r+1)
@@ -140,19 +146,33 @@ def first_split(n, partner_cap, screen, solver):
             work['packed_four_prime_tests'] += 1
             if SQUARE[disc%MODULUS] == -1:
                 continue
-            work['discriminant_square_roots'] += 1
-            d = isqrt(disc)
-            if d*d == disc:
-                for entry in (z-d,z+d):
-                    work['signal_gcds'] += 1
-                    factor = gcd(entry,n)
-                    if 1 < factor < n:
-                        other,rem = divmod(n,factor)
-                        work['signal_pair_divisions'] += 1
-                        if rem or factor*other != n:
-                            raise ArithmeticError('Gcd split failed product check')
-                        hit = dict(multiplier=k,label=z,root=d,factors=sorted((factor,other)))
-                        return r,hit,work
+            if primitive_sum and k > 1:
+                work['sum_multiplier_gcds'] += 1
+                if gcd(z,k) != 1:
+                    work['sum_multiplier_rejections'] += 1
+                    continue
+            if root_reader is None:
+                work['discriminant_square_roots'] += 1
+                d = isqrt(disc)
+                if d*d != disc:
+                    continue
+            else:
+                if read is None:
+                    pairs = ((a,b) for _,a,b,_ in column[1])
+                    read = root_reader(product,k,pairs,work)
+                d = read(z,disc)
+                if d is None:
+                    continue
+            for entry in (z-d,z+d):
+                work['signal_gcds'] += 1
+                factor = gcd(entry,n)
+                if 1 < factor < n:
+                    other,rem = divmod(n,factor)
+                    work['signal_pair_divisions'] += 1
+                    if rem or factor*other != n:
+                        raise ArithmeticError('Gcd split failed product check')
+                    hit = dict(multiplier=k,label=z,root=d,factors=sorted((factor,other)))
+                    return r,hit,work
     raise ArithmeticError('No verified split in the permitted multiplier range')
 
 

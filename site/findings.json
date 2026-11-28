@@ -1,5 +1,133 @@
 [
   {
+    "id": "lehman-first-492",
+    "category": "formulas",
+    "title": "The first winning multiplier comes from one of 492 fractions",
+    "impact": "For every balanced 2,048-bit product of two distinct primes, the winning weights are exactly the numerator and denominator of one of the first 492 continued-fraction approximations to q/p.",
+    "scope": "First proper factor in ascending Lehman order. Listing those particular 492 fractions requires the hidden factor ratio.",
+    "detail": "Every competing fraction with a denominator no larger gives a strictly worse approximation. Fibonacci growth of both coordinates rules out every index after 491. The observed indices on 98 published inputs ranged from zero to seven.",
+    "sources": [
+      {
+        "href": "discoveries/the-first-square-approximates-the-hidden-factor-ratio.md",
+        "label": "What the relationship reveals"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripBestApproximation.lean",
+        "label": "Exact winning coordinates and index bound"
+      },
+      {
+        "href": "PrimeFactors/RationalRecordConvergent.lean",
+        "label": "Strict records and Euclidean convergents"
+      }
+    ]
+  },
+  {
+    "id": "lehman-gap-lift",
+    "category": "gains",
+    "title": "Remainders give 89 winning roots directly on 96 products",
+    "impact": "After the public coprimality check, a lifted residue reduced ordinary discriminant square roots from 401 to 58. The first hit matched the reference on all 96 independent products and both additional controls.",
+    "scope": "Known prime widths, products of 24–42 bits in the 96-input cohort. Lifting took 32.50 ms per batch against 30.50 ms for the ordinary root test on the measured machine.",
+    "detail": "The lift used 399 inverses for allocations and 388 for candidate sums. The search also computed 27,494 interval-endpoint roots. Sixty of the 96 searches reached a factor without any ordinary discriminant root call.",
+    "sources": [
+      {
+        "href": "discoveries/reading-the-gap-without-a-square-root.md",
+        "label": "Worked example and timing scope"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripGapResidue.lean",
+        "label": "Signed gap and unique root"
+      },
+      {
+        "href": "benchmarks/quotient-strip-gap-roots.json",
+        "label": "Matched searches and operation counts"
+      }
+    ]
+  },
+  {
+    "id": "lehman-gap-prefix-budget",
+    "category": "formulas",
+    "title": "At most 2⁵¹³ labels can need an ordinary discriminant root at 2,048 bits",
+    "impact": "After the multiplier squared exceeds the cube-root bound plus one, each allocation has at most one possible signed gap and all window labels resolve by a remainder comparison. This includes nonsquares.",
+    "scope": "Upper bound over a complete sweep on 2,048-bit inputs. It counts possible fallback labels only. Computing multiplier intervals and modular inverses carries separate costs.",
+    "detail": "Grouping the prefix k² ≤ r+1 by the integer square root of k gives at most H³ labels for r+1 ≤ H⁴ and H ≥ 12. With r the integer cube root of N, the number of possible fallback calls is bounded by a constant times the fourth root of N.",
+    "sources": [
+      {
+        "href": "discoveries/reading-the-gap-without-a-square-root.md",
+        "label": "Operation counted and remaining work"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripGapRootBudget.lean",
+        "label": "Finite prefix and full-width count"
+      }
+    ]
+  },
+  {
+    "id": "lehman-early-convergent",
+    "category": "formulas",
+    "title": "An early multiplier certifies a convergent even for a later square",
+    "impact": "At 4k+2 ≤ r, a genuine square with coprime weights in the Lehman window satisfies Legendre’s sufficient approximation bound. This public cutoff covered 62 of the 98 observed first hits.",
+    "scope": "The ratio is hidden. At larger multipliers, firstness still certifies a convergent, while another square can fail the test.",
+    "detail": "For 493, the winning ratio is 2/1. The later square at multiplier 6 gives 3/2, which does not occur in the continued fraction of 29/17.",
+    "sources": [
+      {
+        "href": "discoveries/the-first-square-approximates-the-hidden-factor-ratio.md",
+        "label": "Early cutoff and examples"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripEarlyConvergent.lean",
+        "label": "Legendre bound in Lean"
+      },
+      {
+        "href": "#lehman-later-square-493",
+        "label": "Factorization certificate for 493"
+      }
+    ]
+  },
+  {
+    "id": "lehman-parent-bound-limit",
+    "category": "limits",
+    "title": "The neighboring fractions rejected zero of 414 candidates",
+    "impact": "Two neighboring fractions constrain the public discriminant whenever an allocation gives the first hit. All 414 candidates reaching this test across 98 products passed.",
+    "scope": "Width-restricted first-hit search after the gcd check. In the entire range 9k < 4(r+1), every window label passes, including nonsquares.",
+    "detail": "On the 96 independent products, the first successful square arrived in that automatic range on 81 inputs. Six of the 401 candidates needed the discriminant-specific comparison.",
+    "sources": [
+      {
+        "href": "discoveries/the-first-square-approximates-the-hidden-factor-ratio.md",
+        "label": "Why the public condition gave no saving"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripParentGap.lean",
+        "label": "Necessary condition and automatic range"
+      },
+      {
+        "href": "benchmarks/quotient-strip-gap-roots.json",
+        "label": "Cohort comparison"
+      }
+    ]
+  },
+  {
+    "id": "lehman-second-allocation",
+    "category": "cases",
+    "title": "The second weight pair finds the factor at multiplier 420",
+    "impact": "For 76,386,577 and sum 358,231, weights 21 and 20 fail the residue test. Weights 28 and 15 give gap 1 and recover the primes 6,397 and 11,941.",
+    "scope": "Constructed example with a supplied upper bound of 16,383 on the larger prime. It is separate from the 98 previously chosen inputs.",
+    "detail": "Both allocations pass the public width guard and generate the same multiplier. Discarding the second when merging duplicate multipliers loses this first split.",
+    "sources": [
+      {
+        "href": "discoveries/reading-the-gap-without-a-square-root.md",
+        "label": "Worked example and requirement on duplicate multipliers"
+      },
+      {
+        "href": "#lehman-second-allocation-76386577",
+        "label": "Factorization certificate"
+      },
+      {
+        "href": "benchmarks/quotient-strip-gap-roots.json",
+        "label": "Allocation order and first hit"
+      }
+    ]
+  },
+  {
     "id": "lehman-first-supported",
     "category": "gains",
     "title": "Skip 88,494 multiplier intervals and keep the first factor on all 96 products",

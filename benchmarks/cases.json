@@ -1345,5 +1345,25 @@
     "factors": ["29", "53"],
     "remaining": [],
     "fermat_steps": 0
+  },
+  {
+    "id": "lehman-later-square-493",
+    "description": "Balanced product with a later factor-producing square whose weights miss the true ratio’s continued fraction",
+    "n": "493",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "29"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "lehman-second-allocation-76386577",
+    "description": "Constructed product whose first Lehman square requires the second admissible allocation of multiplier 420",
+    "n": "76386577",
+    "max_steps": 430,
+    "status": "complete",
+    "factors": ["6397", "11941"],
+    "remaining": [],
+    "fermat_steps": 430
   }
 ]

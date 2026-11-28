@@ -1,0 +1,358 @@
+{
+  "scope": "First verified split of the width-guarded ascending Lehman heap. Each search receives only N and its stated factor-width cap. The finite canonical convergents of q/p are computed after the factors are recovered.",
+  "work": "After the modulo-24 sum and four odd-prime square filters, compute gcd(z,k) once for k>1. Skip the discriminant root for gcd>1. The first primitive split has coprime sum and multiplier when k<p. Shared setup, heap, modular, endpoint and signal costs agree on each input. Group totals match the original width-guarded heap. Independent prime checks, expected data, and hidden continued fractions are outside the search costs.",
+  "sufficient_tests": {
+    "public_sixteenth": "16*k <= r",
+    "public_quarter": "4*k+2 <= r",
+    "hidden_uniform_gap": "2*b*(r+1) < p",
+    "hidden_legendre": "2*b*d < p"
+  },
+  "row_columns": [
+    "N",
+    "hidden convergent index from zero",
+    "hidden list length including exact q/p",
+    "extra gcds",
+    "discriminant roots saved"
+  ],
+  "holdout": {
+    "counts": {
+      "public_sixteenth": 30,
+      "public_quarter": 60,
+      "hidden_uniform_gap": 60,
+      "hidden_legendre": 93,
+      "hidden_convergent": 96,
+      "hidden_denominator_one": 3,
+      "hidden_list_entries": 1008,
+      "extra_gcds": 525,
+      "roots_saved": 137,
+      "products": 96,
+      "baseline_roots": 538,
+      "screened_roots": 401,
+      "fewer_roots": 39,
+      "same_roots": 57
+    },
+    "max_hidden_list_length": 18,
+    "winning_index_counts": {
+      "2": 32,
+      "4": 15,
+      "1": 21,
+      "3": 17,
+      "0": 3,
+      "5": 7,
+      "7": 1
+    }
+  },
+  "all_published": {
+    "counts": {
+      "public_sixteenth": 32,
+      "public_quarter": 62,
+      "hidden_uniform_gap": 62,
+      "hidden_legendre": 95,
+      "hidden_convergent": 98,
+      "hidden_denominator_one": 3,
+      "hidden_list_entries": 1031,
+      "extra_gcds": 543,
+      "roots_saved": 143,
+      "products": 98,
+      "baseline_roots": 557,
+      "screened_roots": 414,
+      "fewer_roots": 41,
+      "same_roots": 57
+    },
+    "max_hidden_list_length": 18,
+    "winning_index_counts": {
+      "2": 33,
+      "4": 15,
+      "1": 21,
+      "3": 18,
+      "0": 3,
+      "5": 7,
+      "7": 1
+    }
+  },
+  "groups": {
+    "24_bit_holdout": {
+      "counts": {
+        "public_sixteenth": 3,
+        "public_quarter": 15,
+        "hidden_uniform_gap": 15,
+        "hidden_legendre": 24,
+        "hidden_convergent": 24,
+        "hidden_denominator_one": 0,
+        "hidden_list_entries": 188,
+        "extra_gcds": 26,
+        "roots_saved": 1,
+        "products": 24,
+        "baseline_roots": 27,
+        "screened_roots": 26,
+        "fewer_roots": 1,
+        "same_roots": 23
+      },
+      "max_hidden_list_length": 12,
+      "rows": [
+        ["11673331", 2, 8, 1, 0],
+        ["9957503", 2, 6, 1, 0],
+        ["10397371", 4, 7, 1, 0],
+        ["8523649", 4, 8, 1, 0],
+        ["9338951", 1, 6, 1, 0],
+        ["10337599", 2, 9, 1, 0],
+        ["9830537", 2, 7, 1, 0],
+        ["10609129", 1, 7, 1, 0],
+        ["12941977", 1, 7, 1, 0],
+        ["9487787", 2, 7, 1, 0],
+        ["10095737", 1, 8, 1, 0],
+        ["9725689", 2, 9, 1, 0],
+        ["8470361", 3, 8, 2, 1],
+        ["12929659", 4, 9, 1, 0],
+        ["12045287", 4, 12, 1, 0],
+        ["9777983", 2, 9, 1, 0],
+        ["12132139", 1, 6, 1, 0],
+        ["13459513", 1, 6, 1, 0],
+        ["8693809", 1, 8, 1, 0],
+        ["13576063", 1, 6, 2, 0],
+        ["12824629", 2, 10, 1, 0],
+        ["11648837", 3, 12, 1, 0],
+        ["10385537", 1, 6, 1, 0],
+        ["11656327", 2, 7, 1, 0]
+      ]
+    },
+    "30_bit_holdout": {
+      "counts": {
+        "public_sixteenth": 6,
+        "public_quarter": 15,
+        "hidden_uniform_gap": 15,
+        "hidden_legendre": 21,
+        "hidden_convergent": 24,
+        "hidden_denominator_one": 1,
+        "hidden_list_entries": 239,
+        "extra_gcds": 36,
+        "roots_saved": 4,
+        "products": 24,
+        "baseline_roots": 39,
+        "screened_roots": 35,
+        "fewer_roots": 4,
+        "same_roots": 20
+      },
+      "max_hidden_list_length": 14,
+      "rows": [
+        ["580848481", 4, 10, 1, 0],
+        ["569621399", 0, 7, 0, 0],
+        ["557384281", 3, 13, 1, 0],
+        ["840366629", 1, 8, 1, 0],
+        ["959906257", 1, 7, 1, 0],
+        ["801899083", 2, 12, 2, 0],
+        ["925861439", 1, 9, 1, 0],
+        ["847448969", 1, 11, 2, 1],
+        ["654788501", 5, 13, 2, 1],
+        ["604060843", 3, 9, 3, 0],
+        ["589222189", 5, 12, 2, 1],
+        ["806410753", 2, 7, 1, 0],
+        ["596913307", 2, 10, 1, 0],
+        ["762377521", 2, 11, 1, 0],
+        ["609882719", 3, 7, 2, 1],
+        ["779992553", 2, 10, 1, 0],
+        ["556477367", 2, 7, 2, 0],
+        ["602437447", 4, 10, 1, 0],
+        ["566263129", 5, 14, 4, 0],
+        ["659454799", 4, 12, 2, 0],
+        ["899864071", 1, 10, 1, 0],
+        ["616642837", 3, 12, 2, 0],
+        ["659764967", 1, 9, 1, 0],
+        ["929898269", 2, 9, 1, 0]
+      ]
+    },
+    "36_bit_holdout": {
+      "counts": {
+        "public_sixteenth": 12,
+        "public_quarter": 16,
+        "hidden_uniform_gap": 16,
+        "hidden_legendre": 24,
+        "hidden_convergent": 24,
+        "hidden_denominator_one": 2,
+        "hidden_list_entries": 265,
+        "extra_gcds": 70,
+        "roots_saved": 19,
+        "products": 24,
+        "baseline_roots": 74,
+        "screened_roots": 55,
+        "fewer_roots": 11,
+        "same_roots": 13
+      },
+      "max_hidden_list_length": 17,
+      "rows": [
+        ["41450465213", 5, 15, 6, 1],
+        ["51419600581", 2, 14, 4, 2],
+        ["44393042819", 1, 7, 2, 0],
+        ["44667222707", 2, 11, 3, 0],
+        ["50215124437", 2, 11, 1, 0],
+        ["48874020037", 3, 12, 4, 2],
+        ["35963567537", 2, 10, 1, 0],
+        ["35552071537", 2, 13, 1, 0],
+        ["52249153409", 0, 8, 0, 0],
+        ["44096790989", 2, 10, 6, 2],
+        ["36577781959", 1, 7, 1, 0],
+        ["43156551749", 2, 10, 1, 0],
+        ["45565422307", 2, 9, 2, 0],
+        ["63290775329", 0, 8, 0, 0],
+        ["37056092681", 1, 8, 3, 1],
+        ["39255980053", 2, 11, 7, 2],
+        ["51794899811", 4, 17, 3, 0],
+        ["35186870561", 3, 12, 4, 1],
+        ["44114404549", 4, 10, 10, 5],
+        ["42095264881", 3, 14, 1, 0],
+        ["49582284761", 3, 12, 3, 1],
+        ["44833911071", 2, 13, 3, 1],
+        ["54761346881", 5, 15, 3, 1],
+        ["43638256687", 1, 8, 1, 0]
+      ]
+    },
+    "42_bit_holdout": {
+      "counts": {
+        "public_sixteenth": 9,
+        "public_quarter": 14,
+        "hidden_uniform_gap": 14,
+        "hidden_legendre": 24,
+        "hidden_convergent": 24,
+        "hidden_denominator_one": 0,
+        "hidden_list_entries": 316,
+        "extra_gcds": 393,
+        "roots_saved": 113,
+        "products": 24,
+        "baseline_roots": 398,
+        "screened_roots": 285,
+        "fewer_roots": 23,
+        "same_roots": 1
+      },
+      "max_hidden_list_length": 18,
+      "rows": [
+        ["3296862656929", 3, 9, 3, 1],
+        ["2498519654923", 4, 16, 9, 1],
+        ["3490600457251", 1, 9, 4, 1],
+        ["2514202602299", 4, 14, 24, 11],
+        ["2692383435541", 2, 9, 13, 8],
+        ["2270404572407", 2, 11, 34, 8],
+        ["2903155800487", 3, 14, 3, 1],
+        ["2911363656329", 2, 14, 7, 3],
+        ["3204803941433", 3, 15, 12, 3],
+        ["2709837842321", 4, 15, 12, 5],
+        ["3786403473869", 2, 11, 1, 0],
+        ["3396749120057", 5, 14, 21, 4],
+        ["2787615247649", 2, 15, 13, 1],
+        ["2601755905109", 2, 11, 21, 8],
+        ["3560752849009", 3, 18, 15, 2],
+        ["2225795769319", 3, 12, 10, 2],
+        ["2463145939679", 7, 13, 27, 8],
+        ["2356865970583", 4, 14, 16, 6],
+        ["2500030324819", 4, 17, 17, 6],
+        ["2432318677303", 1, 9, 34, 11],
+        ["2417559119119", 3, 14, 52, 8],
+        ["3153462784753", 4, 14, 19, 8],
+        ["2391393163871", 3, 14, 3, 1],
+        ["2805033966269", 5, 14, 23, 6]
+      ]
+    },
+    "modular-hyperbola-41": {
+      "counts": {
+        "public_sixteenth": 1,
+        "public_quarter": 1,
+        "hidden_uniform_gap": 1,
+        "hidden_legendre": 1,
+        "hidden_convergent": 1,
+        "hidden_denominator_one": 0,
+        "hidden_list_entries": 8,
+        "extra_gcds": 5,
+        "roots_saved": 2,
+        "products": 1,
+        "baseline_roots": 5,
+        "screened_roots": 3,
+        "fewer_roots": 1,
+        "same_roots": 0
+      },
+      "max_hidden_list_length": 8,
+      "rows": [
+        ["1900014700027", 2, 8, 5, 2]
+      ]
+    },
+    "modular-hyperbola-holdout-binary-46": {
+      "counts": {
+        "public_sixteenth": 1,
+        "public_quarter": 1,
+        "hidden_uniform_gap": 1,
+        "hidden_legendre": 1,
+        "hidden_convergent": 1,
+        "hidden_denominator_one": 0,
+        "hidden_list_entries": 15,
+        "extra_gcds": 13,
+        "roots_saved": 4,
+        "products": 1,
+        "baseline_roots": 14,
+        "screened_roots": 10,
+        "fewer_roots": 1,
+        "same_roots": 0
+      },
+      "max_hidden_list_length": 15,
+      "rows": [
+        ["45249671261437", 3, 15, 13, 4]
+      ]
+    }
+  },
+  "small_oracle": {
+    "counts": {
+      "primitive_rows": 217,
+      "primitive_convergents": 202,
+      "primitive_legendre": 182,
+      "products": 176,
+      "first_convergents": 176,
+      "first_legendre": 168
+    },
+    "examples": {
+      "later_nonconvergent": {
+        "n": "493",
+        "factors": [
+          "17",
+          "29"
+        ],
+        "first": [
+          2,
+          63,
+          5
+        ],
+        "later": [
+          6,
+          109,
+          7
+        ],
+        "allocation": [
+          3,
+          2
+        ],
+        "hidden_convergents": [
+          [1, 1],
+          [2, 1],
+          [5, 3],
+          [12, 7],
+          [29, 17]
+        ]
+      },
+      "first_outside_legendre": {
+        "n": "2257",
+        "factors": [
+          "37",
+          "61"
+        ],
+        "r": 13,
+        "first": [
+          6,
+          233,
+          11
+        ],
+        "allocation": [
+          3,
+          2
+        ],
+        "hidden_index": 2,
+        "twice_b_times_d": 44
+      }
+    }
+  }
+}

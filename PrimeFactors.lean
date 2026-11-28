@@ -1397,3 +1397,9 @@ import PrimeFactors.QuotientStripAllocationTail
 import PrimeFactors.QuotientStripMultiplierSupport
 import PrimeFactors.QuotientStripFordBox
 import PrimeFactors.QuotientStripSupportPopulation
+import PrimeFactors.RationalRecordConvergent
+import PrimeFactors.QuotientStripBestApproximation
+import PrimeFactors.QuotientStripParentGap
+import PrimeFactors.QuotientStripGapResidue
+import PrimeFactors.QuotientStripGapRootBudget
+import PrimeFactors.QuotientStripEarlyConvergent
