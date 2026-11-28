@@ -1425,5 +1425,405 @@
     "factors": ["1229", "1811"],
     "remaining": [],
     "fermat_steps": 29
+  },
+  {
+    "id": "lehman-two-trace-74346719",
+    "description": "A modular solution in an independently bounded rectangle gives the exact product",
+    "n": "74346719",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["7541", "9859"],
+    "remaining": [],
+    "fermat_steps": 78
+  },
+  {
+    "id": "lehman-two-trace-24630121",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "24630121",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4357", "5653"],
+    "remaining": [],
+    "fermat_steps": 43
+  },
+  {
+    "id": "lehman-two-trace-18367619",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "18367619",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4099", "4481"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
+    "id": "lehman-two-trace-52893109",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "52893109",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["6047", "8747"],
+    "remaining": [],
+    "fermat_steps": 125
+  },
+  {
+    "id": "lehman-two-trace-115260367",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "115260367",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9767", "11801"],
+    "remaining": [],
+    "fermat_steps": 49
+  },
+  {
+    "id": "lehman-two-trace-19793843",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "19793843",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["3499", "5657"],
+    "remaining": [],
+    "fermat_steps": 129
+  },
+  {
+    "id": "lehman-two-trace-16006247",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "16006247",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["3389", "4723"],
+    "remaining": [],
+    "fermat_steps": 56
+  },
+  {
+    "id": "lehman-two-trace-58894169",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "58894169",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["6841", "8609"],
+    "remaining": [],
+    "fermat_steps": 51
+  },
+  {
+    "id": "lehman-two-trace-125102401",
+    "description": "Shared rectangle extrema certify the prime-modulus lift",
+    "n": "125102401",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["10601", "11801"],
+    "remaining": [],
+    "fermat_steps": 17
+  },
+  {
+    "id": "lehman-two-trace-11787989",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "11787989",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["3329", "3541"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "lehman-two-trace-48021307",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "48021307",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["6691", "7177"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
+    "id": "lehman-two-trace-74455921",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "74455921",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["8219", "9059"],
+    "remaining": [],
+    "fermat_steps": 11
+  },
+  {
+    "id": "lehman-two-trace-105541769",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "105541769",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["10091", "10459"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "lehman-two-trace-93369487",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "93369487",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9511", "9817"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "lehman-two-trace-31626611",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "31626611",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4093", "7727"],
+    "remaining": [],
+    "fermat_steps": 287
+  },
+  {
+    "id": "lehman-two-trace-57714143",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "57714143",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["5879", "9817"],
+    "remaining": [],
+    "fermat_steps": 252
+  },
+  {
+    "id": "lehman-two-trace-91031873",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "91031873",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["8863", "10271"],
+    "remaining": [],
+    "fermat_steps": 26
+  },
+  {
+    "id": "lehman-two-trace-23130577",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "23130577",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4289", "5393"],
+    "remaining": [],
+    "fermat_steps": 32
+  },
+  {
+    "id": "lehman-two-trace-41590163",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "41590163",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["6053", "6871"],
+    "remaining": [],
+    "fermat_steps": 13
+  },
+  {
+    "id": "lehman-two-trace-91826099",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "91826099",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["7951", "11549"],
+    "remaining": [],
+    "fermat_steps": 168
+  },
+  {
+    "id": "lehman-two-trace-119322251",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "119322251",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["10691", "11161"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "lehman-two-trace-59662601",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "59662601",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["7129", "8369"],
+    "remaining": [],
+    "fermat_steps": 25
+  },
+  {
+    "id": "lehman-two-trace-56558969",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "56558969",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["6763", "8363"],
+    "remaining": [],
+    "fermat_steps": 43
+  },
+  {
+    "id": "lehman-two-trace-50927099",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "50927099",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["5153", "9883"],
+    "remaining": [],
+    "fermat_steps": 382
+  },
+  {
+    "id": "lehman-two-trace-30629693",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "30629693",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["5099", "6007"],
+    "remaining": [],
+    "fermat_steps": 19
+  },
+  {
+    "id": "lehman-two-trace-94974067",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "94974067",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9133", "10399"],
+    "remaining": [],
+    "fermat_steps": 21
+  },
+  {
+    "id": "lehman-two-trace-70518857",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "70518857",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["7793", "9049"],
+    "remaining": [],
+    "fermat_steps": 24
+  },
+  {
+    "id": "lehman-two-trace-106897759",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "106897759",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9547", "11197"],
+    "remaining": [],
+    "fermat_steps": 33
+  },
+  {
+    "id": "lehman-two-trace-61876949",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "61876949",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["7243", "8543"],
+    "remaining": [],
+    "fermat_steps": 27
+  },
+  {
+    "id": "lehman-two-trace-21370399",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "21370399",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4241", "5039"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
+    "id": "lehman-two-trace-31361201",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "31361201",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["5501", "5701"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "lehman-two-trace-23690159",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "23690159",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4657", "5087"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
+    "id": "lehman-two-trace-104119649",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "104119649",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9739", "10691"],
+    "remaining": [],
+    "fermat_steps": 12
+  },
+  {
+    "id": "lehman-two-trace-102234593",
+    "description": "The second trace rejects a false modular lift before the genuine split",
+    "n": "102234593",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9413", "10861"],
+    "remaining": [],
+    "fermat_steps": 26
+  },
+  {
+    "id": "lehman-two-trace-50201161",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "50201161",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["5897", "8513"],
+    "remaining": [],
+    "fermat_steps": 120
+  },
+  {
+    "id": "lehman-two-trace-11626207",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "11626207",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["3209", "3623"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
+    "id": "lehman-two-trace-88857641",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "88857641",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9209", "9649"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "lehman-two-trace-105875801",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "105875801",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["9859", "10739"],
+    "remaining": [],
+    "fermat_steps": 10
+  },
+  {
+    "id": "lehman-two-trace-78616267",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "78616267",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["8069", "9743"],
+    "remaining": [],
+    "fermat_steps": 40
+  },
+  {
+    "id": "lehman-two-trace-37805401",
+    "description": "Independent prime-factor certificate for the fixed two-trace cohort",
+    "n": "37805401",
+    "max_steps": 2048,
+    "status": "complete",
+    "factors": ["4513", "8377"],
+    "remaining": [],
+    "fermat_steps": 297
   }
 ]

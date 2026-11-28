@@ -1,5 +1,143 @@
 [
   {
+    "id": "lehman-modular-box",
+    "category": "formulas",
+    "title": "Two weighted sums can certify the integer product across a whole region",
+    "impact": "If the reconstructed product stays strictly between N−M and N+M, every modular lift with the correct residue modulo M has the exact integer product.",
+    "scope": "A product-only scan over 32 ratio bins and a fixed set of synthetic 24–27-bit inputs. The cost includes locating modular candidates.",
+    "detail": "For 74,346,719, a single lift gives 7,541 and 9,859. Another input has a false lift whose product misses by 24 times the auxiliary prime.",
+    "sources": [
+      {
+        "href": "discoveries/when-two-weighted-sums-certify-the-product.md",
+        "label": "Two-sum reconstruction and costs"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripNeighborCertificate.lean",
+        "label": "Congruences, product bounds and counterexample"
+      },
+      {
+        "href": "#lehman-two-trace-74346719",
+        "label": "Prime-factor certificate"
+      }
+    ]
+  },
+  {
+    "id": "lehman-shared-extrema",
+    "category": "gains",
+    "title": "Corner and edge tests certify 37 of 40 occupied boxes at one modulus",
+    "impact": "Accounting for both sums together raised the certified count from 35 to 37 at modulus 65,537. Including both sum parities certified all 40 occupied boxes.",
+    "scope": "The 40 products are synthetic. Each scan tried every bin, and the result concerns the final product test inside a box.",
+    "detail": "At modulus 1,021 with a modulo-eight check, the matched single-sum method needed 43 final probes and adding the second-sum bound reduced that to 42.",
+    "sources": [
+      {
+        "href": "discoveries/when-two-weighted-sums-certify-the-product.md",
+        "label": "Two-sum reconstruction and costs"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRectangleExtrema.lean",
+        "label": "Four corners, two edges and sharp example"
+      },
+      {
+        "href": "benchmarks/quotient-strip-neighbor-certificate.json",
+        "label": "Matched probes and setup work"
+      },
+      {
+        "href": "#lehman-two-trace-125102401",
+        "label": "Prime-factor certificate"
+      }
+    ]
+  },
+  {
+    "id": "lehman-joint-words",
+    "category": "limits",
+    "title": "The top 683 and bottom 512 product bits rarely locate the prime ratio",
+    "impact": "Every lookup table on these two words places the ratio in a closed interval of width 2⁻⁶⁸³ on fewer than one in 2⁴⁸⁷ eligible pairs.",
+    "scope": "All distinct 1,024-bit prime pairs with a 2,048-bit product, each counted once. The table may be arbitrarily large.",
+    "detail": "Reading up to 683 leading and 341 trailing bits instead bounds the success fraction below 2⁻⁶⁵⁸.",
+    "sources": [
+      {
+        "href": "discoveries/predicting-the-ratio-from-product-bits.md",
+        "label": "Full-size populations and fits"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripJointWordAdvice.lean",
+        "label": "Joint word counts"
+      }
+    ]
+  },
+  {
+    "id": "lehman-suffix-advice",
+    "category": "limits",
+    "title": "Even a perfect trailing-bit table has a tiny ratio success fraction",
+    "impact": "Any table on at most 341 trailing product bits covers fewer than one in 2⁶⁶⁷ actual prime pairs at the stated ratio precision. Reading 512 trailing bits gives a bound below one in 2⁴⁹⁶.",
+    "scope": "Ratio width 2⁻⁶⁸³ at a 2,048-bit product of two distinct 1,024-bit primes. Exact integer partner counts include endpoints.",
+    "detail": "The proof fixes the smaller prime and counts allowable odd partner residues.",
+    "sources": [
+      {
+        "href": "discoveries/predicting-the-ratio-from-product-bits.md",
+        "label": "Full-size populations and fits"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripLowWordAdvice.lean",
+        "label": "Suffix and finite-menu bounds"
+      }
+    ]
+  },
+  {
+    "id": "lehman-constant-advice",
+    "category": "cases",
+    "title": "One fixed ratio interval has a proved success fraction on actual primes",
+    "impact": "The interval from 1 to 1+2⁻⁶⁸³ covers more than one in 24 × 2⁶⁸³ eligible pairs. The most frequent fixed dyadic bin covers at least one in 2⁶⁸³.",
+    "scope": "Equal weighting across all eligible prime pairs. The near-one interval is explicit. The best bin’s index remains unspecified.",
+    "detail": "The number of successes of any 341-bit suffix table is less than 41,056 times that of a single best fixed bin.",
+    "sources": [
+      {
+        "href": "discoveries/predicting-the-ratio-from-product-bits.md",
+        "label": "Full-size populations and fits"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioBaseline.lean",
+        "label": "Explicit and existential lower bounds"
+      }
+    ]
+  },
+  {
+    "id": "lehman-whole-product-formula",
+    "category": "limits",
+    "title": "A suffix-indexed rational formula may read the entire product and still rarely fit",
+    "impact": "With a separate numerator and denominator of degree at most 2²⁸ per trailing 512-bit word, the ratio success fraction is below one in 2⁴⁶⁴.",
+    "scope": "Arbitrary real coefficients, width 2⁻⁶⁸³, actual full-width prime pairs. Poles count as misses.",
+    "detail": "Holding the larger prime fixed exposes increasing formula pieces. Holding the smaller prime fixed handles decreasing pieces.",
+    "sources": [
+      {
+        "href": "discoveries/predicting-the-ratio-from-product-bits.md",
+        "label": "Full-size populations and fits"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioPredictor.lean",
+        "label": "Whole-product formula bound"
+      }
+    ]
+  },
+  {
+    "id": "lehman-word-holdout",
+    "category": "limits",
+    "title": "A two-byte ratio table lost its apparent advantage on unseen toy inputs",
+    "impact": "On 228,713 products the optimal two-byte lookup covered 23,162 at cube-root precision. A fit using only the training portion covered 170 of 45,947 held-out products, versus 249 with no input word.",
+    "scope": "Exhaustive 28-bit products of distinct 14-bit primes, with one deterministic test split. The high byte alone covered 331 held-out products.",
+    "detail": "At matched fixed width, allowing interval placement to vary gave 23,665 in-sample successes and 203 held-out successes.",
+    "sources": [
+      {
+        "href": "discoveries/predicting-the-ratio-from-product-bits.md",
+        "label": "Full-size populations and fits"
+      },
+      {
+        "href": "benchmarks/quotient-strip-ratio-advice.json",
+        "label": "Cohort counts, tie rules and fallback"
+      }
+    ]
+  },
+  {
     "id": "lehman-two-primitive",
     "category": "formulas",
     "title": "At most two reduced weight pairs generate every successful square",
