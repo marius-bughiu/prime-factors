@@ -1,5 +1,123 @@
 [
   {
+    "id": "lehman-first-supported",
+    "category": "gains",
+    "title": "Skip 88,494 multiplier intervals and keep the first factor on all 96 products",
+    "impact": "The balanced coprime rule reduced 102,241 multiplier intervals to 21,023. Supplying the larger prime’s bit width reduced that to 13,747 and cut discriminant square roots from 2,063 to 538.",
+    "scope": "96 prespecified 24–42-bit products of distinct primes within a factor of two. Two earlier 41- and 46-bit controls also retained the same first square.",
+    "detail": "Lean proves that every scaled hit descends to an earlier primitive square in the same Lehman window. The streaming generator accounts for repeated products and setup. A later scaled square can disappear.",
+    "sources": [
+      {
+        "href": "discoveries/which-multipliers-can-produce-the-first-square.md",
+        "label": "First-hit theorem and measured costs"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripMultiplierSupport.lean",
+        "label": "Checked descent and congruences"
+      },
+      {
+        "href": "benchmarks/quotient-strip-lehman-support.json",
+        "label": "Operation counts and reference comparisons"
+      }
+    ]
+  },
+  {
+    "id": "lehman-support-population",
+    "category": "limits",
+    "title": "More than 2⁶⁶⁸ distinct multipliers pass the basic 2,048-bit rule",
+    "impact": "Even with two product-width inequalities, more than 2⁶⁶⁶ multipliers qualify on the ordinary balanced interval. They also qualify with the 1,024-bit partner cap on the stated portion of the input range.",
+    "scope": "Full multiplier range through the integer cube root. These are eligible multipliers. An individual interval can be empty and a first hit can occur early.",
+    "detail": "A finite prime count constructs distinct coprime products. For growing multiplier caps, Ford’s divisor-interval estimates give matching bounds on the size of the basic candidate set. Generating that set also costs work.",
+    "sources": [
+      {
+        "href": "discoveries/which-multipliers-can-produce-the-first-square.md",
+        "label": "Finite bounds and asymptotic estimate"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripSupportPopulation.lean",
+        "label": "Explicit prime and product counts"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFordBox.lean",
+        "label": "Finite containments for Ford’s estimate"
+      }
+    ]
+  },
+  {
+    "id": "strip-closest-unitary",
+    "category": "gains",
+    "title": "A lower bound on the weighted prime sum cuts 2,860 square tests to 869",
+    "impact": "On the same 96 products, the block scan kept every genuine square and every split in its original order. Using just the two-to-one balance promise left 1,594 tests through the first split.",
+    "scope": "Discriminant square roots after the small-prime tests. The 869 count uses the supplied partner width and a reusable table through 32,768.",
+    "detail": "For each reduced multiplier use its closest pair of coprime factors to compute one lower bound. Table setup cost 140,035 small gcds. Online work through the first splits included 2,858 scale gcds and 964 threshold divisions.",
+    "sources": [
+      {
+        "href": "discoveries/which-weight-allocations-can-reach-a-factor.md",
+        "label": "Bounds and 24-bit worked example"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripClosestAllocation.lean",
+        "label": "Sharp real minimum"
+      },
+      {
+        "href": "benchmarks/quotient-strip-closest.json",
+        "label": "Matched transcripts and operation counts"
+      },
+      {
+        "href": "#allocation-primitive-11673331",
+        "label": "24-bit factorization certificate"
+      }
+    ]
+  },
+  {
+    "id": "strip-decoder-least-period",
+    "category": "formulas",
+    "title": "One gcd gives the square scale and its exact period",
+    "impact": "Write a multiplier as k = s²r with r squarefree. For a candidate sum z, set h = gcd(z, sr). The gcd of z² and k is a square exactly when h divides s, and its square root is then h.",
+    "scope": "Positive multipliers. The period concerns the result that reports either a scale or failure. It can be reused wherever the same multiplier recurs.",
+    "detail": "Lean proves the least positive period is sr. The implementation checked 192,916 candidate-sum and multiplier combinations against direct square roots. In a separate supplied example at N = 1,537, the whole-product gcd reveals the prime 29.",
+    "sources": [
+      {
+        "href": "discoveries/which-weight-allocations-can-reach-a-factor.md",
+        "label": "Decoder and separate gcd example"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripWeightContent.lean",
+        "label": "Scale equivalence"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripContentPeriod.lean",
+        "label": "Least positive period"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripAllocationContent.lean",
+        "label": "Whole-product gcd proof"
+      },
+      {
+        "href": "#allocation-content-1537",
+        "label": "1,537 factorization certificate"
+      }
+    ]
+  },
+  {
+    "id": "strip-allocation-tail",
+    "category": "limits",
+    "title": "A factor-width bound clears an early stretch and leaves more than 2²⁶⁷ false squares later",
+    "impact": "In the first 2³³³ ordinary blocks, the width bound rules out at least 2³⁰⁸ distinct nonsquares passing a specified congruence. Elsewhere a complete sweep still admits more than 2²⁶⁷ nonsquares even after all local tests using primes through 239.",
+    "scope": "Separate 2,048-bit hypotheses for the prefix and the surviving set. The prefix is already skipped by the width-based restart. The surviving set can extend past the first successful square.",
+    "detail": "The surviving labels admit a real factor coordinate inside the allowed interval. A previously certified 2,048-bit example also survives normalization against the whole product. These population results give no lower bound for time to the first factor.",
+    "sources": [
+      {
+        "href": "discoveries/which-weight-allocations-can-reach-a-factor.md",
+        "label": "Width assumptions and limits"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripAllocationTail.lean",
+        "label": "Prefix exclusions and surviving population"
+      }
+    ]
+  },
+  {
     "id": "strip-global-first-gcd",
     "category": "gains",
     "title": "A square in block 618 splits a product whose factor lies in block 3,411",

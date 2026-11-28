@@ -1325,5 +1325,25 @@
     "factors": ["2287", "3727"],
     "remaining": [],
     "fermat_steps": 88
+  },
+  {
+    "id": "allocation-primitive-11673331",
+    "description": "Product whose supplied partner-width bound rejects the whole normalized multiplier-three example interval",
+    "n": "11673331",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["3089", "3779"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
+    "id": "allocation-content-1537",
+    "description": "Distinct-prime product for the supplied off-schedule common-divisor example",
+    "n": "1537",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "53"],
+    "remaining": [],
+    "fermat_steps": 0
   }
 ]
