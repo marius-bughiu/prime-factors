@@ -93,8 +93,9 @@ theorem rational_bands (B : ℕ) {ε : ℝ} (ep : 0≤ε) (tiny : ε≤1) :
     exact Set.mem_iUnion.mpr ⟨b, Set.mem_iUnion.mpr ⟨Finset.mem_Icc.mpr ⟨bp,cap⟩,
       Set.mem_iUnion.mpr ⟨j,Set.mem_iUnion.mpr ⟨hj,hit⟩⟩⟩⟩
 
-/-- Real area required for the short bins plus any second covering set. -/
-private theorem total_length {ι : Type*} (s : Finset ι) (lo hi : ι→ℝ) {U : Set ℝ}
+/-- If intervals together with another subset cover the unit-length ratio range,
+the sum of their lengths plus the measure of that subset is at least one. -/
+theorem total_length {ι : Type*} (s : Finset ι) (lo hi : ι→ℝ) {U : Set ℝ}
     (valid : ∀ i∈s, 1≤lo i ∧ lo i≤hi i ∧ hi i≤2) (within : U⊆Set.Icc 1 2)
     (covers : ∀ ρ∈Set.Icc (1:ℝ) 2, (∃ i∈s, ρ∈Set.Icc (lo i) (hi i)) ∨ ρ∈U) :
     1≤(∑ i∈s, (hi i-lo i))+volume.real U := by

@@ -1,0 +1,159 @@
+{
+  "selection": "Before examining primes, take all reduced centers a/b strictly between 1 and 2, b from 1 through 16, in increasing ratio order. Each closed bin has radius 1/1024, with weights (a,b).",
+  "models": "Uniform ratio length uses Lebesgue length in [1,2]. The two finite populations count distinct ordered-by-size coordinates p<q of the same declared bit width, once per pair. The full-product subset requires exactly twice that bit width in p*q. The matched integer model includes composite and prime coordinates. Prime lists are evaluation inputs.",
+  "trace": "Every covered prime pair is checked against the integer enclosure of the whole unrounded ratio interval using only N and the public weights for its endpoints. Its true weighted sum must be the sole integer. The independent width bound is sqrt(N)*b*radius^2/4. No interval membership oracle is assumed for a new product.",
+  "radius": "1/1024",
+  "denominator_cap": 16,
+  "bins": 79,
+  "exact_union_length": "79/512",
+  "cohorts": {
+    "8": {
+      "prime_pairs": {
+        "primes": 23,
+        "all_pairs": {
+          "eligible": 253,
+          "covered": 37,
+          "share": "37/253"
+        },
+        "full_product": {
+          "eligible": 148,
+          "covered": 23,
+          "share": "23/148"
+        },
+        "occupied_bins": 27,
+        "full_product_occupied_bins": 19,
+        "verified_singletons": 37,
+        "strict_trace_width_bound": "1/1024"
+      },
+      "matched_integer_pairs": {
+        "all_pairs": {
+          "eligible": 8128,
+          "covered": 1241,
+          "share": "1241/8128"
+        },
+        "full_product": {
+          "eligible": 4922,
+          "covered": 748,
+          "share": "374/2461"
+        }
+      }
+    },
+    "10": {
+      "prime_pairs": {
+        "primes": 75,
+        "all_pairs": {
+          "eligible": 2775,
+          "covered": 428,
+          "share": "428/2775"
+        },
+        "full_product": {
+          "eligible": 1718,
+          "covered": 271,
+          "share": "271/1718"
+        },
+        "occupied_bins": 69,
+        "full_product_occupied_bins": 65,
+        "verified_singletons": 428,
+        "strict_trace_width_bound": "1/256"
+      },
+      "matched_integer_pairs": {
+        "all_pairs": {
+          "eligible": 130816,
+          "covered": 19804,
+          "share": "4951/32704"
+        },
+        "full_product": {
+          "eligible": 80030,
+          "covered": 12022,
+          "share": "6011/40015"
+        }
+      }
+    },
+    "12": {
+      "prime_pairs": {
+        "primes": 255,
+        "all_pairs": {
+          "eligible": 32385,
+          "covered": 4904,
+          "share": "4904/32385"
+        },
+        "full_product": {
+          "eligible": 19546,
+          "covered": 2959,
+          "share": "2959/19546"
+        },
+        "occupied_bins": 79,
+        "full_product_occupied_bins": 79,
+        "verified_singletons": 4904,
+        "strict_trace_width_bound": "1/64"
+      },
+      "matched_integer_pairs": {
+        "all_pairs": {
+          "eligible": 2096128,
+          "covered": 316422,
+          "share": "158211/1048064"
+        },
+        "full_product": {
+          "eligible": 1285406,
+          "covered": 192627,
+          "share": "192627/1285406"
+        }
+      }
+    },
+    "14": {
+      "prime_pairs": {
+        "primes": 872,
+        "all_pairs": {
+          "eligible": 379756,
+          "covered": 57206,
+          "share": "28603/189878"
+        },
+        "full_product": {
+          "eligible": 228713,
+          "covered": 34255,
+          "share": "34255/228713"
+        },
+        "occupied_bins": 79,
+        "full_product_occupied_bins": 79,
+        "verified_singletons": 57206,
+        "strict_trace_width_bound": "1/16"
+      },
+      "matched_integer_pairs": {
+        "all_pairs": {
+          "eligible": 33550336,
+          "covered": 5059101,
+          "share": "5059101/33550336"
+        },
+        "full_product": {
+          "eligible": 20586044,
+          "covered": 3084676,
+          "share": "771169/5146511"
+        }
+      }
+    }
+  },
+  "worked_example": {
+    "selection": "Second full-product hit ordered by (prime width,p,q). The first, 32881, already has a benchmark.",
+    "first_covered_product": "32881",
+    "product": "33499",
+    "expected_factors": [
+      "139",
+      "241"
+    ],
+    "bin": 58,
+    "weights": [
+      26,
+      15
+    ],
+    "endpoints": [
+      "26609/15360",
+      "26639/15360"
+    ],
+    "ratio": "241/139",
+    "unique_trace": 7229,
+    "squared_gap": 1,
+    "bins_visited": 79,
+    "labels_before_coordinate_rounding": 1,
+    "labels_after_coordinate_rounding": 1
+  }
+}

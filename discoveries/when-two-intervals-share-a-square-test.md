@@ -1,0 +1,34 @@
+# When two intervals share a square test
+
+For a weighted sum $z=ap+bq$ the discriminant $D=z^2-4abN$ equals $(ap-bq)^2$ at the actual factors. A different pair of weights and a different integer $z$ can produce that same $D$. A scan can reuse the result of a square test in that case. We measured how often this happens on small products and bounded what it can save at full size.
+
+| Complete ratio scan at 2,048 bits | Lower bound on visits plus distinct surviving discriminants |
+| --- | --- |
+| Arbitrary nonzero pairs of nonnegative integer weights | More than $2^{406}$ |
+| Coprime weights with $a\le2^{343}, b\le2^{342}$ and an odd product of two distinct primes | More than $2^{577}$ |
+| Each bin first checks compatibility with a factor pair modulo its own positive integer at most $2^{64}$ | More than $2^{380}$ |
+| Coprime weights, each bin first using an odd prime modulus at most $2^{405}$ coprime to the input | More than $2^{405}$ |
+
+These costs concern checking all enclosed labels from intervals covering every real ratio in $[1,2]$. A batched operation that rules out many different discriminants at once, or a search that can identify the occupied interval, has a different cost. [Arbitrary weights](../PrimeFactors/QuotientStripPeakDiscriminant.lean) · [Capped weights](../PrimeFactors/QuotientStripCoverDiscriminants.lean) · [Arbitrary moduli](../PrimeFactors/QuotientStripPeakWheel.lean) · [Prime moduli](../PrimeFactors/QuotientStripPrimeWheelCost.lean)
+
+## What forces distinct tests?
+
+Every live integer label $z$ comes from some positive real point on the product curve. Consequently $D$ is nonnegative, even when that point fails to give integer factors. Also, for fixed weights, positive $z$ have distinct squares. If $V$ is the number of visited intervals and $C$ bounds one plus the maximum number of live labels in a wide interval, Lean proves $N\le1{,}281{,}593V^3C^2$. Since any single interval's labels require different discriminants, sharing across intervals still leaves the first bound in the table. [Geometric tradeoff](../PrimeFactors/QuotientStripPeakCover.lean)
+
+For comparison, at every positive $N<2^{2048}$ a uniform grid of $2^{409}$ intervals leaves at most $2^{409}$ labels in any one interval. Visits plus the largest single count thus total at most $2^{410}$. The corresponding general construction has $T^5\le32{,}768N$. This measures the largest row of work on the grid. The number of distinct discriminants across the full grid can be much larger. Harvey's classical fifth-power exponent concerns the bit complexity of an actual factoring algorithm and uses a different argument and cost model. [Uniform-grid bound](../PrimeFactors/QuotientStripPeakUpper.lean) · [Harvey's paper](https://arxiv.org/abs/2010.05450)
+
+When the weights are capped, the stronger limit uses prime factorization in the proof. Fix a discriminant and an odd semiprime $N$. For positive $z<N$, at most two values of the multiplier $ab$ can occur. Each positive multiplier at these caps has at most 95 distinct prime divisors, and each divisor's whole prime power must go to one side of a coprime weight pair. Combining that count with the earlier bound on distinct triples $(a,b,z)$ proves the $2^{577}$ row of the table. The same result proves strict positivity of every counted discriminant. [Multiplicity proof](../PrimeFactors/QuotientStripCoverDiscriminants.lean) · [Bound for distinct triples](../PrimeFactors/QuotientStripDistinctTraces.lean)
+
+## What a modular test removes
+
+A bin can require its label to have the form $ax+by$ for some residues with $xy=N$ modulo its chosen modulus. The pair $(1,N)$ supplies at least one class per full period for every positive modulus. For an odd prime $m$ coprime to $N$ and coprime weights, at least $(m-1)/2$ classes survive. This gives a bound even if each interval gets to select its own prime after seeing the product. [Full-period count](../PrimeFactors/QuotientStripPrimeWheel.lean) · [Global prime-screen bound](../PrimeFactors/QuotientStripPrimeWheelCost.lean)
+
+On 40 fixed small products with 64 intervals each, adaptive weights gave 2,479 distinct discriminants. Testing the same prime 29 in each interval left 1,246. Choosing from ten primes by full-period residue density left 1,009. Choosing by the actual integer count in each interval left 183. For this last choice the experiment counted 8,126 endpoint divisions with remainder and 3,328 singleton checks during selection. At 256 bins, exact selection left 41 distinct candidates after 10,240 visits. At 1,024 bins it left 40 after 40,960 visits. Each of those final 40 matched the corresponding product's true label when checked afterward. [Measured work and independent residue checks](../benchmarks/quotient-strip-prime-wheel.json)
+
+On the same cohort, switching from exact triples to distinct discriminants saved zero additional tests at any single grid depth. Pooling all six alternative grids separately per product gave 47,882 distinct triples and 47,881 distinct discriminants. The repeated value was 2,449,276 for $N=93{,}369{,}487$. One grid gave $(a,b,z)=(5,3,74{,}864)$, another gave $(9,7,153{,}400)$. The experiment evaluated the integer expressions for $D$ and their signs. It ran no discriminant square tests. [Reproducible collision and counts](../benchmarks/quotient-strip-discriminant-reuse.json)
+
+## What Dirichlet GRH adds to prime selection
+
+If an odd prime $\ell$ divides none of $a,b,N$, there are exactly $(\ell-1)/2$ admissible classes when $abN$ is a quadratic nonresidue modulo $\ell$, and $(\ell+1)/2$ when it is a square. For two distinct 1,024-bit prime factors and positive weights bounded by $2^{343}$, $abN$ is a nonsquare. Under Dirichlet GRH, the least-prime theorem of Lamzouri, Li and Soundararajan gives a prime below 3,700,000 with the nonresidue sign. Take the character of $abN$ on the units modulo $8abN$. It is nontrivial because either input prime has odd valuation and divides neither weight. Quadratic reciprocity identifies its value at eligible odd primes with the required sign. The modulus excludes every prime dividing the weights or the product. [Theorem 1.1(1)](https://arxiv.org/html/1309.3595v3#S1.SS1) · [Released Dirichlet statements](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab/src/Statements.lean)
+
+Lean checks the finite residue counts, nonsquareness, and numerical cutoff from the explicit subgroup-bound premise. The analytic theorem and the character-kernel identification above are external steps. The bound controls the search for one prime with the desired sign. Which prime removes the most labels from a *short* interval also depends on the interval's position, as the small experiment shows. [Lean statements and numeric conversion](../PrimeFactors/QuotientStripPrimeChoice.lean)

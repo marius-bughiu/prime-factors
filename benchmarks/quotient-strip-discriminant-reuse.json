@@ -1,0 +1,740 @@
+{
+  "cohort": "All 40 product keys and both product-only row policies from quotient-strip-cover-cost.json.",
+  "counting": "Each projection restarts for each product and policy. Per-depth scans are independent. The pooled group combines the six alternatives for each product before deduplication.",
+  "work": "Triple insertions count all enclosed label occurrences. One weight product is formed per distinct triple, and one discriminant per distinct (a*b,z). Sign is tested for each distinct discriminant. The nonnegative count is the number of distinct square tests that could be requested. The diagnostic performs zero discriminant square tests. Projection costs exclude independent verification. Setup counters for the identical row selections are checked against quotient-strip-cover-cost.json.",
+  "peak": "Visits plus the largest number of labels in a single bin, summed across products. In the pooled group, visits include all six schedules.",
+  "expected_factors": {
+    "74346719": [
+      "7541",
+      "9859"
+    ],
+    "24630121": [
+      "4357",
+      "5653"
+    ],
+    "18367619": [
+      "4099",
+      "4481"
+    ],
+    "52893109": [
+      "6047",
+      "8747"
+    ],
+    "115260367": [
+      "9767",
+      "11801"
+    ],
+    "19793843": [
+      "3499",
+      "5657"
+    ],
+    "16006247": [
+      "3389",
+      "4723"
+    ],
+    "58894169": [
+      "6841",
+      "8609"
+    ],
+    "125102401": [
+      "10601",
+      "11801"
+    ],
+    "11787989": [
+      "3329",
+      "3541"
+    ],
+    "48021307": [
+      "6691",
+      "7177"
+    ],
+    "74455921": [
+      "8219",
+      "9059"
+    ],
+    "105541769": [
+      "10091",
+      "10459"
+    ],
+    "93369487": [
+      "9511",
+      "9817"
+    ],
+    "31626611": [
+      "4093",
+      "7727"
+    ],
+    "57714143": [
+      "5879",
+      "9817"
+    ],
+    "91031873": [
+      "8863",
+      "10271"
+    ],
+    "23130577": [
+      "4289",
+      "5393"
+    ],
+    "41590163": [
+      "6053",
+      "6871"
+    ],
+    "91826099": [
+      "7951",
+      "11549"
+    ],
+    "119322251": [
+      "10691",
+      "11161"
+    ],
+    "59662601": [
+      "7129",
+      "8369"
+    ],
+    "56558969": [
+      "6763",
+      "8363"
+    ],
+    "50927099": [
+      "5153",
+      "9883"
+    ],
+    "30629693": [
+      "5099",
+      "6007"
+    ],
+    "94974067": [
+      "9133",
+      "10399"
+    ],
+    "70518857": [
+      "7793",
+      "9049"
+    ],
+    "106897759": [
+      "9547",
+      "11197"
+    ],
+    "61876949": [
+      "7243",
+      "8543"
+    ],
+    "21370399": [
+      "4241",
+      "5039"
+    ],
+    "31361201": [
+      "5501",
+      "5701"
+    ],
+    "23690159": [
+      "4657",
+      "5087"
+    ],
+    "104119649": [
+      "9739",
+      "10691"
+    ],
+    "102234593": [
+      "9413",
+      "10861"
+    ],
+    "50201161": [
+      "5897",
+      "8513"
+    ],
+    "11626207": [
+      "3209",
+      "3623"
+    ],
+    "88857641": [
+      "9209",
+      "9649"
+    ],
+    "105875801": [
+      "9859",
+      "10739"
+    ],
+    "78616267": [
+      "8069",
+      "9743"
+    ],
+    "37805401": [
+      "4513",
+      "8377"
+    ]
+  },
+  "groups": {
+    "0": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 40,
+          "visits_plus_peak": 36605,
+          "triple_insertions": 36565,
+          "weight_products": 36565,
+          "discriminant_evaluations": 36565,
+          "distinct_discriminants": 36565,
+          "nonnegative_discriminants": 36565,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 36565
+          },
+          "triples_per_pair": {
+            "1": 36565
+          },
+          "pairs_per_discriminant": {
+            "1": 36565
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 40,
+          "visits_plus_peak": 30484,
+          "triple_insertions": 30444,
+          "weight_products": 30444,
+          "discriminant_evaluations": 30444,
+          "distinct_discriminants": 30444,
+          "nonnegative_discriminants": 30444,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 30444
+          },
+          "triples_per_pair": {
+            "1": 30444
+          },
+          "pairs_per_discriminant": {
+            "1": 30444
+          }
+        },
+        "bounds": {
+          "min_z": 16705,
+          "max_z": 55923,
+          "max_z_over_n": "17047/11626207",
+          "max_weight_product": 6,
+          "min_discriminant": 664,
+          "max_discriminant": 124924305
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "2": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 160,
+          "visits_plus_peak": 12944,
+          "triple_insertions": 36504,
+          "weight_products": 36504,
+          "discriminant_evaluations": 36504,
+          "distinct_discriminants": 36504,
+          "nonnegative_discriminants": 36504,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 36504
+          },
+          "triples_per_pair": {
+            "1": 36504
+          },
+          "pairs_per_discriminant": {
+            "1": 36504
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 160,
+          "visits_plus_peak": 3913,
+          "triple_insertions": 12496,
+          "weight_products": 12496,
+          "discriminant_evaluations": 12496,
+          "distinct_discriminants": 12496,
+          "nonnegative_discriminants": 12496,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 12496
+          },
+          "triples_per_pair": {
+            "1": 12496
+          },
+          "pairs_per_discriminant": {
+            "1": 12496
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 86758,
+          "max_z_over_n": "26448/11626207",
+          "max_weight_product": 15,
+          "min_discriminant": 129,
+          "max_discriminant": 20806504
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "4": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 640,
+          "visits_plus_peak": 3907,
+          "triple_insertions": 36271,
+          "weight_products": 36271,
+          "discriminant_evaluations": 36271,
+          "distinct_discriminants": 36271,
+          "nonnegative_discriminants": 36271,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 36271
+          },
+          "triples_per_pair": {
+            "1": 36271
+          },
+          "pairs_per_discriminant": {
+            "1": 36271
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 640,
+          "visits_plus_peak": 1408,
+          "triple_insertions": 5903,
+          "weight_products": 5596,
+          "discriminant_evaluations": 5596,
+          "distinct_discriminants": 5596,
+          "nonnegative_discriminants": 5596,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 5289,
+            "2": 307
+          },
+          "triples_per_pair": {
+            "1": 5596
+          },
+          "pairs_per_discriminant": {
+            "1": 5596
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 205033,
+          "max_z_over_n": "62504/11626207",
+          "max_weight_product": 84,
+          "min_discriminant": 37,
+          "max_discriminant": 6926641
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "6": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 2560,
+          "visits_plus_peak": 3374,
+          "triple_insertions": 35316,
+          "weight_products": 35316,
+          "discriminant_evaluations": 35316,
+          "distinct_discriminants": 35316,
+          "nonnegative_discriminants": 35316,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 35316
+          },
+          "triples_per_pair": {
+            "1": 35316
+          },
+          "pairs_per_discriminant": {
+            "1": 35316
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 2560,
+          "visits_plus_peak": 2679,
+          "triple_insertions": 2805,
+          "weight_products": 2479,
+          "discriminant_evaluations": 2479,
+          "distinct_discriminants": 2479,
+          "nonnegative_discriminants": 2479,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 2153,
+            "2": 326
+          },
+          "triples_per_pair": {
+            "1": 2479
+          },
+          "pairs_per_discriminant": {
+            "1": 2479
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 458446,
+          "max_z_over_n": "99509/11787989",
+          "max_weight_product": 420,
+          "min_discriminant": 37,
+          "max_discriminant": 2045912
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "8": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 10240,
+          "visits_plus_peak": 10442,
+          "triple_insertions": 31536,
+          "weight_products": 31536,
+          "discriminant_evaluations": 31536,
+          "distinct_discriminants": 31536,
+          "nonnegative_discriminants": 31536,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 31536
+          },
+          "triples_per_pair": {
+            "1": 31536
+          },
+          "pairs_per_discriminant": {
+            "1": 31536
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 10240,
+          "visits_plus_peak": 10280,
+          "triple_insertions": 757,
+          "weight_products": 679,
+          "discriminant_evaluations": 679,
+          "distinct_discriminants": 679,
+          "nonnegative_discriminants": 679,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 601,
+            "2": 78
+          },
+          "triples_per_pair": {
+            "1": 679
+          },
+          "pairs_per_discriminant": {
+            "1": 679
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 368933,
+          "max_z_over_n": "368933/125102401",
+          "max_weight_product": 272,
+          "min_discriminant": 84,
+          "max_discriminant": 9523352
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "10": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 40960,
+          "visits_plus_peak": 41017,
+          "triple_insertions": 16603,
+          "weight_products": 16603,
+          "discriminant_evaluations": 16603,
+          "distinct_discriminants": 16603,
+          "nonnegative_discriminants": 16603,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 16603
+          },
+          "triples_per_pair": {
+            "1": 16603
+          },
+          "pairs_per_discriminant": {
+            "1": 16603
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "6904/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 40960,
+          "visits_plus_peak": 41000,
+          "triple_insertions": 79,
+          "weight_products": 79,
+          "discriminant_evaluations": 79,
+          "distinct_discriminants": 79,
+          "nonnegative_discriminants": 79,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 79
+          },
+          "triples_per_pair": {
+            "1": 79
+          },
+          "pairs_per_discriminant": {
+            "1": 79
+          }
+        },
+        "bounds": {
+          "min_z": 6832,
+          "max_z": 22507,
+          "max_z_over_n": "6832/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 33640060
+        },
+        "discriminant_collisions": []
+      }
+    },
+    "pooled_depths": {
+      "unit_sum": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 54600,
+          "visits_plus_peak": 91165,
+          "triple_insertions": 192795,
+          "weight_products": 36565,
+          "discriminant_evaluations": 36565,
+          "distinct_discriminants": 36565,
+          "nonnegative_discriminants": 36565,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 61,
+            "2": 233,
+            "3": 955,
+            "4": 3780,
+            "5": 14933,
+            "6": 16603
+          },
+          "triples_per_pair": {
+            "1": 36565
+          },
+          "pairs_per_discriminant": {
+            "1": 36565
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 23726,
+          "max_z_over_n": "7232/11626207",
+          "max_weight_product": 1,
+          "min_discriminant": 1064,
+          "max_discriminant": 62513472
+        },
+        "discriminant_collisions": []
+      },
+      "record_menu": {
+        "counts": {
+          "products": 40,
+          "bin_visits": 54600,
+          "visits_plus_peak": 85044,
+          "triple_insertions": 52484,
+          "weight_products": 47882,
+          "discriminant_evaluations": 47882,
+          "distinct_discriminants": 47881,
+          "nonnegative_discriminants": 47881,
+          "zero_discriminants": 0
+        },
+        "multiplicity": {
+          "occurrences_per_triple": {
+            "1": 45011,
+            "2": 1751,
+            "3": 699,
+            "4": 291,
+            "5": 88,
+            "7": 18,
+            "6": 24
+          },
+          "triples_per_pair": {
+            "1": 47882
+          },
+          "pairs_per_discriminant": {
+            "1": 47880,
+            "2": 1
+          }
+        },
+        "bounds": {
+          "min_z": 6820,
+          "max_z": 458446,
+          "max_z_over_n": "99509/11787989",
+          "max_weight_product": 420,
+          "min_discriminant": 37,
+          "max_discriminant": 124924305
+        },
+        "discriminant_collisions": [
+          {
+            "product": "93369487",
+            "discriminant": 2449276,
+            "triples": [
+              [
+                5,
+                3,
+                74864
+              ],
+              [
+                9,
+                7,
+                153400
+              ]
+            ],
+            "depth_and_bin_per_triple": [
+              [
+                [
+                  2,
+                  2
+                ]
+              ],
+              [
+                [
+                  4,
+                  4
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "alternative_rows": {
+    "selection": "Postselected alternative rows on the first cohort product. The fixed record-menu policy makes its own choices.",
+    "product": "11626207",
+    "bins": 256,
+    "denominator_cap": 32,
+    "readings": [
+      {
+        "bin": 10,
+        "weights": [
+          21,
+          20
+        ],
+        "coordinates": [
+          3339,
+          3345
+        ],
+        "enclosure": [
+          139758,
+          139758
+        ]
+      },
+      {
+        "bin": 218,
+        "weights": [
+          28,
+          15
+        ],
+        "coordinates": [
+          2504,
+          2505
+        ],
+        "enclosure": [
+          139758,
+          139758
+        ]
+      }
+    ],
+    "shared_pair": [
+      420,
+      139758
+    ],
+    "setup": {
+      "factor_endpoint_roots": 4,
+      "factor_endpoint_divisions": 4,
+      "trace_intervals": 2,
+      "trace_endpoint_divisions": 8
+    }
+  }
+}

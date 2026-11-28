@@ -1,0 +1,26 @@
+# A fixed 3:2 ratio band at 2,048 bits
+
+Given just a product, one can always try the weights 3 and 2. If the unknown prime ratio $q/p$ lies within $15/2^{505}$ of $3/2$, Lean proves that there are **at most 1,843,200 candidate values of $3p+2q$** at full size, including the true one. Ordinary Fermat search on those very same products takes **more than $2^{1017}$ midpoint increments** to reach its first square. This comparison counts candidates. We did not measure a full-size runtime. [Weighted count and inclusion](../PrimeFactors/QuotientStripFixedRationalPrimeBand.lean) · [Exact first ordinary Fermat hit](../PrimeFactors/QuotientStripFixedRationalBaseline.lean)
+
+The bin is fixed before seeing the input. It has **no guarantee of containing the true ratio** on an arbitrary product. An unconditional count puts the fraction whose ratios lie inside the band below one in $2^{483}$ over distinct 1,024-bit prime pairs with 2,048-bit products. Under the explicit RH prime estimates described below, the fraction is above one in $2^{508}$. These inequalities use the same band and the same finite population. [Population comparison](../PrimeFactors/QuotientStripFixedRationalLimit.lean)
+
+The interval can also contain the true sum when the ratio falls just outside the band. Writing $c=3/2$, the quadratic for the sum gives two possible ratios, $q/p$ and $c^2/(q/p)$. This extends the upper edge from $c+r$ to $c^2/(c-r)$, an increase of at most $r^2$. These extra occurrences make up less than one in $2^{985}$ eligible pairs. Even counting them, fewer than one in $2^{483}$ pairs have the true sum $3p+2q$ in this interval. [Reflected ratios and their frequency](../PrimeFactors/QuotientStripFixedRationalMirror.lean)
+
+## Why the count is small on these inputs
+
+For $K=\sqrt N$ and radius $r$, the width of the weighted sum in this interval is at most $K\cdot 2r^2/4$. The quadratic dependence comes from choosing exactly the weights whose real minimum occurs at the center ratio. The ordinary sum has its minimum at equal factors. At a ratio so close to $3/2$, ordinary Fermat starts far below its successful midpoint. The two candidates for the smaller factor given a weighted sum are the roots of its quadratic equation. This is the classical difference-of-squares connection with a specified choice of weights. [Rational-center width proof](../PrimeFactors/QuotientStripRationalTrace.lean) · [Factor quadratic and ratio clues](how-precisely-must-we-know-the-factor-ratio.md)
+
+| Fixed public radius around $3/2$ | Maximum candidate weighted sums | Eligible prime pairs proved to be in the band under the prime-count assumptions |
+| --- | ---: | ---: |
+| $15/2^{505}$ | 1,843,200 | More than $2^{1520}$ |
+| $5/2^{505}$ | 204,800 | More than $2^{1009}$ |
+
+The candidate limits and the comparison with ordinary Fermat are unconditional. The population estimates count mathematically guaranteed pairs. They do not rely on generating specially chosen primes or on treating ratios as uniformly distributed. [Formal statements](../PrimeFactors/QuotientStripFixedRationalPrimeBand.lean)
+
+## Where the Riemann hypothesis enters
+
+Write $U=2^{1024}$. Schoenfeld's interval estimate under RH supplies more than $2^{1009}$ choices for the first prime $p$ between $19U/32$ and $5U/8$. For each, fix $x=3p/2$. Dudek, Grenié and Molteni prove under RH that an interval centered at $x$ with radius $(\tfrac32\log x+2)\sqrt x$ contains at least $\sqrt x$ primes. A radius of $(\tfrac12\log x+2)\sqrt x$ guarantees at least one. At our scale the wider radius is at most $1067\cdot2^{512}$ and fits inside $p\cdot15/2^{505}$. This gives at least $2^{511}$ eligible partners per first prime. The narrower interval fits inside $p\cdot5/2^{505}$. The resulting two population bounds appear in the table. [Dudek–Grenié–Molteni, Theorem 1.1](https://arxiv.org/pdf/1503.05403) · [Schoenfeld's bound and the local interval premise](switching-after-a-long-fermat-search.md#how-the-rh-result-enters) · [Pinned zeta zero-location statement](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab/src/Statements.lean)
+
+In this repository, Lean takes the two cited prime-count estimates as explicit premises and checks the remaining arithmetic, interval containment and counting. For the upper fraction of ratios in the band, a simpler unconditional argument suffices. Fix $p$. The interval of possible integer partners contains at most $2^{524}$ integers. The project's existing bound on how often a given first prime occurs in the eligible population converts that into the upper fraction above. Neither argument identifies which band contains the true ratio of a specified product. [Prime count and its hypotheses](../PrimeFactors/QuotientStripFixedRationalPrimeBand.lean) · [Unconditional rarity proof](../PrimeFactors/QuotientStripFixedRationalLimit.lean)
+
+As a small worked analogue, take the same center and weights, widen the radius to $1/128$, and use $N=25{,}807$. The weighted interval contains exactly 787. The factors are 131 and 197, and $3\cdot131+2\cdot197=787$. We selected the example to illustrate the close 3:2 relation. The exact full-size radii and population bounds above are separate theorems. [Checked singleton](../PrimeFactors/QuotientStripFixedRationalLimit.lean) · [Benchmark inputs](../benchmarks/cases.json)

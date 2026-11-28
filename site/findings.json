@@ -1,5 +1,257 @@
 [
   {
+    "id": "fixed-three-two-count",
+    "category": "cases",
+    "title": "A fixed 3:2 band leaves at most 1,843,200 sums at 2,048 bits",
+    "impact": "On every covered input, the true value of 3p+2q is among those sums. Ordinary Fermat needs more than 2¹⁰¹⁷ midpoint increments on the same input.",
+    "scope": "The unknown prime ratio must be within 15/2⁵⁰⁵ of 3/2. The choice of band is public and fixed in advance.",
+    "detail": "At radius 5/2⁵⁰⁵ the upper bound falls to 204,800. These are candidate counts. The full-size running time was not measured.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalPrimeBand.lean",
+        "label": "Weighted labels and inclusion"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalBaseline.lean",
+        "label": "First ordinary Fermat hit"
+      },
+      {
+        "href": "discoveries/a-fixed-three-to-two-band-at-2048-bits.md",
+        "label": "The fixed family and its frequency"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-frequency",
+    "category": "limits",
+    "title": "Fewer than one in 2⁴⁸³ eligible prime pairs lies in the fixed 3:2 band",
+    "impact": "The upper fraction is unconditional. With the cited prime-count estimates under RH, more than 2¹⁵²⁰ eligible pairs lie inside, giving a lower fraction above one in 2⁵⁰⁸.",
+    "scope": "Uniform sorted pairs of distinct 1,024-bit primes with a 2,048-bit product and radius 15/2⁵⁰⁵.",
+    "detail": "Lean takes the two explicit prime-interval estimates as premises for the lower bound. The upper bound also covers occurrences of the true sum 3p+2q just outside the ratio band. Those extra pairs make up less than one in 2⁹⁸⁵ of the eligible population.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalMirror.lean",
+        "label": "Extra occurrences just outside the band"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalLimit.lean",
+        "label": "Two-sided fraction"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalPrimeBand.lean",
+        "label": "Actual prime partners"
+      },
+      {
+        "href": "discoveries/a-fixed-three-to-two-band-at-2048-bits.md",
+        "label": "The fixed family and its frequency"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-example",
+    "category": "cases",
+    "title": "A 3:2 interval leaves exactly 787 for the weighted sum of 25,807",
+    "impact": "The prime factors are 131 and 197. Their weighted sum is 3 × 131 + 2 × 197 = 787.",
+    "scope": "A selected small analogue using radius 1/128 around 3/2.",
+    "detail": "Lean checks that the entire integer enclosure is the singleton. Ordinary Fermat took four midpoint tests in the benchmark.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripFixedRationalLimit.lean",
+        "label": "Singleton proof"
+      },
+      {
+        "href": "#fixed-ratio-band-25807",
+        "label": "Checked prime factors"
+      }
+    ]
+  },
+  {
+    "id": "early-list-real-coverage",
+    "category": "gains",
+    "title": "A fixed list of rational centers reaches within a factor of 64 of the coverage bound",
+    "impact": "Its intervals cover more than 2⁻³⁵² of the real ratio range. Any collection with these two budgets covers less than 2⁻³⁴⁶.",
+    "scope": "Full-size input, at most 2¹²⁸ visits and at most 2¹²⁸−1 live labels per wide interval. Both budgets matter.",
+    "detail": "For the fixed family, counting the disjoint intervals bounds its length to within a factor of two. The 2⁻³⁴⁶ upper bound also allows product-dependent, overlapping intervals.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripEarlyCoverage.lean",
+        "label": "Constructed intervals and exact total length"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripPeakCoverage.lean",
+        "label": "Upper bound on any prefix"
+      },
+      {
+        "href": "discoveries/how-many-prime-pairs-a-ratio-scan-can-reach.md",
+        "label": "Geometric length and actual inputs"
+      }
+    ]
+  },
+  {
+    "id": "early-list-prime-coverage",
+    "category": "cases",
+    "title": "For the same fixed list, Lean bounds the fraction of actual prime pairs from both sides",
+    "impact": "The fraction lies strictly between 2⁻³⁶⁶ and 2⁻³⁴⁶ under the stated prime-count inequalities. The lower count includes more than 2¹⁶⁶² actual prime pairs.",
+    "scope": "Uniform eligible prime pairs. The geometric length and the prime frequency are separate results.",
+    "detail": "Schoenfeld’s estimate under RH supplies the prime-count inequalities. Lean checks that the counted pairs have the required bit widths and lie in the actual bins.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripEarlyPrimePopulation.lean",
+        "label": "Lower count and bin membership"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripEarlyPrimeUpper.lean",
+        "label": "Upper fraction for the same list"
+      },
+      {
+        "href": "discoveries/how-many-prime-pairs-a-ratio-scan-can-reach.md",
+        "label": "Geometric length and actual inputs"
+      }
+    ]
+  },
+  {
+    "id": "early-coverage-small-census",
+    "category": "cases",
+    "title": "79 fixed intervals contained 34,255 of 228,713 prime ratios in a complete small census",
+    "impact": "On 14-bit prime pairs with a 28-bit product, the success fraction was 14.98%. The geometric length was 15.43%.",
+    "scope": "All distinct sorted pairs at the stated size, using denominator cap 16 and radius 1/1,024.",
+    "detail": "Across four same-width prime populations, every one of the 62,575 pairs covered had a unique integer sum in its bin. On 33,499 the entire schedule retained only 7,229.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-early-coverage.json",
+        "label": "Full enumerations and worked example"
+      },
+      {
+        "href": "#early-ratio-33499",
+        "label": "Checked factors of 33,499"
+      },
+      {
+        "href": "discoveries/how-many-prime-pairs-a-ratio-scan-can-reach.md",
+        "label": "Geometric length and actual inputs"
+      }
+    ]
+  },
+  {
+    "id": "peak-discriminant-cost",
+    "category": "limits",
+    "title": "Sharing every identical square test still costs more than 2⁴⁰⁶ visits and candidates",
+    "impact": "The lower bound allows any nonzero nonnegative integer weights and counts a discriminant only once across the whole cover. With the specified primitive weight caps on an odd semiprime, it rises to 2⁵⁷⁷.",
+    "scope": "Complete real-ratio coverage before modular screening. The capped result uses a ≤ 2³⁴³ and b ≤ 2³⁴².",
+    "detail": "A live label always has a nonnegative discriminant. Under the capped semiprime hypotheses every one is strictly positive.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripPeakDiscriminant.lean",
+        "label": "Unrestricted weights"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripCoverDiscriminants.lean",
+        "label": "Capped weights and collision multiplicity"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
+    "id": "peak-grid-upper",
+    "category": "formulas",
+    "title": "A full grid can cap both visits and labels per bin at 2⁴⁰⁹",
+    "impact": "Exactly 2⁴⁰⁹ equal bins suffice with at most 2⁴⁰⁹ labels per bin. Visits plus the largest single count total at most 2⁴¹⁰.",
+    "scope": "Every positive product below 2²⁰⁴⁸. The metric includes just one largest row.",
+    "detail": "For arbitrary positive N the same metric satisfies T⁵ ≤ 32,768 N on a suitable grid. Computing every row separately incurs additional work.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripPeakUpper.lean",
+        "label": "Uniform construction and fifth-power bound"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
+    "id": "peak-modular-screen",
+    "category": "limits",
+    "title": "One prime per bin still leaves more than 2⁴⁰⁵ visits and distinct discriminants",
+    "impact": "The prime may vary by interval and can be as large as 2⁴⁰⁵. At least (m−1)/2 trace classes survive each complete period at prime m.",
+    "scope": "Coprime weights, one odd prime modulus coprime to N per bin, and coverage of all real ratios.",
+    "detail": "For arbitrary nonzero weights and even or composite moduli up to 2⁶⁴, the corresponding lower bound is 2³⁸⁰.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripPrimeWheelCost.lean",
+        "label": "Global prime-modulus bound"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripPeakWheel.lean",
+        "label": "Arbitrary modulus bound"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
+    "id": "peak-small-discriminant-reuse",
+    "category": "limits",
+    "title": "Sharing equal discriminants saved zero additional tests within any of six small grids",
+    "impact": "Pooling all six alternatives separately per product gave one collision among 47,882 distinct weight-and-sum triples.",
+    "scope": "Two fixed row policies on 40 small products, with six grid sizes. The pooled collision occurred for the adaptive row policy.",
+    "detail": "On 93,369,487, (5,3,74864) and (9,7,153400) both gave 2,449,276. All computed discriminants were positive.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-discriminant-reuse.json",
+        "label": "Counts and exact collision"
+      },
+      {
+        "href": "#lehman-two-trace-93369487",
+        "label": "Checked factors of the example"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
+    "id": "peak-prime-actual-count",
+    "category": "gains",
+    "title": "Choosing a prime for each interval cut 2,479 candidate square tests to 183",
+    "impact": "On the same grids, fixed prime 29 left 1,246 candidates. Choosing the best full-period density left 1,009. Counting the actual labels left 183.",
+    "scope": "40 fixed small products, 64 intervals per product, and a ten-prime menu. No timings or discriminant square tests.",
+    "detail": "The exact selector required 8,126 endpoint divisions with remainder and 3,328 singleton checks. At 1,024 intervals per product only 40 labels remained after 40,960 visits.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-prime-wheel.json",
+        "label": "Operation counts and surviving sets"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
+    "id": "peak-analytic-prime-choice",
+    "category": "formulas",
+    "title": "Dirichlet GRH gives a prime below 3,700,000 with the smaller full-period residue count",
+    "impact": "At such a prime ℓ the product of both weights and N is a nonresidue, and exactly (ℓ−1)/2 weighted sum residues survive.",
+    "scope": "Two distinct 1,024-bit primes and positive weights up to 2³⁴³. The interval-specific winner can differ from this density choice.",
+    "detail": "Lean checks the exact residue counts, nonsquareness and the numerical cutoff from the analytic premise. The least-prime theorem and its character interpretation are used externally.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripPrimeChoice.lean",
+        "label": "Sign, density and cutoff"
+      },
+      {
+        "href": "discoveries/when-two-intervals-share-a-square-test.md",
+        "label": "Shared tests and local screening"
+      }
+    ]
+  },
+  {
     "id": "ratio-clue-one-weighted-sum",
     "category": "cases",
     "title": "A ratio clue of width 2⁻⁶⁸² determines one exact weighted sum",

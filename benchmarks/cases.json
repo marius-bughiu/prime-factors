@@ -1,5 +1,31 @@
 [
   {
+    "id": "fixed-ratio-band-25807",
+    "description": "Ordinary Fermat baseline for a small analogue of the fixed 3:2 ratio band, with weighted sum 787",
+    "n": "25807",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": [
+      "131",
+      "197"
+    ],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
+    "id": "early-ratio-33499",
+    "description": "Ordinary Fermat reference for the 79 fixed narrow ratio intervals with only one integer label in total",
+    "n": "33499",
+    "max_steps": 7,
+    "status": "complete",
+    "factors": [
+      "139",
+      "241"
+    ],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
     "id": "adaptive-nonrecord-54227",
     "description": "Ordinary Fermat baseline for the supplied-bin example where an extra weight leaves one integer sum",
     "n": "54227",
