@@ -1,5 +1,163 @@
 [
   {
+    "id": "lehman-two-primitive",
+    "category": "formulas",
+    "title": "At most two reduced weight pairs generate every successful square",
+    "impact": "If two reduced pairs work for the same fixed prime pair, they give exactly two squares. With a single reduced pair, the complete list consists of its permitted odd rescalings.",
+    "scope": "Distinct balanced primes with integer cube-root cap at least five. Finding the pair from the product remains open.",
+    "detail": "The 20,904-product census matched all 30,004 squares in order. The products 391 and 899 demonstrate the two different ways to have two squares.",
+    "sources": [
+      {
+        "href": "discoveries/which-squares-can-split-one-product.md",
+        "label": "Proof and small examples"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripTwoHits.lean",
+        "label": "Determinant and signs"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripHitScaling.lean",
+        "label": "Every permitted scale"
+      },
+      {
+        "href": "benchmarks/quotient-strip-all-hits.json",
+        "label": "Independent full square census"
+      },
+      {
+        "href": "#lehman-odd-scales-899",
+        "label": "Factor certificate for 899"
+      }
+    ]
+  },
+  {
+    "id": "lehman-euclidean-threshold",
+    "category": "formulas",
+    "title": "One Euclidean remainder locates the first square, with a one-row correction",
+    "impact": "Starting at the first remainder below or equal to the larger gap radius gives the winning row, advancing once exactly when equality occurs past the product’s cutoff.",
+    "scope": "The calculation uses both primes. The theorem guarantees a proper square for every balanced pair with cube-root cap at least eleven.",
+    "detail": "Of 20,904 small prime pairs, 216 needed the advance. For 32,743 the gap fell from 32 to 3 and the winning multiplier was 28.",
+    "sources": [
+      {
+        "href": "discoveries/which-squares-can-split-one-product.md",
+        "label": "Proof and small examples"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFirstCrossing.lean",
+        "label": "Exact Euclidean selection"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripMediantCover.lean",
+        "label": "Existence without a supplied hit"
+      },
+      {
+        "href": "#lehman-crossing-32743",
+        "label": "Factor certificate for 32,743"
+      }
+    ]
+  },
+  {
+    "id": "lehman-three-allocations",
+    "category": "formulas",
+    "title": "A supplied ratio interval of width 2⁻⁶⁸³ leaves at most three reduced pairs",
+    "impact": "At full width there is at most one possible center inside the interval and one on each side, even allowing different factor coordinates with the same product.",
+    "scope": "Requires an externally supplied interval for the hidden ratio. The number counts possible weight pairs. It gives no estimate of the work to obtain the interval from N.",
+    "detail": "At small cap six, the fixed product 247 and an interval of width 13/80 attain three in the real model.",
+    "sources": [
+      {
+        "href": "discoveries/how-precise-must-a-factor-ratio-be.md",
+        "label": "How much a ratio clue reveals"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioBlocker.lean",
+        "label": "No crossing an affordable fraction"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioPrecision.lean",
+        "label": "Three-candidate bound and sharpness"
+      }
+    ]
+  },
+  {
+    "id": "lehman-ratio-clue-population",
+    "category": "limits",
+    "title": "Every interval of width 2⁻³³⁸ still permits more than 2³³⁰ first multipliers",
+    "impact": "Even with the exact product held fixed, every placement of that interval in the balanced ratio range admits that many distinct possible first weights.",
+    "scope": "Lower bound for positive real factor pairs at one 2,048-bit product. Each multiplier has its own factor ratio in the interval.",
+    "detail": "For any t up to 338, the count exceeds 2^(668−t) for width at least 2^(−t).",
+    "sources": [
+      {
+        "href": "discoveries/how-precise-must-a-factor-ratio-be.md",
+        "label": "How much a ratio clue reveals"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioPopulation.lean",
+        "label": "Uniform finite count"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRealFirst.lean",
+        "label": "Construction at the center"
+      }
+    ]
+  },
+  {
+    "id": "lehman-ratio-bin-mass",
+    "category": "limits",
+    "title": "More than one eighth of 512-bit ratio bins allow over 2¹⁶⁵ first multipliers each",
+    "impact": "The count holds at every fixed 2,048-bit product when real factor coordinates can vary. The proof counts distinct multiplier values within each qualifying interval.",
+    "scope": "The population is the equal intervals partitioning the ratio range from one to two. A frequency for products of actual primes has yet to be established.",
+    "detail": "Placement matters. The first interval next to ratio one always admits multiplier one as its first success.",
+    "sources": [
+      {
+        "href": "discoveries/how-precise-must-a-factor-ratio-be.md",
+        "label": "How much a ratio clue reveals"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioBins.lean",
+        "label": "Bin counts and witnesses"
+      }
+    ]
+  },
+  {
+    "id": "lehman-overlap-mediant",
+    "category": "formulas",
+    "title": "Two reduced weight pairs can share a real solution exactly across one mediant boundary",
+    "impact": "A common factor ratio exists exactly when the two cross-products differ by one and the product of the summed weights exceeds the multiplier cap.",
+    "scope": "Fixed positive product, positive real coordinates, distinct reduced weight pairs. Balanced slopes can share a balanced witness.",
+    "detail": "For slopes one and two, the mediant weight is six. The two windows overlap at cap five and are disjoint at cap six.",
+    "sources": [
+      {
+        "href": "discoveries/how-precise-must-a-factor-ratio-be.md",
+        "label": "How much a ratio clue reveals"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRatioOverlap.lean",
+        "label": "Overlap and strict boundary"
+      }
+    ]
+  },
+  {
+    "id": "lehman-public-ratio-blocker",
+    "category": "limits",
+    "title": "Tighter factor-width tests saved zero additional columns on 98 products",
+    "impact": "Computing the outer neighbors of the public ratio interval cost 16,797 loop divisions. Intersecting this or the exact gap tests with the existing screen kept all 13,862 columns reached through the first squares.",
+    "scope": "All 98 prespecified products used their original public width information. A separate control with a favorable outcome was selected after exploration.",
+    "detail": "For 2,225,719 an integer gap of at least 131 exceeds the radius 130. This saved one square-root call before the first hit.",
+    "sources": [
+      {
+        "href": "discoveries/how-precise-must-a-factor-ratio-be.md",
+        "label": "How much a ratio clue reveals"
+      },
+      {
+        "href": "benchmarks/quotient-strip-ratio-blocker.json",
+        "label": "All comparisons and selected controls"
+      },
+      {
+        "href": "#lehman-rounded-width-2225719",
+        "label": "Factor certificate for 2,225,719"
+      }
+    ]
+  },
+  {
     "id": "lehman-one-endpoint",
     "category": "gains",
     "title": "One cutoff halves the roots used to locate search intervals",

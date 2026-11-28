@@ -1,0 +1,266 @@
+{
+  "default": {
+    "scope": "The public scan tests every permitted sum in every classical Lehman column using only N. Afterward, the prediction takes both prime factors as input. It chooses the first Euclidean remainder within t+1, advancing one convergent if equality occurs beyond the cutoff. One opposite-sign determinant-one candidate and all admitted odd multiples complete the predicted list. Each ordered list and its first tuple are checked.",
+    "allocation_fields": [
+      "a",
+      "b",
+      "multiplier",
+      "sum",
+      "signed error"
+    ],
+    "hit_fields": [
+      "multiplier",
+      "sum",
+      "nonnegative root"
+    ],
+    "published": {
+      "counts": {
+        "products": 98,
+        "public_columns": 497398,
+        "public_labels": 92097,
+        "successful_rows": 150,
+        "primitive_rows": 120,
+        "odd_multiples": 30,
+        "two_primitives": 22,
+        "products_with_multiples": 16,
+        "single_hit_products": 60,
+        "below": 98
+      },
+      "ordered_hits_sha256": "3e22cae28a288917d05b36ccb28cb2228dead0d1fecb6d1419ff620c00b5e72d"
+    },
+    "small": {
+      "counts": {
+        "products": 176,
+        "public_columns": 2875,
+        "public_labels": 535,
+        "successful_rows": 235,
+        "primitive_rows": 217,
+        "odd_multiples": 18,
+        "two_primitives": 41,
+        "products_with_multiples": 18,
+        "single_hit_products": 117,
+        "below": 166,
+        "advance": 10
+      },
+      "ordered_hits_sha256": "e03b3a4ca569f8933c7ce764a7cf089437a8ad9b37cd1a4ad9f096646e6a1a21"
+    },
+    "controls": {
+      "two_primitive": {
+        "n": "391",
+        "factors": [
+          "17",
+          "23"
+        ],
+        "r": 7,
+        "t": 6,
+        "cutoff": 3,
+        "branch": "below",
+        "crossing": [
+          1,
+          1,
+          1,
+          40,
+          -6
+        ],
+        "primitive": [
+          [
+            1,
+            1,
+            1,
+            40,
+            -6
+          ],
+          [
+            3,
+            2,
+            6,
+            97,
+            5
+          ]
+        ],
+        "public_hits": [
+          [
+            1,
+            40,
+            6
+          ],
+          [
+            6,
+            97,
+            5
+          ]
+        ]
+      },
+      "odd_multiple": {
+        "n": "899",
+        "factors": [
+          "29",
+          "31"
+        ],
+        "r": 9,
+        "t": 9,
+        "cutoff": 0,
+        "branch": "below",
+        "crossing": [
+          1,
+          1,
+          1,
+          60,
+          -2
+        ],
+        "primitive": [
+          [
+            1,
+            1,
+            1,
+            60,
+            -2
+          ]
+        ],
+        "public_hits": [
+          [
+            1,
+            60,
+            2
+          ],
+          [
+            9,
+            180,
+            6
+          ]
+        ]
+      },
+      "advance": {
+        "n": "1363",
+        "factors": [
+          "29",
+          "47"
+        ],
+        "r": 11,
+        "t": 10,
+        "cutoff": 0,
+        "branch": "advance",
+        "crossing": [
+          2,
+          1,
+          2,
+          105,
+          11
+        ],
+        "primitive": [
+          [
+            3,
+            2,
+            6,
+            181,
+            -7
+          ]
+        ],
+        "public_hits": [
+          [
+            6,
+            181,
+            7
+          ]
+        ]
+      },
+      "advance_positive_cutoff": {
+        "n": "32743",
+        "factors": [
+          "137",
+          "239"
+        ],
+        "r": 31,
+        "t": 31,
+        "cutoff": 2,
+        "branch": "advance",
+        "crossing": [
+          5,
+          3,
+          15,
+          1402,
+          -32
+        ],
+        "primitive": [
+          [
+            7,
+            4,
+            28,
+            1915,
+            3
+          ]
+        ],
+        "public_hits": [
+          [
+            28,
+            1915,
+            3
+          ]
+        ]
+      },
+      "accept_upper_radius": {
+        "n": "96696851",
+        "factors": [
+          "7069",
+          "13679"
+        ],
+        "r": 458,
+        "t": 458,
+        "cutoff": 2,
+        "branch": "accept_boundary",
+        "crossing": [
+          2,
+          1,
+          2,
+          27817,
+          459
+        ],
+        "primitive": [
+          [
+            2,
+            1,
+            2,
+            27817,
+            459
+          ],
+          [
+            29,
+            15,
+            435,
+            410186,
+            -184
+          ]
+        ],
+        "public_hits": [
+          [
+            2,
+            27817,
+            459
+          ],
+          [
+            435,
+            410186,
+            184
+          ]
+        ]
+      }
+    }
+  },
+  "extended_through_2047": {
+    "counts": {
+      "products": 20904,
+      "public_columns": 2181601,
+      "public_labels": 383270,
+      "successful_rows": 30004,
+      "primitive_rows": 25401,
+      "odd_multiples": 4603,
+      "two_primitives": 4497,
+      "products_with_multiples": 2706,
+      "single_hit_products": 13701,
+      "below": 20688,
+      "advance": 216,
+      "advance_with_positive_cutoff": 4
+    },
+    "ordered_hits_sha256": "8f61b3e0310f5ccb147b4ec8ee50b3301c8259af4620026667fadc90da55b1ed"
+  }
+}

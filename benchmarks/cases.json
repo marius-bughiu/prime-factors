@@ -1385,5 +1385,45 @@
     "factors": ["37", "41"],
     "remaining": [],
     "fermat_steps": 0
+  },
+  {
+    "id": "lehman-two-directions-391",
+    "description": "Two distinct reduced allocations give all the Lehman squares of this balanced product",
+    "n": "391",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "23"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "lehman-odd-scales-899",
+    "description": "A single reduced allocation gives both the original square and its scale-three square",
+    "n": "899",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "lehman-crossing-32743",
+    "description": "The first Euclidean crossing misses the integer height at a positive cutoff and the next row wins",
+    "n": "32743",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["137", "239"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
+    "id": "lehman-rounded-width-2225719",
+    "description": "Separately selected width control where rounding the gap radius removes a post-wheel sum",
+    "n": "2225719",
+    "max_steps": 29,
+    "status": "complete",
+    "factors": ["1229", "1811"],
+    "remaining": [],
+    "fermat_steps": 29
   }
 ]

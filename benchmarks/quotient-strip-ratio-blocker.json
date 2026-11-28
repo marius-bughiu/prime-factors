@@ -1,0 +1,411 @@
+{
+  "scope": "Positive coprime allocations of k\u2264floor(cuberoot N) with b\u2264a\u22642b. The smaller prime lies between L=max(ceil(sqrt(N/2)),ceil(N/public partner cap)) and U=floor(sqrt(N)). Counts cover the original width-clipped heap through its inclusive first square and the full multiplier range. Every retained column uses the same integer-radius sum window.",
+  "methods": "original uses aL\u2212b floor(N/L)\u2264r+1. rounded_lower uses the integer gap radius R(k) instead. rounded_both also requires b ceil(N/U)\u2212aU\u2264R(k). real_integer_radius and real_height minimize |ax\u2212bN/x| over all real x in [L,U], using R(k) and the unrounded classical height respectively. ratio_neighbors keeps every fraction between the outer supported neighbors of [N/U\u00b2,N/L\u00b2]. Names beginning original_and intersect both tests. Changes are new counts minus the original counts.",
+  "count_fields": [
+    "primitive pairs",
+    "distinct multipliers",
+    "aligned sums",
+    "post-wheel sums"
+  ],
+  "published": {
+    "published_98": {
+      "first": {
+        "original": [
+          14061,
+          13862,
+          5485,
+          414
+        ],
+        "identical": [
+          "rounded_lower",
+          "rounded_both",
+          "real_integer_radius",
+          "real_height",
+          "original_and_real_height",
+          "original_and_ratio_neighbors"
+        ],
+        "changes": {
+          "ratio_neighbors": [
+            3,
+            3,
+            1,
+            0
+          ]
+        }
+      },
+      "full": {
+        "original": [
+          68508,
+          66930,
+          14088,
+          947
+        ],
+        "identical": [
+          "rounded_lower",
+          "rounded_both",
+          "real_integer_radius",
+          "real_height",
+          "original_and_real_height",
+          "original_and_ratio_neighbors"
+        ],
+        "changes": {
+          "ratio_neighbors": [
+            31,
+            31,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "holdout_96": {
+      "first": {
+        "original": [
+          13946,
+          13747,
+          5268,
+          401
+        ],
+        "identical": [
+          "rounded_lower",
+          "rounded_both",
+          "real_integer_radius",
+          "real_height",
+          "original_and_real_height",
+          "original_and_ratio_neighbors"
+        ],
+        "changes": {
+          "ratio_neighbors": [
+            3,
+            3,
+            1,
+            0
+          ]
+        }
+      },
+      "full": {
+        "original": [
+          61115,
+          59778,
+          12535,
+          861
+        ],
+        "identical": [
+          "rounded_lower",
+          "rounded_both",
+          "real_integer_radius",
+          "real_height",
+          "original_and_real_height",
+          "original_and_ratio_neighbors"
+        ],
+        "changes": {
+          "ratio_neighbors": [
+            31,
+            31,
+            4,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "public_bracket_setup": {
+    "denominators_visited": 5599,
+    "integer_divisions_in_loop": 16797
+  },
+  "hidden_posthoc": {
+    "counts": {
+      "products": 98,
+      "neighbors_checked": 196,
+      "both_valid": 22,
+      "primitive_hits": 120
+    },
+    "two_hit_example": {
+      "n": "8523649",
+      "factors": [
+        "2287",
+        "3727"
+      ],
+      "public_partner_cap": 4095,
+      "lower": 2082,
+      "upper": 2919,
+      "r": 204,
+      "first": [
+        104,
+        59547,
+        85
+      ],
+      "hidden_bracket": [
+        "13/8",
+        "18/11"
+      ],
+      "hidden_valid_rows": [
+        [
+          104,
+          59547,
+          85
+        ],
+        [
+          198,
+          82163,
+          169
+        ]
+      ],
+      "public_bracket_denominators": 14
+    }
+  },
+  "separately_selected": {
+    "36581": {
+      "n": "36581",
+      "factors": [
+        "157",
+        "233"
+      ],
+      "public_partner_cap": 255,
+      "lower": 144,
+      "upper": 191,
+      "r": 33,
+      "first": [
+        6,
+        937,
+        5
+      ],
+      "hidden_bracket": [
+        "4/3",
+        "3/2"
+      ],
+      "hidden_valid_rows": [
+        [
+          6,
+          937,
+          5
+        ]
+      ],
+      "public_bracket_denominators": 5,
+      "comparison_pair": {
+        "k": 2,
+        "allocation": [
+          2,
+          1
+        ],
+        "original_radius": 34,
+        "integer_radius": 32,
+        "rounded_lower_gap": 34,
+        "minimum_continuous_gap": "4891/144",
+        "classical_gap_squared": "39836709/36992",
+        "accepted_by": [
+          "original",
+          "ratio_neighbors",
+          "original_and_ratio_neighbors"
+        ]
+      },
+      "changes": {
+        "first": {
+          "original": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "identical": [
+            "ratio_neighbors",
+            "original_and_ratio_neighbors"
+          ],
+          "changes": {
+            "rounded_lower": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "rounded_both": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "real_integer_radius": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "real_height": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "original_and_real_height": [
+              -1,
+              -1,
+              -1,
+              0
+            ]
+          }
+        },
+        "full": {
+          "original": [
+            8,
+            8,
+            2,
+            1
+          ],
+          "identical": [
+            "ratio_neighbors",
+            "original_and_ratio_neighbors"
+          ],
+          "changes": {
+            "rounded_lower": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "rounded_both": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "real_integer_radius": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "real_height": [
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            "original_and_real_height": [
+              -1,
+              -1,
+              -1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "2225719": {
+      "n": "2225719",
+      "factors": [
+        "1229",
+        "1811"
+      ],
+      "public_partner_cap": 2047,
+      "lower": 1088,
+      "upper": 1491,
+      "r": 130,
+      "first": [
+        6,
+        7309,
+        65
+      ],
+      "hidden_bracket": [
+        "13/9",
+        "3/2"
+      ],
+      "hidden_valid_rows": [
+        [
+          6,
+          7309,
+          65
+        ]
+      ],
+      "public_bracket_denominators": 11,
+      "comparison_pair": {
+        "k": 2,
+        "allocation": [
+          2,
+          1
+        ],
+        "original_radius": 131,
+        "integer_radius": 130,
+        "rounded_lower_gap": 131,
+        "minimum_continuous_gap": "141769/1088",
+        "classical_gap_squared": "9332439767/549152",
+        "accepted_by": [
+          "original",
+          "real_height",
+          "ratio_neighbors",
+          "original_and_real_height",
+          "original_and_ratio_neighbors"
+        ]
+      },
+      "changes": {
+        "first": {
+          "original": [
+            3,
+            3,
+            3,
+            2
+          ],
+          "identical": [
+            "real_height",
+            "ratio_neighbors",
+            "original_and_real_height",
+            "original_and_ratio_neighbors"
+          ],
+          "changes": {
+            "rounded_lower": [
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "rounded_both": [
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "real_integer_radius": [
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          }
+        },
+        "full": {
+          "original": [
+            29,
+            29,
+            7,
+            2
+          ],
+          "identical": [
+            "real_height",
+            "ratio_neighbors",
+            "original_and_real_height",
+            "original_and_ratio_neighbors"
+          ],
+          "changes": {
+            "rounded_lower": [
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "rounded_both": [
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "real_integer_radius": [
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          }
+        }
+      }
+    }
+  }
+}
