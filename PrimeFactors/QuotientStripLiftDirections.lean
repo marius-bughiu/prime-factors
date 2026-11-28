@@ -80,6 +80,39 @@ theorem box_collinear {h u v d e f g A B : ℤ} (unit : IsCoprime h u)
        _ ≤ A*B := mul_le_mul_of_nonneg_right span ((abs_nonneg _).trans eb)
        _ < h := small
 
+/-- Three points with strictly increasing horizontal coordinates have determinant
+strictly smaller than the product of the box spans if the endpoints differ vertically. -/
+theorem strict_area {P Q R : Point} {A B y : ℤ} (pq : P.1<Q.1) (qr : Q.1<R.1)
+    (span : R.1-P.1≤A) (py : y≤P.2) (ph : P.2≤y+B) (qy : y≤Q.2) (qh : Q.2≤y+B)
+    (ry : y≤R.2) (rh : R.2≤y+B) (ends : P.2≠R.2) :
+    |(Q.1-P.1)*(R.2-Q.2)-(Q.2-P.2)*(R.1-Q.1)|<A*B := by
+  have l : |Q.2-P.2|≤B := by rw [abs_le]; omega
+  have r : |R.2-Q.2|≤B := by rw [abs_le]; omega
+  have strict : |Q.2-P.2|<B ∨ |R.2-Q.2|<B := by rw [abs_lt,abs_lt]; omega
+  have dx : 0<Q.1-P.1 := by omega
+  have fx : 0<R.1-Q.1 := by omega
+  calc
+    _ ≤ |(Q.1-P.1)*(R.2-Q.2)|+|(Q.2-P.2)*(R.1-Q.1)| := abs_sub ..
+    _ = (Q.1-P.1)*|R.2-Q.2|+|Q.2-P.2| * (R.1-Q.1) := by
+      rw [abs_mul,abs_mul,abs_of_pos dx,abs_of_pos fx]
+    _ < (Q.1-P.1)*B+B*(R.1-Q.1) := by
+      rcases strict with sl|sr
+      · exact add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left r dx.le) (mul_lt_mul_of_pos_right sl fx)
+      · exact add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left sr dx) (mul_le_mul_of_nonneg_right l fx.le)
+    _ = (R.1-P.1)*B := by ring
+    _ ≤ A*B := mul_le_mul_of_nonneg_right span ((abs_nonneg _).trans l)
+
+/-- At area h+1 collinearity can fail on three distinct lifts of one odd
+product residue. Here h=8 and the digit box has both spans 3. -/
+theorem next_area_control :
+    let P : Point := (0,0)
+    let Q : Point := (1,3)
+    let R : Point := (3,1)
+    Row 8 5 1 5 P ∧ Row 8 5 1 5 Q ∧ Row 8 5 1 5 R ∧
+      (Q.1-P.1)*(R.2-P.2)-(Q.2-P.2)*(R.1-P.1)= -8 ∧ 3*3=8+1 := by
+  unfold Row Int.ModEq
+  decide
+
 abbrev U (k : ℕ) := (ZMod (2^k))ˣ
 /-- The unit representative of `w/u²`. The graph in `(i,j)` coordinates has slope `-w/u²`. -/
 noncomputable def slope {k : ℕ} (w u : U k) : ℕ := (w*u⁻¹^2 : U k).val.val

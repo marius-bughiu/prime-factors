@@ -6,10 +6,11 @@ import PrimeFactors.RectangularRowCost
 # Occupancy of a translated box with a fixed odd product suffix
 
 For each first low digit, a fixed product determines the second low digit.
-In a digit box with spans `A,B` and `A*B<h`, the lifts in one such class
+In a digit box with spans `A,B` and `A*B≤h`, the lifts in one such class
 are collinear. A class with at least `s+1` lifts has a nonzero displacement
 with coordinate sizes at most `A/s` and `B/s`. Summing the bounds on the
-number of these classes gives the uniform count in `physical`.
+number of these classes gives the uniform count in `physical_half_open`. The spans reflect the first possible point
+in each residue class of the physical box.
 -/
 
 namespace PrimeFactors.QuotientStripLiftOccupancy
@@ -64,7 +65,7 @@ private theorem coord_abs {p q x : ℤ} {A : ℕ} (pl : x≤p) (ph : p≤x+A) (q
     |p-q|≤A := by rw [abs_le]; omega
 
 private theorem pack {h u v w : ℤ} {A B s : ℕ} (V : Finset Point) (hp : 0<h)
-    (ua : IsCoprime h u) (va : IsCoprime h v) (ap : (A:ℤ)<h) (bp : (B:ℤ)<h) (size : (A:ℤ)*B<h)
+    (ua : IsCoprime h u) (va : IsCoprime h v) (ap : (A:ℤ)<h) (bp : (B:ℤ)<h) (size : (A:ℤ)*B≤h)
     (rows : ∀ P∈V, Row h w u v P)
     (window : ∃ x y : ℤ, ∀ P∈V, x≤P.1 ∧ P.1≤x+A ∧ y≤P.2 ∧ P.2≤y+B)
     (sp : 0<s) (many : s<V.card) :
@@ -91,9 +92,17 @@ private theorem pack {h u v w : ℤ} {A B s : ℕ} (V : Finset Point) (hp : 0<h)
     exact Prod.ext (by omega) same
   have sorted {P Q R : Point} (pm : P∈V) (qm : Q∈V) (rm : R∈V) (pq : P.1≤Q.1) (qr : Q.1≤R.1) :
       (Q.1-P.1)*(R.2-Q.2)-(Q.2-P.2)*(R.1-Q.1)=0 := by
-    have right := (abs_le.mp (xspan rm pm)).2
-    exact box_collinear ua (line pm qm) (line qm rm) (by omega) (by omega) (by omega)
-      (yspan qm pm) (yspan rm qm) size
+    by_cases l : P=Q
+    · subst Q; ring
+    by_cases r : Q=R
+    · subst R; ring
+    have leftX := lt_of_le_of_ne pq (fun a => l (xi pm qm a))
+    have rightX := lt_of_le_of_ne qr (fun a => r (xi qm rm a))
+    have endY : P.2≠R.2 := fun eq => (leftX.trans rightX).ne (congrArg Prod.fst (yi pm rm eq))
+    apply Int.eq_zero_of_abs_lt_dvd (determinant ua (line pm qm) (line qm rm))
+    exact (strict_area leftX rightX (abs_le.mp (xspan rm pm)).2
+      (bounds P pm).2.2.1 (bounds P pm).2.2.2 (bounds Q qm).2.2.1 (bounds Q qm).2.2.2
+      (bounds R rm).2.2.1 (bounds R rm).2.2.2 endY).trans_le size
   have all (P) (pm : P∈V) (Q) (qm : Q∈V) (R) (rm : R∈V) :
       (Q.1-P.1)*(R.2-P.2)=(Q.2-P.2)*(R.1-P.1) := by
     rcases le_total P.1 Q.1 with pq|qp
@@ -113,8 +122,8 @@ private theorem pack {h u v w : ℤ} {A B s : ℕ} (V : Finset Point) (hp : 0<h)
 
 /-- The sum of all digit-fiber sizes. The origin of either digit box and
 the companion low digit may vary with the first low digit. -/
-theorem digit_occupancy {k A B : ℕ} (w : ℕ) (wo : Odd w) (I : Finset ℕ) (V : ℕ→Finset Point)
-    (low : ∀ u∈I, u<2^k ∧ Odd u) (ap : A<2^k) (bp : B<2^k) (size : A*B<2^k)
+theorem digit_occupancy_le {k A B : ℕ} (w : ℕ) (wo : Odd w) (I : Finset ℕ) (V : ℕ→Finset Point)
+    (low : ∀ u∈I, u<2^k ∧ Odd u) (ap : A<2^k) (bp : B<2^k) (size : A*B≤2^k)
     (data : ∀ u∈I, ∃ v : ℕ, Odd v ∧ (∀ P∈V u, Row (2^k:ℕ) w u v P) ∧
       ∃ x y : ℤ, ∀ P∈V u, x≤P.1 ∧ P.1≤x+A ∧ y≤P.2 ∧ P.2≤y+B) :
     (∑ u∈I,(V u).card)≤I.card+40*A*B/3 := by
@@ -132,6 +141,15 @@ theorem digit_occupancy {k A B : ℕ} (w : ℕ) (wo : Odd w) (I : Finset ℕ) (V
     (by exact_mod_cast size) rows win sp many
   exact ⟨ul,uo,v,P,Q,ne,rows P pm,rows Q qm,d,e⟩
 
+/-- The sum of all digit-fiber sizes. The origin of either digit box and
+the companion low digit may vary with the first low digit. -/
+theorem digit_occupancy {k A B : ℕ} (w : ℕ) (wo : Odd w) (I : Finset ℕ) (V : ℕ→Finset Point)
+    (low : ∀ u∈I, u<2^k ∧ Odd u) (ap : A<2^k) (bp : B<2^k) (size : A*B<2^k)
+    (data : ∀ u∈I, ∃ v : ℕ, Odd v ∧ (∀ P∈V u, Row (2^k:ℕ) w u v P) ∧
+      ∃ x y : ℤ, ∀ P∈V u, x≤P.1 ∧ P.1≤x+A ∧ y≤P.2 ∧ P.2≤y+B) :
+    (∑ u∈I,(V u).card)≤I.card+40*A*B/3 :=
+  digit_occupancy_le w wo I V low ap bp size.le data
+
 private def digits (h : ℕ) (z : ℕ×ℕ) : Point := ((z.1/h:ℕ),(z.2/h:ℕ))
 
 private theorem as_row {h w u v : ℕ} {z : ℕ×ℕ} (p : z.1%h=u) (q : z.2%h=v)
@@ -142,10 +160,33 @@ private theorem as_row {h w u v : ℕ} {z : ℕ×ℕ} (p : z.1%h=u) (q : z.2%h=v
   rw [←Nat.cast_mul,←Nat.cast_add,←Nat.cast_mul,←Nat.cast_add,first,second,←Nat.cast_mul,←Nat.cast_pow]
   exact Int.natCast_modEq_iff.mpr word
 
-private theorem qbounds {lo H h x : ℕ} (hp : 0<h) (lower : lo≤x) (upper : x<lo+h*H) :
-    (lo/h:ℕ)≤x/h ∧ x/h≤lo/h+H := by
-  refine ⟨Nat.div_le_div_right lower,?_⟩
-  simpa only [Nat.add_mul_div_left _ _ hp] using (Nat.div_le_div_right upper.le : x/h≤(lo+h*H)/h)
+/-- In a half-open interval of width W, a fixed residue contributes digit span
+at most floor((W−1)/h), regardless of the interval's origin. -/
+private theorem tight_qbounds {lo W h x u : ℕ} (hp : 0<h) (key : x%h=u)
+    (lower : lo≤x) (upper : x<lo+W) :
+    let first := (lo+(h-1-u))/h
+    first≤x/h ∧ x/h≤first+(W-1)/h := by
+  let first := (lo+(h-1-u))/h
+  have ur : u<h := key ▸ Nat.mod_lt x hp
+  have actual : u+h*(x/h)=x := key ▸ Nat.mod_add_div ..
+  have low := Nat.div_mul_le_self (lo+(h-1-u)) h
+  have high := Nat.lt_div_mul_add (a:=lo+(h-1-u)) hp
+  change first*h≤_ at low
+  change _<first*h+h at high
+  rw [Nat.mul_comm first h] at low high
+  have anchor : lo≤u+h*first := by omega
+  have cuts : first≤x/h := by
+    apply le_of_not_gt
+    intro past
+    have mult := Nat.mul_le_mul_left h (show x/h+1≤first by omega)
+    rw [Nat.mul_add,Nat.mul_one] at mult
+    omega
+  refine ⟨cuts,?_⟩
+  have gap : (x/h-first)*h≤W-1 := by
+    rw [Nat.sub_mul,Nat.mul_comm (x/h) h,Nat.mul_comm first h]
+    omega
+  have steps := (Nat.le_div_iff_mul_le hp).mpr gap
+  omega
 
 private theorem odd_card {h : ℕ} (even : 2∣h) (I : Finset ℕ)
     (low : ∀ u∈I, u<h ∧ Odd u) : I.card≤h/2 := by
@@ -162,14 +203,16 @@ private theorem odd_card {h : ℕ} (even : 2∣h) (I : Finset ℕ)
     have vo := Nat.odd_iff.mp (low v vm).2
     omega
 
-/-- Occupancy of any translated natural-number box of sides hA and hB under
-one odd product congruence modulo h². Only distinct integer pairs are counted. -/
-theorem physical {k A B w lo hi : ℕ} (kp : 0<k) (wo : Odd w)
-    (ap : A<2^k) (bp : B<2^k) (size : A*B<2^k) (T : Finset (ℕ×ℕ))
-    (rows : ∀ z∈T, lo≤z.1 ∧ z.1<lo+2^k*A ∧ hi≤z.2 ∧ z.2<hi+2^k*B ∧
-      (z.1*z.2)%(2^k)^2=w) : T.card≤2^k/2+40*A*B/3 := by
+/-- Count distinct integer pairs in any translated half-open box of side lengths W and H
+with the same odd product residue modulo h², including the limiting area. -/
+theorem physical_half_open {k W H w lo hi : ℕ} (kp : 0<k) (wo : Odd w)
+    (ap : (W-1)/2^k<2^k) (bp : (H-1)/2^k<2^k) (size : ((W-1)/2^k)*((H-1)/2^k)≤2^k) (T : Finset (ℕ×ℕ))
+    (rows : ∀ z∈T, lo≤z.1 ∧ z.1<lo+W ∧ hi≤z.2 ∧ z.2<hi+H ∧
+      (z.1*z.2)%(2^k)^2=w) : T.card≤2^k/2+40*((W-1)/2^k)*((H-1)/2^k)/3 := by
   classical
   let h := 2^k
+  let A := (W-1)/h
+  let B := (H-1)/h
   let key := fun z : ℕ×ℕ => z.1%h
   let I := T.image key
   let fiber (u : ℕ) := T.filter (fun z => key z=u)
@@ -215,7 +258,7 @@ theorem physical {k A B w lo hi : ℕ} (kp : 0<k) (wo : Odd w)
       (∀ P∈V u, Row h w u v P) ∧
       ∃ x y : ℤ, ∀ P∈V u, x≤P.1 ∧ P.1≤x+A ∧ y≤P.2 ∧ P.2≤y+B := by
     obtain ⟨t,tm,tk⟩ := mem_image.mp um
-    refine ⟨t.2%h,oddMod (odd tm).2,?_,(lo/h:ℕ),(hi/h:ℕ),?_⟩
+    refine ⟨t.2%h,oddMod (odd tm).2,?_,((lo+(h-1-u))/h:ℕ),((hi+(h-1-t.2%h))/h:ℕ),?_⟩
     · intro P pm
       obtain ⟨z,zm,rfl⟩ := mem_image.mp pm
       obtain ⟨zx,zk⟩ := mem_filter.mp zm
@@ -223,16 +266,45 @@ theorem physical {k A B w lo hi : ℕ} (kp : 0<k) (wo : Odd w)
     · intro P pm
       obtain ⟨z,zm,rfl⟩ := mem_image.mp pm
       obtain ⟨l1,h1,l2,h2,_⟩ := rows z (mem_filter.mp zm).1
-      obtain ⟨xl,xh⟩ := qbounds hp l1 h1
-      obtain ⟨yl,yh⟩ := qbounds hp l2 h2
-      change (↑(lo/h):ℤ)≤↑(z.1/h) ∧ ↑(z.1/h)≤(↑(lo/h):ℤ)+A ∧
-        (↑(hi/h):ℤ)≤↑(z.2/h) ∧ ↑(z.2/h)≤(↑(hi/h):ℤ)+B
+      have zk := (mem_filter.mp zm).2
+      obtain ⟨xl,xh⟩ := tight_qbounds hp (show z.1%h=u from zk) l1 h1
+      obtain ⟨yl,yh⟩ := tight_qbounds hp (companion (mem_filter.mp zm).1 tm (zk.trans tk.symm)) l2 h2
+      change (↑((lo+(h-1-u))/h):ℤ)≤↑(z.1/h) ∧ ↑(z.1/h)≤(↑((lo+(h-1-u))/h):ℤ)+A ∧
+        (↑((hi+(h-1-t.2%h))/h):ℤ)≤↑(z.2/h) ∧ ↑(z.2/h)≤(↑((hi+(h-1-t.2%h))/h):ℤ)+B
       exact_mod_cast And.intro xl (And.intro xh (And.intro yl yh))
   have partition := card_eq_sum_card_fiberwise (s:=T) (t:=I) (f:=key) (fun z zm => mem_image_of_mem _ zm)
   calc T.card = ∑ u∈I,(fiber u).card := partition
        _ = ∑ u∈I,(V u).card := sum_congr rfl fun u _ => per u
-       _ ≤ I.card+40*A*B/3 := digit_occupancy w wo I V low ap bp size geometric
+       _ ≤ I.card+40*A*B/3 := digit_occupancy_le w wo I V low ap bp size geometric
        _ ≤ h/2+40*A*B/3 := Nat.add_le_add_right (odd_card even I low) _
+
+/-- Occupancy of any translated natural-number box of sides hA and hB under
+one odd product congruence modulo h². Only distinct integer pairs are counted. -/
+theorem physical {k A B w lo hi : ℕ} (kp : 0<k) (wo : Odd w)
+    (ap : A<2^k) (bp : B<2^k) (size : A*B<2^k) (T : Finset (ℕ×ℕ))
+    (rows : ∀ z∈T, lo≤z.1 ∧ z.1<lo+2^k*A ∧ hi≤z.2 ∧ z.2<hi+2^k*B ∧
+      (z.1*z.2)%(2^k)^2=w) : T.card≤2^k/2+40*A*B/3 := by
+  have span (n : ℕ) : (2^k*n-1)/2^k ≤ n := by
+    have hp : 0<2^k := by positivity
+    exact (Nat.div_le_div_right (Nat.sub_le (2^k*n) 1)).trans_eq (Nat.mul_div_cancel_left n hp)
+  have coarse := physical_half_open kp wo ((span A).trans_lt ap) ((span B).trans_lt bp)
+    ((Nat.mul_le_mul (span A) (span B)).trans size.le) T rows
+  exact coarse.trans (Nat.add_le_add_left (Nat.div_le_div_right
+    (Nat.mul_le_mul (Nat.mul_le_mul_left 40 (span A)) (span B))) _)
+
+set_option exponentiation.threshold 4096 in
+/-- The specialization to a 512-bit product suffix allows any box with the
+stated horizontal and vertical side lengths and any natural origin. -/
+theorem physical_512_tight {w a b : ℕ} (wo : Odd w) (T : Finset (ℕ×ℕ))
+    (rows : ∀ z∈T, a≤z.1 ∧ z.1<a+3*2^380 ∧ b≤z.2 ∧ z.2<b+4*2^380 ∧
+      (z.1*z.2)%2^512=w) :
+    T.card≤9*2^253-40*(7*2^124-1)/3 := by
+  apply le_trans _ (by decide +kernel :
+    (2:ℕ)^256/2+40*((3*2^380-1)/2^256)*((4*2^380-1)/2^256)/3≤9*2^253-40*(7*2^124-1)/3)
+  apply physical_half_open (k:=256) (W:=3*2^380) (H:=4*2^380) (lo:=a) (hi:=b)
+    (by decide) wo (by decide +kernel) (by decide +kernel) (by decide +kernel) T
+  intro z zm
+  simpa only [show ((2:ℕ)^256)^2=2^512 by decide +kernel] using rows z zm
 
 set_option exponentiation.threshold 4096 in
 /-- The specialization to a 512-bit product suffix allows any box with the
@@ -240,13 +312,19 @@ stated horizontal and vertical side lengths and any natural origin. -/
 theorem physical_512 {w a b : ℕ} (wo : Odd w) (T : Finset (ℕ×ℕ))
     (rows : ∀ z∈T, a≤z.1 ∧ z.1<a+3*2^380 ∧ b≤z.2 ∧ z.2<b+4*2^380 ∧
       (z.1*z.2)%2^512=w) :
-    T.card≤9*2^253 := by
-  apply le_trans _ (by decide +kernel : 2^256/2+40*(3*2^124)*(4*2^124)/3≤9*2^253)
-  apply physical (k:=256) (lo:=a) (hi:=b) (by decide) wo (by decide +kernel) (by decide +kernel)
-    (by decide +kernel)
+    T.card≤9*2^253 :=
+  (physical_512_tight wo T rows).trans (Nat.sub_le ..)
+
+set_option exponentiation.threshold 4096 in
+/-- Square boxes including both endpoints of a span of 2^384 at a 512-bit suffix. -/
+theorem square_512 {w lo hi : ℕ} (wo : Odd w) (T : Finset (ℕ×ℕ))
+    (rows : ∀ z∈T, lo≤z.1 ∧ z.1<lo+(2^384+1) ∧ hi≤z.2 ∧ z.2<hi+(2^384+1) ∧
+      (z.1*z.2)%2^512=w) : T.card≤83*2^256/6 := by
+  apply le_trans _ (by decide +kernel :
+    (2:ℕ)^256/2+40*((2^384+1-1)/2^256)*((2^384+1-1)/2^256)/3≤83*2^256/6)
+  apply physical_half_open (k:=256) (W:=2^384+1) (H:=2^384+1) (lo:=lo) (hi:=hi)
+    (by decide) wo (by decide +kernel) (by decide +kernel) (by decide +kernel) T
   intro z zm
-  simpa only [show 2^256*(3*2^124)=(3:ℕ)*2^380 by decide +kernel,
-    show 2^256*(4*2^124)=(4:ℕ)*2^380 by decide +kernel,
-    show ((2:ℕ)^256)^2=2^512 by decide +kernel] using rows z zm
+  simpa only [show ((2:ℕ)^256)^2=2^512 by decide +kernel] using rows z zm
 
 end PrimeFactors.QuotientStripLiftOccupancy

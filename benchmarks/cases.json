@@ -1835,5 +1835,25 @@
     "factors": ["41", "47"],
     "remaining": [],
     "fermat_steps": 0
+  },
+  {
+    "id": "trace-region-12bit-first",
+    "description": "Independent prime-factor certificate for the first 12-bit pair in the fixed residue-rectangle width comparison",
+    "n": "11673331",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["3089", "3779"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
+    "id": "trace-region-21bit-first",
+    "description": "Independent prime-factor certificate for the first 21-bit pair in the fixed residue-rectangle width comparison",
+    "n": "3296862656929",
+    "max_steps": 12697,
+    "status": "complete",
+    "factors": ["1613323", "2043523"],
+    "remaining": [],
+    "fermat_steps": 12697
   }
 ]

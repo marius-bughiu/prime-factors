@@ -1,5 +1,181 @@
 [
   {
+    "id": "trace-false-full-width",
+    "category": "limits",
+    "title": "At full size, at least 2¹⁹⁷⁶ wrong pairs pass the product test in every bin",
+    "impact": "In each of the 32 regions and each compatible pair of factor endings modulo 64, at least 2¹⁹⁷⁶ distinct trace pairs pass modulo 65,344 while the product of their decoded coordinates differs from N.",
+    "scope": "For N at least 2²⁰⁴⁷ with the first base residue a unit. Counts concern the two trace intervals. In the first bin, for the lower half of the 2,048-bit range, the wrong pairs also satisfy order, balance and both factor widths.",
+    "detail": "The proof puts their products in the other residue class above N modulo 130,688. This certifies their failure without enumerating them.",
+    "sources": [
+      {
+        "href": "discoveries/when-product-residues-can-rule-out-a-factor-region.md",
+        "label": "Why the wrong pairs survive"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripMeshResidues.lean",
+        "label": "False-pair count per class"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripFirstRatioBox.lean",
+        "label": "First-bin coordinate restrictions"
+      }
+    ]
+  },
+  {
+    "id": "trace-second-sum-roots",
+    "category": "gains",
+    "title": "A second sum cut 1,046 square-root tests to seven on 40 small products",
+    "impact": "The scan recovered all 40 synthetic prime pairs. Short classes gave 37 of them directly. The measured complete batch took 9.70 ms versus 3.33 ms for one sum on Python 3.14.7.",
+    "scope": "The same 32 bins and the same discriminant screens modulo 64 and 1,021 were used for both searches. The experiment also tested 24 independent products at each of 24, 30, 36 and 42 bits.",
+    "detail": "On 24 products of two 21-bit primes, the root counts were 137,758 and 130,963. The second method used 329,194 gcd updates and finished no product directly from a short class.",
+    "sources": [
+      {
+        "href": "discoveries/when-product-residues-can-rule-out-a-factor-region.md",
+        "label": "Work and timing by factor size"
+      },
+      {
+        "href": "benchmarks/quotient-strip-residue-rectangles.json",
+        "label": "Actual matched search operations"
+      },
+      {
+        "href": "#trace-region-21bit-first",
+        "label": "Independent 42-bit certificate"
+      }
+    ]
+  },
+  {
+    "id": "trace-finite-differences",
+    "category": "formulas",
+    "title": "At most five finite differences give the exact shared divisibility test for a box",
+    "impact": "The gcd of the active one-step, two-step and mixed differences equals the gcd of every product change on a finite trace grid.",
+    "scope": "Integer quadratics on finite rectangles, including a singleton or a two-value side. For the product in unimodular trace coordinates and a coprime target, three points per axis leave only the known modulus.",
+    "detail": "For 74,346,719, two candidate products straddle the target and agree modulo eight. Their spacing of 2,456 excludes the target.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripTraceContent.lean",
+        "label": "Exact gcd and example"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripResidueRectangle.lean",
+        "label": "Aligned coordinate ranges"
+      },
+      {
+        "href": "#lehman-two-trace-74346719",
+        "label": "Prime factors of the example"
+      }
+    ]
+  },
+  {
+    "id": "trace-width-499",
+    "category": "limits",
+    "title": "Even a ratio interval only 2⁻⁴⁹⁹ wide still admits a wrong product modulo 65,344",
+    "impact": "Every weighted trace in such a bin has span at least 171,195 at full size. Every compatible unit class admits at least four trace pairs passing the product congruence, including one that is definitely wrong.",
+    "scope": "Any interval within [1,2] of width at least 2⁻⁴⁹⁹. The weights are nonnegative and form an integer matrix of determinant ±1.",
+    "detail": "The width estimate includes rounding both the smaller-factor interval and the trace interval. It applies regardless of where the true primes lie.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripTraceWidth.lean",
+        "label": "Rounded widths and constants"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripMeshResidues.lean",
+        "label": "Compatible and false modular pairs"
+      },
+      {
+        "href": "discoveries/when-product-residues-can-rule-out-a-factor-region.md",
+        "label": "Meaning for ratio clues"
+      }
+    ]
+  },
+  {
+    "id": "trace-near-equality-one-sum",
+    "category": "cases",
+    "title": "A supplied near-equality clue of width 2⁻⁵¹¹ leaves at most one integer sum",
+    "impact": "For a 2,048-bit product with 1 ≤ q/p ≤ 1+2⁻⁵¹¹, the sum p+q lies in an interval of width less than one.",
+    "scope": "This is the first ratio bin, adjacent to equality. The location of arbitrary balanced primes is unknown.",
+    "detail": "In a constructed full-size example, the first bin contained 12,975 possible sums at width 2⁻⁵⁰⁴, 50 at width 2⁻⁵⁰⁸ and zero at width 2⁻⁵¹¹.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripFirstRatioBox.lean",
+        "label": "Near-equality proof"
+      },
+      {
+        "href": "benchmarks/quotient-strip-full-width-boxes.json",
+        "label": "Exact full-size counts"
+      },
+      {
+        "href": "#quartic-first-midpoint-2048",
+        "label": "Constructed input certificate"
+      }
+    ]
+  },
+  {
+    "id": "trace-integer-edge-peak",
+    "category": "formulas",
+    "title": "Two rounded edge maxima can certify the exact integer maximum",
+    "impact": "A forward-difference inequality certifies that the larger of two integer edge peaks equals the maximum over the entire rectangle. It held in all 1,259 regions of the 40-product cohort.",
+    "scope": "Trace rectangles with nonnegative sums and coefficients meeting the proved bound. The rectangle must first be supplied by a search.",
+    "detail": "The exact maximum improved the floored real bound in 261 regions. The six previously fixed modulus settings gained zero additional certificates.",
+    "sources": [
+      {
+        "href": "discoveries/when-two-edges-give-the-integer-maximum.md",
+        "label": "Proof and measured costs"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripIntegerExtrema.lean",
+        "label": "Integer edge criterion"
+      },
+      {
+        "href": "benchmarks/quotient-strip-integer-extrema.json",
+        "label": "Counts for all six modulus settings"
+      }
+    ]
+  },
+  {
+    "id": "trace-interior-and-selected-control",
+    "category": "cases",
+    "title": "An interior 91 beats every edge, and a one-unit margin certifies a different region",
+    "impact": "A 3×3 rectangle with center product 7×13 has maximum edge product 90. At a separately selected modulus of 4,271, another box has integer maximum exactly one below N+4,271.",
+    "scope": "The latter example was chosen after inspecting the data. Its one modular lift gives 7,243 and 8,543. The exhaustive control tests every point in the region.",
+    "detail": "Even testing all four edges misses the true maximum on 1,522 of 31,009 small synthetic rectangles.",
+    "sources": [
+      {
+        "href": "discoveries/when-two-edges-give-the-integer-maximum.md",
+        "label": "Both examples and the independent grid"
+      },
+      {
+        "href": "#three-square-radius-91-baseline",
+        "label": "Prime factors of 91"
+      },
+      {
+        "href": "#lehman-two-trace-61876949",
+        "label": "Prime factors in the certified region"
+      }
+    ]
+  },
+  {
+    "id": "trace-digit-area-equality",
+    "category": "formulas",
+    "title": "The straight-line proof holds at the exact digit-area threshold",
+    "impact": "For one odd product residue modulo h², three points in the same low-digit class remain collinear when the digit spans have product h. A three-point example fails already at h+1 for h=8.",
+    "scope": "The radix h is a power of two, both digit spans are below h, and points in one class have distinct coordinates. The argument also sharpens the count for translated half-open boxes.",
+    "detail": "Accounting for actual endpoints also lowers the previous occupancy cap for the specified 512-bit product ending.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripLiftDirections.lean",
+        "label": "Strict determinant bound and counterexample"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripLiftOccupancy.lean",
+        "label": "Refined population cap"
+      },
+      {
+        "href": "discoveries/how-many-factor-ratios-can-one-formula-locate.md",
+        "label": "Effect on ratio-prediction bounds"
+      }
+    ]
+  },
+  {
     "id": "suffix-formula-half-product",
     "category": "limits",
     "title": "Reading half the product to choose a formula still rarely locates the prime ratio",

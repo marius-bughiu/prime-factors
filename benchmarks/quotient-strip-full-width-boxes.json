@@ -1,0 +1,39 @@
+{
+  "input_case": "quartic-first-midpoint-2048",
+  "scope": "Constructed full-width semiprime. All 32 original bins use the product alone.",
+  "modulus": 65344,
+  "false_product_target": "N + 65344 modulo 130688",
+  "residues_per_bin": 32,
+  "minimum_trace_span_floor_log2": 1010,
+  "minimum_false_pairs_per_residue_floor_log2": 1991,
+  "minimum_false_pairs_per_bin_floor_log2": 1996,
+  "first_bin_coordinate_checks": {
+    "ordered": true,
+    "balanced": true,
+    "x_bits": [
+      1024,
+      1024
+    ],
+    "y_bits": [
+      1024,
+      1024
+    ]
+  },
+  "first_bin_dyadic_widths": {
+    "499": {
+      "first_sum_positions": 13286987
+    },
+    "503": {
+      "first_sum_positions": 51902
+    },
+    "504": {
+      "first_sum_positions": 12975
+    },
+    "508": {
+      "first_sum_positions": 50
+    },
+    "511": {
+      "first_sum_positions": 0
+    }
+  }
+}
