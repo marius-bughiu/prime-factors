@@ -10,7 +10,7 @@ from typing import NamedTuple
 from scripts.factor import primes_through
 
 
-RECORD = Path(__file__).resolve().parents[1] / "research" / "affine-product-census.json"
+RECORD = Path(__file__).resolve().parents[1] / "benchmarks" / "affine-product-census.json"
 WIDTHS = (7, 8, 9)
 WEIGHTS = ((1, 1), (3, 2))
 

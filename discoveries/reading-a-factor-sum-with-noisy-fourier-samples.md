@@ -1,6 +1,6 @@
 # Reading a factor sum with noisy Fourier samples
 
-The experiment recovered **5 × 7 from 35** and **7 × 11 from 77**, even after rounding every measurement to a multiple of 20. The factors were never supplied to the measurement code. Direct trial division found the same splits with one and two remainder tests, respectively. The Fourier construction took thousands of additions. What it establishes is how much error a factor-sum reading can tolerate. At 2,048 bits, the full-grid rule still calls for more than $2^{2046}$ distinct real readings. [Recorded readings and operation counts](../research/divisor-alias-interval.json) · [Lean proof](../PrimeFactors/DivisorAliasInterval.lean)
+The experiment recovered **5 × 7 from 35** and **7 × 11 from 77**, even after rounding every measurement to a multiple of 20. The factors were never supplied to the measurement code. Direct trial division found the same splits with one and two remainder tests, respectively. The Fourier construction took thousands of additions. What it establishes is how much error a factor-sum reading can tolerate. At 2,048 bits, the full-grid rule still calls for more than $2^{2046}$ distinct real readings. [Recorded readings and operation counts](../benchmarks/divisor-alias-interval.json) · [Lean proof](../PrimeFactors/DivisorAliasInterval.lean)
 
 ## Why the rounding works
 
@@ -16,14 +16,14 @@ For 35 the known offset is 186. The rounded readings gave an average of $2560/7$
 
 ## What the two runs cost
 
-Conjugate points on the circle have the same real part. The experiment tabulated one cosine per distinct position using rational arithmetic, with bounds for the Taylor remainder and the final rounding. The table and the bounded reconstruction used the product as their only variable input. Constructing the polynomial explicitly visits its divisor pairs, including the two orders of the target pair. [Measurement code](../experiments/divisor_alias_interval.py) · [Reproducible results](../research/divisor-alias-interval.json)
+Conjugate points on the circle have the same real part. The experiment tabulated one cosine per distinct position using rational arithmetic, with bounds for the Taylor remainder and the final rounding. The table and the bounded reconstruction used the product as their only variable input. Constructing the polynomial explicitly visits its divisor pairs, including the two orders of the target pair. [Measurement code](../experiments/divisor_alias_interval.py) · [Reproducible results](../benchmarks/divisor-alias-interval.json)
 
 | Product | Polynomial degree | Ordered terms | Real readings and cosine entries | Rational Horner steps | Weighted additions | Certified maximum reading error |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 35 | 140 | 440 | 18 | 216 | 7,920 | ≤ 8.658 |
 | 77 | 308 | 1,204 | 39 | 468 | 46,956 | ≤ 9.727 |
 
-Each reconstruction also took one integer square root of the discriminant. The trial-division comparison used the same promise that $N$ is coprime to 6, one square root to bound the scan and one quotient division after the successful remainder test. These are operation counts for the two small inputs. [Replay fixture](../research/divisor-alias-interval.json)
+Each reconstruction also took one integer square root of the discriminant. The trial-division comparison used the same promise that $N$ is coprime to 6, one square root to bound the scan and one quotient division after the successful remainder test. These are operation counts for the two small inputs. [Replay fixture](../benchmarks/divisor-alias-interval.json)
 
 Increasing the degree cutoff to $mN$ makes $m$ multiples survive. When every multiplier through $m$ is coprime to $N$, the gain is $W_m=\sum_{k=1}^m\sigma(k)$. The factor-sum error falls to the reading error divided by $W_m$. The full grid still uses $\lfloor N/2\rfloor+1$ real readings. The direct construction at degree cutoff $D=mN$ uses $\sum_{a=2}^{\lfloor D/2\rfloor}(\lfloor D/a\rfloor-1)$ ordered terms per reading. [Gain, uncertainty and term-count proofs](../PrimeFactors/DivisorAliasInterval.lean)
 
@@ -35,7 +35,7 @@ On the **77** polynomial, a 60-point grid selects remainder 17. The only other p
 
 Rounding the phase-rotated readings to the nearest integer gave a mean of $143/12$ for 35 and exactly 18 for 77. The respective errors were bounded by 0.428 and 0.501 per reading. A shared error budget of $3/4$ picked out 12 and 18. The runs used 5,720 and 37,324 weighted additions. Certifying the other positions as prime added five square roots and 35 remainder tests for 35, or four square roots and 41 remainder tests for 77.
 
-Rounding the same readings to multiples of 20 gave means of 15 and $53/3$. At the original error budget of 14 the first interval allowed every even sum from 2 through 28, and the second every even sum from 4 through 30. The measurement alone could no longer pick a unique sum. [Measurement replay](../experiments/divisor_alias_interval.py) · [Recorded controls](../research/divisor-alias-interval.json)
+Rounding the same readings to multiples of 20 gave means of 15 and $53/3$. At the original error budget of 14 the first interval allowed every even sum from 2 through 28, and the second every even sum from 4 through 30. The measurement alone could no longer pick a unique sum. [Measurement replay](../experiments/divisor_alias_interval.py) · [Recorded controls](../benchmarks/divisor-alias-interval.json)
 
 The zeros at prime positions matter. For $m\ge2$, if all we know about other positions is that their coefficients are nonnegative integers, every ordinary grid of size $M<N$ admits two polynomials with identical complex readings and different target coefficients. Moving weight between exponents with the same remainder modulo $M$ is invisible on that grid. Lean constructs such changes while preserving every prescribed relation at the multiples of $N$. The actual divisor coefficients give extra information, as the two short grids illustrate. [Indistinguishable-polynomial construction](../PrimeFactors/DivisorAliasInterval.lean)
 

@@ -7,7 +7,7 @@ from math import ceil, factorial, gcd, isqrt
 from pathlib import Path
 
 
-RECEIPT = Path(__file__).resolve().parents[1] / "research" / "divisor-alias-interval.json"
+RECEIPT = Path(__file__).resolve().parents[1] / "benchmarks" / "divisor-alias-interval.json"
 # The original classroom product and the next distinct balanced semiprime with p,q > 3.
 PRODUCTS = (35, 77)
 # These fixed grids use the vanishing off-target coefficients proved in Lean.

@@ -110,7 +110,7 @@
         "label": "Sweep completeness"
       },
       {
-        "href": "research/affine-product-census.json",
+        "href": "benchmarks/affine-product-census.json",
         "label": "Exact fits and transfer counts"
       },
       {
@@ -132,7 +132,7 @@
         "label": "Extraction and error bounds"
       },
       {
-        "href": "research/divisor-alias-interval.json",
+        "href": "benchmarks/divisor-alias-interval.json",
         "label": "Rounded observations and work counts"
       },
       {
