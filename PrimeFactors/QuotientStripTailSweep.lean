@@ -137,14 +137,11 @@ private theorem certify_direction {n : ℕ} {a b : ℤ} (ap : 0<a) (bp : 0<b)
     rw [form]
     exact close'
 
-/-- Count distinct nonnegative discriminants admitted by the unit-slope
-chord bounds and the residue 1+N modulo 24 in a complete scheduled sweep.
-A label can be admitted without its discriminant being a square. -/
-theorem full_sweep {n : ℕ} (low : 2^2047 ≤ n) (high : n < 2^2048) :
-    ∃ z : Fin (2^328) → ℤ,
-      Function.Injective (fun j => (z j)^2-4*(n:ℤ)) ∧
-      ∀ j, z j ≡ 1+(n:ℤ) [ZMOD 24] ∧ 0 ≤ (z j)^2-4*(n:ℤ) ∧
-        ∃ k : ℤ, Admitted n k (z j) := by
+/-- Every integer in an explicit contiguous interval is tested in a certified
+unit-direction block if it survives the chosen residue filter. -/
+theorem interval_covered {n : ℕ} (low : 2^2047 ≤ n) (high : n < 2^2048)
+    {z : ℤ} (lb : 2*(n.sqrt:ℤ)+4 ≤ z) (ub : z ≤ 2*(n.sqrt:ℤ)+4+2^333) :
+    0<z^2-4*(n:ℤ) ∧ ∃ k : ℤ, Admitted n k z := by
   obtain ⟨tl,th,rl,rh⟩ := root_bounds low high
   let L : ℤ := first n
   let W : ℤ := width n
@@ -191,36 +188,29 @@ theorem full_sweep {n : ℕ} (low : 2^2047 ≤ n) (high : n < 2^2048) :
     (by exact_mod_cast (inTail k km).1) (by exact_mod_cast (inTail k km).2) (by exact_mod_cast length k)
   let lower (k : ℕ) := f n (B k) - pad n (A k) (B k)
   let upper (k : ℕ) := f n (A k)
-  have firstVal := first_value (a:=(A 0:ℚ)) tlq thq tsq wq
+  have firstVal := first_value_margin (a:=(A 0:ℚ)) tlq thq tsq wq
     (by exact_mod_cast (inTail 0 (Nat.zero_le _)).1)
     (by exact_mod_cast ((initial.trans_lt iend).le))
   have endAt : T-2*W ≤ B m := by rw [finalEq]; omega
   have lastVal := last_value (b:=(B m:ℚ)) tlq tn wq
     (by exact_mod_cast (inTail m le_rfl).2) (by exact_mod_cast endAt)
-  let base : ℚ := 2*(T:ℚ)+4
-  have basePos : 0<base := by dsimp only [base]; linarith only [tlq]
-  obtain ⟨z,injective,eligible⟩ := QuotientStripTailCover.many_distinct_labels lower upper m
-    (2^328) base (1+n) n basePos (by
-      change f n (B m)-pad n (A m) (B m) ≤ 2*(T:ℚ)+4
-      linarith only [lastVal,padFloor m le_rfl]) (by
-      change 2*(T:ℚ)+4+24*((2^328:ℕ):ℚ) ≤ f n (A 0)
-      norm_num1 at firstVal ⊢
-      linarith only [firstVal]) (by
+  have zbig : 2*(T:ℚ)+4 ≤ (z:ℚ) := by exact_mod_cast lb
+  have zsmall : (z:ℚ) ≤ 2*(T:ℚ)+4+2^333 := by exact_mod_cast ub
+  obtain ⟨k,km,zl,zu⟩ := QuotientStripTailCover.chain_cover lower upper m (z:ℚ)
+    (zsmall.trans firstVal.le) (by
+      change f n (B m)-pad n (A m) (B m) ≤ (z:ℚ)
+      linarith only [lastVal,padFloor m le_rfl,zbig]) (by
       intro k hk
       have h := (gap k hk.le).2
       change f n (B k)-pad n (A k) (B k) ≤ f n (A (k+1))
       rw [next]
       push_cast
       linarith only [h,padFloor k hk.le])
-  refine ⟨z,injective,?_⟩
-  intro s
-  obtain ⟨res,lb,k,km,zl,zu⟩ := eligible s
-  have zbig : 2*(T:ℚ)+4 ≤ (z s:ℚ) := lb
-  have nonneg : 0 ≤ (z s)^2-4*(n:ℤ) := by
-    have step : 2*((T:ℚ)+1) ≤ (z s:ℚ) := by linarith only [zbig]
+  have positive : 0 < z^2-4*(n:ℤ) := by
+    have step : 2*((T:ℚ)+1) ≤ (z:ℚ) := by linarith only [zbig]
     have sq := pow_le_pow_left₀ (by linarith only [tlq] : 0≤2*((T:ℚ)+1)) step 2
-    exact_mod_cast (show (0:ℚ) ≤ (z s:ℚ)^2-4*(n:ℚ) by nlinarith only [sq,tn])
-  refine ⟨res,nonneg,i+k,?_⟩
+    exact_mod_cast (show (0:ℚ) < (z:ℚ)^2-4*(n:ℚ) by nlinarith only [sq,tn])
+  refine ⟨positive,i+k,?_⟩
   change 0 ≤ i+(k:ℤ) ∧ 0<A k ∧ A k≤B k ∧ B k≤(n.sqrt:ℤ) ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _
   have ap := fp k km
   have bp := ap.trans_le (ab k)
@@ -241,5 +231,33 @@ theorem full_sweep {n : ℕ} (low : 2^2047 ≤ n) (high : n < 2^2048) :
     · simpa only [Int.cast_mul,Int.cast_natCast] using below
     · simpa only [Int.cast_mul,Int.cast_natCast] using (gap k km).1
   exact ⟨by omega,ap,ab k,Bt,qp,yes,onlyUnit,euclid,loInt,hiInt⟩
+
+/-- Compatibility with the first unit-slope result at modulus 24. -/
+theorem full_sweep {n : ℕ} (low : 2^2047 ≤ n) (high : n < 2^2048) :
+    ∃ z : Fin (2^328) → ℤ,
+      Function.Injective (fun j => (z j)^2-4*(n:ℤ)) ∧
+      ∀ j, z j ≡ 1+(n:ℤ) [ZMOD 24] ∧ 0 ≤ (z j)^2-4*(n:ℤ) ∧
+        ∃ k : ℤ, Admitted n k (z j) := by
+  let base : ℤ := 2*n.sqrt+4
+  let offset : ℤ := (1+n-base)%24
+  let z (i : Fin (2^328)) : ℤ := base+offset+24*i.val
+  have lo : 0≤offset := Int.emod_nonneg _ (by decide)
+  have hi : offset<24 := Int.emod_lt_of_pos _ (by decide)
+  have zp (i : Fin (2^328)) : 0<z i := by dsimp only [z,base]; omega
+  refine ⟨z,?_,?_⟩
+  · intro i j eqn
+    have h := (sq_eq_sq_iff_abs_eq_abs _ _).mp (sub_left_inj.mp eqn)
+    rw [abs_of_pos (zp i),abs_of_pos (zp j)] at h
+    dsimp only [z] at h
+    apply Fin.ext
+    omega
+  · intro i
+    have bound : (i.val:ℤ)<2^328 := by exact_mod_cast i.isLt
+    obtain ⟨positive,witness⟩ := interval_covered low high (z:=z i)
+      (by dsimp only [z,base]; omega) (by dsimp only [z,base]; omega)
+    refine ⟨?_,positive.le,witness⟩
+    change (z i)%24 = (1+(n:ℤ))%24
+    dsimp [z,offset]
+    omega
 
 end PrimeFactors.QuotientStripTailSweep

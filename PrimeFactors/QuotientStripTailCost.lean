@@ -100,10 +100,10 @@ theorem pad_bound {N T r a b : ℚ} (tlo : 11*2^1020 ≤ T) (thi : T ≤ 2^1024)
   nlinarith only [l,m]
 
 /-- The leftmost complete block enters the tail by at most one whole width. -/
-theorem first_value {N T a w : ℚ} (tlo : 11*2^1020 ≤ T) (thi : T≤2^1024)
+theorem first_value_margin {N T a w : ℚ} (tlo : 11*2^1020 ≤ T) (thi : T≤2^1024)
     (tsq : T^2≤N) (wl : w≤2^343) (tail : T-2^679 ≤ a)
     (start : a ≤ T-2^679+w) :
-    2*T+2^333 < f N a := by
+    2*T+4+2^333 < f N a := by
   have ap : 0<a := by linarith only [tail,tlo]
   have al : a ≤ 2^1024 := by linarith only [thi,start,wl]
   have distance : (7*2^676:ℚ) ≤ T-a := by linarith only [wl,start]
@@ -111,6 +111,12 @@ theorem first_value {N T a w : ℚ} (tlo : 11*2^1020 ≤ T) (thi : T≤2^1024)
   unfold f
   rw [← sub_lt_iff_lt_add',lt_div_iff₀ ap]
   nlinarith only [tsq,sq,al]
+
+theorem first_value {N T a w : ℚ} (tlo : 11*2^1020 ≤ T) (thi : T≤2^1024)
+    (tsq : T^2≤N) (wl : w≤2^343) (tail : T-2^679 ≤ a)
+    (start : a ≤ T-2^679+w) :
+    2*T+2^333 < f N a := by
+  linarith only [first_value_margin tlo thi tsq wl tail start]
 
 /-- The rightmost full block stops fewer than 2w columns below the integer square root. -/
 theorem last_value {N T b w : ℚ} (tlo : 11*2^1020 ≤ T) (nhi : N < (T+1)^2)

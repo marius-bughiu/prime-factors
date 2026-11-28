@@ -1295,5 +1295,35 @@
     "factors": ["571", "607"],
     "remaining": [],
     "fermat_steps": 1
+  },
+  {
+    "id": "strip-prime-screen-14317",
+    "description": "Small product whose weighted candidate 1267 passes four square-residue tests yet has no weighted pair modulo seven",
+    "n": "14317",
+    "max_steps": 2,
+    "status": "complete",
+    "factors": ["103", "139"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "strip-weight-gcd-7306591",
+    "description": "Small product whose false weighted candidate passes the four exact prime images and is rejected by a common factor of 23 with the weights",
+    "n": "7306591",
+    "max_steps": 17,
+    "status": "complete",
+    "factors": ["2417", "3023"],
+    "remaining": [],
+    "fermat_steps": 17
+  },
+  {
+    "id": "strip-lehman-order-8523649",
+    "description": "Balanced 24-bit control where the first strip square uses multiplier 15 and its sum lies above the Lehman interval at that multiplier",
+    "n": "8523649",
+    "max_steps": 88,
+    "status": "complete",
+    "factors": ["2287", "3727"],
+    "remaining": [],
+    "fermat_steps": 88
   }
 ]

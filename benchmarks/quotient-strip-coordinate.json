@@ -1,0 +1,502 @@
+{
+  "inputs": "Original 99 prescribed-ratio and 64 holdout inputs, then 41/46-bit products read from modular-hyperbola.json. Only N reaches each scan.",
+  "scan": "Ascending fixed-width Farey strips, exact modulus-24 labels, common nonnegative discriminant requirement. Full runs and actual first-hit termination agree with the snapshots. All local solvers retain the original factor-product and trace checks.",
+  "solvers": "sqrt uses the existing quadratic routine. coordinate solves the two linear congruences on every nonnegative label, including gcd reduction. hybrid uses the quadratic when uv is too small, then rejects gcd incompatibility and uses the quadratic if the reduced stride is still smaller than the block population.",
+  "work": "Each Euclidean quotient/remainder pair counts once. Slope coefficients occupy one reusable cache entry. Separate remainder counters cover argument reduction, CRT and interval alignment. Divisibility tests include singleton strips, roots and coordinate trials. Gcd information is used only to accept or reject this line; it never ends the search by returning a divisor from another line. Counters have different costs.",
+  "oracle": {
+    "block_lines": 30324,
+    "gcd_incompatible": 5180,
+    "compatible_nonunit": 2724,
+    "reduced_stride_fallbacks": 123,
+    "shares_with_both_weights": 1672,
+    "multiple_coordinates": 5587,
+    "multiple_factor_rows": 43,
+    "repeated_factor_rows": 52
+  },
+  "groups": {
+    "ratio": {
+      "products": 99,
+      "common_schedule": {
+        "complete": {
+          "strips": 3302,
+          "slope_certificate_checks": 3297,
+          "level_endpoint_divisions": 6594,
+          "exact_residue_tests": 1782,
+          "tested_levels": 1279
+        },
+        "to_first": {
+          "strips": 2122,
+          "slope_certificate_checks": 2122,
+          "level_endpoint_divisions": 4244,
+          "exact_residue_tests": 1279,
+          "tested_levels": 920
+        }
+      },
+      "methods": {
+        "sqrt": {
+          "complete": {
+            "tested_levels": 1279,
+            "discriminant_square_roots": 1070,
+            "root_divmods": 260,
+            "divisibility_tests": 104
+          },
+          "to_first": {
+            "tested_levels": 920,
+            "discriminant_square_roots": 776,
+            "root_divmods": 212,
+            "divisibility_tests": 99
+          }
+        },
+        "coordinate": {
+          "complete": {
+            "tested_levels": 1279,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 2510,
+            "coordinate_sign_checks": 1279,
+            "coordinate_progressions": 1003,
+            "empty_progressions": 461,
+            "coordinate_divisibility_probes": 2505,
+            "slope_extended_gcds": 848,
+            "slope_euclidean_divmods": 2576,
+            "label_extended_gcds": 1039,
+            "label_euclidean_divmods": 2355,
+            "label_remainders": 1039,
+            "coordinate_remainders": 2836,
+            "interval_remainders": 972,
+            "nonunit_labels": 67,
+            "nonunit_product_divmods": 67,
+            "gcd_rejections": 67
+          },
+          "to_first": {
+            "tested_levels": 920,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 1391,
+            "coordinate_sign_checks": 920,
+            "coordinate_progressions": 736,
+            "empty_progressions": 338,
+            "coordinate_divisibility_probes": 1391,
+            "slope_extended_gcds": 644,
+            "slope_euclidean_divmods": 2117,
+            "label_extended_gcds": 776,
+            "label_euclidean_divmods": 1793,
+            "label_remainders": 776,
+            "coordinate_remainders": 2128,
+            "interval_remainders": 736,
+            "nonunit_labels": 40,
+            "nonunit_product_divmods": 40,
+            "gcd_rejections": 40
+          }
+        },
+        "hybrid": {
+          "complete": {
+            "tested_levels": 1279,
+            "discriminant_square_roots": 342,
+            "root_divmods": 222,
+            "divisibility_tests": 287,
+            "coordinate_sign_checks": 895,
+            "coordinate_progressions": 661,
+            "empty_progressions": 461,
+            "coordinate_divisibility_probes": 200,
+            "hybrid_sqrt_lines": 384,
+            "slope_extended_gcds": 648,
+            "slope_euclidean_divmods": 2146,
+            "label_extended_gcds": 728,
+            "label_euclidean_divmods": 1808,
+            "label_remainders": 728,
+            "coordinate_remainders": 1983,
+            "interval_remainders": 661,
+            "nonunit_labels": 67,
+            "nonunit_product_divmods": 67,
+            "gcd_rejections": 67
+          },
+          "to_first": {
+            "tested_levels": 920,
+            "discriminant_square_roots": 273,
+            "root_divmods": 174,
+            "divisibility_tests": 207,
+            "coordinate_sign_checks": 608,
+            "coordinate_progressions": 463,
+            "empty_progressions": 338,
+            "coordinate_divisibility_probes": 125,
+            "hybrid_sqrt_lines": 312,
+            "slope_extended_gcds": 455,
+            "slope_euclidean_divmods": 1709,
+            "label_extended_gcds": 503,
+            "label_euclidean_divmods": 1319,
+            "label_remainders": 503,
+            "coordinate_remainders": 1389,
+            "interval_remainders": 463,
+            "nonunit_labels": 40,
+            "nonunit_product_divmods": 40,
+            "gcd_rejections": 40
+          }
+        }
+      }
+    },
+    "holdout": {
+      "products": 64,
+      "common_schedule": {
+        "complete": {
+          "strips": 791,
+          "slope_certificate_checks": 790,
+          "level_endpoint_divisions": 1580,
+          "exact_residue_tests": 430,
+          "tested_levels": 317
+        },
+        "to_first": {
+          "strips": 496,
+          "slope_certificate_checks": 496,
+          "level_endpoint_divisions": 992,
+          "exact_residue_tests": 329,
+          "tested_levels": 248
+        }
+      },
+      "methods": {
+        "sqrt": {
+          "complete": {
+            "tested_levels": 317,
+            "discriminant_square_roots": 262,
+            "root_divmods": 164,
+            "divisibility_tests": 65
+          },
+          "to_first": {
+            "tested_levels": 248,
+            "discriminant_square_roots": 210,
+            "root_divmods": 146,
+            "divisibility_tests": 64
+          }
+        },
+        "coordinate": {
+          "complete": {
+            "tested_levels": 317,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 806,
+            "coordinate_sign_checks": 317,
+            "coordinate_progressions": 251,
+            "empty_progressions": 70,
+            "coordinate_divisibility_probes": 805,
+            "slope_extended_gcds": 201,
+            "slope_euclidean_divmods": 544,
+            "label_extended_gcds": 237,
+            "label_euclidean_divmods": 438,
+            "label_remainders": 237,
+            "coordinate_remainders": 644,
+            "interval_remainders": 226,
+            "nonunit_labels": 11,
+            "nonunit_product_divmods": 11,
+            "gcd_rejections": 11
+          },
+          "to_first": {
+            "tested_levels": 248,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 502,
+            "coordinate_sign_checks": 248,
+            "coordinate_progressions": 201,
+            "empty_progressions": 50,
+            "coordinate_divisibility_probes": 502,
+            "slope_extended_gcds": 160,
+            "slope_euclidean_divmods": 449,
+            "label_extended_gcds": 192,
+            "label_euclidean_divmods": 354,
+            "label_remainders": 192,
+            "coordinate_remainders": 515,
+            "interval_remainders": 183,
+            "nonunit_labels": 9,
+            "nonunit_product_divmods": 9,
+            "gcd_rejections": 9
+          }
+        },
+        "hybrid": {
+          "complete": {
+            "tested_levels": 317,
+            "discriminant_square_roots": 112,
+            "root_divmods": 88,
+            "divisibility_tests": 103,
+            "coordinate_sign_checks": 184,
+            "coordinate_progressions": 140,
+            "empty_progressions": 70,
+            "coordinate_divisibility_probes": 70,
+            "hybrid_sqrt_lines": 133,
+            "slope_extended_gcds": 139,
+            "slope_euclidean_divmods": 410,
+            "label_extended_gcds": 150,
+            "label_euclidean_divmods": 308,
+            "label_remainders": 150,
+            "coordinate_remainders": 420,
+            "interval_remainders": 140,
+            "nonunit_labels": 10,
+            "nonunit_product_divmods": 10,
+            "gcd_rejections": 10
+          },
+          "to_first": {
+            "tested_levels": 248,
+            "discriminant_square_roots": 93,
+            "root_divmods": 78,
+            "divisibility_tests": 91,
+            "coordinate_sign_checks": 134,
+            "coordinate_progressions": 109,
+            "empty_progressions": 50,
+            "coordinate_divisibility_probes": 59,
+            "hybrid_sqrt_lines": 114,
+            "slope_extended_gcds": 108,
+            "slope_euclidean_divmods": 335,
+            "label_extended_gcds": 117,
+            "label_euclidean_divmods": 243,
+            "label_remainders": 117,
+            "coordinate_remainders": 327,
+            "interval_remainders": 109,
+            "nonunit_labels": 8,
+            "nonunit_product_divmods": 8,
+            "gcd_rejections": 8
+          }
+        }
+      }
+    },
+    "modular-hyperbola-41": {
+      "product": "1900014700027",
+      "expected_factors": [
+        "1000003",
+        "1900009"
+      ],
+      "products": 1,
+      "common_schedule": {
+        "complete": {
+          "strips": 1819,
+          "slope_certificate_checks": 1819,
+          "level_endpoint_divisions": 3638,
+          "exact_residue_tests": 974,
+          "tested_levels": 696
+        },
+        "to_first": {
+          "strips": 115,
+          "slope_certificate_checks": 115,
+          "level_endpoint_divisions": 230,
+          "exact_residue_tests": 75,
+          "tested_levels": 56
+        }
+      },
+      "methods": {
+        "sqrt": {
+          "complete": {
+            "tested_levels": 696,
+            "discriminant_square_roots": 584,
+            "root_divmods": 4,
+            "divisibility_tests": 1
+          },
+          "to_first": {
+            "tested_levels": 56,
+            "discriminant_square_roots": 48,
+            "root_divmods": 4,
+            "divisibility_tests": 1
+          }
+        },
+        "coordinate": {
+          "complete": {
+            "tested_levels": 696,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 954,
+            "coordinate_sign_checks": 696,
+            "coordinate_progressions": 530,
+            "empty_progressions": 445,
+            "coordinate_divisibility_probes": 954,
+            "slope_extended_gcds": 489,
+            "slope_euclidean_divmods": 2360,
+            "label_extended_gcds": 582,
+            "label_euclidean_divmods": 2295,
+            "label_remainders": 582,
+            "coordinate_remainders": 1582,
+            "interval_remainders": 528,
+            "nonunit_labels": 54,
+            "nonunit_product_divmods": 54,
+            "gcd_rejections": 54
+          },
+          "to_first": {
+            "tested_levels": 56,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 117,
+            "coordinate_sign_checks": 56,
+            "coordinate_progressions": 46,
+            "empty_progressions": 39,
+            "coordinate_divisibility_probes": 117,
+            "slope_extended_gcds": 42,
+            "slope_euclidean_divmods": 168,
+            "label_extended_gcds": 48,
+            "label_euclidean_divmods": 223,
+            "label_remainders": 48,
+            "coordinate_remainders": 136,
+            "interval_remainders": 46,
+            "nonunit_labels": 2,
+            "nonunit_product_divmods": 2,
+            "gcd_rejections": 2
+          }
+        },
+        "hybrid": {
+          "complete": {
+            "tested_levels": 696,
+            "discriminant_square_roots": 57,
+            "root_divmods": 4,
+            "divisibility_tests": 38,
+            "coordinate_sign_checks": 637,
+            "coordinate_progressions": 482,
+            "empty_progressions": 445,
+            "coordinate_divisibility_probes": 37,
+            "hybrid_sqrt_lines": 59,
+            "slope_extended_gcds": 468,
+            "slope_euclidean_divmods": 2298,
+            "label_extended_gcds": 527,
+            "label_euclidean_divmods": 2173,
+            "label_remainders": 527,
+            "coordinate_remainders": 1446,
+            "interval_remainders": 482,
+            "nonunit_labels": 45,
+            "nonunit_product_divmods": 45,
+            "gcd_rejections": 45
+          },
+          "to_first": {
+            "tested_levels": 56,
+            "discriminant_square_roots": 3,
+            "root_divmods": 4,
+            "divisibility_tests": 5,
+            "coordinate_sign_checks": 53,
+            "coordinate_progressions": 43,
+            "empty_progressions": 39,
+            "coordinate_divisibility_probes": 4,
+            "hybrid_sqrt_lines": 3,
+            "slope_extended_gcds": 41,
+            "slope_euclidean_divmods": 165,
+            "label_extended_gcds": 45,
+            "label_euclidean_divmods": 214,
+            "label_remainders": 45,
+            "coordinate_remainders": 129,
+            "interval_remainders": 43,
+            "nonunit_labels": 2,
+            "nonunit_product_divmods": 2,
+            "gcd_rejections": 2
+          }
+        }
+      }
+    },
+    "modular-hyperbola-holdout-binary-46": {
+      "product": "45249671261437",
+      "expected_factors": [
+        "6045709",
+        "7484593"
+      ],
+      "products": 1,
+      "common_schedule": {
+        "complete": {
+          "strips": 5213,
+          "slope_certificate_checks": 5213,
+          "level_endpoint_divisions": 10426,
+          "exact_residue_tests": 2906,
+          "tested_levels": 2038
+        },
+        "to_first": {
+          "strips": 3411,
+          "slope_certificate_checks": 3411,
+          "level_endpoint_divisions": 6822,
+          "exact_residue_tests": 2017,
+          "tested_levels": 1404
+        }
+      },
+      "methods": {
+        "sqrt": {
+          "complete": {
+            "tested_levels": 2038,
+            "discriminant_square_roots": 1720,
+            "root_divmods": 6,
+            "divisibility_tests": 1
+          },
+          "to_first": {
+            "tested_levels": 1404,
+            "discriminant_square_roots": 1189,
+            "root_divmods": 6,
+            "divisibility_tests": 1
+          }
+        },
+        "coordinate": {
+          "complete": {
+            "tested_levels": 2038,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 4816,
+            "coordinate_sign_checks": 2038,
+            "coordinate_progressions": 1568,
+            "empty_progressions": 1351,
+            "coordinate_divisibility_probes": 4816,
+            "slope_extended_gcds": 1412,
+            "slope_euclidean_divmods": 7348,
+            "label_extended_gcds": 1712,
+            "label_euclidean_divmods": 7334,
+            "label_remainders": 1712,
+            "coordinate_remainders": 4674,
+            "interval_remainders": 1560,
+            "nonunit_labels": 152,
+            "nonunit_product_divmods": 152,
+            "gcd_rejections": 152
+          },
+          "to_first": {
+            "tested_levels": 1404,
+            "discriminant_square_roots": 0,
+            "divisibility_tests": 1605,
+            "coordinate_sign_checks": 1404,
+            "coordinate_progressions": 1087,
+            "empty_progressions": 945,
+            "coordinate_divisibility_probes": 1605,
+            "slope_extended_gcds": 1002,
+            "slope_euclidean_divmods": 5580,
+            "label_extended_gcds": 1189,
+            "label_euclidean_divmods": 5195,
+            "label_remainders": 1189,
+            "coordinate_remainders": 3255,
+            "interval_remainders": 1087,
+            "nonunit_labels": 102,
+            "nonunit_product_divmods": 102,
+            "gcd_rejections": 102
+          }
+        },
+        "hybrid": {
+          "complete": {
+            "tested_levels": 2038,
+            "discriminant_square_roots": 118,
+            "divisibility_tests": 108,
+            "coordinate_sign_checks": 1914,
+            "coordinate_progressions": 1459,
+            "empty_progressions": 1351,
+            "coordinate_divisibility_probes": 108,
+            "hybrid_sqrt_lines": 124,
+            "slope_extended_gcds": 1368,
+            "slope_euclidean_divmods": 7213,
+            "label_extended_gcds": 1602,
+            "label_euclidean_divmods": 7096,
+            "label_remainders": 1602,
+            "coordinate_remainders": 4377,
+            "interval_remainders": 1459,
+            "nonunit_labels": 143,
+            "nonunit_product_divmods": 143,
+            "gcd_rejections": 143
+          },
+          "to_first": {
+            "tested_levels": 1404,
+            "discriminant_square_roots": 68,
+            "divisibility_tests": 77,
+            "coordinate_sign_checks": 1332,
+            "coordinate_progressions": 1022,
+            "empty_progressions": 945,
+            "coordinate_divisibility_probes": 77,
+            "hybrid_sqrt_lines": 72,
+            "slope_extended_gcds": 974,
+            "slope_euclidean_divmods": 5484,
+            "label_extended_gcds": 1121,
+            "label_euclidean_divmods": 5051,
+            "label_remainders": 1121,
+            "coordinate_remainders": 3066,
+            "interval_remainders": 1022,
+            "nonunit_labels": 99,
+            "nonunit_product_divmods": 99,
+            "gcd_rejections": 99
+          }
+        }
+      }
+    }
+  }
+}

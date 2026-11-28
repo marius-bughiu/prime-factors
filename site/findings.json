@@ -1,5 +1,181 @@
 [
   {
+    "id": "strip-global-first-gcd",
+    "category": "gains",
+    "title": "A square in block 618 splits a product whose factor lies in block 3,411",
+    "impact": "On the 46-bit input, a gcd recovers 6,045,709 and 7,484,593 before either factor enters the current block. The square-preserving filter takes 59 square roots through this hit. The raw scan takes 1,082.",
+    "scope": "Published control and ordinary ascending schedule. Positions here count blocks from one. The 2,048-bit search remains open.",
+    "detail": "The winning block uses weights 189 and 104. The actual square distributes their product between 126 and 156. Checking only the assigned weights modulo 24 discards this square. This hit and a later hit in block 1,278 are both scaled versions of the first sum at multiplier 546 in the classical difference-of-squares search.",
+    "sources": [
+      {
+        "href": "discoveries/when-a-square-outside-the-factor-block-splits-the-product.md",
+        "label": "Worked split and operation counts"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripGlobalSquare.lean",
+        "label": "Gcd, square and local-sum proofs"
+      },
+      {
+        "href": "benchmarks/quotient-strip-global-squares.json",
+        "label": "All six search policies"
+      }
+    ]
+  },
+  {
+    "id": "strip-global-independent",
+    "category": "gains",
+    "title": "Looking beyond the current block finds 32 of 96 factors earlier",
+    "impact": "The first successful gcd arrived earlier than the in-block factor on 32 independent 24–42-bit products and in the same block on the remaining 64. Small-prime tests cut 53,262 square roots to 2,860 through those hits.",
+    "scope": "24 equal-width prime pairs at each of four product widths. Each draw was independent of search results and each solver received only the product.",
+    "detail": "The square-preserving filter retained every perfect-square occurrence and its order over all 96 full scans. Requiring the originally assigned weights modulo 24 delayed the first gcd on 13 inputs.",
+    "sources": [
+      {
+        "href": "discoveries/when-a-square-outside-the-factor-block-splits-the-product.md",
+        "label": "Comparison by bit width"
+      },
+      {
+        "href": "benchmarks/quotient-strip-width-holdout.json",
+        "label": "Frozen inputs and first-hit positions"
+      },
+      {
+        "href": "experiments/quotient_strip_width_holdout.py",
+        "label": "Selection and verification"
+      }
+    ]
+  },
+  {
+    "id": "strip-lehman-order",
+    "category": "limits",
+    "title": "Ascending multipliers needed fewer square tests on 57 of 96 products",
+    "impact": "With identical residue checks, Lehman’s multiplier order used 2,063 discriminant square roots through the first factor. Searching by block took 2,860. The block order used fewer roots on 30 products and tied on nine.",
+    "scope": "The same prespecified 96 products from 24 to 42 bits. The two procedures have different interval setup costs. Overall elapsed time and 2,048-bit performance are open.",
+    "detail": "On 59 inputs the two searches reached the same square up to scaling. On seven inputs the block search found a smaller reduced multiplier whose successful sum fell outside Lehman’s interval.",
+    "sources": [
+      {
+        "href": "discoveries/when-a-square-outside-the-factor-block-splits-the-product.md",
+        "label": "Comparison and worked example"
+      },
+      {
+        "href": "benchmarks/quotient-strip-width-holdout.json",
+        "label": "Per-product counts and stopping positions"
+      },
+      {
+        "href": "#strip-lehman-order-8523649",
+        "label": "Checked 24-bit example"
+      }
+    ]
+  },
+  {
+    "id": "strip-initial-global-limit",
+    "category": "limits",
+    "title": "At least 2^308 false square candidates survive before the first possible square",
+    "impact": "The first 2^333 blocks contain no square, even one that could reveal a factor outside its block. For each fixed modulus up to 120,120, at least 2^308 distinct positive nonsquares pass its local tests.",
+    "scope": "Ordinary ascending scan of a 2,048-bit product N = pq of distinct primes p < q, with q ≤ 2^1024 and N ≥ 2^2047 + 2^1702. Under this condition a restart using the known factor width skips the entire prefix.",
+    "detail": "Every initial block uses weights 2 and 1. Its labels stay below both 2p + q and p + 2q, the only possible sums below N that could yield an integer square. The same ordinary-start guarantee also holds when 4q ≤ 5p.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-false-squares-survive-small-prime-tests.md",
+        "label": "Why the initial run cannot split the product"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripInitialCoverage.lean",
+        "label": "Rounded candidates and actual block indices"
+      }
+    ]
+  },
+  {
+    "id": "strip-four-wheels",
+    "category": "limits",
+    "title": "More than 2^613 actual nonsquares pass the six-prime wheel",
+    "impact": "Over the full balanced 2,048-bit sweep, more than 2^613 different positive nonsquares pass exact weighted-pair tests modulo 120,120. The count already shares repeated values across all directions.",
+    "scope": "Distinct 1,024-bit primes and a 2,048-bit product. For a factor ratio at most 5/4 this many already occur strictly before the smaller prime on the ordinary scan. An earlier gcd at a different square can still stop the search.",
+    "detail": "A separate bound limits how many small discriminants can really be squares. A fixed small multiple of the first prime has at most one sufficiently close multiple of the second prime.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-false-squares-survive-small-prime-tests.md",
+        "label": "Moduli, windows and exponents"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripWheelNonsquares.lean",
+        "label": "Nonsquare counts"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripSquareCount.lean",
+        "label": "Count of actual squares"
+      }
+    ]
+  },
+  {
+    "id": "strip-persistent-239",
+    "category": "limits",
+    "title": "All powers of the first 52 primes miss the same 2^267 false candidates",
+    "impact": "In a full sweep, more than 2^267 distinct positive nonsquares pass every joint modulus whose prime factors are at most 239. Changing the modulus for each candidate is allowed.",
+    "scope": "2,048-bit product of two primes larger than 239. These candidates occur near the square root. This count can extend past a successful earlier block.",
+    "detail": "A second theorem lets the product select any one coprime modulus up to 2^333. More than 2^265 distinct positive nonsquares then survive that modulus and every divisor.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-false-squares-survive-small-prime-tests.md",
+        "label": "What changing the modulus can buy"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripPersistentSieve.lean",
+        "label": "All powers through 239"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripWheelDensity.lean",
+        "label": "Any one coprime modulus"
+      }
+    ]
+  },
+  {
+    "id": "strip-crt-coordinate",
+    "category": "formulas",
+    "title": "The product and a line label determine a factor coordinate modulo a known stride",
+    "impact": "On 119,423 the line fixes the smaller coordinate at 7 modulo 20. The 14-position block contains exactly one such integer, 307, which divides the product.",
+    "scope": "Given a label on the assigned line. Coprime positive weights suffice, including when the product shares divisors with a weight.",
+    "detail": "The hybrid used 68 square roots through the first factor of the 46-bit control, compared with 1,189. It also used 10,535 Euclidean divisions and took longer in the timed Python comparison.",
+    "sources": [
+      {
+        "href": "discoveries/recovering-a-coordinate-from-a-weighted-line.md",
+        "label": "Formula, nonunit example and timings"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripLineCoordinate.lean",
+        "label": "Coordinate and probe bounds"
+      },
+      {
+        "href": "#strip-chord-119423",
+        "label": "Checked factorization"
+      }
+    ]
+  },
+  {
+    "id": "strip-weight-support",
+    "category": "formulas",
+    "title": "One gcd checks all powers of primes in the line weights",
+    "impact": "With primitive weights and a product coprime to them, a label is locally possible at every modulus supported by the weights exactly when it is coprime to their product.",
+    "scope": "A condition on a specified weighted line. A square arising from a different redistribution of those weights can still reveal a factor.",
+    "detail": "For 7,306,591 the candidate 89,815 passes exact factor-pair tests modulo 5, 7, 11 and 13, yet its gcd with the weights’ product is 23. On 14,317, even the single exact modulo-seven test rejects a label that passes all four square-residue tests.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripWeightPrimes.lean",
+        "label": "Exact local image and gcd identity"
+      },
+      {
+        "href": "benchmarks/quotient-strip-prime-sieve.json",
+        "label": "False labels and operation counts"
+      },
+      {
+        "href": "#strip-weight-gcd-7306591",
+        "label": "Checked example with gcd 23"
+      },
+      {
+        "href": "#strip-prime-screen-14317",
+        "label": "Checked modulo-seven example"
+      }
+    ]
+  },
+  {
     "id": "strip-distinct-positive",
     "category": "limits",
     "title": "More than 2^635 different square candidates survive a full sweep",

@@ -1,0 +1,1096 @@
+{
+  "scope": "Only the product reaches the ascending search. Raw uses every nonnegative chord discriminant. The ordered sequence of every perfect-square occurrence and every nontrivial gcd is checked against raw, including after the first hit. The weighted exact24 row has permission to discard raw squares.",
+  "costs": "All policies first form the discriminant and test its sign. Distinct discriminants count original integers, even after content normalization. Each content isqrt is charged separately. Fixed residue tables, common Farey direction setup, integer bound construction and independent answer checks are excluded.",
+  "sums24": {
+    "residue_pairs": 576,
+    "square_residues": 288,
+    "sum_pairs": 168
+  },
+  "groups": {
+    "ratio": {
+      "products": 99,
+      "methods": {
+        "raw": {
+          "complete": {
+            "blocks": 3302,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "discriminant_square_roots": 4266,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 4072
+          },
+          "to_first": {
+            "blocks": 2115,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "discriminant_square_roots": 2947,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 2819
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "weighted_exact24": {
+          "complete": {
+            "blocks": 3302,
+            "weighted_mod24_setup": 3031,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "weighted_mod24_tests": 4266,
+            "discriminant_square_roots": 1070,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 992
+          },
+          "to_first": {
+            "blocks": 2115,
+            "weighted_mod24_setup": 2010,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "weighted_mod24_tests": 2947,
+            "discriminant_square_roots": 769,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 728
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "disc_mod24": {
+          "complete": {
+            "blocks": 3302,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "discriminant_mod24_tests": 4266,
+            "discriminant_square_roots": 2652,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 2485
+          },
+          "to_first": {
+            "blocks": 2115,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "discriminant_mod24_tests": 2947,
+            "discriminant_square_roots": 1858,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 1742
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24": {
+          "complete": {
+            "blocks": 3302,
+            "product_mod24_lookups": 3031,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "sum_mod24_tests": 4266,
+            "discriminant_square_roots": 1702,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 1589
+          },
+          "to_first": {
+            "blocks": 2115,
+            "product_mod24_lookups": 2010,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "sum_mod24_tests": 2947,
+            "discriminant_square_roots": 1215,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 1143
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes": {
+          "complete": {
+            "blocks": 3302,
+            "product_mod24_lookups": 3031,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "sum_mod24_tests": 4266,
+            "packed_four_prime_tests": 1702,
+            "discriminant_square_roots": 336,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 299
+          },
+          "to_first": {
+            "blocks": 2115,
+            "product_mod24_lookups": 2010,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "sum_mod24_tests": 2947,
+            "packed_four_prime_tests": 1215,
+            "discriminant_square_roots": 250,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 242
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes_content": {
+          "complete": {
+            "blocks": 3302,
+            "product_mod24_lookups": 3031,
+            "raw_labels": 5103,
+            "nonnegative_labels": 4266,
+            "sum_mod24_tests": 4266,
+            "packed_four_prime_tests": 1702,
+            "content_gcds": 336,
+            "discriminant_square_roots": 259,
+            "signal_gcds": 130,
+            "signal_pair_divisions": 130,
+            "singleton_divisions": 5,
+            "distinct_discriminants": 230,
+            "content_square_roots": 106,
+            "content_rejections": 77,
+            "normalized_divisions": 29
+          },
+          "to_first": {
+            "blocks": 2115,
+            "product_mod24_lookups": 2010,
+            "raw_labels": 3525,
+            "nonnegative_labels": 2947,
+            "sum_mod24_tests": 2947,
+            "packed_four_prime_tests": 1215,
+            "content_gcds": 250,
+            "discriminant_square_roots": 191,
+            "signal_gcds": 99,
+            "signal_pair_divisions": 99,
+            "distinct_discriminants": 189,
+            "content_square_roots": 78,
+            "content_rejections": 59,
+            "normalized_divisions": 19
+          },
+          "events": {
+            "perfect_square_occurrences": 130,
+            "gcd_split_occurrences": 130,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "products": 64,
+      "methods": {
+        "raw": {
+          "complete": {
+            "blocks": 791,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "discriminant_square_roots": 990,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 964,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "discriminant_square_roots": 659,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 642
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "weighted_exact24": {
+          "complete": {
+            "blocks": 791,
+            "weighted_mod24_setup": 718,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "weighted_mod24_tests": 990,
+            "discriminant_square_roots": 262,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 253,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "weighted_mod24_setup": 474,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "weighted_mod24_tests": 659,
+            "discriminant_square_roots": 201,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 196
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "disc_mod24": {
+          "complete": {
+            "blocks": 791,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "discriminant_mod24_tests": 990,
+            "discriminant_square_roots": 642,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 619,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "discriminant_mod24_tests": 659,
+            "discriminant_square_roots": 458,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 441
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24": {
+          "complete": {
+            "blocks": 791,
+            "product_mod24_lookups": 718,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "sum_mod24_tests": 990,
+            "discriminant_square_roots": 414,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 401,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "product_mod24_lookups": 474,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "sum_mod24_tests": 659,
+            "discriminant_square_roots": 296,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 287
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes": {
+          "complete": {
+            "blocks": 791,
+            "product_mod24_lookups": 718,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "sum_mod24_tests": 990,
+            "packed_four_prime_tests": 414,
+            "discriminant_square_roots": 108,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 104,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "product_mod24_lookups": 474,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "sum_mod24_tests": 659,
+            "packed_four_prime_tests": 296,
+            "discriminant_square_roots": 82,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 82
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes_content": {
+          "complete": {
+            "blocks": 791,
+            "product_mod24_lookups": 718,
+            "raw_labels": 1192,
+            "nonnegative_labels": 990,
+            "sum_mod24_tests": 990,
+            "packed_four_prime_tests": 414,
+            "content_gcds": 108,
+            "discriminant_square_roots": 99,
+            "signal_gcds": 82,
+            "signal_pair_divisions": 82,
+            "distinct_discriminants": 95,
+            "content_square_roots": 11,
+            "normalized_divisions": 2,
+            "content_rejections": 9,
+            "singleton_divisions": 1
+          },
+          "to_first": {
+            "blocks": 487,
+            "product_mod24_lookups": 474,
+            "raw_labels": 804,
+            "nonnegative_labels": 659,
+            "sum_mod24_tests": 659,
+            "packed_four_prime_tests": 296,
+            "content_gcds": 82,
+            "discriminant_square_roots": 75,
+            "signal_gcds": 64,
+            "signal_pair_divisions": 64,
+            "distinct_discriminants": 75,
+            "content_square_roots": 8,
+            "normalized_divisions": 1,
+            "content_rejections": 7
+          },
+          "events": {
+            "perfect_square_occurrences": 82,
+            "gcd_split_occurrences": 82,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        }
+      }
+    },
+    "modular-hyperbola-41": {
+      "products": 1,
+      "methods": {
+        "raw": {
+          "complete": {
+            "blocks": 1819,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "discriminant_square_roots": 2463,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 2248
+          },
+          "to_first": {
+            "blocks": 114,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "discriminant_square_roots": 202,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 197
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "weighted_exact24": {
+          "complete": {
+            "blocks": 1819,
+            "weighted_mod24_setup": 1692,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "weighted_mod24_tests": 2463,
+            "discriminant_square_roots": 584,
+            "signal_gcds": 2,
+            "signal_pair_divisions": 2,
+            "distinct_discriminants": 539
+          },
+          "to_first": {
+            "blocks": 114,
+            "weighted_mod24_setup": 110,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "weighted_mod24_tests": 202,
+            "discriminant_square_roots": 47,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 47
+          },
+          "events": {
+            "perfect_square_occurrences": 2,
+            "gcd_split_occurrences": 2,
+            "missed_squares_vs_raw": 2,
+            "missed_splits_vs_raw": 2,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "disc_mod24": {
+          "complete": {
+            "blocks": 1819,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "discriminant_mod24_tests": 2463,
+            "discriminant_square_roots": 1526,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 1393
+          },
+          "to_first": {
+            "blocks": 114,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "discriminant_mod24_tests": 202,
+            "discriminant_square_roots": 123,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 122
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24": {
+          "complete": {
+            "blocks": 1819,
+            "product_mod24_lookups": 1692,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "sum_mod24_tests": 2463,
+            "discriminant_square_roots": 957,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 872
+          },
+          "to_first": {
+            "blocks": 114,
+            "product_mod24_lookups": 110,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "sum_mod24_tests": 202,
+            "discriminant_square_roots": 77,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 77
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes": {
+          "complete": {
+            "blocks": 1819,
+            "product_mod24_lookups": 1692,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "sum_mod24_tests": 2463,
+            "packed_four_prime_tests": 957,
+            "discriminant_square_roots": 140,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 124
+          },
+          "to_first": {
+            "blocks": 114,
+            "product_mod24_lookups": 110,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "sum_mod24_tests": 202,
+            "packed_four_prime_tests": 77,
+            "discriminant_square_roots": 13,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 13
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes_content": {
+          "complete": {
+            "blocks": 1819,
+            "product_mod24_lookups": 1692,
+            "raw_labels": 2928,
+            "nonnegative_labels": 2463,
+            "sum_mod24_tests": 2463,
+            "packed_four_prime_tests": 957,
+            "content_gcds": 140,
+            "discriminant_square_roots": 92,
+            "content_square_roots": 79,
+            "normalized_divisions": 31,
+            "content_rejections": 48,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 85
+          },
+          "to_first": {
+            "blocks": 114,
+            "product_mod24_lookups": 110,
+            "raw_labels": 235,
+            "nonnegative_labels": 202,
+            "sum_mod24_tests": 202,
+            "packed_four_prime_tests": 77,
+            "content_gcds": 13,
+            "discriminant_square_roots": 11,
+            "content_square_roots": 6,
+            "normalized_divisions": 4,
+            "content_rejections": 2,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 11
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        }
+      },
+      "first_factors": {
+        "raw": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        },
+        "weighted_exact24": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        },
+        "disc_mod24": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        },
+        "sum_mod24": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        },
+        "sum_mod24_four_primes": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        },
+        "sum_mod24_four_primes_content": {
+          "block": 113,
+          "label": 38000147,
+          "weights": [
+            19,
+            10
+          ],
+          "discriminant": 1089,
+          "root": 33,
+          "factors": [
+            1000003,
+            1900009
+          ]
+        }
+      }
+    },
+    "modular-hyperbola-holdout-binary-46": {
+      "products": 1,
+      "methods": {
+        "raw": {
+          "complete": {
+            "blocks": 5213,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "discriminant_square_roots": 7193,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 6460
+          },
+          "to_first": {
+            "blocks": 618,
+            "raw_labels": 1270,
+            "nonnegative_labels": 1082,
+            "discriminant_square_roots": 1082,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 1043
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "weighted_exact24": {
+          "complete": {
+            "blocks": 5213,
+            "weighted_mod24_setup": 4891,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "weighted_mod24_tests": 7193,
+            "discriminant_square_roots": 1720,
+            "signal_gcds": 3,
+            "signal_pair_divisions": 3,
+            "distinct_discriminants": 1544
+          },
+          "to_first": {
+            "blocks": 1278,
+            "weighted_mod24_setup": 1221,
+            "raw_labels": 2525,
+            "nonnegative_labels": 2122,
+            "weighted_mod24_tests": 2122,
+            "discriminant_square_roots": 504,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 486
+          },
+          "events": {
+            "perfect_square_occurrences": 3,
+            "gcd_split_occurrences": 3,
+            "missed_squares_vs_raw": 1,
+            "missed_splits_vs_raw": 1,
+            "later_first_blocks_vs_raw": 1,
+            "extra_blocks_to_first": 660
+          }
+        },
+        "disc_mod24": {
+          "complete": {
+            "blocks": 5213,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "discriminant_mod24_tests": 7193,
+            "discriminant_square_roots": 4620,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 4111
+          },
+          "to_first": {
+            "blocks": 618,
+            "raw_labels": 1270,
+            "nonnegative_labels": 1082,
+            "discriminant_mod24_tests": 1082,
+            "discriminant_square_roots": 698,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 669
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24": {
+          "complete": {
+            "blocks": 5213,
+            "product_mod24_lookups": 4891,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "sum_mod24_tests": 7193,
+            "discriminant_square_roots": 2929,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 2600
+          },
+          "to_first": {
+            "blocks": 618,
+            "product_mod24_lookups": 595,
+            "raw_labels": 1270,
+            "nonnegative_labels": 1082,
+            "sum_mod24_tests": 1082,
+            "discriminant_square_roots": 449,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 430
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes": {
+          "complete": {
+            "blocks": 5213,
+            "product_mod24_lookups": 4891,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "sum_mod24_tests": 7193,
+            "packed_four_prime_tests": 2929,
+            "discriminant_square_roots": 395,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 353
+          },
+          "to_first": {
+            "blocks": 618,
+            "product_mod24_lookups": 595,
+            "raw_labels": 1270,
+            "nonnegative_labels": 1082,
+            "sum_mod24_tests": 1082,
+            "packed_four_prime_tests": 449,
+            "discriminant_square_roots": 59,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 56
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        },
+        "sum_mod24_four_primes_content": {
+          "complete": {
+            "blocks": 5213,
+            "product_mod24_lookups": 4891,
+            "raw_labels": 8603,
+            "nonnegative_labels": 7193,
+            "sum_mod24_tests": 7193,
+            "packed_four_prime_tests": 2929,
+            "content_gcds": 395,
+            "discriminant_square_roots": 258,
+            "content_square_roots": 218,
+            "normalized_divisions": 81,
+            "content_rejections": 137,
+            "signal_gcds": 4,
+            "signal_pair_divisions": 4,
+            "distinct_discriminants": 230
+          },
+          "to_first": {
+            "blocks": 618,
+            "product_mod24_lookups": 595,
+            "raw_labels": 1270,
+            "nonnegative_labels": 1082,
+            "sum_mod24_tests": 1082,
+            "packed_four_prime_tests": 449,
+            "content_gcds": 59,
+            "discriminant_square_roots": 37,
+            "content_square_roots": 31,
+            "normalized_divisions": 9,
+            "content_rejections": 22,
+            "signal_gcds": 1,
+            "signal_pair_divisions": 1,
+            "distinct_discriminants": 34
+          },
+          "events": {
+            "perfect_square_occurrences": 4,
+            "gcd_split_occurrences": 4,
+            "missed_squares_vs_raw": 0,
+            "missed_splits_vs_raw": 0,
+            "later_first_blocks_vs_raw": 0,
+            "extra_blocks_to_first": 0
+          }
+        }
+      },
+      "first_factors": {
+        "raw": {
+          "block": 617,
+          "label": 1886189322,
+          "weights": [
+            189,
+            104
+          ],
+          "discriminant": 5167596996,
+          "root": 71886,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        },
+        "weighted_exact24": {
+          "block": 1277,
+          "label": 1571824435,
+          "weights": [
+            150,
+            91
+          ],
+          "discriminant": 3588609025,
+          "root": 59905,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        },
+        "disc_mod24": {
+          "block": 617,
+          "label": 1886189322,
+          "weights": [
+            189,
+            104
+          ],
+          "discriminant": 5167596996,
+          "root": 71886,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        },
+        "sum_mod24": {
+          "block": 617,
+          "label": 1886189322,
+          "weights": [
+            189,
+            104
+          ],
+          "discriminant": 5167596996,
+          "root": 71886,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        },
+        "sum_mod24_four_primes": {
+          "block": 617,
+          "label": 1886189322,
+          "weights": [
+            189,
+            104
+          ],
+          "discriminant": 5167596996,
+          "root": 71886,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        },
+        "sum_mod24_four_primes_content": {
+          "block": 617,
+          "label": 1886189322,
+          "weights": [
+            189,
+            104
+          ],
+          "discriminant": 5167596996,
+          "root": 71886,
+          "factors": [
+            6045709,
+            7484593
+          ]
+        }
+      }
+    }
+  },
+  "lehman_reference": {
+    "control": "modular-hyperbola-holdout-binary-46",
+    "source": "R. Sherman Lehman, Factoring Large Integers (1974), section 2, equation (2.1), https://doi.org/10.1090/S0025-5718-1974-0340163-2",
+    "scope": "Ascending k and permitted sums through the first verified nontrivial gcd. Both scans use the balanced semiprime promise, which puts the smaller prime above sqrt(N/(r+1)) for r>1. Small-factor trial divisions are omitted. Known factors are used only to verify results.",
+    "costs": "The Lehman schedules count two exact endpoint roots and one endpoint division per multiplier. The chord setup records the actual Farey updates, separate from its existing through-first square counts. Both use fixed shared screening tables. These are arithmetic counts for this control.",
+    "multiplier_limit": 35634,
+    "first_factor": {
+      "multiplier": 546,
+      "label": 314364887,
+      "root": 11981,
+      "factors": [
+        6045709,
+        7484593
+      ]
+    },
+    "methods": {
+      "raw": {
+        "cube_root_power_comparisons": 16,
+        "multipliers": 546,
+        "endpoint_square_roots": 1092,
+        "endpoint_divisions": 546,
+        "congruence_alignments": 546,
+        "allowed_candidates": 801,
+        "discriminant_square_roots": 801,
+        "signal_gcds": 1,
+        "signal_pair_divisions": 1
+      },
+      "disc_mod24": {
+        "cube_root_power_comparisons": 16,
+        "multipliers": 546,
+        "endpoint_square_roots": 1092,
+        "endpoint_divisions": 546,
+        "congruence_alignments": 546,
+        "allowed_candidates": 801,
+        "discriminant_mod24_tests": 801,
+        "discriminant_square_roots": 527,
+        "signal_gcds": 1,
+        "signal_pair_divisions": 1
+      },
+      "sum_mod24": {
+        "cube_root_power_comparisons": 16,
+        "multipliers": 546,
+        "endpoint_square_roots": 1092,
+        "endpoint_divisions": 546,
+        "congruence_alignments": 546,
+        "product_mod24_lookups": 472,
+        "allowed_candidates": 801,
+        "sum_mod24_tests": 801,
+        "discriminant_square_roots": 479,
+        "signal_gcds": 1,
+        "signal_pair_divisions": 1
+      },
+      "sum_mod24_four_primes": {
+        "cube_root_power_comparisons": 16,
+        "multipliers": 546,
+        "endpoint_square_roots": 1092,
+        "endpoint_divisions": 546,
+        "congruence_alignments": 546,
+        "product_mod24_lookups": 472,
+        "allowed_candidates": 801,
+        "sum_mod24_tests": 801,
+        "packed_four_prime_tests": 479,
+        "discriminant_square_roots": 59,
+        "signal_gcds": 1,
+        "signal_pair_divisions": 1
+      }
+    },
+    "normalized_chord_hits": {
+      "raw": {
+        "block": 617,
+        "multiplier": 19656,
+        "scale": 6
+      },
+      "weighted_exact24": {
+        "block": 1277,
+        "multiplier": 13650,
+        "scale": 5
+      }
+    },
+    "chord_setup_through_raw_first": {
+      "schedule_band_square_roots": 2,
+      "nearest_sixth_root_searches": 1,
+      "mediant_comparisons": 2589,
+      "direction_certificates": 618,
+      "endpoint_divisions": 1236,
+      "farey_switches": 1971,
+      "neighbor_divisions": 1971
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import PrimeFactors.QuotientStripSlopeRestart
 import PrimeFactors.QuotientStripForcedLabels
+import PrimeFactors.QuotientStripWheelGeometry
 import PrimeFactors.QuotientStripRectangularEnergy
 
 /-!
@@ -67,17 +68,23 @@ private theorem index_mem {n origin cutoff j : ℕ} (wp : 0<width n)
   simp only [visits,if_neg (not_lt.mpr o),mem_range]
   omega
 
-/-- Two full blocks for each primitive direction, including an actual bounded
-integer label from the first of those blocks. -/
-theorem two_for_each_fits {n origin cutoff : ℕ} (nlo : 2^2047≤n) (nhi : n<2^2048)
-    (stopBound : 4*n≤5*cutoff^2)
-    {d : ℕ×ℕ} (hd : d ∈ directions (2^327))
+/-- A bounded wheel forces K different scheduled blocks before the cutoff for
+one primitive direction. Each block carries a label in the chosen factor-pair
+class modulo M as well as the existing modulo-24 witness. -/
+theorem wheel_for_each_fits {n origin cutoff b M K : ℕ} (nlo : 2^2047≤n) (nhi : n<2^2048)
+    (stopBound : 4*n≤5*cutoff^2) (grid : b≤327) (modSize : 2≤M) (wheel : 24∣M)
+    {d : ℕ×ℕ} (hd : d ∈ directions (2^b))
+    (cap : 2^11*d.2≤roundedSixth n) (budget : 32*d.2*(1+M*K)≤roundedSixth n)
     (fits : ∀ t L : ℝ, Band (Real.sqrt n) (roundedSixth n) d.1 d.2 t L → (origin:ℝ) ≤ t-L) :
-    ∃ i ∈ kept n origin cutoff, ∃ j ∈ kept n origin cutoff, i≠j ∧
-      owner n origin i=d ∧ owner n origin j=d ∧
-      ∃ z, Survives n (startAt n origin i) (stopAt n origin i) d z := by
+    ∃ (index : Fin K → ℕ) (z : Fin K → ℤ), Function.Injective index ∧
+      ∀ j, index j ∈ kept n origin cutoff ∧ owner n origin (index j)=d ∧
+        Survives n (startAt n origin (index j)) (stopAt n origin (index j)) d (z j) ∧
+        z j ≡ (d.1:ℤ)+n*d.2 [ZMOD M] ∧
+        let center := 2*Real.sqrt ((d.1:ℝ)*d.2*n)
+        center < (z j:ℝ) ∧ (z j:ℝ) ≤ center+1+(M:ℝ)*((j:ℕ)+1) := by
   classical
-  obtain ⟨_,vmin,uc,vc,lo,hi,cop⟩ := QuotientStripSlopePopulation.properties (B:=2^327) (z:=d) hd
+  obtain ⟨_,vmin,uc,vc,lo,hi,cop⟩ := QuotientStripSlopePopulation.properties hd
+  have scale : (2:ℕ)^b≤2^327 := Nat.pow_le_pow_right (by decide) grid
   let r := roundedSixth n
   let s := Real.sqrt (n:ℝ)
   have rbig := (QuotientStripTailCost.root_bounds nlo nhi).2.2.1
@@ -87,7 +94,6 @@ theorem two_for_each_fits {n origin cutoff : ℕ} (nlo : 2^2047≤n) (nhi : n<2^
   have sl : (2:ℝ)^1023≤s := by
     apply Real.le_sqrt_of_sq_le
     exact_mod_cast (show (2^1023)^2≤2^2047 by decide +kernel).trans nlo
-  have cap : 2^11*d.2≤r := by omega
   obtain ⟨c₁,c₂⟩ := QuotientStripSlopeAlignment.rounded_comparability nlo nhi
   let G := Band.of_scale (s:=s) (r:=(r:ℝ)) (u:=(d.1:ℝ)) (v:=(d.2:ℝ))
     (by exact_mod_cast rp) (by exact_mod_cast vmin) (by exact_mod_cast lo.le)
@@ -111,9 +117,9 @@ theorem two_for_each_fits {n origin cutoff : ℕ} (nlo : 2^2047≤n) (nhi : n<2^
     ring
   have blocks (j : ℕ) (hj : j≤k) : t-L≤A j ∧ B j-A j=2*r-1 ∧ B j≤t :=
     ⟨(domain j hj).1,length j,(domain j hj).2.1⟩
-  obtain ⟨z,i,j,res,res',ik,jk,ne,pos,pos',⟨low,high⟩,low',high'⟩ :=
-    G.distinct_blocks A B k ((d.1:ℤ)+n*d.2) blocks (fun j _ => consecutive j)
-      (by simpa [A] using left) right
+  obtain ⟨z,I,unique,rows⟩ := QuotientStripWheelGeometry.retained G A B k K (M:ℤ)
+    ((d.1:ℤ)+n*d.2) (by exact_mod_cast modSize) (by exact_mod_cast budget) blocks
+    (fun j _ => consecutive j) (by simpa [A] using left) right
   have localRow (j : ℕ) (hj : j≤k) (w : ℤ) (cls : w ≡ (d.1:ℤ)+n*d.2 [ZMOD 24])
       (dp : 0<(w:ℝ)^2-4*d.1*d.2*s^2)
       (bottom : Band.F s d.1 d.2 (B j)-Band.pad s d.2 (A j) (B j)≤w)
@@ -122,16 +128,43 @@ theorem two_for_each_fits {n origin cutoff : ℕ} (nlo : 2^2047≤n) (nhi : n<2^
         Survives n (startAt n origin (m+j)) (stopAt n origin (m+j)) d w := by
     obtain ⟨bl,bw,bh⟩ := blocks j hj
     have use := forced G cop bl bw bh
-    have witness := integer_label G sl uc vc bl bw bh cls dp bottom top
+    have witness := integer_label G sl (by omega) (by omega) bl bw bh cls dp bottom top
     have below : stopAt n origin (m+j)<cutoff := by
       have endReal : (stopAt n origin (m+j):ℝ)<cutoff := bh.trans_lt timeBound
       exact_mod_cast endReal
     have ownerEq : owner n origin (m+j)=d := use
     exact ⟨mem_filter.mpr ⟨index_mem wp below,(domain j hj).2.2,below,by rw [ownerEq]; exact ⟨w,witness⟩⟩,
       ownerEq,witness⟩
-  obtain ⟨ki,oi,wi⟩ := localRow i ik z res pos low high
-  obtain ⟨kj,oj,_⟩ := localRow j jk (z+24) res' (by push_cast; exact pos') (by push_cast; exact low') (by push_cast; exact high')
-  exact ⟨m+i,ki,m+j,kj,by omega,oi,oj,⟨z,wi⟩⟩
+  refine ⟨fun j => m+I j,z,fun a b eqn => unique (Nat.add_left_cancel eqn),?_⟩
+  intro j
+  obtain ⟨res,pos,inBand,low,high,above,close⟩ := rows j
+  obtain ⟨member,own,valid⟩ := localRow (I j) inBand (z j)
+    (res.of_dvd (by exact_mod_cast wheel)) pos low high
+  have cent := QuotientStripWheelGeometry.center_eq G
+  change Real.sqrt ((d.1:ℝ)*d.2*(Real.sqrt n)^2)=d.1*t at cent
+  rw [Real.sq_sqrt (by positivity)] at cent
+  refine ⟨member,own,valid,res,?_⟩
+  dsimp only
+  rw [cent]
+  push_cast at close
+  exact ⟨by linarith only [above],by linarith only [close]⟩
+
+/-- Two full blocks for each primitive direction, including an actual bounded
+integer label from the first of those blocks. -/
+theorem two_for_each_fits {n origin cutoff : ℕ} (nlo : 2^2047≤n) (nhi : n<2^2048)
+    (stopBound : 4*n≤5*cutoff^2)
+    {d : ℕ×ℕ} (hd : d ∈ directions (2^327))
+    (fits : ∀ t L : ℝ, Band (Real.sqrt n) (roundedSixth n) d.1 d.2 t L → (origin:ℝ) ≤ t-L) :
+    ∃ i ∈ kept n origin cutoff, ∃ j ∈ kept n origin cutoff, i≠j ∧
+      owner n origin i=d ∧ owner n origin j=d ∧
+      ∃ z, Survives n (startAt n origin i) (stopAt n origin i) d z := by
+  have vmax := (QuotientStripSlopePopulation.properties hd).2.2.2.1
+  have rbig := (QuotientStripTailCost.root_bounds nlo nhi).2.2.1
+  obtain ⟨I,z,inj,rows⟩ := wheel_for_each_fits (M:=24) (K:=2) nlo nhi stopBound le_rfl
+    (by decide) (dvd_refl _) hd (by omega) (by omega) fits
+  obtain ⟨ki,oi,wi,_⟩ := rows 0
+  obtain ⟨kj,oj,_⟩ := rows 1
+  exact ⟨I 0,ki,I 1,kj,fun eqn => (by decide : (0:Fin 2)≠1) (inj eqn),oi,oj,z 0,wi⟩
 
 theorem two_for_each {n origin cutoff : ℕ} (W : Window n origin cutoff)
     {d : ℕ×ℕ} (hd : d ∈ directions (2^327)) :

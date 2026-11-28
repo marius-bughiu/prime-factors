@@ -1,0 +1,2766 @@
+{
+  "selection": "24 distinct full-width products per group from independently labelled SHA-256 streams. Reject composite odd candidates, equal primes, short products and duplicate pairs. No conditions on search outcomes.",
+  "measurement": "Only the product reaches each search. Blocks include the first successful block. Raw and the square-preserving filter replay every square and factor signal in order over the complete interval. Root totals count discriminant isqrt calls through the first factor.",
+  "policy_order": [
+    "raw",
+    "sum_mod24_four_primes",
+    "weighted_exact24",
+    "weighted_four_primes",
+    "in_block"
+  ],
+  "groups": {
+    "24": {
+      "totals": {
+        "raw": {
+          "blocks_to_factor": 444,
+          "square_roots_to_factor": 642,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "sum_mod24_four_primes": {
+          "blocks_to_factor": 444,
+          "square_roots_to_factor": 53,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "weighted_exact24": {
+          "blocks_to_factor": 481,
+          "square_roots_to_factor": 180,
+          "later_than_raw": 2,
+          "extra_blocks_vs_raw": 37
+        },
+        "weighted_four_primes": {
+          "blocks_to_factor": 481,
+          "square_roots_to_factor": 41,
+          "later_than_raw": 2,
+          "extra_blocks_vs_raw": 37
+        },
+        "in_block": {
+          "blocks_to_factor": 485,
+          "square_roots_to_factor": 45,
+          "later_than_raw": 5,
+          "extra_blocks_vs_raw": 41
+        }
+      },
+      "products": [
+        {
+          "n": "11673331",
+          "factors": [
+            "3089",
+            "3779"
+          ],
+          "blocks": [
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 99, "label": 67990, "root": 32, "scale": 1},
+            "lehman_primitive": {"multiplier": 99, "label": 67990, "root": 32, "scale": 1},
+            "chord_weights": [11, 9],
+            "multiplier_limit": 226,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [25, 26], "disc_mod24": [20, 18], "sum_mod24": [12, 18], "sum_mod24_four_primes": [3, 3]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 73, "direction_certificates": 23, "endpoint_divisions": 46, "farey_switches": 50, "neighbor_divisions": 50},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 99, "endpoint_square_roots": 198, "endpoint_divisions": 99, "congruence_alignments": 99}
+          }
+        },
+        {
+          "n": "9957503",
+          "factors": [
+            "2711",
+            "3673"
+          ],
+          "blocks": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 88, "label": 59205, "root": 437, "scale": 1},
+            "lehman_primitive": {"multiplier": 12, "label": 21863, "root": 175, "scale": 1},
+            "chord_weights": [11, 8],
+            "multiplier_limit": 215,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [27, 7], "disc_mod24": [15, 6], "sum_mod24": [12, 6], "sum_mod24_four_primes": [4, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 56, "direction_certificates": 16, "endpoint_divisions": 32, "farey_switches": 40, "neighbor_divisions": 40},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 12, "endpoint_square_roots": 24, "endpoint_divisions": 12, "congruence_alignments": 12}
+          }
+        },
+        {
+          "n": "10397371",
+          "factors": [
+            "2549",
+            "4079"
+          ],
+          "blocks": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 273, "label": 106556, "root": 502, "scale": 1},
+            "lehman_primitive": {"multiplier": 40, "label": 40787, "root": 3, "scale": 1},
+            "chord_weights": [21, 13],
+            "multiplier_limit": 218,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [16, 17], "disc_mod24": [7, 11], "sum_mod24": [5, 11], "sum_mod24_four_primes": [1, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 34, "direction_certificates": 9, "endpoint_divisions": 18, "farey_switches": 25, "neighbor_divisions": 25},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 40, "endpoint_square_roots": 80, "endpoint_divisions": 40, "congruence_alignments": 40}
+          }
+        },
+        {
+          "n": "8523649",
+          "factors": [
+            "2287",
+            "3727"
+          ],
+          "blocks": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 15, "label": 22616, "root": 254, "scale": 1},
+            "lehman_primitive": {"multiplier": 104, "label": 59547, "root": 85, "scale": 1},
+            "chord_weights": [5, 3],
+            "multiplier_limit": 204,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [15, 25], "disc_mod24": [9, 15], "sum_mod24": [9, 13], "sum_mod24_four_primes": [3, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 27, "direction_certificates": 8, "endpoint_divisions": 16, "farey_switches": 19, "neighbor_divisions": 19},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 104, "endpoint_square_roots": 208, "endpoint_divisions": 104, "congruence_alignments": 104}
+          }
+        },
+        {
+          "n": "9338951",
+          "factors": [
+            "2903",
+            "3217"
+          ],
+          "blocks": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 90, "label": 57983, "root": 77, "scale": 1},
+            "lehman_primitive": {"multiplier": 90, "label": 57983, "root": 77, "scale": 1},
+            "chord_weights": [10, 9],
+            "multiplier_limit": 210,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [42, 28], "disc_mod24": [26, 17], "sum_mod24": [17, 16], "sum_mod24_four_primes": [3, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 83, "direction_certificates": 25, "endpoint_divisions": 50, "farey_switches": 58, "neighbor_divisions": 58},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 90, "endpoint_square_roots": 180, "endpoint_divisions": 90, "congruence_alignments": 90}
+          }
+        },
+        {
+          "n": "10337599",
+          "factors": [
+            "2683",
+            "3853"
+          ],
+          "blocks": [
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 117, "label": 69556, "root": 202, "scale": 1},
+            "lehman_primitive": {"multiplier": 70, "label": 53801, "root": 141, "scale": 1},
+            "chord_weights": [13, 9],
+            "multiplier_limit": 217,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [21, 25], "disc_mod24": [14, 15], "sum_mod24": [8, 13], "sum_mod24_four_primes": [1, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 49, "direction_certificates": 14, "endpoint_divisions": 28, "farey_switches": 35, "neighbor_divisions": 35},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 70, "endpoint_square_roots": 140, "endpoint_divisions": 70, "congruence_alignments": 70}
+          }
+        },
+        {
+          "n": "9830537",
+          "factors": [
+            "2953",
+            "3329"
+          ],
+          "blocks": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 72, "label": 53209, "root": 55, "scale": 1},
+            "lehman_primitive": {"multiplier": 72, "label": 53209, "root": 55, "scale": 1},
+            "chord_weights": [9, 8],
+            "multiplier_limit": 214,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [33, 25], "disc_mod24": [15, 16], "sum_mod24": [10, 15], "sum_mod24_four_primes": [3, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 82, "direction_certificates": 25, "endpoint_divisions": 50, "farey_switches": 57, "neighbor_divisions": 57},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 72, "endpoint_square_roots": 144, "endpoint_divisions": 72, "congruence_alignments": 72}
+          }
+        },
+        {
+          "n": "10609129",
+          "factors": [
+            "2917",
+            "3637"
+          ],
+          "blocks": [
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 20, "label": 29133, "root": 37, "scale": 1},
+            "lehman_primitive": {"multiplier": 20, "label": 29133, "root": 37, "scale": 1},
+            "chord_weights": [5, 4],
+            "multiplier_limit": 219,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [31, 12], "disc_mod24": [21, 9], "sum_mod24": [14, 8], "sum_mod24_four_primes": [2, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 69, "direction_certificates": 21, "endpoint_divisions": 42, "farey_switches": 48, "neighbor_divisions": 48},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 20, "endpoint_square_roots": 40, "endpoint_divisions": 20, "congruence_alignments": 20}
+          }
+        },
+        {
+          "n": "12941977",
+          "factors": [
+            "3299",
+            "3923"
+          ],
+          "blocks": [
+            25,
+            25,
+            25,
+            25,
+            26
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 30, "label": 39409, "root": 179, "scale": 1},
+            "lehman_primitive": {"multiplier": 30, "label": 39409, "root": 179, "scale": 1},
+            "chord_weights": [6, 5],
+            "multiplier_limit": 234,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [32, 16], "disc_mod24": [23, 8], "sum_mod24": [16, 7], "sum_mod24_four_primes": [3, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 77, "direction_certificates": 25, "endpoint_divisions": 50, "farey_switches": 52, "neighbor_divisions": 52},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 30, "endpoint_square_roots": 60, "endpoint_divisions": 30, "congruence_alignments": 30}
+          }
+        },
+        {
+          "n": "9487787",
+          "factors": [
+            "2593",
+            "3659"
+          ],
+          "blocks": [
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 70, "label": 51543, "root": 317, "scale": 1},
+            "lehman_primitive": {"multiplier": 35, "label": 36446, "root": 144, "scale": 1},
+            "chord_weights": [10, 7],
+            "multiplier_limit": 211,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [22, 13], "disc_mod24": [16, 11], "sum_mod24": [10, 10], "sum_mod24_four_primes": [3, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 50, "direction_certificates": 14, "endpoint_divisions": 28, "farey_switches": 36, "neighbor_divisions": 36},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 35, "endpoint_square_roots": 70, "endpoint_divisions": 35, "congruence_alignments": 35}
+          }
+        },
+        {
+          "n": "10095737",
+          "factors": [
+            "2917",
+            "3461"
+          ],
+          "blocks": [
+            3,
+            3,
+            22,
+            22,
+            23
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 30, "label": 34807, "root": 197, "scale": 2},
+            "lehman_primitive": {"multiplier": 30, "label": 34807, "root": 197, "scale": 1},
+            "chord_weights": [15, 8],
+            "multiplier_limit": 216,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [5, 16], "disc_mod24": [4, 11], "sum_mod24": [3, 9], "sum_mod24_four_primes": [1, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 10, "direction_certificates": 3, "endpoint_divisions": 6, "farey_switches": 7, "neighbor_divisions": 7},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 30, "endpoint_square_roots": 60, "endpoint_divisions": 30, "congruence_alignments": 30}
+          }
+        },
+        {
+          "n": "9725689",
+          "factors": [
+            "2833",
+            "3433"
+          ],
+          "blocks": [
+            3,
+            3,
+            21,
+            21,
+            21
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 30, "label": 34163, "root": 167, "scale": 2},
+            "lehman_primitive": {"multiplier": 30, "label": 34163, "root": 167, "scale": 1},
+            "chord_weights": [15, 8],
+            "multiplier_limit": 213,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [5, 11], "disc_mod24": [2, 10], "sum_mod24": [1, 10], "sum_mod24_four_primes": [1, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 10, "direction_certificates": 3, "endpoint_divisions": 6, "farey_switches": 7, "neighbor_divisions": 7},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 30, "endpoint_square_roots": 60, "endpoint_divisions": 30, "congruence_alignments": 30}
+          }
+        },
+        {
+          "n": "8470361",
+          "factors": [
+            "2633",
+            "3217"
+          ],
+          "blocks": [
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 99, "label": 57916, "root": 10, "scale": 1},
+            "lehman_primitive": {"multiplier": 99, "label": 57916, "root": 10, "scale": 1},
+            "chord_weights": [11, 9],
+            "multiplier_limit": 203,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [30, 24], "disc_mod24": [15, 21], "sum_mod24": [10, 20], "sum_mod24_four_primes": [1, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 67, "direction_certificates": 21, "endpoint_divisions": 42, "farey_switches": 46, "neighbor_divisions": 46},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 99, "endpoint_square_roots": 198, "endpoint_divisions": 99, "congruence_alignments": 99}
+          }
+        },
+        {
+          "n": "12929659",
+          "factors": [
+            "3187",
+            "4057"
+          ],
+          "blocks": [
+            22,
+            22,
+            22,
+            22,
+            22
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 154, "label": 89245, "root": 9, "scale": 1},
+            "lehman_primitive": {"multiplier": 154, "label": 89245, "root": 9, "scale": 1},
+            "chord_weights": [14, 11],
+            "multiplier_limit": 234,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [30, 33], "disc_mod24": [22, 26], "sum_mod24": [15, 24], "sum_mod24_four_primes": [1, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 69, "direction_certificates": 22, "endpoint_divisions": 44, "farey_switches": 47, "neighbor_divisions": 47},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 154, "endpoint_square_roots": 308, "endpoint_divisions": 154, "congruence_alignments": 154}
+          }
+        },
+        {
+          "n": "12045287",
+          "factors": [
+            "2953",
+            "4079"
+          ],
+          "blocks": [
+            17,
+            17,
+            17,
+            17,
+            17
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 234, "label": 106181, "root": 127, "scale": 1},
+            "lehman_primitive": {"multiplier": 88, "label": 65115, "root": 149, "scale": 1},
+            "chord_weights": [18, 13],
+            "multiplier_limit": 229,
+            "chord_exclusions": ["multiplier limit"],
+            "root_calls": {"raw": [22, 26], "disc_mod24": [17, 14], "sum_mod24": [7, 14], "sum_mod24_four_primes": [1, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 56, "direction_certificates": 17, "endpoint_divisions": 34, "farey_switches": 39, "neighbor_divisions": 39},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 88, "endpoint_square_roots": 176, "endpoint_divisions": 88, "congruence_alignments": 88}
+          }
+        },
+        {
+          "n": "9777983",
+          "factors": [
+            "2551",
+            "3833"
+          ],
+          "blocks": [
+            11,
+            11,
+            11,
+            11,
+            12
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 6, "label": 15319, "root": 13, "scale": 1},
+            "lehman_primitive": {"multiplier": 6, "label": 15319, "root": 13, "scale": 1},
+            "chord_weights": [3, 2],
+            "multiplier_limit": 213,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [20, 6], "disc_mod24": [10, 3], "sum_mod24": [9, 3], "sum_mod24_four_primes": [2, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 43, "direction_certificates": 11, "endpoint_divisions": 22, "farey_switches": 32, "neighbor_divisions": 32},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 6, "endpoint_square_roots": 12, "endpoint_divisions": 6, "congruence_alignments": 6}
+          }
+        },
+        {
+          "n": "12132139",
+          "factors": [
+            "3271",
+            "3709"
+          ],
+          "blocks": [
+            27,
+            27,
+            27,
+            27,
+            27
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 56, "label": 52131, "root": 205, "scale": 1},
+            "lehman_primitive": {"multiplier": 56, "label": 52131, "root": 205, "scale": 1},
+            "chord_weights": [8, 7],
+            "multiplier_limit": 229,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [37, 16], "disc_mod24": [25, 12], "sum_mod24": [15, 10], "sum_mod24_four_primes": [2, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 83, "direction_certificates": 27, "endpoint_divisions": 54, "farey_switches": 56, "neighbor_divisions": 56},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 56, "endpoint_square_roots": 112, "endpoint_divisions": 56, "congruence_alignments": 56}
+          }
+        },
+        {
+          "n": "13459513",
+          "factors": [
+            "3359",
+            "4007"
+          ],
+          "blocks": [
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 30, "label": 40189, "root": 119, "scale": 1},
+            "lehman_primitive": {"multiplier": 30, "label": 40189, "root": 119, "scale": 1},
+            "chord_weights": [6, 5],
+            "multiplier_limit": 237,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [37, 11], "disc_mod24": [22, 7], "sum_mod24": [12, 5], "sum_mod24_four_primes": [2, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 78, "direction_certificates": 26, "endpoint_divisions": 52, "farey_switches": 52, "neighbor_divisions": 52},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 30, "endpoint_square_roots": 60, "endpoint_divisions": 30, "congruence_alignments": 30}
+          }
+        },
+        {
+          "n": "8693809",
+          "factors": [
+            "2579",
+            "3371"
+          ],
+          "blocks": [
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 221, "label": 87666, "root": 20, "scale": 1},
+            "lehman_primitive": {"multiplier": 12, "label": 20429, "root": 203, "scale": 1},
+            "chord_weights": [17, 13],
+            "multiplier_limit": 205,
+            "chord_exclusions": ["multiplier limit"],
+            "root_calls": {"raw": [25, 7], "disc_mod24": [19, 5], "sum_mod24": [13, 4], "sum_mod24_four_primes": [4, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 58, "direction_certificates": 18, "endpoint_divisions": 36, "farey_switches": 40, "neighbor_divisions": 40},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 12, "endpoint_square_roots": 24, "endpoint_divisions": 12, "congruence_alignments": 12}
+          }
+        },
+        {
+          "n": "13576063",
+          "factors": [
+            "3529",
+            "3847"
+          ],
+          "blocks": [
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 110, "label": 77289, "root": 349, "scale": 1},
+            "lehman_primitive": {"multiplier": 132, "label": 84665, "root": 31, "scale": 1},
+            "chord_weights": [11, 10],
+            "multiplier_limit": 238,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [45, 34], "disc_mod24": [29, 25], "sum_mod24": [18, 21], "sum_mod24_four_primes": [2, 3]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 90, "direction_certificates": 31, "endpoint_divisions": 62, "farey_switches": 59, "neighbor_divisions": 59},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 132, "endpoint_square_roots": 264, "endpoint_divisions": 132, "congruence_alignments": 132}
+          }
+        },
+        {
+          "n": "12824629",
+          "factors": [
+            "3191",
+            "4019"
+          ],
+          "blocks": [
+            22,
+            22,
+            22,
+            22,
+            22
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 154, "label": 88883, "root": 465, "scale": 1},
+            "lehman_primitive": {"multiplier": 20, "label": 32031, "root": 121, "scale": 1},
+            "chord_weights": [14, 11],
+            "multiplier_limit": 234,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [33, 10], "disc_mod24": [22, 9], "sum_mod24": [16, 8], "sum_mod24_four_primes": [2, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 69, "direction_certificates": 22, "endpoint_divisions": 44, "farey_switches": 47, "neighbor_divisions": 47},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 20, "endpoint_square_roots": 40, "endpoint_divisions": 20, "congruence_alignments": 20}
+          }
+        },
+        {
+          "n": "11648837",
+          "factors": [
+            "2897",
+            "4021"
+          ],
+          "blocks": [
+            16,
+            16,
+            16,
+            16,
+            17
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 35, "label": 40384, "root": 174, "scale": 1},
+            "lehman_primitive": {"multiplier": 35, "label": 40384, "root": 174, "scale": 1},
+            "chord_weights": [7, 5],
+            "multiplier_limit": 226,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [21, 14], "disc_mod24": [14, 11], "sum_mod24": [7, 11], "sum_mod24_four_primes": [2, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 54, "direction_certificates": 16, "endpoint_divisions": 32, "farey_switches": 38, "neighbor_divisions": 38},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 35, "endpoint_square_roots": 70, "endpoint_divisions": 35, "congruence_alignments": 35}
+          }
+        },
+        {
+          "n": "10385537",
+          "factors": [
+            "2999",
+            "3463"
+          ],
+          "blocks": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 56, "label": 48233, "root": 249, "scale": 1},
+            "lehman_primitive": {"multiplier": 42, "label": 41771, "root": 215, "scale": 1},
+            "chord_weights": [8, 7],
+            "multiplier_limit": 218,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [35, 13], "disc_mod24": [24, 7], "sum_mod24": [18, 7], "sum_mod24_four_primes": [4, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 81, "direction_certificates": 25, "endpoint_divisions": 50, "farey_switches": 56, "neighbor_divisions": 56},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 42, "endpoint_square_roots": 84, "endpoint_divisions": 42, "congruence_alignments": 42}
+          }
+        },
+        {
+          "n": "11656327",
+          "factors": [
+            "3049",
+            "3823"
+          ],
+          "blocks": [
+            22,
+            22,
+            22,
+            22,
+            22
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 20, "label": 30537, "root": 47, "scale": 1},
+            "lehman_primitive": {"multiplier": 20, "label": 30537, "root": 47, "scale": 1},
+            "chord_weights": [5, 4],
+            "multiplier_limit": 226,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [33, 10], "disc_mod24": [25, 8], "sum_mod24": [17, 8], "sum_mod24_four_primes": [2, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 70, "direction_certificates": 22, "endpoint_divisions": 44, "farey_switches": 48, "neighbor_divisions": 48},
+            "lehman_setup": {"cube_root_power_comparisons": 8, "multipliers": 20, "endpoint_square_roots": 40, "endpoint_divisions": 20, "congruence_alignments": 20}
+          }
+        }
+      ],
+      "lehman_totals": {
+        "products": 24,
+        "root_calls": {
+          "raw": {
+            "chord_roots": 642,
+            "lehman_roots": 425,
+            "chord_lower": 8,
+            "lehman_lower": 16
+          },
+          "disc_mod24": {
+            "chord_roots": 416,
+            "lehman_roots": 295,
+            "lehman_lower": 16,
+            "chord_lower": 8
+          },
+          "sum_mod24": {
+            "chord_roots": 274,
+            "lehman_roots": 271,
+            "chord_lower": 12,
+            "lehman_lower": 11,
+            "tie": 1
+          },
+          "sum_mod24_four_primes": {
+            "chord_roots": 53,
+            "lehman_roots": 36,
+            "tie": 6,
+            "lehman_lower": 13,
+            "chord_lower": 5
+          }
+        },
+        "primitive_rows": {
+          "same_row": 14,
+          "tie": 14,
+          "chord_scaled": 2,
+          "lehman_scaled": 0,
+          "different_row": 10,
+          "lehman_lower": 8,
+          "chord_lower": 2
+        },
+        "chord_window_counts": {
+          "inside window": 15,
+          "upper sum bound": 6,
+          "multiplier limit and upper sum bound": 1,
+          "multiplier limit": 2
+        },
+        "chord_setup": {
+          "schedule_band_square_roots": 48,
+          "nearest_sixth_root_searches": 24,
+          "mediant_comparisons": 1438,
+          "direction_certificates": 444,
+          "endpoint_divisions": 888,
+          "farey_switches": 994,
+          "neighbor_divisions": 994
+        },
+        "lehman_setup": {
+          "cube_root_power_comparisons": 192,
+          "multipliers": 1326,
+          "endpoint_square_roots": 2652,
+          "endpoint_divisions": 1326,
+          "congruence_alignments": 1326
+        }
+      }
+    },
+    "30": {
+      "totals": {
+        "raw": {
+          "blocks_to_factor": 1719,
+          "square_roots_to_factor": 2442,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "sum_mod24_four_primes": {
+          "blocks_to_factor": 1719,
+          "square_roots_to_factor": 138,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "weighted_exact24": {
+          "blocks_to_factor": 1838,
+          "square_roots_to_factor": 621,
+          "later_than_raw": 1,
+          "extra_blocks_vs_raw": 119
+        },
+        "weighted_four_primes": {
+          "blocks_to_factor": 1838,
+          "square_roots_to_factor": 91,
+          "later_than_raw": 1,
+          "extra_blocks_vs_raw": 119
+        },
+        "in_block": {
+          "blocks_to_factor": 2018,
+          "square_roots_to_factor": 101,
+          "later_than_raw": 4,
+          "extra_blocks_vs_raw": 299
+        }
+      },
+      "products": [
+        {
+          "n": "580848481",
+          "factors": [
+            "18397",
+            "31573"
+          ],
+          "blocks": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 84, "label": 441775, "root": 247, "scale": 1},
+            "lehman_primitive": {"multiplier": 84, "label": 441775, "root": 247, "scale": 1},
+            "chord_weights": [12, 7],
+            "multiplier_limit": 834,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [40, 45], "disc_mod24": [28, 32], "sum_mod24": [16, 27], "sum_mod24_four_primes": [2, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 93, "direction_certificates": 24, "endpoint_divisions": 48, "farey_switches": 69, "neighbor_divisions": 69},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 84, "endpoint_square_roots": 168, "endpoint_divisions": 84, "congruence_alignments": 84}
+          }
+        },
+        {
+          "n": "569621399",
+          "factors": [
+            "23623",
+            "24113"
+          ],
+          "blocks": [
+            117,
+            117,
+            117,
+            117,
+            117
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1, "label": 47736, "root": 490, "scale": 1},
+            "lehman_primitive": {"multiplier": 1, "label": 47736, "root": 490, "scale": 1},
+            "chord_weights": [1, 1],
+            "multiplier_limit": 828,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [166, 1], "disc_mod24": [104, 1], "sum_mod24": [63, 1], "sum_mod24_four_primes": [13, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 356, "direction_certificates": 117, "endpoint_divisions": 234, "farey_switches": 242, "neighbor_divisions": 241},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 1, "endpoint_square_roots": 2, "endpoint_divisions": 1, "congruence_alignments": 1}
+          }
+        },
+        {
+          "n": "557384281",
+          "factors": [
+            "20231",
+            "27551"
+          ],
+          "blocks": [
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 165, "label": 606526, "root": 404, "scale": 1},
+            "lehman_primitive": {"multiplier": 165, "label": 606526, "root": 404, "scale": 1},
+            "chord_weights": [15, 11],
+            "multiplier_limit": 822,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [97, 65], "disc_mod24": [61, 45], "sum_mod24": [43, 39], "sum_mod24_four_primes": [4, 7]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 215, "direction_certificates": 61, "endpoint_divisions": 122, "farey_switches": 154, "neighbor_divisions": 154},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 165, "endpoint_square_roots": 330, "endpoint_divisions": 165, "congruence_alignments": 165}
+          }
+        },
+        {
+          "n": "840366629",
+          "factors": [
+            "28409",
+            "29581"
+          ],
+          "blocks": [
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 600, "label": 1420169, "root": 281, "scale": 1},
+            "lehman_primitive": {"multiplier": 600, "label": 1420169, "root": 281, "scale": 1},
+            "chord_weights": [25, 24],
+            "multiplier_limit": 943,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [175, 133], "disc_mod24": [114, 91], "sum_mod24": [70, 84], "sum_mod24_four_primes": [12, 11]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 399, "direction_certificates": 128, "endpoint_divisions": 256, "farey_switches": 271, "neighbor_divisions": 271},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 600, "endpoint_square_roots": 1200, "endpoint_divisions": 600, "congruence_alignments": 600}
+          }
+        },
+        {
+          "n": "959906257",
+          "factors": [
+            "30259",
+            "31723"
+          ],
+          "blocks": [
+            13,
+            13,
+            13,
+            13,
+            135
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 420, "label": 1269899, "root": 979, "scale": 1},
+            "lehman_primitive": {"multiplier": 420, "label": 1269899, "root": 979, "scale": 1},
+            "chord_weights": [28, 15],
+            "multiplier_limit": 986,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [16, 109], "disc_mod24": [10, 73], "sum_mod24": [8, 67], "sum_mod24_four_primes": [1, 5]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 49, "direction_certificates": 13, "endpoint_divisions": 26, "farey_switches": 36, "neighbor_divisions": 36},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 420, "endpoint_square_roots": 840, "endpoint_divisions": 420, "congruence_alignments": 420}
+          }
+        },
+        {
+          "n": "801899083",
+          "factors": [
+            "26849",
+            "29867"
+          ],
+          "blocks": [
+            114,
+            114,
+            114,
+            114,
+            114
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 90, "label": 537293, "root": 313, "scale": 1},
+            "lehman_primitive": {"multiplier": 90, "label": 537293, "root": 313, "scale": 1},
+            "chord_weights": [10, 9],
+            "multiplier_limit": 929,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [153, 52], "disc_mod24": [94, 35], "sum_mod24": [72, 33], "sum_mod24_four_primes": [8, 7]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 355, "direction_certificates": 114, "endpoint_divisions": 228, "farey_switches": 241, "neighbor_divisions": 241},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 90, "endpoint_square_roots": 180, "endpoint_divisions": 90, "congruence_alignments": 90}
+          }
+        },
+        {
+          "n": "925861439",
+          "factors": [
+            "28517",
+            "32467"
+          ],
+          "blocks": [
+            112,
+            112,
+            112,
+            112,
+            113
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 56, "label": 455405, "root": 867, "scale": 1},
+            "lehman_primitive": {"multiplier": 56, "label": 455405, "root": 867, "scale": 1},
+            "chord_weights": [8, 7],
+            "multiplier_limit": 974,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [152, 43], "disc_mod24": [100, 28], "sum_mod24": [64, 27], "sum_mod24_four_primes": [7, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 351, "direction_certificates": 112, "endpoint_divisions": 224, "farey_switches": 239, "neighbor_divisions": 239},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 56, "endpoint_square_roots": 112, "endpoint_divisions": 56, "congruence_alignments": 56}
+          }
+        },
+        {
+          "n": "847448969",
+          "factors": [
+            "28631",
+            "29599"
+          ],
+          "blocks": [
+            130,
+            130,
+            130,
+            130,
+            130
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 870, "label": 1717301, "root": 559, "scale": 1},
+            "lehman_primitive": {"multiplier": 870, "label": 1717301, "root": 559, "scale": 1},
+            "chord_weights": [30, 29],
+            "multiplier_limit": 946,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [173, 174], "disc_mod24": [107, 117], "sum_mod24": [68, 107], "sum_mod24_four_primes": [9, 12]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 406, "direction_certificates": 130, "endpoint_divisions": 260, "farey_switches": 276, "neighbor_divisions": 276},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 870, "endpoint_square_roots": 1740, "endpoint_divisions": 870, "congruence_alignments": 870}
+          }
+        },
+        {
+          "n": "654788501",
+          "factors": [
+            "20143",
+            "32507"
+          ],
+          "blocks": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 522, "label": 1169273, "root": 979, "scale": 1},
+            "lehman_primitive": {"multiplier": 273, "label": 845594, "root": 412, "scale": 1},
+            "chord_weights": [29, 18],
+            "multiplier_limit": 868,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [64, 91], "disc_mod24": [42, 62], "sum_mod24": [27, 55], "sum_mod24_four_primes": [3, 4]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 130, "direction_certificates": 36, "endpoint_divisions": 72, "farey_switches": 94, "neighbor_divisions": 94},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 273, "endpoint_square_roots": 546, "endpoint_divisions": 273, "congruence_alignments": 273}
+          }
+        },
+        {
+          "n": "604060843",
+          "factors": [
+            "22669",
+            "26647"
+          ],
+          "blocks": [
+            92,
+            92,
+            92,
+            92,
+            92
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 621, "label": 1224944, "root": 818, "scale": 1},
+            "lehman_primitive": {"multiplier": 340, "label": 906379, "root": 381, "scale": 1},
+            "chord_weights": [27, 23],
+            "multiplier_limit": 845,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [135, 100], "disc_mod24": [89, 62], "sum_mod24": [62, 59], "sum_mod24_four_primes": [9, 8]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 293, "direction_certificates": 92, "endpoint_divisions": 184, "farey_switches": 201, "neighbor_divisions": 201},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 340, "endpoint_square_roots": 680, "endpoint_divisions": 340, "congruence_alignments": 340}
+          }
+        },
+        {
+          "n": "589222189",
+          "factors": [
+            "19073",
+            "30893"
+          ],
+          "blocks": [
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 104, "label": 495093, "root": 805, "scale": 1},
+            "lehman_primitive": {"multiplier": 104, "label": 495093, "root": 805, "scale": 1},
+            "chord_weights": [13, 8],
+            "multiplier_limit": 838,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [54, 50], "disc_mod24": [28, 33], "sum_mod24": [16, 31], "sum_mod24_four_primes": [3, 5]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 124, "direction_certificates": 33, "endpoint_divisions": 66, "farey_switches": 91, "neighbor_divisions": 91},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 104, "endpoint_square_roots": 208, "endpoint_divisions": 104, "congruence_alignments": 104}
+          }
+        },
+        {
+          "n": "806410753",
+          "factors": [
+            "27361",
+            "29473"
+          ],
+          "blocks": [
+            118,
+            118,
+            118,
+            118,
+            118
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 182, "label": 766203, "root": 95, "scale": 1},
+            "lehman_primitive": {"multiplier": 182, "label": 766203, "root": 95, "scale": 1},
+            "chord_weights": [14, 13],
+            "multiplier_limit": 930,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [158, 76], "disc_mod24": [98, 52], "sum_mod24": [64, 45], "sum_mod24_four_primes": [8, 3]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 376, "direction_certificates": 118, "endpoint_divisions": 236, "farey_switches": 258, "neighbor_divisions": 258},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 182, "endpoint_square_roots": 364, "endpoint_divisions": 182, "congruence_alignments": 182}
+          }
+        },
+        {
+          "n": "596913307",
+          "factors": [
+            "23173",
+            "25759"
+          ],
+          "blocks": [
+            102,
+            102,
+            102,
+            102,
+            102
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 90, "label": 463561, "root": 101, "scale": 1},
+            "lehman_primitive": {"multiplier": 90, "label": 463561, "root": 101, "scale": 1},
+            "chord_weights": [10, 9],
+            "multiplier_limit": 841,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [141, 47], "disc_mod24": [86, 26], "sum_mod24": [54, 23], "sum_mod24_four_primes": [7, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 318, "direction_certificates": 102, "endpoint_divisions": 204, "farey_switches": 216, "neighbor_divisions": 216},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 90, "endpoint_square_roots": 180, "endpoint_divisions": 90, "congruence_alignments": 90}
+          }
+        },
+        {
+          "n": "762377521",
+          "factors": [
+            "23831",
+            "31991"
+          ],
+          "blocks": [
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1131, "label": 1857148, "root": 1670, "scale": 1},
+            "lehman_primitive": {"multiplier": 12, "label": 191297, "root": 649, "scale": 1},
+            "chord_weights": [39, 29],
+            "multiplier_limit": 913,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [103, 16], "disc_mod24": [65, 10], "sum_mod24": [43, 9], "sum_mod24_four_primes": [7, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 251, "direction_certificates": 72, "endpoint_divisions": 144, "farey_switches": 179, "neighbor_divisions": 179},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 12, "endpoint_square_roots": 24, "endpoint_divisions": 12, "congruence_alignments": 12}
+          }
+        },
+        {
+          "n": "609882719",
+          "factors": [
+            "22739",
+            "26821"
+          ],
+          "blocks": [
+            91,
+            91,
+            91,
+            91,
+            91
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 143, "label": 590638, "root": 576, "scale": 1},
+            "lehman_primitive": {"multiplier": 143, "label": 590638, "root": 576, "scale": 1},
+            "chord_weights": [13, 11],
+            "multiplier_limit": 848,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [135, 64], "disc_mod24": [86, 39], "sum_mod24": [57, 38], "sum_mod24_four_primes": [8, 3]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 289, "direction_certificates": 91, "endpoint_divisions": 182, "farey_switches": 198, "neighbor_divisions": 198},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 143, "endpoint_square_roots": 286, "endpoint_divisions": 143, "congruence_alignments": 143}
+          }
+        },
+        {
+          "n": "779992553",
+          "factors": [
+            "24943",
+            "31271"
+          ],
+          "blocks": [
+            87,
+            87,
+            87,
+            87,
+            87
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 20, "label": 249799, "root": 369, "scale": 1},
+            "lehman_primitive": {"multiplier": 20, "label": 249799, "root": 369, "scale": 1},
+            "chord_weights": [5, 4],
+            "multiplier_limit": 920,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [117, 20], "disc_mod24": [72, 11], "sum_mod24": [36, 11], "sum_mod24_four_primes": [4, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 290, "direction_certificates": 87, "endpoint_divisions": 174, "farey_switches": 203, "neighbor_divisions": 203},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 20, "endpoint_square_roots": 40, "endpoint_divisions": 20, "congruence_alignments": 20}
+          }
+        },
+        {
+          "n": "556477367",
+          "factors": [
+            "19477",
+            "28571"
+          ],
+          "blocks": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1148, "label": 1598545, "root": 1431, "scale": 1},
+            "lehman_primitive": {"multiplier": 330, "label": 857059, "root": 71, "scale": 1},
+            "chord_weights": [41, 28],
+            "multiplier_limit": 822,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [69, 87], "disc_mod24": [40, 61], "sum_mod24": [27, 57], "sum_mod24_four_primes": [2, 4]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 178, "direction_certificates": 49, "endpoint_divisions": 98, "farey_switches": 129, "neighbor_divisions": 129},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 330, "endpoint_square_roots": 660, "endpoint_divisions": 330, "congruence_alignments": 330}
+          }
+        },
+        {
+          "n": "602437447",
+          "factors": [
+            "21751",
+            "27697"
+          ],
+          "blocks": [
+            19,
+            19,
+            19,
+            19,
+            76
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 858, "label": 1437905, "root": 2339, "scale": 1},
+            "lehman_primitive": {"multiplier": 154, "label": 609181, "root": 153, "scale": 1},
+            "chord_weights": [39, 22],
+            "multiplier_limit": 844,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [30, 56], "disc_mod24": [18, 39], "sum_mod24": [12, 37], "sum_mod24_four_primes": [4, 3]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 74, "direction_certificates": 19, "endpoint_divisions": 38, "farey_switches": 55, "neighbor_divisions": 55},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 154, "endpoint_square_roots": 308, "endpoint_divisions": 154, "congruence_alignments": 154}
+          }
+        },
+        {
+          "n": "566263129",
+          "factors": [
+            "18121",
+            "31249"
+          ],
+          "blocks": [
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 558, "label": 1124233, "root": 731, "scale": 1},
+            "lehman_primitive": {"multiplier": 209, "label": 688038, "root": 560, "scale": 1},
+            "chord_weights": [31, 18],
+            "multiplier_limit": 827,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [40, 87], "disc_mod24": [27, 60], "sum_mod24": [14, 59], "sum_mod24_four_primes": [4, 9]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 90, "direction_certificates": 23, "endpoint_divisions": 46, "farey_switches": 67, "neighbor_divisions": 67},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 209, "endpoint_square_roots": 418, "endpoint_divisions": 209, "congruence_alignments": 209}
+          }
+        },
+        {
+          "n": "659454799",
+          "factors": [
+            "21529",
+            "30631"
+          ],
+          "blocks": [
+            57,
+            57,
+            57,
+            57,
+            57
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 513, "label": 1163272, "root": 706, "scale": 1},
+            "lehman_primitive": {"multiplier": 513, "label": 1163272, "root": 706, "scale": 1},
+            "chord_weights": [27, 19],
+            "multiplier_limit": 870,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [80, 135], "disc_mod24": [52, 86], "sum_mod24": [34, 81], "sum_mod24_four_primes": [7, 12]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 213, "direction_certificates": 57, "endpoint_divisions": 114, "farey_switches": 156, "neighbor_divisions": 156},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 513, "endpoint_square_roots": 1026, "endpoint_divisions": 513, "congruence_alignments": 513}
+          }
+        },
+        {
+          "n": "899864071",
+          "factors": [
+            "28069",
+            "32059"
+          ],
+          "blocks": [
+            111,
+            111,
+            111,
+            111,
+            111
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 56, "label": 448965, "root": 139, "scale": 1},
+            "lehman_primitive": {"multiplier": 56, "label": 448965, "root": 139, "scale": 1},
+            "chord_weights": [8, 7],
+            "multiplier_limit": 965,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [157, 42], "disc_mod24": [106, 32], "sum_mod24": [70, 30], "sum_mod24_four_primes": [6, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 350, "direction_certificates": 111, "endpoint_divisions": 222, "farey_switches": 239, "neighbor_divisions": 239},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 56, "endpoint_square_roots": 112, "endpoint_divisions": 56, "congruence_alignments": 56}
+          }
+        },
+        {
+          "n": "616642837",
+          "factors": [
+            "21683",
+            "28439"
+          ],
+          "blocks": [
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 221, "label": 738318, "root": 1096, "scale": 1},
+            "lehman_primitive": {"multiplier": 336, "label": 910367, "root": 319, "scale": 1},
+            "chord_weights": [17, 13],
+            "multiplier_limit": 851,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [98, 96], "disc_mod24": [61, 73], "sum_mod24": [40, 65], "sum_mod24_four_primes": [5, 8]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 239, "direction_certificates": 72, "endpoint_divisions": 144, "farey_switches": 167, "neighbor_divisions": 167},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 336, "endpoint_square_roots": 672, "endpoint_divisions": 336, "congruence_alignments": 336}
+          }
+        },
+        {
+          "n": "659764967",
+          "factors": [
+            "21101",
+            "31267"
+          ],
+          "blocks": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 6, "label": 125837, "root": 769, "scale": 1},
+            "lehman_primitive": {"multiplier": 6, "label": 125837, "root": 769, "scale": 1},
+            "chord_weights": [3, 2],
+            "multiplier_limit": 870,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [75, 11], "disc_mod24": [52, 8], "sum_mod24": [29, 6], "sum_mod24_four_primes": [4, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 184, "direction_certificates": 49, "endpoint_divisions": 98, "farey_switches": 135, "neighbor_divisions": 135},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 6, "endpoint_square_roots": 12, "endpoint_divisions": 6, "congruence_alignments": 6}
+          }
+        },
+        {
+          "n": "929898269",
+          "factors": [
+            "29443",
+            "31583"
+          ],
+          "blocks": [
+            9,
+            9,
+            128,
+            128,
+            128
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 210, "label": 883807, "root": 517, "scale": 2},
+            "lehman_primitive": {"multiplier": 210, "label": 883807, "root": 517, "scale": 1},
+            "chord_weights": [40, 21],
+            "multiplier_limit": 976,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [14, 79], "disc_mod24": [9, 53], "sum_mod24": [7, 49], "sum_mod24_four_primes": [1, 4]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 34, "direction_certificates": 9, "endpoint_divisions": 18, "farey_switches": 25, "neighbor_divisions": 25},
+            "lehman_setup": {"cube_root_power_comparisons": 10, "multipliers": 210, "endpoint_square_roots": 420, "endpoint_divisions": 210, "congruence_alignments": 210}
+          }
+        }
+      ],
+      "lehman_totals": {
+        "products": 24,
+        "root_calls": {
+          "raw": {
+            "chord_roots": 2442,
+            "lehman_roots": 1679,
+            "chord_lower": 9,
+            "lehman_lower": 15
+          },
+          "disc_mod24": {
+            "chord_roots": 1549,
+            "lehman_roots": 1129,
+            "chord_lower": 11,
+            "lehman_lower": 13
+          },
+          "sum_mod24": {
+            "chord_roots": 996,
+            "lehman_roots": 1040,
+            "chord_lower": 12,
+            "lehman_lower": 12
+          },
+          "sum_mod24_four_primes": {
+            "chord_roots": 138,
+            "lehman_roots": 117,
+            "tie": 1,
+            "lehman_lower": 13,
+            "chord_lower": 10
+          }
+        },
+        "primitive_rows": {
+          "same_row": 17,
+          "tie": 17,
+          "chord_scaled": 1,
+          "lehman_scaled": 0,
+          "different_row": 7,
+          "lehman_lower": 6,
+          "chord_lower": 1
+        },
+        "chord_window_counts": {
+          "inside window": 19,
+          "upper sum bound": 2,
+          "multiplier limit and upper sum bound": 3
+        },
+        "chord_setup": {
+          "schedule_band_square_roots": 48,
+          "nearest_sixth_root_searches": 24,
+          "mediant_comparisons": 5657,
+          "direction_certificates": 1719,
+          "endpoint_divisions": 3438,
+          "farey_switches": 3941,
+          "neighbor_divisions": 3940
+        },
+        "lehman_setup": {
+          "cube_root_power_comparisons": 240,
+          "multipliers": 5264,
+          "endpoint_square_roots": 10528,
+          "endpoint_divisions": 5264,
+          "congruence_alignments": 5264
+        }
+      }
+    },
+    "36": {
+      "totals": {
+        "raw": {
+          "blocks_to_factor": 6769,
+          "square_roots_to_factor": 9860,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "sum_mod24_four_primes": {
+          "blocks_to_factor": 6769,
+          "square_roots_to_factor": 463,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "weighted_exact24": {
+          "blocks_to_factor": 7930,
+          "square_roots_to_factor": 2694,
+          "later_than_raw": 6,
+          "extra_blocks_vs_raw": 1161
+        },
+        "weighted_four_primes": {
+          "blocks_to_factor": 8146,
+          "square_roots_to_factor": 301,
+          "later_than_raw": 6,
+          "extra_blocks_vs_raw": 1377
+        },
+        "in_block": {
+          "blocks_to_factor": 9037,
+          "square_roots_to_factor": 340,
+          "later_than_raw": 13,
+          "extra_blocks_vs_raw": 2268
+        }
+      },
+      "products": [
+        {
+          "n": "41450465213",
+          "factors": [
+            "164321",
+            "252253"
+          ],
+          "blocks": [
+            173,
+            173,
+            173,
+            173,
+            173
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 2838, "label": 21692065, "root": 1693, "scale": 1},
+            "lehman_primitive": {"multiplier": 1204, "label": 14128887, "root": 2719, "scale": 1},
+            "chord_weights": [66, 43],
+            "multiplier_limit": 3460,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [278, 365], "disc_mod24": [184, 254], "sum_mod24": [118, 236], "sum_mod24_four_primes": [18, 24]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 652, "direction_certificates": 173, "endpoint_divisions": 346, "farey_switches": 479, "neighbor_divisions": 479},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1204, "endpoint_square_roots": 2408, "endpoint_divisions": 1204, "congruence_alignments": 1204}
+          }
+        },
+        {
+          "n": "51419600581",
+          "factors": [
+            "215389",
+            "238729"
+          ],
+          "blocks": [
+            451,
+            451,
+            451,
+            451,
+            452
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 3355, "label": 26268824, "root": 8634, "scale": 1},
+            "lehman_primitive": {"multiplier": 1517, "label": 17663922, "root": 2024, "scale": 1},
+            "chord_weights": [61, 55],
+            "multiplier_limit": 3718,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [629, 427], "disc_mod24": [412, 305], "sum_mod24": [271, 278], "sum_mod24_four_primes": [41, 29]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1433, "direction_certificates": 451, "endpoint_divisions": 902, "farey_switches": 982, "neighbor_divisions": 982},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1517, "endpoint_square_roots": 3034, "endpoint_divisions": 1517, "congruence_alignments": 1517}
+          }
+        },
+        {
+          "n": "44393042819",
+          "factors": [
+            "198841",
+            "223259"
+          ],
+          "blocks": [
+            413,
+            413,
+            413,
+            413,
+            416
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 72, "label": 3575641, "root": 3497, "scale": 1},
+            "lehman_primitive": {"multiplier": 72, "label": 3575641, "root": 3497, "scale": 1},
+            "chord_weights": [9, 8],
+            "multiplier_limit": 3540,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [593, 83], "disc_mod24": [348, 53], "sum_mod24": [212, 46], "sum_mod24_four_primes": [24, 4]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1364, "direction_certificates": 413, "endpoint_divisions": 826, "farey_switches": 951, "neighbor_divisions": 951},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 72, "endpoint_square_roots": 144, "endpoint_divisions": 72, "congruence_alignments": 72}
+          }
+        },
+        {
+          "n": "44667222707",
+          "factors": [
+            "176741",
+            "252727"
+          ],
+          "blocks": [
+            18,
+            18,
+            228,
+            228,
+            228
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 70, "label": 3536499, "root": 1679, "scale": 3},
+            "lehman_primitive": {"multiplier": 70, "label": 3536499, "root": 1679, "scale": 1},
+            "chord_weights": [35, 18],
+            "multiplier_limit": 3548,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [33, 80], "disc_mod24": [21, 52], "sum_mod24": [11, 46], "sum_mod24_four_primes": [1, 6]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 76, "direction_certificates": 18, "endpoint_divisions": 36, "farey_switches": 58, "neighbor_divisions": 58},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 70, "endpoint_square_roots": 140, "endpoint_divisions": 70, "congruence_alignments": 70}
+          }
+        },
+        {
+          "n": "50215124437",
+          "factors": [
+            "196519",
+            "255523"
+          ],
+          "blocks": [
+            98,
+            98,
+            312,
+            312,
+            313
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 130, "label": 5109977, "root": 483, "scale": 3},
+            "lehman_primitive": {"multiplier": 130, "label": 5109977, "root": 483, "scale": 1},
+            "chord_weights": [45, 26],
+            "multiplier_limit": 3689,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [170, 121], "disc_mod24": [99, 81], "sum_mod24": [52, 72], "sum_mod24_four_primes": [7, 11]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 395, "direction_certificates": 98, "endpoint_divisions": 196, "farey_switches": 297, "neighbor_divisions": 297},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 130, "endpoint_square_roots": 260, "endpoint_divisions": 130, "congruence_alignments": 130}
+          }
+        },
+        {
+          "n": "48874020037",
+          "factors": [
+            "212183",
+            "230339"
+          ],
+          "blocks": [
+            466,
+            466,
+            466,
+            466,
+            466
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1330, "label": 16124819, "root": 1089, "scale": 1},
+            "lehman_primitive": {"multiplier": 1330, "label": 16124819, "root": 1089, "scale": 1},
+            "chord_weights": [38, 35],
+            "multiplier_limit": 3656,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [654, 393], "disc_mod24": [403, 246], "sum_mod24": [240, 223], "sum_mod24_four_primes": [34, 20]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1461, "direction_certificates": 466, "endpoint_divisions": 932, "farey_switches": 995, "neighbor_divisions": 995},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1330, "endpoint_square_roots": 2660, "endpoint_divisions": 1330, "congruence_alignments": 1330}
+          }
+        },
+        {
+          "n": "35963567537",
+          "factors": [
+            "173099",
+            "207763"
+          ],
+          "blocks": [
+            39,
+            39,
+            126,
+            342,
+            343
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 30, "label": 2077409, "root": 221, "scale": 2},
+            "lehman_primitive": {"multiplier": 30, "label": 2077409, "root": 221, "scale": 1},
+            "chord_weights": [15, 8],
+            "multiplier_limit": 3300,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [68, 48], "disc_mod24": [36, 30], "sum_mod24": [24, 29], "sum_mod24_four_primes": [3, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 158, "direction_certificates": 39, "endpoint_divisions": 78, "farey_switches": 119, "neighbor_divisions": 119},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 30, "endpoint_square_roots": 60, "endpoint_divisions": 30, "congruence_alignments": 30}
+          }
+        },
+        {
+          "n": "35552071537",
+          "factors": [
+            "174469",
+            "203773"
+          ],
+          "blocks": [
+            361,
+            361,
+            361,
+            361,
+            361
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 42, "label": 2443921, "root": 1355, "scale": 1},
+            "lehman_primitive": {"multiplier": 42, "label": 2443921, "root": 1355, "scale": 1},
+            "chord_weights": [7, 6],
+            "multiplier_limit": 3288,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [522, 62], "disc_mod24": [326, 38], "sum_mod24": [187, 35], "sum_mod24_four_primes": [23, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1164, "direction_certificates": 361, "endpoint_divisions": 722, "farey_switches": 803, "neighbor_divisions": 803},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 42, "endpoint_square_roots": 84, "endpoint_divisions": 42, "congruence_alignments": 42}
+          }
+        },
+        {
+          "n": "52249153409",
+          "factors": [
+            "227189",
+            "229981"
+          ],
+          "blocks": [
+            6,
+            6,
+            6,
+            6,
+            538
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 7140, "label": 38629469, "root": 7339, "scale": 1},
+            "lehman_primitive": {"multiplier": 1, "label": 457170, "root": 2792, "scale": 1},
+            "chord_weights": [119, 60],
+            "multiplier_limit": 3738,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [6, 3], "disc_mod24": [4, 1], "sum_mod24": [2, 1], "sum_mod24_four_primes": [1, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 7, "direction_certificates": 6, "endpoint_divisions": 12, "farey_switches": 1, "neighbor_divisions": 1},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1, "endpoint_square_roots": 2, "endpoint_divisions": 1, "congruence_alignments": 1}
+          }
+        },
+        {
+          "n": "44096790989",
+          "factors": [
+            "201233",
+            "219133"
+          ],
+          "blocks": [
+            447,
+            447,
+            447,
+            447,
+            447
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 132, "label": 4825259, "root": 4333, "scale": 1},
+            "lehman_primitive": {"multiplier": 2205, "label": 19721402, "root": 568, "scale": 1},
+            "chord_weights": [12, 11],
+            "multiplier_limit": 3532,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [631, 522], "disc_mod24": [384, 338], "sum_mod24": [236, 302], "sum_mod24_four_primes": [25, 30]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1382, "direction_certificates": 447, "endpoint_divisions": 894, "farey_switches": 935, "neighbor_divisions": 935},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 2205, "endpoint_square_roots": 4410, "endpoint_divisions": 2205, "congruence_alignments": 2205}
+          }
+        },
+        {
+          "n": "36577781959",
+          "factors": [
+            "165673",
+            "220783"
+          ],
+          "blocks": [
+            104,
+            104,
+            262,
+            262,
+            263
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 12, "label": 1325041, "root": 343, "scale": 6},
+            "lehman_primitive": {"multiplier": 12, "label": 1325041, "root": 343, "scale": 1},
+            "chord_weights": [27, 16],
+            "multiplier_limit": 3319,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [172, 29], "disc_mod24": [100, 21], "sum_mod24": [61, 18], "sum_mod24_four_primes": [11, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 417, "direction_certificates": 104, "endpoint_divisions": 208, "farey_switches": 313, "neighbor_divisions": 313},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 12, "endpoint_square_roots": 24, "endpoint_divisions": 12, "congruence_alignments": 12}
+          }
+        },
+        {
+          "n": "43156551749",
+          "factors": [
+            "185753",
+            "232333"
+          ],
+          "blocks": [
+            232,
+            232,
+            330,
+            330,
+            330
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 20, "label": 1858097, "root": 567, "scale": 12},
+            "lehman_primitive": {"multiplier": 20, "label": 1858097, "root": 567, "scale": 1},
+            "chord_weights": [64, 45],
+            "multiplier_limit": 3507,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [357, 40], "disc_mod24": [237, 27], "sum_mod24": [144, 23], "sum_mod24_four_primes": [17, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 826, "direction_certificates": 232, "endpoint_divisions": 464, "farey_switches": 594, "neighbor_divisions": 594},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 20, "endpoint_square_roots": 40, "endpoint_divisions": 20, "congruence_alignments": 20}
+          }
+        },
+        {
+          "n": "45565422307",
+          "factors": [
+            "209717",
+            "217271"
+          ],
+          "blocks": [
+            490,
+            490,
+            490,
+            490,
+            490
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 3135, "label": 23903774, "root": 3964, "scale": 1},
+            "lehman_primitive": {"multiplier": 812, "label": 12165381, "root": 1795, "scale": 1},
+            "chord_weights": [57, 55],
+            "multiplier_limit": 3571,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [690, 308], "disc_mod24": [418, 191], "sum_mod24": [259, 178], "sum_mod24_four_primes": [26, 8]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1541, "direction_certificates": 490, "endpoint_divisions": 980, "farey_switches": 1051, "neighbor_divisions": 1051},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 812, "endpoint_square_roots": 1624, "endpoint_divisions": 812, "congruence_alignments": 812}
+          }
+        },
+        {
+          "n": "63290775329",
+          "factors": [
+            "251117",
+            "252037"
+          ],
+          "blocks": [
+            582,
+            582,
+            582,
+            582,
+            582
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1, "label": 503154, "root": 920, "scale": 1},
+            "lehman_primitive": {"multiplier": 1, "label": 503154, "root": 920, "scale": 1},
+            "chord_weights": [1, 1],
+            "multiplier_limit": 3985,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [798, 1], "disc_mod24": [502, 1], "sum_mod24": [316, 1], "sum_mod24_four_primes": [38, 1]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1761, "direction_certificates": 582, "endpoint_divisions": 1164, "farey_switches": 1192, "neighbor_divisions": 1191},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1, "endpoint_square_roots": 2, "endpoint_divisions": 1, "congruence_alignments": 1}
+          }
+        },
+        {
+          "n": "37056092681",
+          "factors": [
+            "182653",
+            "202877"
+          ],
+          "blocks": [
+            401,
+            401,
+            401,
+            401,
+            402
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 90, "label": 3652423, "root": 637, "scale": 1},
+            "lehman_primitive": {"multiplier": 90, "label": 3652423, "root": 637, "scale": 1},
+            "chord_weights": [10, 9],
+            "multiplier_limit": 3333,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [558, 91], "disc_mod24": [343, 62], "sum_mod24": [223, 59], "sum_mod24_four_primes": [20, 9]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1290, "direction_certificates": 401, "endpoint_divisions": 802, "farey_switches": 889, "neighbor_divisions": 889},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 90, "endpoint_square_roots": 180, "endpoint_divisions": 90, "congruence_alignments": 90}
+          }
+        },
+        {
+          "n": "39255980053",
+          "factors": [
+            "172553",
+            "227501"
+          ],
+          "blocks": [
+            280,
+            280,
+            280,
+            280,
+            280
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 2914, "label": 21390833, "root": 5739, "scale": 1},
+            "lehman_primitive": {"multiplier": 638, "label": 10009059, "root": 985, "scale": 1},
+            "chord_weights": [62, 47],
+            "multiplier_limit": 3398,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [432, 262], "disc_mod24": [277, 160], "sum_mod24": [185, 148], "sum_mod24_four_primes": [22, 21]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 960, "direction_certificates": 280, "endpoint_divisions": 560, "farey_switches": 680, "neighbor_divisions": 680},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 638, "endpoint_square_roots": 1276, "endpoint_divisions": 638, "congruence_alignments": 638}
+          }
+        },
+        {
+          "n": "51794899811",
+          "factors": [
+            "207139",
+            "250049"
+          ],
+          "blocks": [
+            379,
+            379,
+            379,
+            379,
+            379
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 3392, "label": 26509493, "root": 4299, "scale": 1},
+            "lehman_primitive": {"multiplier": 1015, "label": 14501286, "root": 1556, "scale": 1},
+            "chord_weights": [64, 53],
+            "multiplier_limit": 3727,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [550, 352], "disc_mod24": [331, 233], "sum_mod24": [211, 206], "sum_mod24_four_primes": [25, 18]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1253, "direction_certificates": 379, "endpoint_divisions": 758, "farey_switches": 874, "neighbor_divisions": 874},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1015, "endpoint_square_roots": 2030, "endpoint_divisions": 1015, "congruence_alignments": 1015}
+          }
+        },
+        {
+          "n": "35186870561",
+          "factors": [
+            "180539",
+            "194899"
+          ],
+          "blocks": [
+            420,
+            420,
+            420,
+            420,
+            421
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 675, "label": 9747028, "root": 2078, "scale": 1},
+            "lehman_primitive": {"multiplier": 675, "label": 9747028, "root": 2078, "scale": 1},
+            "chord_weights": [27, 25],
+            "multiplier_limit": 3276,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [577, 262], "disc_mod24": [359, 176], "sum_mod24": [218, 161], "sum_mod24_four_primes": [23, 15]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1308, "direction_certificates": 420, "endpoint_divisions": 840, "farey_switches": 888, "neighbor_divisions": 888},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 675, "endpoint_square_roots": 1350, "endpoint_divisions": 675, "congruence_alignments": 675}
+          }
+        },
+        {
+          "n": "44114404549",
+          "factors": [
+            "183797",
+            "240017"
+          ],
+          "blocks": [
+            299,
+            299,
+            299,
+            299,
+            299
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 221, "label": 6244770, "root": 4328, "scale": 1},
+            "lehman_primitive": {"multiplier": 1692, "label": 17279071, "root": 2153, "scale": 1},
+            "chord_weights": [17, 13],
+            "multiplier_limit": 3533,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [453, 430], "disc_mod24": [299, 283], "sum_mod24": [179, 265], "sum_mod24_four_primes": [22, 37]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1010, "direction_certificates": 299, "endpoint_divisions": 598, "farey_switches": 711, "neighbor_divisions": 711},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1692, "endpoint_square_roots": 3384, "endpoint_divisions": 1692, "congruence_alignments": 1692}
+          }
+        },
+        {
+          "n": "42095264881",
+          "factors": [
+            "164587",
+            "255763"
+          ],
+          "blocks": [
+            166,
+            166,
+            166,
+            166,
+            166
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 4872, "label": 28641797, "root": 3659, "scale": 1},
+            "lehman_primitive": {"multiplier": 126, "label": 4606085, "root": 2351, "scale": 1},
+            "chord_weights": [87, 56],
+            "multiplier_limit": 3478,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [279, 116], "disc_mod24": [184, 68], "sum_mod24": [118, 61], "sum_mod24_four_primes": [13, 2]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 624, "direction_certificates": 166, "endpoint_divisions": 332, "farey_switches": 458, "neighbor_divisions": 458},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 126, "endpoint_square_roots": 252, "endpoint_divisions": 126, "congruence_alignments": 126}
+          }
+        },
+        {
+          "n": "49582284761",
+          "factors": [
+            "204107",
+            "242923"
+          ],
+          "blocks": [
+            37,
+            37,
+            37,
+            37,
+            383
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 4002, "label": 28172917, "root": 6151, "scale": 1},
+            "lehman_primitive": {"multiplier": 525, "label": 10204058, "root": 1292, "scale": 1},
+            "chord_weights": [87, 46],
+            "multiplier_limit": 3673,
+            "chord_exclusions": ["multiplier limit", "upper sum bound"],
+            "root_calls": {"raw": [62, 232], "disc_mod24": [41, 163], "sum_mod24": [26, 151], "sum_mod24_four_primes": [7, 16]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 156, "direction_certificates": 37, "endpoint_divisions": 74, "farey_switches": 119, "neighbor_divisions": 119},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 525, "endpoint_square_roots": 1050, "endpoint_divisions": 525, "congruence_alignments": 525}
+          }
+        },
+        {
+          "n": "44833911071",
+          "factors": [
+            "208589",
+            "214939"
+          ],
+          "blocks": [
+            96,
+            96,
+            490,
+            490,
+            491
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1122, "label": 14185013, "root": 961, "scale": 2},
+            "lehman_primitive": {"multiplier": 1122, "label": 14185013, "root": 961, "scale": 1},
+            "chord_weights": [88, 51],
+            "multiplier_limit": 3552,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [174, 343], "disc_mod24": [110, 220], "sum_mod24": [68, 200], "sum_mod24_four_primes": [4, 18]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 394, "direction_certificates": 96, "endpoint_divisions": 192, "farey_switches": 298, "neighbor_divisions": 298},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1122, "endpoint_square_roots": 2244, "endpoint_divisions": 1122, "congruence_alignments": 1122}
+          }
+        },
+        {
+          "n": "54761346881",
+          "factors": [
+            "218111",
+            "251071"
+          ],
+          "blocks": [
+            425,
+            425,
+            425,
+            425,
+            425
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 3233, "label": 26611534, "root": 1992, "scale": 1},
+            "lehman_primitive": {"multiplier": 1254, "label": 16573561, "root": 2875, "scale": 1},
+            "chord_weights": [61, 53],
+            "multiplier_limit": 3797,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [619, 397], "disc_mod24": [374, 256], "sum_mod24": [235, 235], "sum_mod24_four_primes": [29, 19]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1413, "direction_certificates": 425, "endpoint_divisions": 850, "farey_switches": 988, "neighbor_divisions": 988},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 1254, "endpoint_square_roots": 2508, "endpoint_divisions": 1254, "congruence_alignments": 1254}
+          }
+        },
+        {
+          "n": "43638256687",
+          "factors": [
+            "193577",
+            "225431"
+          ],
+          "blocks": [
+            386,
+            386,
+            386,
+            386,
+            389
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 42, "label": 2707625, "root": 2453, "scale": 1},
+            "lehman_primitive": {"multiplier": 42, "label": 2707625, "root": 2453, "scale": 1},
+            "chord_weights": [7, 6],
+            "multiplier_limit": 3520,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [555, 62], "disc_mod24": [330, 42], "sum_mod24": [209, 37], "sum_mod24_four_primes": [29, 4]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1242, "direction_certificates": 386, "endpoint_divisions": 772, "farey_switches": 856, "neighbor_divisions": 856},
+            "lehman_setup": {"cube_root_power_comparisons": 12, "multipliers": 42, "endpoint_square_roots": 84, "endpoint_divisions": 42, "congruence_alignments": 42}
+          }
+        }
+      ],
+      "lehman_totals": {
+        "products": 24,
+        "root_calls": {
+          "raw": {
+            "chord_roots": 9860,
+            "lehman_roots": 5029,
+            "chord_lower": 4,
+            "lehman_lower": 20
+          },
+          "disc_mod24": {
+            "chord_roots": 6122,
+            "lehman_roots": 3301,
+            "chord_lower": 4,
+            "lehman_lower": 20
+          },
+          "sum_mod24": {
+            "chord_roots": 3805,
+            "lehman_roots": 3011,
+            "chord_lower": 9,
+            "lehman_lower": 14,
+            "tie": 1
+          },
+          "sum_mod24_four_primes": {
+            "chord_roots": 463,
+            "lehman_roots": 299,
+            "chord_lower": 7,
+            "lehman_lower": 16,
+            "tie": 1
+          }
+        },
+        "primitive_rows": {
+          "different_row": 11,
+          "lehman_lower": 9,
+          "chord_scaled": 6,
+          "lehman_scaled": 0,
+          "same_row": 13,
+          "tie": 13,
+          "chord_lower": 2
+        },
+        "chord_window_counts": {
+          "inside window": 15,
+          "upper sum bound": 6,
+          "multiplier limit and upper sum bound": 3
+        },
+        "chord_setup": {
+          "schedule_band_square_roots": 48,
+          "nearest_sixth_root_searches": 24,
+          "mediant_comparisons": 22287,
+          "direction_certificates": 6769,
+          "endpoint_divisions": 13538,
+          "farey_switches": 15531,
+          "neighbor_divisions": 15530
+        },
+        "lehman_setup": {
+          "cube_root_power_comparisons": 288,
+          "multipliers": 14625,
+          "endpoint_square_roots": 29250,
+          "endpoint_divisions": 14625,
+          "congruence_alignments": 14625
+        }
+      }
+    },
+    "42": {
+      "totals": {
+        "raw": {
+          "blocks_to_factor": 27522,
+          "square_roots_to_factor": 40318,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "sum_mod24_four_primes": {
+          "blocks_to_factor": 27522,
+          "square_roots_to_factor": 2206,
+          "later_than_raw": 0,
+          "extra_blocks_vs_raw": 0
+        },
+        "weighted_exact24": {
+          "blocks_to_factor": 31986,
+          "square_roots_to_factor": 10869,
+          "later_than_raw": 4,
+          "extra_blocks_vs_raw": 4464
+        },
+        "weighted_four_primes": {
+          "blocks_to_factor": 31986,
+          "square_roots_to_factor": 1252,
+          "later_than_raw": 4,
+          "extra_blocks_vs_raw": 4464
+        },
+        "in_block": {
+          "blocks_to_factor": 32802,
+          "square_roots_to_factor": 1287,
+          "later_than_raw": 10,
+          "extra_blocks_vs_raw": 5280
+        }
+      },
+      "products": [
+        {
+          "n": "3296862656929",
+          "factors": [
+            "1613323",
+            "2043523"
+          ],
+          "blocks": [
+            28,
+            28,
+            1350,
+            1350,
+            1351
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 285, "label": 61305982, "root": 292, "scale": 4},
+            "lehman_primitive": {"multiplier": 285, "label": 61305982, "root": 292, "scale": 1},
+            "chord_weights": [95, 48],
+            "multiplier_limit": 14883,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [48, 350], "disc_mod24": [29, 226], "sum_mod24": [18, 209], "sum_mod24_four_primes": [1, 23]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 115, "direction_certificates": 28, "endpoint_divisions": 56, "farey_switches": 87, "neighbor_divisions": 87},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 285, "endpoint_square_roots": 570, "endpoint_divisions": 285, "congruence_alignments": 285}
+          }
+        },
+        {
+          "n": "2498519654923",
+          "factors": [
+            "1254061",
+            "1992343"
+          ],
+          "blocks": [
+            588,
+            588,
+            588,
+            588,
+            588
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 12870, "label": 358641593, "root": 19853, "scale": 1},
+            "lehman_primitive": {"multiplier": 459, "label": 67729478, "root": 10184, "scale": 1},
+            "chord_weights": [143, 90],
+            "multiplier_limit": 13569,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [968, 454], "disc_mod24": [609, 298], "sum_mod24": [390, 268], "sum_mod24_four_primes": [55, 23]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 2261, "direction_certificates": 588, "endpoint_divisions": 1176, "farey_switches": 1673, "neighbor_divisions": 1673},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 459, "endpoint_square_roots": 918, "endpoint_divisions": 459, "congruence_alignments": 459}
+          }
+        },
+        {
+          "n": "3490600457251",
+          "factors": [
+            "1815809",
+            "1922339"
+          ],
+          "blocks": [
+            2010,
+            2010,
+            2010,
+            2010,
+            2012
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 306, "label": 65364325, "root": 4799, "scale": 1},
+            "lehman_primitive": {"multiplier": 306, "label": 65364325, "root": 4799, "scale": 1},
+            "chord_weights": [18, 17],
+            "multiplier_limit": 15169,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2797, 383], "disc_mod24": [1752, 255], "sum_mod24": [1110, 229], "sum_mod24_four_primes": [173, 22]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 6301, "direction_certificates": 2010, "endpoint_divisions": 4020, "farey_switches": 4291, "neighbor_divisions": 4291},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 306, "endpoint_square_roots": 612, "endpoint_divisions": 306, "congruence_alignments": 306}
+          }
+        },
+        {
+          "n": "2514202602299",
+          "factors": [
+            "1521337",
+            "1652627"
+          ],
+          "blocks": [
+            1710,
+            1710,
+            1710,
+            1710,
+            1710
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 7128, "label": 267740443, "root": 14869, "scale": 1},
+            "lehman_primitive": {"multiplier": 3654, "label": 191696597, "root": 8135, "scale": 1},
+            "chord_weights": [88, 81],
+            "multiplier_limit": 13597,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [2415, 1325], "disc_mod24": [1504, 900], "sum_mod24": [947, 818], "sum_mod24_four_primes": [121, 78]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5483, "direction_certificates": 1710, "endpoint_divisions": 3420, "farey_switches": 3773, "neighbor_divisions": 3773},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 3654, "endpoint_square_roots": 7308, "endpoint_divisions": 3654, "congruence_alignments": 3654}
+          }
+        },
+        {
+          "n": "2692383435541",
+          "factors": [
+            "1600187",
+            "1682543"
+          ],
+          "blocks": [
+            1865,
+            1865,
+            1865,
+            1865,
+            1865
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1599, "label": 131226844, "root": 11510, "scale": 1},
+            "lehman_primitive": {"multiplier": 1599, "label": 131226844, "root": 11510, "scale": 1},
+            "chord_weights": [41, 39],
+            "multiplier_limit": 13911,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2581, 845], "disc_mod24": [1609, 586], "sum_mod24": [1032, 535], "sum_mod24_four_primes": [147, 58]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5852, "direction_certificates": 1865, "endpoint_divisions": 3730, "farey_switches": 3987, "neighbor_divisions": 3987},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 1599, "endpoint_square_roots": 3198, "endpoint_divisions": 1599, "congruence_alignments": 1599}
+          }
+        },
+        {
+          "n": "2270404572407",
+          "factors": [
+            "1481849",
+            "1532143"
+          ],
+          "blocks": [
+            1005,
+            1005,
+            1005,
+            1005,
+            1811
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 8008, "label": 269676843, "root": 19675, "scale": 1},
+            "lehman_primitive": {"multiplier": 3599, "label": 180789226, "root": 3648, "scale": 1},
+            "chord_weights": [104, 77],
+            "multiplier_limit": 13143,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [1536, 1297], "disc_mod24": [971, 856], "sum_mod24": [603, 784], "sum_mod24_four_primes": [80, 91]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 3594, "direction_certificates": 1005, "endpoint_divisions": 2010, "farey_switches": 2589, "neighbor_divisions": 2589},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 3599, "endpoint_square_roots": 7198, "endpoint_divisions": 3599, "congruence_alignments": 3599}
+          }
+        },
+        {
+          "n": "2903155800487",
+          "factors": [
+            "1490243",
+            "1948109"
+          ],
+          "blocks": [
+            1198,
+            1198,
+            1198,
+            1198,
+            1200
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 221, "label": 50659548, "root": 8714, "scale": 1},
+            "lehman_primitive": {"multiplier": 221, "label": 50659548, "root": 8714, "scale": 1},
+            "chord_weights": [17, 13],
+            "multiplier_limit": 14265,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [1806, 315], "disc_mod24": [1134, 206], "sum_mod24": [714, 189], "sum_mod24_four_primes": [88, 14]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 4146, "direction_certificates": 1198, "endpoint_divisions": 2396, "farey_switches": 2948, "neighbor_divisions": 2948},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 221, "endpoint_square_roots": 442, "endpoint_divisions": 221, "congruence_alignments": 221}
+          }
+        },
+        {
+          "n": "2911363656329",
+          "factors": [
+            "1658053",
+            "1755893"
+          ],
+          "blocks": [
+            464,
+            464,
+            1898,
+            1898,
+            1898
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 306, "label": 59695135, "root": 5227, "scale": 6},
+            "lehman_primitive": {"multiplier": 306, "label": 59695135, "root": 5227, "scale": 1},
+            "chord_weights": [136, 81],
+            "multiplier_limit": 14279,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [758, 377], "disc_mod24": [485, 246], "sum_mod24": [297, 227], "sum_mod24_four_primes": [40, 24]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1831, "direction_certificates": 464, "endpoint_divisions": 928, "farey_switches": 1367, "neighbor_divisions": 1367},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 306, "endpoint_square_roots": 612, "endpoint_divisions": 306, "congruence_alignments": 306}
+          }
+        },
+        {
+          "n": "3204803941433",
+          "factors": [
+            "1683971",
+            "1903123"
+          ],
+          "blocks": [
+            1728,
+            1728,
+            1728,
+            1728,
+            1728
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 598, "label": 87555075, "root": 11417, "scale": 1},
+            "lehman_primitive": {"multiplier": 598, "label": 87555075, "root": 11417, "scale": 1},
+            "chord_weights": [26, 23],
+            "multiplier_limit": 14743,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2429, 536], "disc_mod24": [1514, 358], "sum_mod24": [960, 329], "sum_mod24_four_primes": [125, 41]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5542, "direction_certificates": 1728, "endpoint_divisions": 3456, "farey_switches": 3814, "neighbor_divisions": 3814},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 598, "endpoint_square_roots": 1196, "endpoint_divisions": 598, "congruence_alignments": 598}
+          }
+        },
+        {
+          "n": "2709837842321",
+          "factors": [
+            "1306007",
+            "2074903"
+          ],
+          "blocks": [
+            602,
+            602,
+            602,
+            602,
+            602
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 12870, "label": 373500271, "root": 17731, "scale": 1},
+            "lehman_primitive": {"multiplier": 459, "label": 70535540, "root": 11162, "scale": 1},
+            "chord_weights": [143, 90],
+            "multiplier_limit": 13941,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [986, 458], "disc_mod24": [609, 300], "sum_mod24": [381, 275], "sum_mod24_four_primes": [53, 32]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 2328, "direction_certificates": 602, "endpoint_divisions": 1204, "farey_switches": 1726, "neighbor_divisions": 1726},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 459, "endpoint_square_roots": 918, "endpoint_divisions": 459, "congruence_alignments": 459}
+          }
+        },
+        {
+          "n": "3786403473869",
+          "factors": [
+            "1840457",
+            "2057317"
+          ],
+          "blocks": [
+            1858,
+            1858,
+            1858,
+            1858,
+            1859
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 323, "label": 69943072, "root": 5706, "scale": 1},
+            "lehman_primitive": {"multiplier": 323, "label": 69943072, "root": 5706, "scale": 1},
+            "chord_weights": [19, 17],
+            "multiplier_limit": 15586,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2643, 400], "disc_mod24": [1653, 268], "sum_mod24": [1058, 245], "sum_mod24_four_primes": [131, 14]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 6001, "direction_certificates": 1858, "endpoint_divisions": 3716, "farey_switches": 4143, "neighbor_divisions": 4143},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 323, "endpoint_square_roots": 646, "endpoint_divisions": 323, "congruence_alignments": 323}
+          }
+        },
+        {
+          "n": "3396749120057",
+          "factors": [
+            "1661887",
+            "2043911"
+          ],
+          "blocks": [
+            1459,
+            1459,
+            1459,
+            1459,
+            1459
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 6734, "label": 302481131, "root": 17697, "scale": 1},
+            "lehman_primitive": {"multiplier": 9309, "label": 355642166, "root": 1652, "scale": 1},
+            "chord_weights": [91, 74],
+            "multiplier_limit": 15032,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [2157, 2165], "disc_mod24": [1333, 1437], "sum_mod24": [848, 1313], "sum_mod24_four_primes": [146, 130]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 4969, "direction_certificates": 1459, "endpoint_divisions": 2918, "farey_switches": 3510, "neighbor_divisions": 3510},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 9309, "endpoint_square_roots": 18618, "endpoint_divisions": 9309, "congruence_alignments": 9309}
+          }
+        },
+        {
+          "n": "2787615247649",
+          "factors": [
+            "1621043",
+            "1719643"
+          ],
+          "blocks": [
+            338,
+            338,
+            1851,
+            1851,
+            1851
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1155, "label": 113484724, "root": 11714, "scale": 3},
+            "lehman_primitive": {"multiplier": 1155, "label": 113484724, "root": 11714, "scale": 1},
+            "chord_weights": [135, 77],
+            "multiplier_limit": 14073,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [565, 768], "disc_mod24": [364, 522], "sum_mod24": [235, 467], "sum_mod24_four_primes": [39, 51]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1390, "direction_certificates": 338, "endpoint_divisions": 676, "farey_switches": 1052, "neighbor_divisions": 1052},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 1155, "endpoint_square_roots": 2310, "endpoint_divisions": 1155, "congruence_alignments": 1155}
+          }
+        },
+        {
+          "n": "2601755905109",
+          "factors": [
+            "1559171",
+            "1668679"
+          ],
+          "blocks": [
+            1789,
+            1789,
+            1789,
+            1789,
+            1789
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 5396, "label": 236973205, "root": 20787, "scale": 1},
+            "lehman_primitive": {"multiplier": 3477, "label": 190224134, "root": 5272, "scale": 1},
+            "chord_weights": [76, 71],
+            "multiplier_limit": 13753,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [2445, 1290], "disc_mod24": [1526, 865], "sum_mod24": [962, 795], "sum_mod24_four_primes": [140, 82]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5628, "direction_certificates": 1789, "endpoint_divisions": 3578, "farey_switches": 3839, "neighbor_divisions": 3839},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 3477, "endpoint_square_roots": 6954, "endpoint_divisions": 3477, "congruence_alignments": 3477}
+          }
+        },
+        {
+          "n": "3560752849009",
+          "factors": [
+            "1789261",
+            "1990069"
+          ],
+          "blocks": [
+            1835,
+            1835,
+            1835,
+            1835,
+            1835
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 10682, "label": 390056211, "root": 2687, "scale": 1},
+            "lehman_primitive": {"multiplier": 10682, "label": 390056211, "root": 2687, "scale": 1},
+            "chord_weights": [109, 98],
+            "multiplier_limit": 15270,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2679, 2367], "disc_mod24": [1689, 1571], "sum_mod24": [1075, 1440], "sum_mod24_four_primes": [152, 140]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5953, "direction_certificates": 1835, "endpoint_divisions": 3670, "farey_switches": 4118, "neighbor_divisions": 4118},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 10682, "endpoint_square_roots": 21364, "endpoint_divisions": 10682, "congruence_alignments": 10682}
+          }
+        },
+        {
+          "n": "2225795769319",
+          "factors": [
+            "1417931",
+            "1569749"
+          ],
+          "blocks": [
+            1592,
+            1592,
+            1592,
+            1592,
+            1593
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 868, "label": 87908833, "root": 2889, "scale": 1},
+            "lehman_primitive": {"multiplier": 868, "label": 87908833, "root": 2889, "scale": 1},
+            "chord_weights": [31, 28],
+            "multiplier_limit": 13056,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2250, 615], "disc_mod24": [1412, 415], "sum_mod24": [865, 385], "sum_mod24_four_primes": [102, 33]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5119, "direction_certificates": 1592, "endpoint_divisions": 3184, "farey_switches": 3527, "neighbor_divisions": 3527},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 868, "endpoint_square_roots": 1736, "endpoint_divisions": 868, "congruence_alignments": 868}
+          }
+        },
+        {
+          "n": "2463145939679",
+          "factors": [
+            "1249343",
+            "1971553"
+          ],
+          "blocks": [
+            602,
+            602,
+            602,
+            602,
+            602
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 6464, "label": 252363035, "root": 4251, "scale": 1},
+            "lehman_primitive": {"multiplier": 6464, "label": 252363035, "root": 4251, "scale": 1},
+            "chord_weights": [101, 64],
+            "multiplier_limit": 13505,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [980, 1712], "disc_mod24": [604, 1114], "sum_mod24": [398, 1010], "sum_mod24_four_primes": [68, 99]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 2319, "direction_certificates": 602, "endpoint_divisions": 1204, "farey_switches": 1717, "neighbor_divisions": 1717},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 6464, "endpoint_square_roots": 12928, "endpoint_divisions": 6464, "congruence_alignments": 6464}
+          }
+        },
+        {
+          "n": "2356865970583",
+          "factors": [
+            "1163167",
+            "2026249"
+          ],
+          "blocks": [
+            338,
+            338,
+            338,
+            338,
+            338
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1674, "label": 125624737, "root": 2701, "scale": 1},
+            "lehman_primitive": {"multiplier": 1674, "label": 125624737, "root": 2701, "scale": 1},
+            "chord_weights": [54, 31],
+            "multiplier_limit": 13307,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [590, 888], "disc_mod24": [343, 580], "sum_mod24": [233, 534], "sum_mod24_four_primes": [33, 57]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1364, "direction_certificates": 338, "endpoint_divisions": 676, "farey_switches": 1026, "neighbor_divisions": 1026},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 1674, "endpoint_square_roots": 3348, "endpoint_divisions": 1674, "congruence_alignments": 1674}
+          }
+        },
+        {
+          "n": "2500030324819",
+          "factors": [
+            "1313747",
+            "1902977"
+          ],
+          "blocks": [
+            649,
+            649,
+            844,
+            844,
+            844
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 1218, "label": 110363707, "root": 8959, "scale": 2},
+            "lehman_primitive": {"multiplier": 1218, "label": 110363707, "root": 8959, "scale": 1},
+            "chord_weights": [87, 56],
+            "multiplier_limit": 13572,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [1028, 747], "disc_mod24": [664, 499], "sum_mod24": [406, 459], "sum_mod24_four_primes": [56, 44]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 2466, "direction_certificates": 649, "endpoint_divisions": 1298, "farey_switches": 1817, "neighbor_divisions": 1817},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 1218, "endpoint_square_roots": 2436, "endpoint_divisions": 1218, "congruence_alignments": 1218}
+          }
+        },
+        {
+          "n": "2432318677303",
+          "factors": [
+            "1551191",
+            "1568033"
+          ],
+          "blocks": [
+            1933,
+            1933,
+            1933,
+            1933,
+            1933
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 8556, "label": 288519799, "root": 1727, "scale": 1},
+            "lehman_primitive": {"multiplier": 8556, "label": 288519799, "root": 1727, "scale": 1},
+            "chord_weights": [93, 92],
+            "multiplier_limit": 13448,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [2660, 2007], "disc_mod24": [1601, 1324], "sum_mod24": [997, 1218], "sum_mod24_four_primes": [123, 123]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5981, "direction_certificates": 1933, "endpoint_divisions": 3866, "farey_switches": 4048, "neighbor_divisions": 4048},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 8556, "endpoint_square_roots": 17112, "endpoint_divisions": 8556, "congruence_alignments": 8556}
+          }
+        },
+        {
+          "n": "2417559119119",
+          "factors": [
+            "1202977",
+            "2009647"
+          ],
+          "blocks": [
+            447,
+            447,
+            447,
+            447,
+            447
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 12936, "label": 353686555, "root": 11317, "scale": 1},
+            "lehman_primitive": {"multiplier": 12070, "label": 341642729, "root": 2739, "scale": 1},
+            "chord_weights": [147, 88],
+            "multiplier_limit": 13421,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [766, 2430], "disc_mod24": [480, 1639], "sum_mod24": [300, 1513], "sum_mod24_four_primes": [45, 148]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 1794, "direction_certificates": 447, "endpoint_divisions": 894, "farey_switches": 1347, "neighbor_divisions": 1347},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 12070, "endpoint_square_roots": 24140, "endpoint_divisions": 12070, "congruence_alignments": 12070}
+          }
+        },
+        {
+          "n": "3153462784753",
+          "factors": [
+            "1629071",
+            "1935743"
+          ],
+          "blocks": [
+            1543,
+            1543,
+            1543,
+            1543,
+            1543
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 5658, "label": 267150089, "root": 17555, "scale": 1},
+            "lehman_primitive": {"multiplier": 8585, "label": 329074326, "root": 1984, "scale": 1},
+            "chord_weights": [82, 69],
+            "multiplier_limit": 14664,
+            "chord_exclusions": ["upper sum bound"],
+            "root_calls": {"raw": [2200, 2129], "disc_mod24": [1365, 1426], "sum_mod24": [846, 1302], "sum_mod24_four_primes": [109, 161]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 5103, "direction_certificates": 1543, "endpoint_divisions": 3086, "farey_switches": 3560, "neighbor_divisions": 3560},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 8585, "endpoint_square_roots": 17170, "endpoint_divisions": 8585, "congruence_alignments": 8585}
+          }
+        },
+        {
+          "n": "2391393163871",
+          "factors": [
+            "1307303",
+            "1829257"
+          ],
+          "blocks": [
+            919,
+            919,
+            919,
+            919,
+            922
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 35, "label": 18297406, "root": 4836, "scale": 1},
+            "lehman_primitive": {"multiplier": 35, "label": 18297406, "root": 4836, "scale": 1},
+            "chord_weights": [7, 5],
+            "multiplier_limit": 13372,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [1451, 107], "disc_mod24": [907, 66], "sum_mod24": [574, 62], "sum_mod24_four_primes": [87, 7]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 3363, "direction_certificates": 919, "endpoint_divisions": 1838, "farey_switches": 2444, "neighbor_divisions": 2444},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 35, "endpoint_square_roots": 70, "endpoint_divisions": 35, "congruence_alignments": 35}
+          }
+        },
+        {
+          "n": "2805033966269",
+          "factors": [
+            "1427297",
+            "1965277"
+          ],
+          "blocks": [
+            1022,
+            1022,
+            1022,
+            1022,
+            1022
+          ],
+          "lehman_comparison": {
+            "chord_primitive": {"multiplier": 6555, "label": 271197328, "root": 10898, "scale": 1},
+            "lehman_primitive": {"multiplier": 5124, "label": 239774845, "root": 11051, "scale": 1},
+            "chord_weights": [95, 69],
+            "multiplier_limit": 14103,
+            "chord_exclusions": [],
+            "root_calls": {"raw": [1580, 1597], "disc_mod24": [992, 1072], "sum_mod24": [609, 974], "sum_mod24_four_primes": [92, 116]},
+            "chord_setup": {"schedule_band_square_roots": 2, "nearest_sixth_root_searches": 1, "mediant_comparisons": 3676, "direction_certificates": 1022, "endpoint_divisions": 2044, "farey_switches": 2654, "neighbor_divisions": 2654},
+            "lehman_setup": {"cube_root_power_comparisons": 14, "multipliers": 5124, "endpoint_square_roots": 10248, "endpoint_divisions": 5124, "congruence_alignments": 5124}
+          }
+        }
+      ],
+      "lehman_totals": {
+        "products": 24,
+        "root_calls": {
+          "raw": {
+            "chord_roots": 40318,
+            "lehman_roots": 25562,
+            "chord_lower": 7,
+            "lehman_lower": 17
+          },
+          "disc_mod24": {
+            "chord_roots": 25149,
+            "lehman_roots": 17029,
+            "chord_lower": 8,
+            "lehman_lower": 16
+          },
+          "sum_mod24": {
+            "chord_roots": 15858,
+            "lehman_roots": 15580,
+            "chord_lower": 12,
+            "lehman_lower": 12
+          },
+          "sum_mod24_four_primes": {
+            "chord_roots": 2206,
+            "lehman_roots": 1611,
+            "chord_lower": 8,
+            "lehman_lower": 15,
+            "tie": 1
+          }
+        },
+        "primitive_rows": {
+          "same_row": 15,
+          "tie": 15,
+          "chord_scaled": 4,
+          "lehman_scaled": 0,
+          "different_row": 9,
+          "lehman_lower": 7,
+          "chord_lower": 2
+        },
+        "chord_window_counts": {
+          "inside window": 17,
+          "upper sum bound": 7
+        },
+        "chord_setup": {
+          "schedule_band_square_roots": 48,
+          "nearest_sixth_root_searches": 24,
+          "mediant_comparisons": 92579,
+          "direction_certificates": 27522,
+          "endpoint_divisions": 55044,
+          "farey_switches": 65057,
+          "neighbor_divisions": 65057
+        },
+        "lehman_setup": {
+          "cube_root_power_comparisons": 336,
+          "multipliers": 81026,
+          "endpoint_square_roots": 162052,
+          "endpoint_divisions": 81026,
+          "congruence_alignments": 81026
+        }
+      }
+    }
+  },
+  "lehman_measurement": "Every root-call pair is [chord, Lehman] through the first proper gcd. Lehman uses ascending multipliers and sums in its exact section 2 window. Both methods use the balanced semiprime promise and omit small-factor trial division. Setup counters are separate from discriminant roots. The primitive multiplier, sum and root divide their original values by scale squared, scale and scale respectively. The primitive-row comparisons rank the normalized multipliers. Exclusions test the primitive chord row against the Lehman window, independent of the stopping point.",
+  "lehman_totals": {
+    "products": 96,
+    "root_calls": {
+      "raw": {
+        "chord_roots": 53262,
+        "lehman_roots": 32695,
+        "chord_lower": 28,
+        "lehman_lower": 68
+      },
+      "disc_mod24": {
+        "chord_roots": 33236,
+        "lehman_roots": 21754,
+        "lehman_lower": 65,
+        "chord_lower": 31
+      },
+      "sum_mod24": {
+        "chord_roots": 20933,
+        "lehman_roots": 19902,
+        "chord_lower": 45,
+        "lehman_lower": 49,
+        "tie": 2
+      },
+      "sum_mod24_four_primes": {
+        "chord_roots": 2860,
+        "lehman_roots": 2063,
+        "tie": 9,
+        "lehman_lower": 57,
+        "chord_lower": 30
+      }
+    },
+    "primitive_rows": {
+      "same_row": 59,
+      "tie": 59,
+      "chord_scaled": 13,
+      "lehman_scaled": 0,
+      "different_row": 37,
+      "lehman_lower": 30,
+      "chord_lower": 7
+    },
+    "chord_window_counts": {
+      "inside window": 66,
+      "upper sum bound": 21,
+      "multiplier limit and upper sum bound": 7,
+      "multiplier limit": 2
+    },
+    "chord_setup": {
+      "schedule_band_square_roots": 192,
+      "nearest_sixth_root_searches": 96,
+      "mediant_comparisons": 121961,
+      "direction_certificates": 36454,
+      "endpoint_divisions": 72908,
+      "farey_switches": 85523,
+      "neighbor_divisions": 85521
+    },
+    "lehman_setup": {
+      "cube_root_power_comparisons": 1056,
+      "multipliers": 102241,
+      "endpoint_square_roots": 204482,
+      "endpoint_divisions": 102241,
+      "congruence_alignments": 102241
+    }
+  }
+}

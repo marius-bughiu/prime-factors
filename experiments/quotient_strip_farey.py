@@ -107,7 +107,7 @@ def admissible_levels(low, high, c, modulus, exact, work):
         yield z
 
 
-def scan(n, method, stop=False, start_index=0):
+def scan(n, method, stop=False, start_index=0, *, line_solver=None):
     if method not in METHODS or n < 9 or start_index < 0:
         raise ValueError('Expected a registered method, N ≥ 9 and a nonnegative starting index')
     modulus = 8 if method.endswith('mod8') else 24
@@ -150,9 +150,12 @@ def scan(n, method, stop=False, start_index=0):
             c = (u+n_residue*v)%modulus
             work['direction_residue_remainders'] += 1
             levels = admissible_levels(lower, upper, c, modulus, method == 'farey_exact24', work)
-            # Each level goes through the same quadratic/verification routine
-            # as the old strip experiment. The enclosing range here is a singleton.
-            answers = (x for z in levels for x in solve_levels(n, a, b, (u, v, z, z), False, work))
+            # The default solves the quadratic for a single label. Alternative
+            # solvers receive the same block and the same filtered labels.
+            if line_solver is None:
+                answers = (x for z in levels for x in solve_levels(n, a, b, (u, v, z, z), False, work))
+            else:
+                answers = (x for z in levels for x in line_solver(n, a, b, u, v, z, work))
         for x in answers:
             hits.append(x)
             if first is None:
