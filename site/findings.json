@@ -1,5 +1,143 @@
 [
   {
+    "id": "fixed-three-two-certified-ranks",
+    "category": "cases",
+    "title": "The true weighted sums are first and 30,528th on two certified 2,048-bit examples",
+    "impact": "Both previously constructed products lie within 5/2⁵⁰⁵ of the 3:2 factor ratio. Lean checks all four primes and the exact positions of their sums.",
+    "scope": "Two distinct selected products with known factorizations. Positions count every integer in increasing order.",
+    "detail": "The earlier benchmark for the second product visits odd labels only and takes 15,264 checks.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioBandRanks.lean",
+        "label": "Exact candidate positions"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioBandExamples.lean",
+        "label": "Two certified prime pairs"
+      },
+      {
+        "href": "#guided-pair-planted-2048",
+        "label": "First full-size example"
+      },
+      {
+        "href": "#interior-prime-family-2048",
+        "label": "Second full-size example"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-first-population",
+    "category": "cases",
+    "title": "The very first integer gives the true sum on more than 2¹⁵⁰⁹ distinct full-size products under RH estimates",
+    "impact": "On all of these products the smallest candidate already equals 3p+2q, before screening. The statement counts distinct products in the narrower 3:2 band.",
+    "scope": "Radius 5/2⁵⁰⁵. The Lean argument takes the published RH mean-square estimate and a separate long-interval prime count as premises.",
+    "detail": "The fraction of all eligible pairs exceeds one in 2⁵¹⁷ under these estimates. An elementary upper bound puts it below one in 2⁴⁸⁷.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioFirstLabelPopulation.lean",
+        "label": "First sums and distinct products"
+      },
+      {
+        "href": "PrimeFactors/MeanSquarePrimePartners.lean",
+        "label": "Mean-square prime-window estimate"
+      },
+      {
+        "href": "discoveries/what-widening-the-three-to-two-band-buys.md",
+        "label": "Worked examples and population context"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-unconditional-count",
+    "category": "cases",
+    "title": "More than 2¹⁹⁸³ prime pairs lie inside a wider 3:2 band without assuming RH",
+    "impact": "Every included pair has a 2,048-bit product. At radius 2⁻³⁸ there are more than 2⁹⁷⁴ eligible partners for each of more than 2¹⁰⁰⁹ first primes.",
+    "scope": "One fixed interval for all inputs. Lean takes published Chebyshev estimates at specified endpoints as an explicit premise.",
+    "detail": "At radius 2⁻³³ the lower count exceeds 2¹⁹⁹⁰ pairs. At 2⁻³⁹ this particular endpoint subtraction gives a negative lower bound.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioBandUnconditionalIntervals.lean",
+        "label": "Endpoint estimates and counts"
+      },
+      {
+        "href": "discoveries/what-widening-the-three-to-two-band-buys.md",
+        "label": "Population and cost at each radius"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-unconditional-share",
+    "category": "limits",
+    "title": "The wider 3:2 band covers between one in 2⁴³ and one in 2³⁶ eligible prime pairs",
+    "impact": "At radius 2⁻³⁸ this translates to between about one in 8.8 trillion and one in 69 billion. Widening to 2⁻³³ puts the fraction between one in 2³⁶ and one in 2³¹.",
+    "scope": "Uniform sorted pairs of distinct 1,024-bit primes with a 2,048-bit product. Lean takes the same published unconditional Chebyshev bounds across the factor range.",
+    "detail": "The denominator itself lies strictly between 2²⁰²⁵ and 2²⁰²⁶ pairs. Both numerator bounds count actual primes.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioBandPopulationShare.lean",
+        "label": "Two-sided shares and population size"
+      },
+      {
+        "href": "discoveries/what-widening-the-three-to-two-band-buys.md",
+        "label": "Costs at each coverage level"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-wide-cost",
+    "category": "limits",
+    "title": "Even the best single weight choice leaves more than 2⁹⁴² sums in the wider band",
+    "impact": "At radius 2⁻³⁸, this lower bound holds for every full-size product, even if the weights are chosen after reading it. The matched weights leave at most 2⁹⁴⁷ sums.",
+    "scope": "Full integer enclosure for one interval, before any modular screening. The cost of enumerating the whole interval can exceed the work to its first hit.",
+    "detail": "For a different ratio of weights the candidate count plus one is more than 2³⁰ times the matched count plus one.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioWeightSeparation.lean",
+        "label": "Lower bound for every weight"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioBandUnconditionalIntervals.lean",
+        "label": "Matched upper bound"
+      }
+    ]
+  },
+  {
+    "id": "fixed-three-two-unique-weights",
+    "category": "formulas",
+    "title": "Only the primitive weights 3 and 2 minimize the narrow-band count",
+    "impact": "For any other weight ratio, the candidate count plus one exceeds 2⁴⁹³ times the matched count plus one.",
+    "scope": "One band centered on 3/2 at any radius from 5/2⁵⁰⁵ to 15/2⁵⁰⁵ on a 2,048-bit product. Counts precede arithmetic screening.",
+    "detail": "An integer mismatch from the center slope has magnitude at least one half, while the matched sum varies quadratically with the radius.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioWeightSeparation.lean",
+        "label": "Uniqueness and cost gap"
+      },
+      {
+        "href": "discoveries/what-widening-the-three-to-two-band-buys.md",
+        "label": "Why the width changes"
+      }
+    ]
+  },
+  {
+    "id": "early-ratio-reflection-frequency",
+    "category": "limits",
+    "title": "Extra hits from reflected factor ratios account for fewer than one in 2⁸¹⁴ eligible pairs",
+    "impact": "This bounds how often the correct weighted sum can occur in a fixed rational-centered interval while the true ratio lies outside every chosen interval.",
+    "scope": "The full early family has up to 2¹²⁸ intervals. The count concerns the oriented weighted sum for the actual prime pair.",
+    "detail": "The extra real length beyond the upper endpoints totals at most 9/2⁸³⁴. The prime-pair fraction uses integer spacing and an unconditional population bound.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuotientStripReflectionHalo.lean",
+        "label": "Reflection length and prime fraction"
+      },
+      {
+        "href": "discoveries/how-many-prime-pairs-a-ratio-scan-can-reach.md",
+        "label": "The full family"
+      }
+    ]
+  },
+  {
     "id": "fixed-three-two-count",
     "category": "cases",
     "title": "A fixed 3:2 band leaves at most 1,843,200 sums at 2,048 bits",
@@ -24,26 +162,26 @@
   {
     "id": "fixed-three-two-frequency",
     "category": "limits",
-    "title": "Fewer than one in 2⁴⁸³ eligible prime pairs lies in the fixed 3:2 band",
-    "impact": "The upper fraction is unconditional. With the cited prime-count estimates under RH, more than 2¹⁵²⁰ eligible pairs lie inside, giving a lower fraction above one in 2⁵⁰⁸.",
-    "scope": "Uniform sorted pairs of distinct 1,024-bit primes with a 2,048-bit product and radius 15/2⁵⁰⁵.",
-    "detail": "Lean takes the two explicit prime-interval estimates as premises for the lower bound. The upper bound also covers occurrences of the true sum 3p+2q just outside the ratio band. Those extra pairs make up less than one in 2⁹⁸⁵ of the eligible population.",
+    "title": "Fewer than one in 2⁴⁸⁷ eligible prime pairs produces any square in the fixed 3:2 band",
+    "impact": "Every successful square in this interval comes from the true sum 3p+2q. An elementary sieve bounds the fraction of all successes, including pairs just outside the ratio band.",
+    "scope": "Uniform sorted pairs of distinct 1,024-bit primes with a 2,048-bit product, weights 3 and 2, and radius 15/2⁵⁰⁵.",
+    "detail": "Applying the published Brun–Titchmarsh interval inequality gives a sharper upper fraction of one in 2⁴⁹¹. With the cited RH prime-count estimates the lower fraction exceeds one in 2⁵⁰⁸.",
     "sources": [
       {
-        "href": "PrimeFactors/QuotientStripFixedRationalMirror.lean",
-        "label": "Extra occurrences just outside the band"
+        "href": "PrimeFactors/FixedRatioSquareOccurrences.lean",
+        "label": "Every square classified"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioPrimePartnerCap.lean",
+        "label": "Elementary and analytic upper bounds"
       },
       {
         "href": "PrimeFactors/QuotientStripFixedRationalLimit.lean",
-        "label": "Two-sided fraction"
+        "label": "Conditional lower fraction"
       },
       {
-        "href": "PrimeFactors/QuotientStripFixedRationalPrimeBand.lean",
-        "label": "Actual prime partners"
-      },
-      {
-        "href": "discoveries/a-fixed-three-to-two-band-at-2048-bits.md",
-        "label": "The fixed family and its frequency"
+        "href": "discoveries/what-widening-the-three-to-two-band-buys.md",
+        "label": "Why other squares cannot rescue the row"
       }
     ]
   },

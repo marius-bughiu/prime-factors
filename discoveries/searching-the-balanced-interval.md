@@ -1,6 +1,8 @@
 # Searching the balanced interval
 
-One fixed 3:2 band leaves at most 1,843,200 possible weighted sums at full size, while ordinary Fermat needs more than $2^{1017}$ midpoint increments on every input in that band. Its share of eligible prime pairs is below $2^{-483}$ unconditionally and above $2^{-508}$ under the stated RH interval estimates. [Work, counts and a small example](a-fixed-three-to-two-band-at-2048-bits.md)
+One fixed 3:2 band leaves at most 1,843,200 possible weighted sums at full size, while ordinary Fermat needs more than $2^{1017}$ midpoint increments on every input in that band. Its share of eligible prime pairs is below $2^{-487}$ unconditionally and above $2^{-508}$ under the stated RH interval estimates. [Work, counts and a small example](a-fixed-three-to-two-band-at-2048-bits.md)
+
+At the wider radius $2^{-38}$, a published unconditional estimate guarantees more than $2^{1983}$ prime pairs. Any nonzero weight choice still leaves more than $2^{942}$ candidate sums. Two previously constructed inputs lie in even the narrower $5/2^{505}$ band, where their genuine sums occur first and 30,528th. [Widening the band, with and without RH](what-widening-the-three-to-two-band-buys.md)
 
 A product-independent list of rational centers reaches between $2^{-366}$ and $2^{-346}$ of the eligible prime pairs under the stated RH prime-count estimates. The larger list uses up to $2^{128}$ bins and fewer than $2^{128}$ labels per bin. Separate cost bounds count each discriminant once even across different weights. [Geometric reach and actual primes](how-many-prime-pairs-a-ratio-scan-can-reach.md) · [Repeated square tests and modular screening](when-two-intervals-share-a-square-test.md)
 
