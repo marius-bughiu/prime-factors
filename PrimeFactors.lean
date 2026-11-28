@@ -1501,3 +1501,8 @@ import PrimeFactors.FixedRatioClippedPrimeExample
 import PrimeFactors.FixedRatioPrefixMenus
 import PrimeFactors.FixedRatioListPacking
 import PrimeFactors.FixedRatioListPrediction
+import PrimeFactors.FixedRatioPublicEdge
+import PrimeFactors.FixedRatioPublicEdgeBounds
+import PrimeFactors.FixedRatioPublicEdgeContract
+import PrimeFactors.FixedRatioDyadicExample
+import PrimeFactors.FixedRatioEdgeDecodeFrequency

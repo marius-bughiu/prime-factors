@@ -1,5 +1,18 @@
 [
   {
+    "id": "public-edge-classroom-34",
+    "description": "Ordinary Fermat baseline on the selected 34-bit boundary example whose public 3:2 label is 527009.",
+    "n": "11572127519",
+    "max_steps": 2107,
+    "status": "complete",
+    "factors": [
+      "88289",
+      "131071"
+    ],
+    "remaining": [],
+    "fermat_steps": 2107
+  },
+  {
     "id": "clipped-sixth-7237",
     "description": "One of exactly two eligible partners when clipping leaves only the sixth 3:2 rank. Ordinary Fermat baseline.",
     "n": "33557969",

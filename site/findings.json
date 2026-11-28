@@ -1,5 +1,119 @@
 [
   {
+    "id": "public-edge-factorization",
+    "category": "cases",
+    "title": "One square test recovers both primes of a constructed 2,048-bit product at raw rank 819,200",
+    "impact": "The formula uses the decimal product and the public 1,024-bit factor size. Ordinary Fermat would first succeed after about 3.027 × 10³⁰⁶ midpoint tests.",
+    "scope": "A deliberately selected pair of 1,024-bit primes at the upper product boundary of the narrow 3:2 search.",
+    "detail": "Lean checks both output primes, their product, the original rank and the exact Fermat count.",
+    "sources": [
+      {
+        "href": "proofs/fixed-ratio-public-edge.lean",
+        "label": "Download checked result"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioDyadicExample.lean",
+        "label": "Certified split"
+      },
+      {
+        "href": "benchmarks/fixed-ratio-public-edge.json",
+        "label": "Decimal inputs and results"
+      },
+      {
+        "href": "discoveries/one-square-at-the-product-boundary.md",
+        "label": "How the formula works"
+      }
+    ]
+  },
+  {
+    "id": "public-edge-label",
+    "category": "formulas",
+    "title": "The only possible square-producing label in the boundary row is 2U + floor(3N/U) + 1",
+    "impact": "A row hit returns the prime pair as ((z+d)/6, (z−d)/4), where d is the nonnegative square root of z²−24N.",
+    "scope": "U = 2¹⁰²⁴. The exact integer cutoffs depend only on N. The row uses the specified radius 15/2⁵⁰⁵.",
+    "detail": "The difference between the true sum and its value at the public endpoint is strictly between zero and one on a row hit.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPublicEdgeContract.lean",
+        "label": "Single-label equivalence and decoding"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioPublicEdge.lean",
+        "label": "Endpoint proof"
+      },
+      {
+        "href": "discoveries/one-square-at-the-product-boundary.md",
+        "label": "Formula and conditions"
+      }
+    ]
+  },
+  {
+    "id": "public-edge-rarity",
+    "category": "limits",
+    "title": "Fewer than one in 2¹⁰²⁹ eligible prime pairs lies in the public window and is split by the formula",
+    "impact": "The bound includes correct splits outside the row. When the row itself succeeds, its raw position is either 819,200 or 819,201.",
+    "scope": "The denominator is all sorted distinct 1,024-bit prime pairs with a 2,048-bit product. Correct decoding means recovering both ordered factors.",
+    "detail": "The proof uses elementary bounds and no RH premise.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioEdgeDecodeFrequency.lean",
+        "label": "All correct splits"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioPublicEdgeBounds.lean",
+        "label": "Two possible row ranks"
+      },
+      {
+        "href": "discoveries/one-square-at-the-product-boundary.md",
+        "label": "Population and scope"
+      }
+    ]
+  },
+  {
+    "id": "public-edge-controls",
+    "category": "cases",
+    "title": "Two further certified products pass the same public cutoffs and give different outcomes",
+    "impact": "With the same larger prime, the formula splits the product outside the row. With a different larger prime, its discriminant is a nonsquare.",
+    "scope": "Constructed 2,048-bit controls. In both cases Lean excludes every square within the specified row.",
+    "detail": "The independent fixture replay takes each decimal product as its only search input and compares with the expected output afterwards.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioDyadicExample.lean",
+        "label": "Control certificates"
+      },
+      {
+        "href": "experiments/fixed_ratio_public_edge.py",
+        "label": "One-test replay"
+      },
+      {
+        "href": "discoveries/one-square-at-the-product-boundary.md",
+        "label": "Three outcomes"
+      }
+    ]
+  },
+  {
+    "id": "public-edge-classroom",
+    "category": "cases",
+    "title": "The public boundary formula gives 88,289 and 131,071 from 11,572,127,519",
+    "impact": "The label is 527,009 and its square discriminant has root 2,725. It is the eighth raw candidate in this example.",
+    "scope": "Deliberately selected 17-bit primes, a 34-bit product and scaled classroom window.",
+    "detail": "The ordinary Fermat baseline uses 2,107 checks.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPublicEdgeBounds.lean",
+        "label": "Exact classroom proof"
+      },
+      {
+        "href": "#public-edge-classroom-34",
+        "label": "Ordinary baseline"
+      },
+      {
+        "href": "discoveries/one-square-at-the-product-boundary.md",
+        "label": "Worked arithmetic"
+      }
+    ]
+  },
+  {
     "id": "screened-rank-full-example",
     "category": "cases",
     "title": "Divisibility by 2 and 3 cuts 30,528 positions to exactly 10,176 square checks",
