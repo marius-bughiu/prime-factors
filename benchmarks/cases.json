@@ -1365,5 +1365,25 @@
     "factors": ["6397", "11941"],
     "remaining": [],
     "fermat_steps": 430
+  },
+  {
+    "id": "lehman-radius-boundary-96696851",
+    "description": "Odd prime product whose first successful multiplier is exactly the last one allowed the larger Lehman radius",
+    "n": "96696851",
+    "max_steps": 541,
+    "status": "complete",
+    "factors": ["7069", "13679"],
+    "remaining": [],
+    "fermat_steps": 541
+  },
+  {
+    "id": "lehman-real-label-1517",
+    "description": "Balanced product with an integer candidate of sum 191 at multiplier six whose discriminant is a nonsquare",
+    "n": "1517",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["37", "41"],
+    "remaining": [],
+    "fermat_steps": 0
   }
 ]

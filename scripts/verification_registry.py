@@ -115,6 +115,7 @@ CHECKS = (
                                                  'research/certified-control.json', 'benchmarks/gap-stride.json')),
     experiment('quotient_strip_prime_sieve', data=('benchmarks/quotient-strip-prime-sieve.json',
                                                  'benchmarks/quotient-strip-farey.json', 'benchmarks/modular-hyperbola.json')),
+    experiment('quotient_strip_integer_radius', data=('benchmarks/quotient-strip-integer-radius.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_convergents', data=('benchmarks/quotient-strip-convergents.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_gap_roots', data=('benchmarks/quotient-strip-gap-roots.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_allocation', data=('benchmarks/quotient-strip-allocation.json', 'benchmarks/modular-hyperbola.json')),

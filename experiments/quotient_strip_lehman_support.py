@@ -3,7 +3,7 @@
 import heapq
 import json
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, count
 from math import gcd, isqrt
 from pathlib import Path
 
@@ -110,11 +110,25 @@ def heap_columns(r, gap, work, *, grouped=False):
                     break
 
 
-def first_split(n, partner_cap, screen, solver, *, primitive_sum=False, root_reader=None):
+def integer_radius_levels(n, r):
+    """Return the two squared integer gap bounds and the last k using the larger one."""
+    s = r+1
+    t = r if n >= r*r*s else r-1
+    lower, upper = t*t, (t+1)**2
+    slack = s*upper-n
+    return lower, upper, n//(16*s*slack)
+
+
+def first_split(n, partner_cap, screen, solver, *, primitive_sum=False, root_reader=None,
+                one_endpoint=False):
     """An optional primitive-gap reader is prepared lazily on the first surviving label."""
     work = Counter()
     r = cube_root(n,work)
     gap = public_gap(n,r,partner_cap,screen,work)
+    if one_endpoint:
+        smaller, larger, cutoff = integer_radius_levels(n,r)
+        work.update(radius_setup_squares=3, radius_setup_products=3,
+                    radius_setup_divisions=1, radius_setup_comparisons=1)
     if root_reader is not None and (solver != 'heap' or not primitive_sum):
         raise ValueError('An allocation-aware root reader requires the heap and coprime sums')
     columns = (dense_columns(r,gap,work) if solver == 'dense'
@@ -124,21 +138,34 @@ def first_split(n, partner_cap, screen, solver, *, primitive_sum=False, root_rea
         read = None
         product = k*n
         rad = 4*product
-        denominator = 8*k*(r+1)
         lo = isqrt(rad-1)+1
-        hi = isqrt(rad*(denominator+1)**2)//denominator
         work['multipliers'] += 1
-        work['endpoint_square_roots'] += 2
-        work['endpoint_divisions'] += 1
         step, residue = (4,k+n) if k%2 else (2,1)
         start = lo+(residue-lo)%step
         work['congruence_alignments'] += 1
-        if start > hi:
-            continue
-        accepted = SUM24[product%24]
-        work['product_mod24_lookups'] += 1
-        for z in range(start,hi+1,step):
+        if one_endpoint:
+            work['endpoint_square_roots'] += 1
+            work['radius_level_comparisons'] += 1
+            bound = larger if k <= cutoff else smaller
+            labels = count(start,step)
+        else:
+            denominator = 8*k*(r+1)
+            hi = isqrt(rad*(denominator+1)**2)//denominator
+            work['endpoint_square_roots'] += 2
+            work['endpoint_divisions'] += 1
+            if start > hi:
+                continue
+            labels = range(start,hi+1,step)
+        accepted = None
+        for z in labels:
             disc = z*z-rad
+            if one_endpoint:
+                work['gap_bound_comparisons'] += 1
+                if disc > bound:
+                    break
+            if accepted is None:
+                accepted = SUM24[product%24]
+                work['product_mod24_lookups'] += 1
             work['allowed_candidates'] += 1
             work['sum_mod24_tests'] += 1
             if not accepted[z%24]:

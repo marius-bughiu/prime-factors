@@ -1403,3 +1403,7 @@ import PrimeFactors.QuotientStripParentGap
 import PrimeFactors.QuotientStripGapResidue
 import PrimeFactors.QuotientStripGapRootBudget
 import PrimeFactors.QuotientStripEarlyConvergent
+import PrimeFactors.QuotientStripIntegerRadius
+import PrimeFactors.QuotientStripRadiusPopulation
+import PrimeFactors.QuotientStripRealFirst
+import PrimeFactors.QuotientStripRealNeighborhood

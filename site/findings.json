@@ -1,5 +1,111 @@
 [
   {
+    "id": "lehman-one-endpoint",
+    "category": "gains",
+    "title": "One cutoff halves the roots used to locate search intervals",
+    "impact": "On 96 fixed-width products the search used 13,747 endpoint square roots in place of 27,494. One division per input replaced one upper-endpoint division per visited multiplier. Every first square matched.",
+    "scope": "Products of 24–42 bits with the public prime-width cap. Timings measured the full instrumented batch on an arm64 Mac. Two larger controls also retained their first hits.",
+    "detail": "The ordinary-root reader took 27.181 ms versus 30.027 ms on Python 3.9.6 and 20.895 ms versus 21.822 ms on Python 3.14.7. A separate check preserved all 12,855 genuine square labels across 119,753 small windows.",
+    "sources": [
+      {
+        "href": "discoveries/one-square-root-per-multiplier.md",
+        "label": "Exact cutoff and timing conditions"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripIntegerRadius.lean",
+        "label": "Window and hit equivalence"
+      },
+      {
+        "href": "benchmarks/quotient-strip-integer-radius.json",
+        "label": "Matched counts and bounded checks"
+      }
+    ]
+  },
+  {
+    "id": "lehman-public-real-first",
+    "category": "limits",
+    "title": "At one fixed product, more than 2⁶⁶⁸ multipliers can each be first for real factors",
+    "impact": "For every eligible coprime weight pair, a different balanced pair of positive real factors with exactly the same product attains the first hit at that multiplier. The result holds throughout an explicit interval around its central ratio.",
+    "scope": "2,048-bit N and positive real factors with product N. The sums and gaps can be real. The integer factorization has additional restrictions.",
+    "detail": "At the center for k = ab, the desired gap vanishes while every earlier gap is at least the square root of N/k. For 1,517, a real solution at k = 6 coexists with an integer candidate whose discriminant is 73.",
+    "sources": [
+      {
+        "href": "discoveries/what-balance-alone-leaves-possible.md",
+        "label": "Center, interval and integer examples"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRealFirst.lean",
+        "label": "Fixed-product population"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRealNeighborhood.lean",
+        "label": "Explicit margin and examples"
+      },
+      {
+        "href": "#lehman-real-label-1517",
+        "label": "Factorization certificate for 1,517"
+      }
+    ]
+  },
+  {
+    "id": "lehman-radius-population",
+    "category": "formulas",
+    "title": "Fewer than one in 24k integers get the larger gap radius at multiplier k",
+    "impact": "In every interval between consecutive cubes, the inputs receiving the larger radius form exactly two terminal subintervals, either of which can be empty. Lean gives their combined size by two integer divisions.",
+    "scope": "Uniform population of all integers in a cube-root interval. The count supplies no distributional estimate for balanced semiprimes alone.",
+    "detail": "Summing the exact membership counts bounds the expected number of larger-radius multipliers through r by the harmonic sum through r divided by 24.",
+    "sources": [
+      {
+        "href": "discoveries/one-square-root-per-multiplier.md",
+        "label": "Derivation of the population"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRadiusPopulation.lean",
+        "label": "Exact count and harmonic mean"
+      }
+    ]
+  },
+  {
+    "id": "lehman-radius-edge",
+    "category": "cases",
+    "title": "The final wider multiplier is needed to factor 96,696,851",
+    "impact": "Multiplier 2 gives sum 27,817 and gap 459, producing 7,069 and 13,679. Using the ordinary radius of 458 at this multiplier would discard the first split.",
+    "scope": "Checked boundary example with cube root 458 and cutoff 2. The original reference and all four endpoint and gap-reader combinations recover the identical first hit.",
+    "detail": "Multiplier 3 already uses the smaller radius. The example checks that the transition includes the multiplier equal to the cutoff.",
+    "sources": [
+      {
+        "href": "discoveries/one-square-root-per-multiplier.md",
+        "label": "Why the endpoint is inclusive"
+      },
+      {
+        "href": "#lehman-radius-boundary-96696851",
+        "label": "Checked factors"
+      },
+      {
+        "href": "benchmarks/quotient-strip-integer-radius.json",
+        "label": "Five first-hit comparisons"
+      }
+    ]
+  },
+  {
+    "id": "lehman-every-fixed-interior-weight",
+    "category": "limits",
+    "title": "Every fixed interior weight ratio can win on arbitrarily large prime products",
+    "impact": "Fix a reduced weight pair with ratio strictly between one and two. Short prime intervals let actual balanced semiprimes realize this pair as the first winning allocation infinitely often as the product varies.",
+    "scope": "Asymptotic deduction using the published Baker–Harman–Pintz theorem. The explicit real interval is checked in Lean. The analytic deduction gives no finite threshold or frequency at 2,048 bits.",
+    "detail": "Choose the second prime near the first prime times the target ratio. For a fixed pair, the available prime-interval error shrinks faster in relative terms than the proved tolerance. Earlier integer squares would have to split the very same prime pair.",
+    "sources": [
+      {
+        "href": "discoveries/what-balance-alone-leaves-possible.md",
+        "label": "Proof and primary analytic source"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripRealNeighborhood.lean",
+        "label": "Checked real neighborhood"
+      }
+    ]
+  },
+  {
     "id": "lehman-first-492",
     "category": "formulas",
     "title": "The first winning multiplier comes from one of 492 fractions",
