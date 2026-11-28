@@ -25,6 +25,7 @@ def experiment(name, *args, data=RESEARCH, lean=False, proof=None):
 # fixture and reference result, also when one is added, renamed or removed.
 CHECKS = (
     Check('unit-tests', ('python3', '-m', 'unittest', 'discover', '-s', 'tests'), lean=True),
+    experiment('divisor_grid_census', '--check', data=('benchmarks/divisor-grid-census.json',)),
     experiment('affine_product_census', '--check', data=('benchmarks/affine-product-census.json',)),
     experiment('divisor_alias_interval', '--check', data=('benchmarks/divisor-alias-interval.json',)),
     experiment('fixed_ratio_edge_census', '--check', data=()),

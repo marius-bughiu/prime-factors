@@ -171,7 +171,7 @@ private theorem root_mirror {M j : ℕ} {ω : ℂ} (root : IsPrimitiveRoot ω M)
   rw [←pow_add,Nat.sub_add_cancel jj,root.pow_eq_one,←Complex.inv_eq_conj (by simp [norm_pow,on])]
   exact (inv_mul_cancel₀ (pow_ne_zero j nz)).symm
 
-private theorem phased_conjugate {N m M j s : ℕ} {ω : ℂ} (root : IsPrimitiveRoot ω M)
+theorem phased_conjugate {N m M j s : ℕ} {ω : ℂ} (root : IsPrimitiveRoot ω M)
     (hn : 0<M) (jj : j≤M) :
     ((ω^(M-j))^s*gridPolynomial N m (ω^(M-j))).re =
       ((ω^j)^s*gridPolynomial N m (ω^j)).re := by
@@ -192,7 +192,7 @@ theorem conjugate_reading {N j : ℕ} {ω : ℂ} (root : IsPrimitiveRoot ω N)
     (polynomialValue N (ω^(N-j))).re=(polynomialValue N (ω^j)).re := by
   exact grid_conjugate root hn jj
 
-private theorem mirrored_mean {N : ℕ} {T : ℕ→ℝ} {z ε : ℝ} (np : 0<N)
+theorem mirrored_mean {N : ℕ} {T : ℕ→ℝ} {z ε : ℝ} (np : 0<N)
     (mirror : ∀ j≤N,T (N-j)=T j) (eq : (∑ j∈range N,T j)=(N:ℝ)*z) (Y : ℕ→ℝ)
     (enc : ∀ j∈range (N/2+1), |Y j-T j|≤ε) :
     |(∑ j∈range N,Y (min j (N-j)))/N-z|≤ε := by

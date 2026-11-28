@@ -1,5 +1,271 @@
 [
   {
+    "id": "minimum-corrected-divisor-grids",
+    "category": "gains",
+    "title": "Known divisor sums shrink the grids for 35, 77 and 91",
+    "impact": "The smallest accepted periods fall from 24 to 11, 60 to 25, and 60 to 40. Six, thirteen and twenty-one rounded real readings recover the prime sums 12, 18 and 20.",
+    "scope": "Three small products. Each off-target exponent becomes one or prime after removing its factors of 2 and 3.",
+    "detail": "The corrections subtracted are 530, 1,110 and 208. Lean verifies every smaller positive period fails its stated acceptance rule.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorGridControls.lean",
+        "label": "Minimality and error propagation"
+      },
+      {
+        "href": "benchmarks/divisor-grid-census.json",
+        "label": "Measured readings and costs"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "shorter-grids-census",
+    "category": "cases",
+    "title": "Allowing corrections shortened the minimum period on 194 of 211 small products",
+    "impact": "Every corrected minimum was below the input. In the 8-bit group the total projected reading count fell from 2,398,921 to 1,874,387.",
+    "scope": "Complete populations with 4–8-bit primes and products of twice the prime width. The census determined periods. The three named controls also evaluated the readings.",
+    "detail": "For the 148 eight-bit inputs, finding corrected minima used 4,872,194 off-target lookups. Direct trial found all splits with 1,442 remainder tests.",
+    "sources": [
+      {
+        "href": "experiments/divisor_grid_census.py",
+        "label": "Search and exhaustive independent check"
+      },
+      {
+        "href": "benchmarks/divisor-grid-census.json",
+        "label": "Complete finite census"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "folded-divisor-grid-evaluation",
+    "category": "gains",
+    "title": "Repeated Fourier terms can be added once before computing the readings",
+    "impact": "On the corrected grid at 77, grouping uses 242 off-diagonal progression updates and 137 cosine multiplications, compared with 15,652 term contributions in direct evaluation.",
+    "scope": "Exact agreement with the original rational centers on nine measured grids for 35, 77 and 91. The two counts measure different operations.",
+    "detail": "A row combines the two orders of each unequal divisor pair, then sums equally spaced partners with the same residue. The exact-mean-only variant uses at most one progression per row.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorFourierSupport.lean",
+        "label": "Coefficient as an ordered divisor-pair sum"
+      },
+      {
+        "href": "PrimeFactors/DivisorFourierBlocks.lean",
+        "label": "Folding and exact progression sums"
+      },
+      {
+        "href": "benchmarks/divisor-grid-census.json",
+        "label": "Setup, frequency and mean-only operations"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "divisor-grid-bulk-correction",
+    "category": "gains",
+    "title": "One modular solve per row removes every term with a small factor coordinate",
+    "impact": "At 35, removing the two rows with smaller coordinate 2 or 3 subtracts 66 from the mean of 78 and recovers 12.",
+    "scope": "A cutoff below the smaller prime preserves the target sum. Computing the remaining mean still costs work.",
+    "detail": "For a same-width control, 527 and 667 survive together modulo 140 after rows through 16 are removed. Their prime sums are 48 and 52.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorGridCutoff.lean",
+        "label": "Cutoff, target preservation and both controls"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "prime-only-grid-floor",
+    "category": "limits",
+    "title": "A prime-only isolation grid still needs more than 2²⁰³⁷ real readings at full size",
+    "impact": "If every other degree in the target bin through 4N is prime, the period must exceed 2²⁰³⁸. Even choosing the period after seeing N cannot change the bound.",
+    "scope": "Full-size products of 1,024-bit primes, a single complete grid, and a rule that recognizes zero coefficients at primes.",
+    "detail": "At periods through 2¹⁰²⁴ the bin contains at least 2¹⁰¹⁴ distinct composite off-targets. An omitted small prime generates a progression of them.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorPrimeGridLimit.lean",
+        "label": "Period and composite counts"
+      },
+      {
+        "href": "PrimeFactors/Primorial1481.lean",
+        "label": "Certified prime product"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "rich-composite-grid-alias",
+    "category": "limits",
+    "title": "A single off-target can have 97 distinct prime divisors outside the small wheel",
+    "impact": "At every period through 2¹⁰²⁴, one degree in the selected bin is divisible by 97 distinct primes from 5 through 1,481.",
+    "scope": "The cutoff is 4N for full-size balanced semiprimes. This is a statement about the factorization of an individual unwanted degree.",
+    "detail": "Already two outside primes suffice to defeat a rule allowing at most one such prime. This obstruction holds whenever 1,481² times the period is at most 4N.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeBinRichComposite.lean",
+        "label": "Simultaneous prime divisors"
+      },
+      {
+        "href": "discoveries/how-short-can-the-fourier-grid-be.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "genuine-neighbors-prime-grid",
+    "category": "limits",
+    "title": "Even an ideal filter leaves 65,536 other genuine prime products in a nearby bin",
+    "impact": "On more than 127 of every 128 eligible inputs, every period through 2⁴⁰ retains at least 65,536 other eligible products within distance 2¹²⁸.",
+    "scope": "Counts distinct 2,048-bit products of distinct 1,024-bit primes. The period may be selected using every digit of the input.",
+    "detail": "Their positive divisor coefficients together exceed 32,768 times the target sum. Even one-neighbor isolation is available on fewer than one in 2²³ inputs.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGridWindowPopulation.lean",
+        "label": "Window, period and mass bounds"
+      },
+      {
+        "href": "PrimeFactors/ChebyshevPrimeSample.lean",
+        "label": "Eligible population lower bound"
+      },
+      {
+        "href": "discoveries/which-prime-products-share-a-fourier-bin.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "prime-grid-window-pair",
+    "category": "cases",
+    "title": "Eight units separate a product that shares every small bin from one that can be isolated",
+    "impact": "Within distance 300 of 37,909, every period through eight keeps at least three other eligible products. Period seven isolates 37,901 under the same rule.",
+    "scope": "Two deliberately selected 16-bit products of distinct 8-bit primes. The surviving witnesses in the first example share no factor with the target.",
+    "detail": "The first product is 167 × 227 and the second is 151 × 251. The isolation proof covers the complete small population.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGridWindowExamples.lean",
+        "label": "Explicit competitors and exhaustive isolation"
+      },
+      {
+        "href": "discoveries/which-prime-products-share-a-fourier-bin.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "convex-curves-prime-sum",
+    "category": "limits",
+    "title": "Any differentiable convex or concave curve misses almost every factor sum",
+    "impact": "A fixed such curve reads the full product and comes within one of p + q on fewer than one in 2⁴⁷² eligible products. A curve reaching half needs more than 2⁴⁷¹ convex or concave arcs.",
+    "scope": "All eligible full-size inputs. The slope may change arbitrarily quickly on each arc and corners may occur at the joins.",
+    "detail": "Extreme slopes restrict the number of partners for each smaller prime. Where the slope is moderate, a common set of tangent lines covers the integer product positions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ConvexProductPrediction.lean",
+        "label": "Single-curve bound"
+      },
+      {
+        "href": "PrimeFactors/ConvexProductArcs.lean",
+        "label": "Local arcs and half coverage"
+      },
+      {
+        "href": "discoveries/how-often-can-a-convex-curve-predict-the-factor-sum.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "total-variation-factor-sum",
+    "category": "limits",
+    "title": "A total budget on changes of slope also limits sum predictions",
+    "impact": "When the total derivative variation is at most 2/U for U = 2¹⁰²⁴, a fixed prediction is within one of a fixed weighted sum on fewer than one in 2⁴⁷³ inputs.",
+    "scope": "Differentiable predictors on the full product interval. The numerical budget permits highly concentrated changes of slope.",
+    "detail": "Even 2⁹⁰⁰ times the budget gives a fraction below one in 2²³ for a fixed sum. All four proper multiplier-six allocations together give one in 2²¹.",
+    "sources": [
+      {
+        "href": "PrimeFactors/VariationProductPrediction.lean",
+        "label": "Adaptive approximation"
+      },
+      {
+        "href": "PrimeFactors/VariationProductPopulation.lean",
+        "label": "Coverage fractions"
+      },
+      {
+        "href": "discoveries/how-often-can-a-convex-curve-predict-the-factor-sum.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "mertens-signed-grid-optimum",
+    "category": "formulas",
+    "title": "Möbius inversion gives the best possible worst individual response of a signed filter",
+    "impact": "For 4, 8 and 16 available periods the sharp magnitudes are 1/3, 1/7 and 1/15. Explicit normalized weights attain the bound.",
+    "scope": "One signed real weight per standard target-bin mean. The maximum is taken over the first B divisibility patterns.",
+    "detail": "The reciprocal denominator is the sum of absolute Mertens values at the integer quotients of B. The exact finite identity uses no RH assumption.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SignedGridDivisorResponse.lean",
+        "label": "Inversion, sharp bound and attaining weights"
+      },
+      {
+        "href": "discoveries/what-cancels-when-we-combine-fourier-grids.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "signed-grid-large-alias",
+    "category": "limits",
+    "title": "Signed weights leave a large individual contribution on every full-size input",
+    "impact": "For any normalized weighting of the periods through 2⁴⁰, at least one unwanted degree between N and 2N contributes more than 2⁹⁷⁸ in absolute value.",
+    "scope": "Two 1,024-bit primes and the finite divisor-sum polynomial. Oppositely signed contributions may cancel.",
+    "detail": "For the smaller prime p, the degree N + pj has the same divisibility pattern as j. Its proper divisor q + j gives the coefficient a known lower bound.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SignedGridPrimeAliases.lean",
+        "label": "Signed mean and per-input contribution"
+      },
+      {
+        "href": "discoveries/what-cancels-when-we-combine-fourier-grids.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
+    "id": "signed-grid-cancellation-controls",
+    "category": "cases",
+    "title": "Signed contributions can add to zero despite a large individual term",
+    "impact": "At 77, four weights chosen from the offset patterns give unwanted total −2,500. At 143, eight weights chosen after seeing all unwanted coefficients cancel their total exactly.",
+    "scope": "The second choice uses retrospective information. One of its individual terms is −19.",
+    "detail": "Both sets of weights preserve the target coefficient. The full signed totals are evaluated over every other degree through 4N.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SignedGridExamples.lean",
+        "label": "Exact numerical controls"
+      },
+      {
+        "href": "discoveries/what-cancels-when-we-combine-fourier-grids.md",
+        "label": "Worked explanation"
+      }
+    ]
+  },
+  {
     "id": "affine-triple-controls",
     "category": "limits",
     "title": "Three full-size products force every straight line to miss a prime sum",

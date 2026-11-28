@@ -1,0 +1,19 @@
+# What cancels when we combine Fourier grids?
+
+A Fourier average at period $m$ keeps the coefficient at $N$ along with all the coefficients at degrees having the same remainder as $N$. We can give one such average a negative weight and subtract it from the others. **How well can those weights suppress the unwanted coefficients while preserving the factor sum?** Two small examples show why the size of one contribution and the sum of all contributions need separate tests. [Signed mean identity](../PrimeFactors/SignedGridPrimeAliases.lean) · [Exact examples](../PrimeFactors/SignedGridExamples.lean)
+
+**For 77**, assign weights $(-1,1,2,1)/3$ to periods 1, 2, 3 and 4. They add to one, so the target coefficient $7+11=18$ keeps its full weight. The contributions from degrees 84, 91, 98 and 105 are respectively $-139/3$, $0$, $24$ and $86/3$. After including *every* other degree from 2 through 308, the total unwanted contribution is $-2500$. These weights minimize the largest response on the first four divisibility patterns. [Four responses and the full signed sum](../PrimeFactors/SignedGridExamples.lean)
+
+**For 143**, eight normalized weights give an exact unwanted total of zero, even though degree 154 alone contributes $-19$. We chose the weights after summing the unwanted coefficients. This is a control for cancellation. Computing weights that achieve the same cancellation from a large input at low cost remains open. [Calibrated control, weights and verification](../PrimeFactors/SignedGridExamples.lean)
+
+## Why some individual response must survive
+
+Let $w_m$ be the weight for period $m$, from 1 through $B$, with $\sum w_m=1$. For a displacement $j$ the combined response is $F(j)=\sum_{m\mid j,\ m\le B}w_m$. Write $M(t)=\sum_{d\le t}\mu(d)$ for the Mertens function, the running sum of the Möbius function. Finite Möbius inversion gives an exact identity.
+
+$$1=\sum_{j=1}^B M(\lfloor B/j\rfloor) F(j).$$
+
+Define $D_B=\sum_{j=1}^B |M(\lfloor B/j\rfloor)|$. At least one of those $B$ responses has magnitude at least $1/D_B$. This is the best possible bound on the largest response on these test indices. Lean constructs weights attaining it. For $B=4,8,16$ the exact values are $1/3,1/7,1/15$. This finite formula requires no assumptions about zeros of zeta. The connection to RH is specific: estimates for the Mertens function constrain the denominator of this response bound. They do not determine the unwanted total at a given product. [Minimax theorem](../PrimeFactors/SignedGridDivisorResponse.lean) · [Classical inversion](https://dlmf.nist.gov/27.5) · [Soundararajan’s RH-dependent Mertens estimates](https://arxiv.org/abs/0705.0723)
+
+For $N=pq$ and $B<p$, degree $N+pj=p(q+j)$ has exactly the same response as displacement $j$. Every period considered is coprime to $p$, so a period divides $pj$ precisely when it divides $j$. At that degree $q+j$ is a proper divisor, making the coefficient at least $q+j$. The elementary bound $D_B\le B(1+\log B)$ now has a concrete consequence. With **any real weights** for the periods up to $2^{40}$ that preserve the target, at least one actual degree between $N$ and $2N$ contributes more than $2^{978}$ in absolute value for two 1,024-bit primes. The degree exists for each product. Locating the displayed witness by this construction uses the hidden smaller prime. [Full-width individual contribution](../PrimeFactors/SignedGridPrimeAliases.lean)
+
+An identity for the *signed total* could still help recover the factors. To use it, we would need to choose weights or estimate the remaining total from public information accurately enough to identify a unique sum, and account for the work to do so. The example at 143 gives an exact test case for that distinction. [Exact cancellation](../PrimeFactors/SignedGridExamples.lean)

@@ -1,5 +1,25 @@
 [
   {
+    "id": "prime-grid-window-rich-37909",
+    "description": "Ordinary Fermat baseline at the 16-bit input retaining three other balanced semiprimes for every period through eight.",
+    "n": "37909",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["167", "227"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "prime-grid-window-isolated-37901",
+    "description": "Ordinary Fermat baseline for the nearby 16-bit input isolated by period seven in a radius-300 window.",
+    "n": "37901",
+    "max_steps": 7,
+    "status": "complete",
+    "factors": ["151", "251"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
     "id": "affine-largest-prime-14351",
     "description": "Ordinary search baseline for the seven-bit shared-prime control. The affine sum N/127 + 127 equals 240 on this product.",
     "n": "14351",
