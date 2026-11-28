@@ -1491,3 +1491,13 @@ import PrimeFactors.FixedRatioBudgetFrequency
 import PrimeFactors.FixedRatioMenuSpacing
 import PrimeFactors.FixedRatioMenuLength
 import PrimeFactors.FixedRatioMenuPrimeSpacing
+import PrimeFactors.FixedRatioScreenedRank
+import PrimeFactors.FixedRatioScreenedExamples
+import PrimeFactors.FixedRatioThirdPrime
+import PrimeFactors.FixedRatioPersistentRanks
+import PrimeFactors.FixedRatioClippedMenu
+import PrimeFactors.FixedRatioCenteredClip
+import PrimeFactors.FixedRatioClippedPrimeExample
+import PrimeFactors.FixedRatioPrefixMenus
+import PrimeFactors.FixedRatioListPacking
+import PrimeFactors.FixedRatioListPrediction

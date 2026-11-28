@@ -1,5 +1,183 @@
 [
   {
+    "id": "screened-rank-full-example",
+    "category": "cases",
+    "title": "Divisibility by 2 and 3 cuts 30,528 positions to exactly 10,176 square checks",
+    "impact": "On a second constructed 2,048-bit product, the first label succeeds. In the 32-bit comparison, ranks 1 and 20 become 1 and 7 square checks.",
+    "scope": "Previously certified, specially constructed products. Tests include the genuine hit. No timing assumption.",
+    "detail": "At every joint modulus supported on 2 and 3 the compatible sums are exactly the labels coprime to 6.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioScreenedExamples.lean",
+        "label": "Exact counts"
+      },
+      {
+        "href": "#interior-prime-family-2048",
+        "label": "Existing full-size example"
+      },
+      {
+        "href": "discoveries/which-three-to-two-sums-survive-small-prime-tests.md",
+        "label": "Counting the survivors"
+      }
+    ]
+  },
+  {
+    "id": "screened-rank-population",
+    "category": "limits",
+    "title": "The mean exceeds 150 square checks in the narrow band after every power of 2 and 3",
+    "impact": "The wider-band mean exceeds 1,263. More than 2¹⁵¹⁷ covered products need between 17,067 and 28,088 surviving square checks in either band.",
+    "scope": "Uniform directly covered pairs for each mean. The full-size population counts use the stated RH mean-square and unconditional prime estimates.",
+    "detail": "Two labels in every six pass. The proof explicitly counts the incomplete block at the endpoint.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioScreenedRank.lean",
+        "label": "Exact work, means and populations"
+      },
+      {
+        "href": "discoveries/which-three-to-two-sums-survive-small-prime-tests.md",
+        "label": "Screen comparison"
+      }
+    ]
+  },
+  {
+    "id": "third-prime-screened-work",
+    "category": "limits",
+    "title": "Choosing an extra prime separately for each product still leaves 6,824 checks on the middle rank group",
+    "impact": "At least 69,904 tests remain on the late group, including its true sum. Both counts allow all powers of 2 and 3 together with one copy of the chosen prime.",
+    "scope": "Extra prime from 5 through 1,021. The per-input screening bound is elementary. The group sizes use an RH-dependent estimate.",
+    "detail": "Every 6ℓ consecutive labels supply at least ℓ−1 jointly compatible sums for a chosen prime ℓ.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioThirdPrime.lean",
+        "label": "Joint period count"
+      },
+      {
+        "href": "discoveries/which-three-to-two-sums-survive-small-prime-tests.md",
+        "label": "Populations and intervals"
+      }
+    ]
+  },
+  {
+    "id": "persistent-three-two-wrong",
+    "category": "limits",
+    "title": "At least 352 false square candidates survive every power of primes up through 11 on the middle rank group",
+    "impact": "On the late group at least 3,616 false candidates remain. With primes up through 13 the corresponding guarantees are 80 and 1,360.",
+    "scope": "Counts only labels strictly before the true sum. The modulus and precision may vary by candidate. Full-size group counts use the stated RH-dependent estimate.",
+    "detail": "The Chinese remainder theorem combines classes that retain a factor pair at every admissible modulus. Each counted discriminant is a nonsquare in the integers.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPersistentRanks.lean",
+        "label": "Persistent classes and integer nonsquares"
+      },
+      {
+        "href": "discoveries/which-three-to-two-sums-survive-small-prime-tests.md",
+        "label": "Screened work"
+      }
+    ]
+  },
+  {
+    "id": "prefix-menu-frequency",
+    "category": "limits",
+    "title": "Using 501 leading product bits to choose 65,536 ranks still reaches fewer than one in 2⁴⁹⁹ eligible pairs",
+    "impact": "One selected rank reaches fewer than one in 2⁵⁰⁷. The same bounds hold through 502 leading bits in the narrow band.",
+    "scope": "The rule can also receive the smaller prime. Counts cover the genuine sum including its second-root occurrences. The upper fractions use two published unconditional estimates.",
+    "detail": "For a fixed smaller prime, the products whose true label occurs span at most two prefix values at these precisions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioPrefixMenus.lean",
+        "label": "Prefix count and frequency"
+      },
+      {
+        "href": "discoveries/when-the-first-ranks-cover-the-most-partners.md",
+        "label": "Information available to the rule"
+      }
+    ]
+  },
+  {
+    "id": "prefix-list-prediction",
+    "category": "limits",
+    "title": "Even 64 guesses from the leading 503 bits miss the stopping position by at least 97 on more than one in 700 covered products",
+    "impact": "In the wider band 256 guesses from 501 bits miss by at least 257 on more than one in 1,050 directly covered products.",
+    "scope": "The guess is a list of raw ranks and may also use the smaller prime. The error fractions use the RH-dependent mean-square estimate and the stated unconditional estimates.",
+    "detail": "On the common-prefix side, one guess can be close to at most two adjacent partner intervals in the selected range.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioListPrediction.lean",
+        "label": "List-error fractions"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioListPacking.lean",
+        "label": "Rank separation"
+      },
+      {
+        "href": "discoveries/when-the-first-ranks-cover-the-most-partners.md",
+        "label": "Interpretation"
+      }
+    ]
+  },
+  {
+    "id": "clipped-real-rank-optimum",
+    "category": "formulas",
+    "title": "The first B ranks maximize allowed real partner length whenever the interval contains 3p/2",
+    "impact": "The property holds after balance and both bit-width restrictions for all the full-size interior smaller primes used in the rank study.",
+    "scope": "Real partner lengths with a fixed smaller coordinate. Prime counts are a separate statistic.",
+    "detail": "For factors between X and 2X, the symmetric band keeps the center exactly when 4X² ≤ 3p² and 3p < 4X, assuming X ≤ p < 2X.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioCenteredClip.lean",
+        "label": "Center condition and optimum"
+      },
+      {
+        "href": "discoveries/when-the-first-ranks-cover-the-most-partners.md",
+        "label": "Intervals and prime partners"
+      }
+    ]
+  },
+  {
+    "id": "clipped-sixth-census",
+    "category": "cases",
+    "title": "The entire allowed partner interval occurs at rank six for the 13-bit prime 4,637",
+    "impact": "The only eligible prime partners are 7,237 and 7,243. Both products have 26 bits, and the first five ranks cover none of the interval.",
+    "scope": "A deliberately selected prime, a full symmetric radius-1/16 band, and the doubled bit-width requirement.",
+    "detail": "The lower product cutoff removes every partner near the stationary center.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioClippedMenu.lean",
+        "label": "Complete prime census"
+      },
+      {
+        "href": "#clipped-sixth-7237",
+        "label": "First product"
+      },
+      {
+        "href": "#clipped-sixth-7243",
+        "label": "Second product"
+      }
+    ]
+  },
+  {
+    "id": "clipped-prime-reversal",
+    "category": "cases",
+    "title": "Rank two contains twice as many prime partners as rank one in a selected 7-bit interval",
+    "impact": "At p = 83, rank one spans at least 13 units and contains only 113. Rank two spans at most 7.25 units and contains 107 and 109.",
+    "scope": "The extra lower-half ratio restriction is [5/4,3/2]. Both factors have 7 bits, and each product has 14 bits.",
+    "detail": "The center is present, so maximizing real interval length can pick the rank with fewer primes.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioClippedPrimeExample.lean",
+        "label": "Lengths, prime census and ranks"
+      },
+      {
+        "href": "#left-band-second-107",
+        "label": "Rank-two example"
+      },
+      {
+        "href": "discoveries/when-the-first-ranks-cover-the-most-partners.md",
+        "label": "All three products"
+      }
+    ]
+  },
+  {
     "id": "rank-menu-real-optimum",
     "category": "formulas",
     "title": "The first B ranks cover the greatest total length of possible real partners",

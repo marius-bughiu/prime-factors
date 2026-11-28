@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+In the fixed 3:2 search, screening at every power of 2 and 3 leaves exactly 10,176 checks on one previously certified full-size product. For more than $2^{1517}$ covered products, even all powers of primes through 11 leave at least 352 false candidates before the genuine sum under the stated prime estimates. The leading 501 bits can select different guesses for each product, yet a list of 65,536 positions still covers fewer than one in $2^{499}$ eligible products. [Surviving checks](which-three-to-two-sums-survive-small-prime-tests.md) · [Prefix-dependent guesses and exact partner intervals](when-the-first-ranks-cover-the-most-partners.md)
+
 On products inside the narrow 3:2 band, the mean unscreened rank exceeds 453 under the stated prime estimates. More than $2^{1517}$ full-size products have ranks from 51,201 to 84,261. The leading 503 product bits can be identical for early and late partners of the same smaller prime. [Stopping time and prefix ambiguity](how-long-before-the-three-to-two-sum-appears.md)
 
 One fixed 3:2 band leaves at most 1,843,200 possible weighted sums at full size, while ordinary Fermat needs more than $2^{1017}$ midpoint increments on every input in that band. Its share of eligible prime pairs is below $2^{-487}$ unconditionally and above $2^{-508}$ under the stated RH interval estimates. [Work, counts and a small example](a-fixed-three-to-two-band-at-2048-bits.md)

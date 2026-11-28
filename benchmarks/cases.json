@@ -1,5 +1,70 @@
 [
   {
+    "id": "clipped-sixth-7237",
+    "description": "One of exactly two eligible partners when clipping leaves only the sixth 3:2 rank. Ordinary Fermat baseline.",
+    "n": "33557969",
+    "max_steps": 145,
+    "status": "complete",
+    "factors": [
+      "4637",
+      "7237"
+    ],
+    "remaining": [],
+    "fermat_steps": 145
+  },
+  {
+    "id": "clipped-sixth-7243",
+    "description": "The other eligible partner when clipping leaves only the sixth 3:2 rank. Ordinary Fermat baseline.",
+    "n": "33585791",
+    "max_steps": 145,
+    "status": "complete",
+    "factors": [
+      "4637",
+      "7243"
+    ],
+    "remaining": [],
+    "fermat_steps": 145
+  },
+  {
+    "id": "left-band-second-107",
+    "description": "First of two rank-two prime partners in the selected one-sided 7-bit case. The baseline finds 83 by trial division.",
+    "n": "8881",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": [
+      "83",
+      "107"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "left-band-second-109",
+    "description": "Second rank-two prime partner in the selected one-sided 7-bit case. The baseline finds 83 by trial division.",
+    "n": "9047",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": [
+      "83",
+      "109"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "left-band-first-113",
+    "description": "Only rank-one prime partner in the selected one-sided 7-bit case. The baseline finds 83 by trial division.",
+    "n": "9379",
+    "max_steps": 2,
+    "status": "complete",
+    "factors": [
+      "83",
+      "113"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "prefix-rank-one-32",
     "description": "Ordinary Fermat baseline for the selected 32-bit common-prefix pair whose 3:2 sum has rank 1",
     "n": "2401060117",
