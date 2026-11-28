@@ -1,5 +1,201 @@
 [
   {
+    "id": "affine-triple-controls",
+    "category": "limits",
+    "title": "Three full-size products force every straight line to miss a prime sum",
+    "impact": "At least one prediction of p + q is wrong by more than 2¹⁰¹⁷. Even the best possible choice of slope and intercept has this problem.",
+    "scope": "Three deliberately selected products of certified 1,024-bit primes. The predictor may read all 2,048 bits.",
+    "detail": "The exact optimum is half of the middle sum’s vertical distance from the line through the outer two. Allowing any proper multiplier-six allocation still forces an error greater than 2¹⁰¹⁶.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AffineProductControls.lean",
+        "label": "Three-point proof and all 64 allocations"
+      },
+      {
+        "href": "benchmarks/fixed-ratio-public-edge.json",
+        "label": "Full-size fixtures"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "affine-population-count",
+    "category": "limits",
+    "title": "A line predicts the factor sum within one on fewer than one in 2⁹⁸⁵ pairs",
+    "impact": "Even allowing an error of 2⁹⁶⁰, fewer than one in 2²⁵ pairs can match.",
+    "scope": "All distinct pairs of 1,024-bit primes with a 2,048-bit product. The bounds are unconditional and apply to each fixed weighted sum with positive weight on the larger prime.",
+    "detail": "For each smaller prime, the error changes linearly as the other prime varies. Counting how many such rows can contain several partners bounds the total number of matches.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AffineProductPopulation.lean",
+        "label": "Integer row count"
+      },
+      {
+        "href": "PrimeFactors/AffineProductCoverage.lean",
+        "label": "Prime-pair fractions"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "affine-menu-proper",
+    "category": "limits",
+    "title": "A trillion preselected lines still leave almost every product outside the search",
+    "impact": "With up to 2⁴⁰ lines and a search radius of 2⁴⁰ around each, fewer than one in 2⁹⁰³ eligible pairs can yield a proper split of 6N.",
+    "scope": "All full-size eligible pairs. The selection and ordering of the fixed lines may use the entire product.",
+    "detail": "The count includes each of the four ways of grouping the factors of 6 with the primes to give a nontrivial gcd.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AffineProductCoverage.lean",
+        "label": "Menu and proper-split counts"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "curved-product-sum",
+    "category": "limits",
+    "title": "Smooth predictions of the factor sum also have a coverage limit",
+    "impact": "At the derivative-variation bound satisfied by 2√N, fewer than one in 2⁴⁷³ eligible pairs is within one. Increasing the permitted variation by 2⁹⁰⁰ still leaves fewer than one in 2²³.",
+    "scope": "A fixed differentiable function on the full 2,048-bit product interval. No zero-location hypothesis is needed.",
+    "detail": "On each short interval its tangent approximates the curve within one. Counting all four proper multiplier-six allocations gives the respective bounds of one in 2⁴⁷¹ and one in 2²¹.",
+    "sources": [
+      {
+        "href": "PrimeFactors/CurvedProductPrediction.lean",
+        "label": "Tangent bounds and square-root example"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "affine-known-factor",
+    "category": "cases",
+    "title": "One straight line gives the exact sum on more than 2¹⁰¹¹ full-size products",
+    "impact": "If Q is the largest 1,024-bit prime, N/Q + Q is exact on a share greater than one in 2¹⁰¹³ of the eligible inputs.",
+    "scope": "The coefficient supplies Q. Every successful product in this exact comparison shares that prime.",
+    "detail": "With Q = 13, the line correctly returns 20 for 91 and 24 for 143. The full-size lower bound follows by counting the possible partners.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AffineProductExamples.lean",
+        "label": "Exact characterization and lower bound"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "best-line-census",
+    "category": "cases",
+    "title": "An exhaustive fit counts the most sums any straight line can predict on small primes",
+    "impact": "For 7-, 8- and 9-bit primes the best line comes within one of p + q on 29 of 42, 63 of 148 and 134 of 543 products.",
+    "scope": "Complete finite populations. Fitting uses the training factors. For the 3p + 2q target the respective maxima are 18, 54 and 103.",
+    "detail": "A Lean proof reduces all real lines to finitely many candidates. A rational sweep computes the counts. A rescaled 8-bit ordinary-sum line reaches 103 of 543 on the next width without refitting.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AffineProductFit.lean",
+        "label": "Sweep completeness"
+      },
+      {
+        "href": "research/affine-product-census.json",
+        "label": "Exact fits and transfer counts"
+      },
+      {
+        "href": "discoveries/can-a-line-predict-the-sum-of-two-primes.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "fourier-reading-replay",
+    "category": "cases",
+    "title": "Noisy readings computed from 35 and 77 recover both exact factor sums",
+    "impact": "Averaging 18 readings gives 12 for 35. Averaging 39 gives 18 for 77. A square check recovers 5 × 7 and 7 × 11.",
+    "scope": "Two small inputs with prime factors greater than three. Each observation can have absolute error 14.",
+    "detail": "The finite polynomial through degree 4N amplifies the sum by 15. Direct evaluation took 7,920 and 46,956 weighted additions. Direct trial needed one and two candidate remainders.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorAliasInterval.lean",
+        "label": "Extraction and error bounds"
+      },
+      {
+        "href": "research/divisor-alias-interval.json",
+        "label": "Rounded observations and work counts"
+      },
+      {
+        "href": "discoveries/reading-a-factor-sum-with-noisy-fourier-samples.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "fourier-shorter-prime-bins",
+    "category": "gains",
+    "title": "Known zero coefficients allow shorter observation grids at 35 and 77",
+    "impact": "At 35 the prime sum needs 13 phase-weighted readings on the shorter grid. At 77 it needs 31, compared with 18 and 39 readings in the full-grid rule.",
+    "scope": "These two small grids use certified prime exponents to eliminate other contributions. The shorter rules require more accurate readings.",
+    "detail": "At 77 a separate proof permits 31 ordinary real readings with each error below one half. With only the multiplier identities, arbitrary nuisance coefficients can conceal different sums on every shorter ordinary grid.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorAliasInterval.lean",
+        "label": "Short-grid recovery and its limits"
+      },
+      {
+        "href": "discoveries/reading-a-factor-sum-with-noisy-fourier-samples.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "gcd-second-moment-sum",
+    "category": "formulas",
+    "title": "A full-period mean of squared gcds identifies the factor sum",
+    "impact": "For 8 ≤ p < q ≤ 2p, an error of at most 1.5 in this mean still leaves exactly one possible sum in its residue class modulo four.",
+    "scope": "Computing the mean term by term costs N gcd evaluations. Finding a nontrivial gcd at any interior term already exposes a factor.",
+    "detail": "For 143 the exact mean is 23,711/143 and the recovered sum is 24.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorAliasGcdMean.lean",
+        "label": "Moment identity, precision and control"
+      },
+      {
+        "href": "discoveries/reading-a-factor-sum-with-noisy-fourier-samples.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
+    "id": "mellin-coefficient-precision",
+    "category": "formulas",
+    "title": "One individual logarithmic coefficient fixes the even factor sum at full size",
+    "impact": "Absolute precision of 2⁻¹⁰²⁴ on the coefficient 2 log(p) log(q) uniquely determines the even sum p + q.",
+    "scope": "Balanced distinct odd primes with product below 2²⁰⁴⁸. The individual coefficient is a supplied reading.",
+    "detail": "The proof bounds how far the candidate sum can move when the reading changes. An efficient way to isolate this coefficient from the product is still open.",
+    "sources": [
+      {
+        "href": "PrimeFactors/MellinObservableCertificate.lean",
+        "label": "Precision and uniqueness"
+      },
+      {
+        "href": "discoveries/reading-a-factor-sum-with-noisy-fourier-samples.md",
+        "label": "Explanation and examples"
+      }
+    ]
+  },
+  {
     "id": "edge-prefix-control",
     "category": "cases",
     "title": "Two certified 2,048-bit products share their first 527 bits and need radically different corrections",

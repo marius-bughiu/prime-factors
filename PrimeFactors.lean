@@ -1515,3 +1515,12 @@ import PrimeFactors.WeightedEndpointSparseOffsets
 import PrimeFactors.WeightedEndpointFarOffsets
 import PrimeFactors.FixedRatioEdgeOffsetControls
 import PrimeFactors.WeightedEndpointOtherAllocations
+import PrimeFactors.AffineProductPopulation
+import PrimeFactors.AffineProductCoverage
+import PrimeFactors.AffineProductControls
+import PrimeFactors.AffineProductExamples
+import PrimeFactors.AffineProductFit
+import PrimeFactors.CurvedProductPrediction
+import PrimeFactors.DivisorAliasInterval
+import PrimeFactors.DivisorAliasGcdMean
+import PrimeFactors.MellinObservableCertificate

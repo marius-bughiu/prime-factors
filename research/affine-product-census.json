@@ -1,0 +1,195 @@
+{
+  "radius": 1,
+  "cohorts": [
+    {
+      "prime_bits": 7,
+      "product_bits": 14,
+      "pairs": 42,
+      "shared_prime_examples": [
+        {
+          "n": "8509",
+          "factors": [
+            "67",
+            "127"
+          ]
+        },
+        {
+          "n": "14351",
+          "factors": [
+            "113",
+            "127"
+          ]
+        }
+      ],
+      "anchor_points_per_fit": 42,
+      "slope_intervals_per_fit": 1722,
+      "sorted_endpoints_per_fit": 3444,
+      "fits": [
+        {
+          "weights": [
+            1,
+            1
+          ],
+          "slope": "22/2349",
+          "intercept": "250139/2349",
+          "max_within_one": 29,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 127,
+          "encoded_exact": 12,
+          "encoded_within_one": 12
+        },
+        {
+          "weights": [
+            3,
+            2
+          ],
+          "slope": "8/339",
+          "intercept": "760/3",
+          "max_within_one": 18,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 127,
+          "encoded_exact": 12,
+          "encoded_within_one": 16
+        }
+      ]
+    },
+    {
+      "prime_bits": 8,
+      "product_bits": 16,
+      "pairs": 148,
+      "shared_prime_examples": [
+        {
+          "n": "32881",
+          "factors": [
+            "131",
+            "251"
+          ]
+        },
+        {
+          "n": "60491",
+          "factors": [
+            "241",
+            "251"
+          ]
+        }
+      ],
+      "anchor_points_per_fit": 148,
+      "slope_intervals_per_fit": 21756,
+      "sorted_endpoints_per_fit": 43512,
+      "fits": [
+        {
+          "weights": [
+            1,
+            1
+          ],
+          "slope": "1/226",
+          "intercept": "51095/226",
+          "max_within_one": 63,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 251,
+          "encoded_exact": 22,
+          "encoded_within_one": 27,
+          "previous_width_fit": {
+            "source_bits": 7,
+            "slope": "11/2349",
+            "intercept": "500278/2349",
+            "within_one": 27,
+            "within_two": 53
+          }
+        },
+        {
+          "weights": [
+            3,
+            2
+          ],
+          "slope": "135/10783",
+          "intercept": "5163063/10783",
+          "max_within_one": 54,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 251,
+          "encoded_exact": 22,
+          "encoded_within_one": 36,
+          "previous_width_fit": {
+            "source_bits": 7,
+            "slope": "4/339",
+            "intercept": "1520/3",
+            "within_one": 15,
+            "within_two": 33
+          }
+        }
+      ]
+    },
+    {
+      "prime_bits": 9,
+      "product_bits": 18,
+      "pairs": 543,
+      "shared_prime_examples": [
+        {
+          "n": "133867",
+          "factors": [
+            "263",
+            "509"
+          ]
+        },
+        {
+          "n": "256027",
+          "factors": [
+            "503",
+            "509"
+          ]
+        }
+      ],
+      "anchor_points_per_fit": 543,
+      "slope_intervals_per_fit": 294306,
+      "sorted_endpoints_per_fit": 588612,
+      "fits": [
+        {
+          "weights": [
+            1,
+            1
+          ],
+          "slope": "89/40824",
+          "intercept": "18741635/40824",
+          "max_within_one": 134,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 509,
+          "encoded_exact": 41,
+          "encoded_within_one": 61,
+          "previous_width_fit": {
+            "source_bits": 8,
+            "slope": "1/452",
+            "intercept": "51095/113",
+            "within_one": 103,
+            "within_two": 180
+          }
+        },
+        {
+          "weights": [
+            3,
+            2
+          ],
+          "slope": "191/29417",
+          "intercept": "27184457/29417",
+          "max_within_one": 103,
+          "exact_on_best": 0,
+          "on_boundary": 2,
+          "encoded_larger_prime": 509,
+          "encoded_exact": 41,
+          "encoded_within_one": 68,
+          "previous_width_fit": {
+            "source_bits": 8,
+            "slope": "135/21566",
+            "intercept": "10326126/10783",
+            "within_one": 59,
+            "within_two": 106
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A straight line reading the entire product gets within one of the true sum on fewer than one in $2^{985}$ eligible prime pairs. Three explicit 2,048-bit inputs already force the best line to miss one sum by more than $2^{1017}$. A separate finite Fourier calculation recovers the sums at 35 and 77 from bounded-error observations, with the cost of obtaining the observations recorded. [Full-size bounds and three controls](can-a-line-predict-the-sum-of-two-primes.md) · [Two finite reconstructions](reading-a-factor-sum-with-noisy-fourier-samples.md)
+
 Among the products passing the public boundary cutoffs, fewer than one in $2^{507}$ prime pairs splits immediately under the stated prime-count estimates. Even reaching $2^{960}$ labels above the endpoint finds a square on fewer than one in 65,536 admitted pairs. A complete classroom census records all five first-label splits and all 27 splits on the first eight labels. [Denominator, search limits and small certificates](how-often-the-public-boundary-predicts-a-square.md)
 
 Near the public upper product boundary of the fixed 3:2 row, the only possible square-producing label is $2U+\lfloor3N/U\rfloor+1$, with $U=2^{1024}$. One deliberately constructed 2,048-bit product splits there on a single test. A second splits outside the row, and a third gives a nonsquare. [Exact window, rarity and certified examples](one-square-at-the-product-boundary.md)

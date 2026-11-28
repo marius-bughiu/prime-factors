@@ -1,0 +1,338 @@
+{
+  "products": [
+    {
+      "n": "35",
+      "observations": [
+        6200,
+        80,
+        80,
+        60,
+        60,
+        400,
+        -140,
+        640,
+        40,
+        60,
+        280,
+        -100,
+        380,
+        100,
+        740,
+        420,
+        80,
+        120
+      ],
+      "sample_error_upper_milli": 8658,
+      "observed_mean": "2560/7",
+      "sum_center": "1258/105",
+      "sum_radius": "14/15",
+      "proposed_sum": 12,
+      "factors": [
+        "5",
+        "7"
+      ],
+      "work": {
+        "polynomial_degree": 140,
+        "ordered_terms": 440,
+        "coefficient_mass": 6198,
+        "real_readings": 18,
+        "cosine_table_entries": 18,
+        "rational_horner_steps": 216,
+        "weighted_additions": 7920,
+        "discriminant_square_roots": 1,
+        "direct_trial_bound_square_roots": 1,
+        "direct_trial_remainders": 1,
+        "direct_quotient_divisions": 1
+      }
+    },
+    {
+      "n": "77",
+      "observations": [
+        30300,
+        180,
+        180,
+        180,
+        220,
+        -120,
+        120,
+        740,
+        500,
+        120,
+        200,
+        1640,
+        0,
+        -1160,
+        340,
+        -360,
+        320,
+        -20,
+        40,
+        120,
+        160,
+        540,
+        1480,
+        -160,
+        0,
+        -780,
+        1620,
+        620,
+        1020,
+        0,
+        580,
+        -1020,
+        120,
+        1520,
+        20,
+        800,
+        240,
+        260,
+        240
+      ],
+      "sample_error_upper_milli": 9727,
+      "observed_mean": "51300/77",
+      "sum_center": "6936/385",
+      "sum_radius": "14/15",
+      "proposed_sum": 18,
+      "factors": [
+        "7",
+        "11"
+      ],
+      "work": {
+        "polynomial_degree": 308,
+        "ordered_terms": 1204,
+        "coefficient_mass": 30306,
+        "real_readings": 39,
+        "cosine_table_entries": 39,
+        "rational_horner_steps": 468,
+        "weighted_additions": 46956,
+        "discriminant_square_roots": 1,
+        "direct_trial_bound_square_roots": 1,
+        "direct_trial_remainders": 2,
+        "direct_quotient_divisions": 1
+      }
+    }
+  ],
+  "rounding_multiple": 20,
+  "uniform_sample_budget": 14,
+  "machins_formula": {
+    "pi_lower": "82897734054435918961108/26387168299946630859375",
+    "pi_upper": "471661273023004128472/150134446131591796875",
+    "cosine_table_bracket": [
+      "392699/125000",
+      "3141593/1000000"
+    ],
+    "atan_terms_including_next": [
+      7,
+      3
+    ]
+  },
+  "phase_grids": [
+    {
+      "n": "35",
+      "period": 24,
+      "shift": 13,
+      "off_target_prime_indices": [
+        11,
+        59,
+        83,
+        107,
+        131
+      ],
+      "work_for_both_roundings": {
+        "polynomial_degree": 140,
+        "ordered_terms": 440,
+        "coefficient_mass": 6198,
+        "real_readings": 13,
+        "cosine_table_entries": 13,
+        "rational_horner_steps": 156,
+        "weighted_additions": 5720,
+        "off_target_primality_square_roots": 5,
+        "off_target_trial_remainders": 35
+      },
+      "runs": [
+        {
+          "rounding_multiple": 1,
+          "observations": [
+            6198,
+            172,
+            -102,
+            -29,
+            89,
+            5,
+            31,
+            -169,
+            -768,
+            -99,
+            53,
+            -97,
+            -4084
+          ],
+          "sample_error_upper_milli": 428,
+          "certified_radius": "3/4",
+          "observed_mean": "143/12",
+          "mean_only_even_bounds": [
+            12,
+            12
+          ],
+          "mean_only_even_count": 1,
+          "proposed_sum": 12,
+          "factors": [
+            "5",
+            "7"
+          ],
+          "discriminant_square_roots": 1
+        },
+        {
+          "rounding_multiple": 20,
+          "observations": [
+            6200,
+            180,
+            -100,
+            -20,
+            80,
+            0,
+            40,
+            -160,
+            -760,
+            -100,
+            60,
+            -100,
+            -4080
+          ],
+          "sample_error_upper_milli": 9355,
+          "certified_radius": "14",
+          "observed_mean": "15",
+          "mean_only_even_bounds": [
+            2,
+            28
+          ],
+          "mean_only_even_count": 14,
+          "proposed_sum": null,
+          "factors": null,
+          "discriminant_square_roots": 0
+        }
+      ]
+    },
+    {
+      "n": "77",
+      "period": 60,
+      "shift": 43,
+      "off_target_prime_indices": [
+        17,
+        137,
+        197,
+        257
+      ],
+      "work_for_both_roundings": {
+        "polynomial_degree": 308,
+        "ordered_terms": 1204,
+        "coefficient_mass": 30306,
+        "real_readings": 31,
+        "cosine_table_entries": 31,
+        "rational_horner_steps": 372,
+        "weighted_additions": 37324,
+        "off_target_primality_square_roots": 4,
+        "off_target_trial_remainders": 41
+      },
+      "runs": [
+        {
+          "rounding_multiple": 1,
+          "observations": [
+            30306,
+            -1380,
+            -924,
+            -397,
+            332,
+            -90,
+            263,
+            -27,
+            84,
+            -626,
+            932,
+            271,
+            -2374,
+            366,
+            126,
+            60,
+            -372,
+            -394,
+            764,
+            92,
+            -4056,
+            714,
+            -348,
+            -207,
+            471,
+            -42,
+            29,
+            449,
+            708,
+            760,
+            -19594
+          ],
+          "sample_error_upper_milli": 501,
+          "certified_radius": "3/4",
+          "observed_mean": "18",
+          "mean_only_even_bounds": [
+            18,
+            18
+          ],
+          "mean_only_even_count": 1,
+          "proposed_sum": 18,
+          "factors": [
+            "7",
+            "11"
+          ],
+          "discriminant_square_roots": 1
+        },
+        {
+          "rounding_multiple": 20,
+          "observations": [
+            30300,
+            -1380,
+            -920,
+            -400,
+            340,
+            -100,
+            260,
+            -20,
+            80,
+            -620,
+            940,
+            280,
+            -2380,
+            360,
+            120,
+            60,
+            -380,
+            -400,
+            760,
+            100,
+            -4060,
+            720,
+            -340,
+            -200,
+            480,
+            -40,
+            20,
+            440,
+            700,
+            760,
+            -19600
+          ],
+          "sample_error_upper_milli": 9768,
+          "certified_radius": "14",
+          "observed_mean": "53/3",
+          "mean_only_even_bounds": [
+            4,
+            30
+          ],
+          "mean_only_even_count": 14,
+          "proposed_sum": null,
+          "factors": null,
+          "discriminant_square_roots": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 [
   {
+    "id": "affine-largest-prime-14351",
+    "description": "Ordinary search baseline for the seven-bit shared-prime control. The affine sum N/127 + 127 equals 240 on this product.",
+    "n": "14351",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["113", "127"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "public-edge-classroom-outside-34",
     "description": "Ordinary Fermat baseline for a 34-bit product recovered at the public endpoint outside the specified ratio interval.",
     "n": "11572640759",
