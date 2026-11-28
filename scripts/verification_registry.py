@@ -25,6 +25,7 @@ def experiment(name, *args, data=RESEARCH, lean=False, proof=None):
 # fixture and reference result, also when one is added, renamed or removed.
 CHECKS = (
     Check('unit-tests', ('python3', '-m', 'unittest', 'discover', '-s', 'tests'), lean=True),
+    experiment('fixed_ratio_edge_census', '--check', data=()),
     Check('fixed_ratio_public_edge', ('python3', '-m', 'experiments.fixed_ratio_public_edge'),
           ('benchmarks/fixed-ratio-public-edge.json',), lean=True, outputs=('fixed-ratio-public-edge.lean',)),
     experiment('fractional_rough_lifts', data=('benchmarks/fractional-rough-lifts.json',)),

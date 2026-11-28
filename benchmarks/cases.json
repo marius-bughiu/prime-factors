@@ -1,5 +1,18 @@
 [
   {
+    "id": "public-edge-classroom-outside-34",
+    "description": "Ordinary Fermat baseline for a 34-bit product recovered at the public endpoint outside the specified ratio interval.",
+    "n": "11572640759",
+    "max_steps": 2104,
+    "status": "complete",
+    "factors": [
+      "88301",
+      "131059"
+    ],
+    "remaining": [],
+    "fermat_steps": 2104
+  },
+  {
     "id": "public-edge-classroom-34",
     "description": "Ordinary Fermat baseline on the selected 34-bit boundary example whose public 3:2 label is 527009.",
     "n": "11572127519",

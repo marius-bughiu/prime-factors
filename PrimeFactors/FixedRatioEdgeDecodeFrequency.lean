@@ -124,9 +124,9 @@ private theorem partner_span {q : ℕ} (bq : (U:ℝ)-H≤q) :
   have lim : t≤57*(2:ℝ)^493*((U:ℝ)-H) := by norm_num [t,U,H,lower,delta,radius]
   exact lim.trans (mul_le_mul_of_nonneg_left bq (by norm_num))
 
-/-- Unconditional frequency amongst all eligible ordered prime pairs of the
-raw division returning both primes correctly in the full public window. -/
-theorem decoded_rare : 2^1029*decoded.card<eligible.card := by
+/-- At most 19·2^493 larger primes can occur in a correct ordered decode.
+For each there are at most 21·2^491 smaller partners in the public window. -/
+theorem decoded_cap : decoded.card≤(19*2^493)*(21*2^491) := by
   let Q := decoded.image Prod.snd
   let P (q : ℕ) := primes.filter fun p => (p,q)∈decoded
   have Qdata : ∀ q∈Q,q∈primes ∧ (U:ℝ)-H≤q ∧ (q:ℝ)≤U := by
@@ -159,13 +159,17 @@ theorem decoded_rare : 2^1029*decoded.card<eligible.card := by
     rintro ⟨p,q⟩ m
     exact mem_biUnion.mpr ⟨q,mem_image_of_mem Prod.snd m,
       mem_image_of_mem _ (mem_filter.mpr ⟨(data m).1,m⟩ : p∈P q)⟩
-  have cap : decoded.card≤(19*2^493)*(21*2^491) := calc
+  calc
     _ ≤ ∑ q∈Q,(pairs q).card := (card_le_card sub).trans card_biUnion_le
     _ ≤ ∑ _q∈Q,(21*2^491) := sum_le_sum (fun q h => card_image_le.trans (pcard q h))
     _ = Q.card*(21*2^491) := by simp
     _ ≤ _ := Nat.mul_le_mul_right _ qcard
+
+/-- Unconditional frequency amongst all eligible ordered prime pairs of the
+raw division returning both primes correctly in the full public window. -/
+theorem decoded_rare : 2^1029*decoded.card<eligible.card := by
   apply Nat.lt_of_mul_lt_mul_left (a:=21000000)
-  exact (Nat.mul_le_mul_left 21000000 (Nat.mul_le_mul_left (2^1029) cap)).trans_lt
+  exact (Nat.mul_le_mul_left 21000000 (Nat.mul_le_mul_left (2^1029) decoded_cap)).trans_lt
     ((by decide +kernel : 21000000*(2^1029*((19*2^493)*(21*2^491)))≤2^2046).trans_lt
       ChebyshevPrimeSample.eligible_count)
 

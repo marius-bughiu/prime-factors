@@ -1,5 +1,177 @@
 [
   {
+    "id": "edge-prefix-control",
+    "category": "cases",
+    "title": "Two certified 2,048-bit products share their first 527 bits and need radically different corrections",
+    "impact": "One needs an offset of 1. The other needs a 1,018-bit offset. Every predictor using just their common prefix misses at least one correction by 2¹⁰¹⁶ or more.",
+    "scope": "Two constructed products passing the same public window. The base guess still reads the entire product.",
+    "detail": "A 34-bit example differs in a single binary digit and gives genuine offsets of 160 and 10,168.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioEdgeOffsetControls.lean",
+        "label": "Both prefix comparisons"
+      },
+      {
+        "href": "benchmarks/fixed-ratio-public-edge.json",
+        "label": "Full-size decimal inputs"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Examples and scope"
+      }
+    ]
+  },
+  {
+    "id": "edge-far-proper-splits",
+    "category": "limits",
+    "title": "Large positive offsets constrain all four ways a square can yield a proper factor",
+    "impact": "Even 2⁸⁰⁰ preselected guesses at least 2⁹⁰⁰ + 1 above the floor-rounded endpoint succeed on fewer than one in 2⁷⁶ admitted pairs.",
+    "scope": "The admitted-window denominator uses the explicit finite prime-count premises. The success event requires a gcd strictly between 1 and the input product.",
+    "detail": "At each possible larger prime, a large deviation restricts the smaller partners. The three alternative allocations add at most 9(2⁵⁰⁰ + 1) pairs per offset.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedEndpointFarOffsets.lean",
+        "label": "Large offsets"
+      },
+      {
+        "href": "PrimeFactors/WeightedEndpointOtherAllocations.lean",
+        "label": "All proper allocations"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Examples and scope"
+      }
+    ]
+  },
+  {
+    "id": "edge-sparse-offset-menu",
+    "category": "limits",
+    "title": "Even 2²⁵⁶ widely separated offset guesses reach fewer than one in 2²⁵¹ admitted pairs at their genuine sum",
+    "impact": "A list of 2⁵⁰⁰ offsets reaches fewer than one in 128. Allowing a product to pick one of 2²⁵⁶ lists of 2¹²⁰ guesses each still leaves the success share below 2⁻¹³¹.",
+    "scope": "A shared collection of signed offsets from the rounded endpoint, with the RH-dependent admitted-window denominator. Magnitudes and spacing are unrestricted.",
+    "detail": "The exact upper count for one offset is elementary and independent of where the offset is placed.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedEndpointSparseOffsets.lean",
+        "label": "Finite lists and product-dependent choices"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Counts and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "edge-admitted-frequency",
+    "category": "limits",
+    "title": "Fewer than one in 2⁵⁰⁷ admitted prime pairs splits on the first boundary label",
+    "impact": "Both product cutoffs can be checked before the search. Passing them leaves over 2¹⁵⁰⁰ possible prime pairs across the window.",
+    "scope": "Sorted distinct 1,024-bit prime pairs with 2,048-bit products inside the window. The short-interval denominator assumes the published RH-dependent mean-square estimate.",
+    "detail": "The numerator includes correct ordered outputs outside the original ratio interval.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioEdgeDenominator.lean",
+        "label": "Admitted pairs and share"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioEdgeDecodeFrequency.lean",
+        "label": "Absolute upper count"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Derivation and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "edge-admitted-offsets",
+    "category": "limits",
+    "title": "Even every positive label through the endpoint plus 2⁹⁶⁰ reaches fewer than one in 65,536 admitted pairs",
+    "impact": "A range ending 2⁵¹² above the endpoint reaches fewer than one in 2²⁴⁰. The bounds cover any product-dependent choice inside those ranges.",
+    "scope": "The denominator is the same conditional population of admitted prime pairs. A label is successful when its integer discriminant is square.",
+    "detail": "For more than 2¹⁵⁰⁰ pairs, the genuine sum is at least U/560 above the integer endpoint, where U = 2¹⁰²⁴.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioEdgeOffsetSearch.lean",
+        "label": "All square tests up to each cutoff"
+      },
+      {
+        "href": "PrimeFactors/FixedRatioEdgeDenominator.lean",
+        "label": "Lower bound on the distance"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Derivation and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "edge-classroom-census",
+    "category": "cases",
+    "title": "The boundary formula splits five of all 2,802 admitted classroom products",
+    "impact": "Eight consecutive labels split 27 products and require 22,326 square roots with stopping at the first split. Only one of the original five lies inside the predicted ratio interval.",
+    "scope": "Complete census of 9,833,320 distinct 17-bit prime pairs whose product has 34 bits, with the scaled classroom cutoffs.",
+    "detail": "Two enumerations agree on membership. Lean checks the decimal input, primality and exact decoding for every one of the 27 successes.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedRatioEdgeCensus.lean",
+        "label": "All 27 prime-pair certificates"
+      },
+      {
+        "href": "experiments/fixed_ratio_edge_census.py",
+        "label": "Complete census and work counts"
+      },
+      {
+        "href": "tests/test_fixed_ratio_edge_census.py",
+        "label": "Expected results and control"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Derivation and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "weighted-endpoint-all-products",
+    "category": "limits",
+    "title": "Across all eligible products, nearest rounding matches the true 3:2 sum on fewer than one in 2⁹⁹² pairs",
+    "impact": "For any fixed positive first weight and nonnegative second weight, fewer than one in 2⁹⁹⁰ pairs puts the genuine sum within one unit of the endpoint expression.",
+    "scope": "All sorted distinct 1,024-bit prime pairs with full 2,048-bit products. These upper bounds require only elementary estimates.",
+    "detail": "The count concerns equality with the weighted sum; its square root gives the absolute weighted gap.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedEndpointAllProducts.lean",
+        "label": "Fixed-weight upper bounds and square root"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Derivation and assumptions"
+      }
+    ]
+  },
+  {
+    "id": "weighted-endpoint-known-prime",
+    "category": "cases",
+    "title": "A certified 1,024-bit prime gives a family where nearest rounding always returns the true sum",
+    "impact": "More than 2⁹⁵⁸ distinct partners work under the stated Schoenfeld prime counts. One explicit pair is certified unconditionally.",
+    "scope": "Every guaranteed product here uses the same public larger prime and a smaller prime in the specified interval around 2U/3.",
+    "detail": "The endpoint error is strictly below half a unit. The shared larger prime can also be tested directly by division.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedEndpointKnownPrime.lean",
+        "label": "Restricted family and exact rounding"
+      },
+      {
+        "href": "PrimeFactors/NearEndpointPrimes.lean",
+        "label": "Certified fixed larger prime"
+      },
+      {
+        "href": "discoveries/how-often-the-public-boundary-predicts-a-square.md",
+        "label": "Derivation and assumptions"
+      }
+    ]
+  },
+  {
     "id": "public-edge-factorization",
     "category": "cases",
     "title": "One square test recovers both primes of a constructed 2,048-bit product at raw rank 819,200",

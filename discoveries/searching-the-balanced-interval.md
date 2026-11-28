@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Among the products passing the public boundary cutoffs, fewer than one in $2^{507}$ prime pairs splits immediately under the stated prime-count estimates. Even reaching $2^{960}$ labels above the endpoint finds a square on fewer than one in 65,536 admitted pairs. A complete classroom census records all five first-label splits and all 27 splits on the first eight labels. [Denominator, search limits and small certificates](how-often-the-public-boundary-predicts-a-square.md)
+
 Near the public upper product boundary of the fixed 3:2 row, the only possible square-producing label is $2U+\lfloor3N/U\rfloor+1$, with $U=2^{1024}$. One deliberately constructed 2,048-bit product splits there on a single test. A second splits outside the row, and a third gives a nonsquare. [Exact window, rarity and certified examples](one-square-at-the-product-boundary.md)
 
 In the fixed 3:2 search, screening at every power of 2 and 3 leaves exactly 10,176 checks on one previously certified full-size product. For more than $2^{1517}$ covered products, even all powers of primes through 11 leave at least 352 false candidates before the genuine sum under the stated prime estimates. The leading 501 bits can select different guesses for each product, yet a list of 65,536 positions still covers fewer than one in $2^{499}$ eligible products. [Surviving checks](which-three-to-two-sums-survive-small-prime-tests.md) · [Prefix-dependent guesses and exact partner intervals](when-the-first-ranks-cover-the-most-partners.md)
