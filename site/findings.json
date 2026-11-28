@@ -1,5 +1,93 @@
 [
   {
+    "id": "suffix-formula-half-product",
+    "category": "limits",
+    "title": "Reading half the product to choose a formula still rarely locates the prime ratio",
+    "impact": "Even with a different whole-product rational function for each 1,024-bit ending, fewer than one in 2¹⁹⁵ eligible prime pairs have their ratio inside the predicted interval.",
+    "scope": "All distinct 1,024-bit primes with a 2,048-bit product, one count per pair. Each polynomial may have arbitrary real coefficients and degree up to 2²⁸. The interval width is 2⁻⁶⁸³.",
+    "detail": "With at most 512 bits selecting the formula, the fraction is below one in 2⁵⁷⁹. With at most 1,280 bits it is below one in eight.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-factor-ratios-can-one-formula-locate.md",
+        "label": "Sample, formula and counting argument"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripSuffixBounds.lean",
+        "label": "Unconditional finite bounds"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripSuffixCurve.lean",
+        "label": "Coverage of a monotone formula"
+      }
+    ]
+  },
+  {
+    "id": "suffix-only-half-product",
+    "category": "limits",
+    "title": "A lookup using the last 1,024 bits locates fewer than one in 2²²⁶ ratios",
+    "impact": "Even a table fitted to the entire population cannot put the ratio into a width-2⁻⁶⁸³ interval more often than this using only those bits.",
+    "scope": "Each table entry may choose any real lower endpoint. Equal weighting over pairs of distinct 1,024-bit primes with full-width products.",
+    "detail": "The corresponding success fractions are below one in 2⁶¹⁰ for 512 bits and one in 2³⁴ for 1,280 bits.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-factor-ratios-can-one-formula-locate.md",
+        "label": "What a lookup can recover"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripSuffixBounds.lean",
+        "label": "Lookup-only corollaries"
+      }
+    ]
+  },
+  {
+    "id": "suffix-thin-box-count",
+    "category": "formulas",
+    "title": "A fixed product ending limits the number of pairs in every thin rectangle",
+    "impact": "With an odd product fixed modulo h², a translated box of side lengths hA and hB contains at most h/2 + ⌊40AB/3⌋ possible integer pairs.",
+    "scope": "Natural-coordinate half-open boxes, h a power of two larger than one, A and B smaller than h, and AB smaller than h. The coordinates may be composite.",
+    "detail": "Inside each low-digit class the modular pairs lie on one line. Only a bounded number of classes admit two nearby points.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-factor-ratios-can-one-formula-locate.md",
+        "label": "Derivation and example"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripLiftOccupancy.lean",
+        "label": "Occupancy theorem"
+      },
+      {
+        "href": "PrimeFactors/QuotientStripLiftDirections.lean",
+        "label": "Counting low digits"
+      }
+    ]
+  },
+  {
+    "id": "suffix-thin-box-boundary",
+    "category": "cases",
+    "title": "Three points show where the straight-line argument can fail",
+    "impact": "At modulus 64, three points in the same low-digit class have product residue 11 and triangle determinant −512. They do not lie on one line.",
+    "scope": "A deliberately chosen small example with digit spans 3 by 3 and radix 8. The census also checks 170,408 boxes within or at the thin-box boundary.",
+    "detail": "Another example shows two genuine prime products, 391 and 1,927, ending in the same byte with both factor pairs inside the same square.",
+    "sources": [
+      {
+        "href": "benchmarks/quotient-strip-lift-occupancy.json",
+        "label": "Box census and examples"
+      },
+      {
+        "href": "experiments/quotient_strip_lift_occupancy.py",
+        "label": "Independent enumeration"
+      },
+      {
+        "href": "#lehman-two-directions-391",
+        "label": "Prime factors of 391"
+      },
+      {
+        "href": "#suffix-box-1927",
+        "label": "Prime factors of 1,927"
+      }
+    ]
+  },
+  {
     "id": "lehman-modular-box",
     "category": "formulas",
     "title": "Two weighted sums can certify the integer product across a whole region",
@@ -24,8 +112,8 @@
   {
     "id": "lehman-shared-extrema",
     "category": "gains",
-    "title": "Corner and edge tests certify 37 of 40 occupied boxes at one modulus",
-    "impact": "Accounting for both sums together raised the certified count from 35 to 37 at modulus 65,537. Including both sum parities certified all 40 occupied boxes.",
+    "title": "Corner and edge tests certified 37 of the 40 boxes containing the factors",
+    "impact": "Accounting for both sums together raised the certified count from 35 to 37 at modulus 65,537. Including both sum parities certified all 40 boxes containing the true factors.",
     "scope": "The 40 products are synthetic. Each scan tried every bin, and the result concerns the final product test inside a box.",
     "detail": "At modulus 1,021 with a modulo-eight check, the matched single-sum method needed 43 final probes and adding the second-sum bound reduced that to 42.",
     "sources": [
@@ -107,7 +195,7 @@
     "title": "A suffix-indexed rational formula may read the entire product and still rarely fit",
     "impact": "With a separate numerator and denominator of degree at most 2²⁸ per trailing 512-bit word, the ratio success fraction is below one in 2⁴⁶⁴.",
     "scope": "Arbitrary real coefficients, width 2⁻⁶⁸³, actual full-width prime pairs. Poles count as misses.",
-    "detail": "Holding the larger prime fixed exposes increasing formula pieces. Holding the smaller prime fixed handles decreasing pieces.",
+    "detail": "This bound fixes one prime at a time. Counting both primes together strengthens the 512-bit estimate to one in 2⁵⁷⁹.",
     "sources": [
       {
         "href": "discoveries/predicting-the-ratio-from-product-bits.md",

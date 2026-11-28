@@ -7,17 +7,21 @@ The population here consists of **actual** distinct 1,024-bit primes $p<q$ whose
 | Information or formula permitted | Upper bound on the fraction of successes |
 |---|---:|
 | Up to 341 trailing product bits | $<2^{-667}$ |
-| Up to 512 trailing bits | $<2^{-496}$ |
+| Up to 512 trailing bits | $<2^{-610}$ |
+| Up to 1,024 trailing bits | $<2^{-226}$ |
+| Up to 1,280 trailing bits | $<2^{-34}$ |
 | Up to 683 leading and 341 trailing bits, read jointly | $<2^{-658}$ |
 | Up to 683 leading and 512 trailing bits, read jointly | $<2^{-487}$ |
 | Up to 341 trailing bits select a rational function of the **whole** product, degree limit $2^{28}$ | $<2^{-635}$ |
-| Up to 512 trailing bits select such a rational function | $<2^{-464}$ |
+| Up to 512 trailing bits select such a rational function | $<2^{-579}$ |
+| Up to 1,024 trailing bits select such a rational function | $<2^{-195}$ |
+| Up to 1,280 trailing bits select such a rational function | $<1/8$ |
 
-The leading-bit count includes the fixed leading one. For the last two rows, each suffix gets its own numerator and denominator polynomials with arbitrary real coefficients. Each degree is at most $2^{28}$, and a zero denominator counts as a miss. These bounds use an unconditional finite count of eligible primes. [Suffix counts](../PrimeFactors/QuotientStripLowWordAdvice.lean) · [Joint counts](../PrimeFactors/QuotientStripJointWordAdvice.lean) · [Whole-product rational predictors](../PrimeFactors/QuotientStripRatioPredictor.lean)
+The leading-bit count includes the fixed leading one. For the formula rows, each suffix gets its own numerator and denominator polynomials with arbitrary real coefficients. Each degree is at most $2^{28}$, and a zero denominator counts as a miss. These bounds use an unconditional finite count of eligible primes. The 512-bit row originally gave $<2^{-464}$ by fixing one prime at a time. Counting both primes together strengthens it. [Suffix counts](../PrimeFactors/QuotientStripLowWordAdvice.lean) · [Joint counts](../PrimeFactors/QuotientStripJointWordAdvice.lean) · [Whole-product counting proof](how-many-factor-ratios-can-one-formula-locate.md)
 
 ## Why so little of the population fits
 
-Fix the smaller prime $p$. With the interval position fixed, the allowed larger primes $q$ lie in an interval of length $p\,2^{-683}<2^{341}$. Partners that agree modulo $2^{341}$ are therefore distinguishable only by leaving this interval. If the predictor reads up to 341 low product bits, two such partners give it the same word and the same prediction. At most one can succeed. There are only $2^{340}$ odd partner residues. Reading up to 512 bits increases the latter count to $2^{511}$. Summing over $p$ and applying the prime-population bound gives the first two rows. [Finite injection and sharper constants](../PrimeFactors/QuotientStripLowWordAdvice.lean)
+Fix the smaller prime $p$. With the interval position fixed, the allowed larger primes $q$ lie in an interval of length $p\,2^{-683}<2^{341}$. Partners that agree modulo $2^{341}$ are therefore distinguishable only by leaving this interval. If the predictor reads up to 341 low product bits, two such partners give it the same word and the same prediction. At most one can succeed. There are only $2^{340}$ odd partner residues. Reading up to 512 bits increases the latter count to $2^{511}$. Summing over $p$ and applying the prime-population bound gives the 341-bit result and an initial 512-bit bound of $<2^{-496}$. The stronger lookup bounds in the table count both coordinates together and use a constant function for each ending. [Finite injection and sharper constants](../PrimeFactors/QuotientStripLowWordAdvice.lean)
 
 Leading bits require a different count. When two successful products agree on 683 leading bits their difference is less than $2^{1365}$. Agreement of their ratios within $2^{-683}$ also bounds the difference of their smaller factors. The identity $N=p^2(q/p)$ forces that difference to be less than $2^{342}$. Encoding the product words and the smaller odd prime modulo $2^{342}$ then determines a successful pair uniquely. For fewer leading bits the same argument may refine the observed word before counting. [Spacing and injectivity](../PrimeFactors/QuotientStripJointWordAdvice.lean)
 

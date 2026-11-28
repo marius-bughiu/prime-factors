@@ -1423,3 +1423,8 @@ import PrimeFactors.QuotientStripRatioBaseline
 import PrimeFactors.QuotientStripRatioPredictor
 import PrimeFactors.QuotientStripNeighborCertificate
 import PrimeFactors.QuotientStripRectangleExtrema
+import PrimeFactors.QuotientStripCollinearPacking
+import PrimeFactors.QuotientStripLiftDirections
+import PrimeFactors.QuotientStripLiftOccupancy
+import PrimeFactors.QuotientStripSuffixCurve
+import PrimeFactors.QuotientStripSuffixBounds

@@ -18,7 +18,7 @@ Both prime factors are odd. Checking the parities of the two traces forces both 
 
 The cohort comprises 40 synthetic semiprimes of 24–27 bits selected with a fixed seed. Each scan receives only $N$ and the balanced-prime promise. All 32 bins are searched for each input. Of the 1,280 bins, 1,259 have a nonempty first-sum interval. Forty contain a genuine in-range lift. The replay checks every rectangle lift and both signs against direct integer enumeration. [Selection, signed gaps and validation](../benchmarks/quotient-strip-neighbor-certificate.json)
 
-| Auxiliary modulus and extra check | Final rectangle product probes | One-sum CRT gap-square probes | CRT with the second-sum bound | Occupied boxes certified by the corner-and-edge bound |
+| Auxiliary modulus and extra check | Final rectangle product probes | One-sum CRT gap-square probes | CRT with the second-sum bound | Boxes certified among the 40 containing the true factors |
 |---|---:|---:|---:|---:|
 | 1,021 alone | 96 | 65 | 64 | 2 of 40 |
 | 1,021 and parity | 65 | 51 | 50 | 5 of 40 |

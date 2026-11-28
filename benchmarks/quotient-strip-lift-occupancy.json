@@ -1,0 +1,673 @@
+{
+  "convention": "The square census and boundary controls use inclusive coordinate spans h*a and h*b; all coordinates are unwrapped integer representatives. Heavy means at least s+1 points sharing x mod h. Arrays are indexed by s=1,2,... .",
+  "sample": "Square census uses 2*L²<h. For h=4,8 it covers all odd n mod h² and all origin residues in both axes. For h=16,32 it covers every odd n at ten selected origins. For h=64,128 it uses 150 distinct odd n and ten selected origins per input with Random(7783217). Rectangle controls have a*b=h, all odd n and three prespecified origins.",
+  "bound": "For T=floor(a/s), U=floor(b/s), A_v and B_v count the positive integers up to T and U with 2-adic valuation v. The tested bound is min(h/2,4*sum(2^v*A_v*B_v)). Modular pairs can include false integer products.",
+  "square_work": {
+    "directly_enumerated_boxes": 160,
+    "occupied_classes": 258321,
+    "modular_points": 272443,
+    "collinearity_determinants": 2899
+  },
+  "square_rows": {
+    "4/1": {
+      "boxes": 2048,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        64,
+        0
+      ],
+      "maximum_heavy_classes": [
+        1,
+        0
+      ],
+      "class_bounds": [
+        2,
+        0
+      ]
+    },
+    "8/1": {
+      "boxes": 131072,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        512,
+        0
+      ],
+      "maximum_heavy_classes": [
+        1,
+        0
+      ],
+      "class_bounds": [
+        4,
+        0
+      ]
+    },
+    "16/1": {
+      "boxes": 1280,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        1,
+        0
+      ],
+      "class_bounds": [
+        4,
+        0
+      ]
+    },
+    "16/2": {
+      "boxes": 1280,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        168,
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        2,
+        1,
+        0
+      ],
+      "class_bounds": [
+        8,
+        4,
+        0
+      ]
+    },
+    "32/1": {
+      "boxes": 5120,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        1,
+        0
+      ],
+      "class_bounds": [
+        4,
+        0
+      ]
+    },
+    "32/2": {
+      "boxes": 5120,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        291,
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        2,
+        1,
+        0
+      ],
+      "class_bounds": [
+        12,
+        4,
+        0
+      ]
+    },
+    "32/3": {
+      "boxes": 5120,
+      "maximal_occupancy": 4,
+      "boxes_with_heavy_class": [
+        990,
+        299,
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        4,
+        2,
+        1,
+        0
+      ],
+      "class_bounds": [
+        16,
+        4,
+        4,
+        0
+      ]
+    },
+    "64/1": {
+      "boxes": 1500,
+      "maximal_occupancy": 1,
+      "boxes_with_heavy_class": [
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        0,
+        0
+      ],
+      "class_bounds": [
+        4,
+        0
+      ]
+    },
+    "64/2": {
+      "boxes": 1500,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        48,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        2,
+        0,
+        0
+      ],
+      "class_bounds": [
+        12,
+        4,
+        0
+      ]
+    },
+    "64/3": {
+      "boxes": 1500,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        149,
+        34,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "class_bounds": [
+        24,
+        4,
+        4,
+        0
+      ]
+    },
+    "64/4": {
+      "boxes": 1500,
+      "maximal_occupancy": 4,
+      "boxes_with_heavy_class": [
+        478,
+        106,
+        34,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        4,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        32,
+        12,
+        4,
+        4,
+        0
+      ]
+    },
+    "64/5": {
+      "boxes": 1500,
+      "maximal_occupancy": 5,
+      "boxes_with_heavy_class": [
+        853,
+        214,
+        105,
+        41,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        6,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        32,
+        12,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    "128/1": {
+      "boxes": 1500,
+      "maximal_occupancy": 1,
+      "boxes_with_heavy_class": [
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        0,
+        0
+      ],
+      "class_bounds": [
+        4,
+        0
+      ]
+    },
+    "128/2": {
+      "boxes": 1500,
+      "maximal_occupancy": 2,
+      "boxes_with_heavy_class": [
+        27,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        12,
+        4,
+        0
+      ]
+    },
+    "128/3": {
+      "boxes": 1500,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        91,
+        21,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        24,
+        4,
+        4,
+        0
+      ]
+    },
+    "128/4": {
+      "boxes": 1500,
+      "maximal_occupancy": 4,
+      "boxes_with_heavy_class": [
+        269,
+        64,
+        21,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        4,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        40,
+        12,
+        4,
+        4,
+        0
+      ]
+    },
+    "128/5": {
+      "boxes": 1500,
+      "maximal_occupancy": 5,
+      "boxes_with_heavy_class": [
+        521,
+        129,
+        65,
+        22,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        60,
+        12,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    "128/6": {
+      "boxes": 1500,
+      "maximal_occupancy": 6,
+      "boxes_with_heavy_class": [
+        923,
+        213,
+        100,
+        68,
+        24,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        6,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        64,
+        24,
+        12,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    "128/7": {
+      "boxes": 1500,
+      "maximal_occupancy": 7,
+      "boxes_with_heavy_class": [
+        1201,
+        469,
+        163,
+        103,
+        65,
+        23,
+        0,
+        0
+      ],
+      "maximum_heavy_classes": [
+        8,
+        4,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "class_bounds": [
+        64,
+        24,
+        12,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    }
+  },
+  "boundary_work": {
+    "directly_enumerated_boxes": 1368,
+    "occupied_classes": 7570,
+    "modular_points": 10604,
+    "collinearity_determinants": 300
+  },
+  "boundary_rows": {
+    "4/2/2": {
+      "boxes": 24,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        14,
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        2,
+        1,
+        0
+      ],
+      "class_bounds": [
+        2,
+        2,
+        0
+      ]
+    },
+    "8/2/4": {
+      "boxes": 96,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        68,
+        10,
+        0
+      ],
+      "maximum_heavy_classes": [
+        3,
+        1,
+        0
+      ],
+      "class_bounds": [
+        4,
+        4,
+        0
+      ]
+    },
+    "8/4/2": {
+      "boxes": 96,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        70,
+        10,
+        0
+      ],
+      "maximum_heavy_classes": [
+        3,
+        1,
+        0
+      ],
+      "class_bounds": [
+        4,
+        4,
+        0
+      ]
+    },
+    "16/4/4": {
+      "boxes": 384,
+      "maximal_occupancy": 5,
+      "boxes_with_heavy_class": [
+        269,
+        110,
+        42,
+        2,
+        0
+      ],
+      "maximum_heavy_classes": [
+        8,
+        2,
+        2,
+        1,
+        0
+      ],
+      "class_bounds": [
+        8,
+        8,
+        4,
+        4,
+        0
+      ]
+    },
+    "16/2/8": {
+      "boxes": 384,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        362,
+        34,
+        0
+      ],
+      "maximum_heavy_classes": [
+        6,
+        1,
+        0
+      ],
+      "class_bounds": [
+        8,
+        8,
+        0
+      ]
+    },
+    "16/8/2": {
+      "boxes": 384,
+      "maximal_occupancy": 3,
+      "boxes_with_heavy_class": [
+        363,
+        34,
+        0
+      ],
+      "maximum_heavy_classes": [
+        6,
+        1,
+        0
+      ],
+      "class_bounds": [
+        8,
+        8,
+        0
+      ]
+    }
+  },
+  "examples": {
+    "noncollinear": {
+      "h": 8,
+      "n": 11,
+      "x": [
+        1,
+        25
+      ],
+      "y": [
+        3,
+        27
+      ],
+      "low_x": 1,
+      "points": [
+        [
+          1,
+          11
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          25,
+          3
+        ]
+      ],
+      "determinant": -512
+    },
+    "saturation": [
+      {
+        "h": 4,
+        "span": 2,
+        "points": 3
+      },
+      {
+        "h": 8,
+        "span": 2,
+        "points": 3
+      },
+      {
+        "h": 16,
+        "span": 4,
+        "points": 5
+      },
+      {
+        "h": 32,
+        "span": 5,
+        "points": 6
+      },
+      {
+        "h": 64,
+        "span": 8,
+        "points": 9
+      },
+      {
+        "h": 128,
+        "span": 11,
+        "points": 12
+      }
+    ],
+    "half_open_low_byte": {
+      "square": "[0,48) × [0,48)",
+      "modulus": 256,
+      "residue": 135,
+      "ordered_pairs": [
+        [
+          3,
+          45
+        ],
+        [
+          5,
+          27
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          21,
+          43
+        ],
+        [
+          23,
+          17
+        ],
+        [
+          27,
+          5
+        ],
+        [
+          41,
+          47
+        ],
+        [
+          43,
+          21
+        ],
+        [
+          45,
+          3
+        ],
+        [
+          47,
+          41
+        ]
+      ],
+      "ordered_pair_counts_by_product": {
+        "135": 6,
+        "391": 2,
+        "903": 2,
+        "1927": 2
+      }
+    }
+  }
+}

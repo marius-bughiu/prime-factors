@@ -1825,5 +1825,15 @@
     "factors": ["4513", "8377"],
     "remaining": [],
     "fermat_steps": 297
+  },
+  {
+    "id": "suffix-box-1927",
+    "description": "Synthetic example selected alongside 391 because both products have the same low byte and both prime pairs fit in the square [0,48) on each axis",
+    "n": "1927",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["41", "47"],
+    "remaining": [],
+    "fermat_steps": 0
   }
 ]

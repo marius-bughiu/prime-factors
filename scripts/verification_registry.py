@@ -120,6 +120,7 @@ CHECKS = (
     experiment('quotient_strip_ratio_blocker', data=('benchmarks/quotient-strip-ratio-blocker.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_ratio_advice', data=('benchmarks/quotient-strip-ratio-advice.json',)),
     experiment('quotient_strip_neighbor_certificate', data=('benchmarks/quotient-strip-neighbor-certificate.json',)),
+    experiment('quotient_strip_lift_occupancy', data=('benchmarks/quotient-strip-lift-occupancy.json',)),
     experiment('quotient_strip_convergents', data=('benchmarks/quotient-strip-convergents.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_gap_roots', data=('benchmarks/quotient-strip-gap-roots.json', 'benchmarks/quotient-strip-lehman-support.json')),
     experiment('quotient_strip_allocation', data=('benchmarks/quotient-strip-allocation.json', 'benchmarks/modular-hyperbola.json')),
