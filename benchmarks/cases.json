@@ -1,5 +1,25 @@
 [
   {
+    "id": "seventh-reading-control-1073",
+    "description": "Chosen product whose previously ambiguous six-reading word is resolved by the extra parity through 3N/128.",
+    "n": "1073",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "37"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "seventh-reading-control-5809",
+    "description": "Chosen product whose previously ambiguous six-reading word is resolved by the extra parity through 3N/128.",
+    "n": "5809",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["37", "157"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "ninth-seven-control-3961",
     "description": "Chosen product sharing every proper width-64 parity with 697, with a different public seventh bit and a different oriented sum modulo 128.",
     "n": "3961",

@@ -1,5 +1,67 @@
 [
   {
+    "id": "six-dyadic-prime-population",
+    "category": "cases",
+    "title": "Six prefix parities resolve the low-byte sum for about 96.88% of a specified prime population",
+    "impact": "The fraction with a unique signed sum modulo 256 lies strictly between 96.863% and 96.887% when actual prime products are counted.",
+    "scope": "N is 1 modulo 8 and equals pq. With X=2¹⁰²⁰, the primes satisfy 10X<p≤13X and 13X<q≤16X. Lean assumes the published prime-count inequalities at these endpoints.",
+    "detail": "Exactly 992 of 1,024 ordered pairs of eligible odd endings modulo 128 have a unique answer. Explicit prime-count bounds control the unequal frequency of these cells. A direct prefix scan still requires at least 2²⁰⁴⁴ positions.",
+    "sources": [
+      {
+        "href": "discoveries/how-often-six-prefixes-determine-the-signed-sum.md",
+        "label": "Population and analytic premises"
+      },
+      {
+        "href": "PrimeFactors/JointDyadicPrimeFrequency.lean",
+        "label": "Counting actual prime products"
+      }
+    ]
+  },
+  {
+    "id": "seventh-dyadic-reading-ten",
+    "category": "gains",
+    "title": "One extra reading captures every further sum distinction in a ten-point panel",
+    "impact": "The parity through 3N/128 resolves 32 more ordered residue pairs, raising the total from 3,968 to 4,000 of 4,096 without extending the direct scan.",
+    "scope": "Distinct primes with N equal to 1 modulo 8, knowing N modulo 256. The seven readings are chosen from the ten ordinary and tripled cutoffs in the study.",
+    "detail": "For 305, 817 and 1,073 the first six readings give the same word on panel 49. The odd seventh reading uniquely identifies the residue 66 for 1,073. On the even seventh reading, 305 and 817 realize both answers despite agreeing at all ten sites.",
+    "sources": [
+      {
+        "href": "discoveries/what-one-more-prefix-resolves-in-the-low-byte.md",
+        "label": "Seventh reading and examples"
+      },
+      {
+        "href": "PrimeFactors/SeventhDyadicReading.lean",
+        "label": "All ten readings and prime witnesses"
+      },
+      {
+        "href": "tests/test_seventh_dyadic_reading.py",
+        "label": "Exact sets of answers"
+      }
+    ]
+  },
+  {
+    "id": "seventh-dyadic-prime-population",
+    "category": "cases",
+    "title": "A seventh reading resolves about one quarter of the previously ambiguous prime products",
+    "impact": "In the stated 2,048-bit population, it resolves 24.928%–25.073% of the earlier ambiguities, bringing total success for the signed sum modulo 256 to 97.647%–97.666%.",
+    "scope": "The same separated prime intervals as the six-reading count, conditional on N being 1 modulo 8. The published progression bounds are explicit premises.",
+    "detail": "Of 32 initially ambiguous pairs of endings modulo 128, eight are resolved and 24 survive. Bounding the actual prime counts in these cells transfers both the conditional and the overall percentages to distinct products.",
+    "sources": [
+      {
+        "href": "discoveries/what-one-more-prefix-resolves-in-the-low-byte.md",
+        "label": "Population and direct acquisition cost"
+      },
+      {
+        "href": "PrimeFactors/SeventhDyadicPrimeFrequency.lean",
+        "label": "Both frequency bounds"
+      },
+      {
+        "href": "discoveries/how-often-six-prefixes-determine-the-signed-sum.md",
+        "label": "Sample intervals"
+      }
+    ]
+  },
+  {
     "id": "first-ninth-seven-sum-bits",
     "category": "gains",
     "title": "The same one-ninth scan determines seven signed-sum bits",

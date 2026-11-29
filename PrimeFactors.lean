@@ -1736,3 +1736,6 @@ import PrimeFactors.NinthPrefixRefinement
 import PrimeFactors.NinthPrefixNormalization
 import PrimeFactors.NinthPrefixRecovery
 import PrimeFactors.NinthPrefixSevenBits
+import PrimeFactors.JointDyadicPrimeFrequency
+import PrimeFactors.SeventhDyadicReading
+import PrimeFactors.SeventhDyadicPrimeFrequency
