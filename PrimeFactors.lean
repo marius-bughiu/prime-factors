@@ -1746,3 +1746,5 @@ import PrimeFactors.ThirtySecondSumMenu
 import PrimeFactors.NinthPrefixStopping
 import PrimeFactors.NinthStoppingPrimeFrequency
 import PrimeFactors.NinthPrefixAdaptiveLimit
+import PrimeFactors.AdaptiveByteReadings
+import PrimeFactors.ThreeDyadicSignedByte

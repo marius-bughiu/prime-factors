@@ -1,5 +1,45 @@
 [
   {
+    "id": "short-byte-control-2305",
+    "description": "Chosen prime product with public byte one showing a distinct attainable answer to the two-reading decoder.",
+    "n": "2305",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "461"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "short-byte-control-3073",
+    "description": "Chosen prime product with public byte one showing a distinct attainable answer to the two-reading decoder.",
+    "n": "3073",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "439"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "short-byte-control-4097",
+    "description": "Chosen prime product with public byte one showing a distinct attainable answer to the two-reading decoder.",
+    "n": "4097",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "241"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "short-byte-control-5057",
+    "description": "Chosen product that shares all proper width-384 parities with 65 but needs an additional public product bit for the signed-sum byte.",
+    "n": "5057",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "389"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "width-sixteen-control-16897",
     "description": "Chosen product sharing all proper width-16 prefix parities and the public low byte with 2561, while its signed factor sum differs.",
     "n": "16897",

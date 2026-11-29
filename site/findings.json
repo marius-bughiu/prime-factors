@@ -1,5 +1,67 @@
 [
   {
+    "id": "two-adaptive-signed-byte-readings",
+    "category": "gains",
+    "title": "Two adaptive yes/no readings select the correct signed prime-sum byte",
+    "impact": "Every eligible public product byte permits exactly four signed sums. Two readings attain the information minimum, and all four sums occur on arbitrarily large distinct primes.",
+    "scope": "N equal to 1 modulo 8, knowing N modulo 256 and asking for actual Jacobi-prefix parities on the width-32 grid. The first numerator is 4 and the second depends on its parity and the public remainder.",
+    "detail": "Products 1,537, 2,305, 3,073 and 4,097 all have public byte 1 and signed-sum bytes 82, 210, 66 and 2. The second query can request an earlier prefix retained during the same direct scan. The worst endpoint is 5N/32.",
+    "sources": [
+      {
+        "href": "discoveries/two-adaptive-readings-for-eight-sum-bits.md",
+        "label": "Two questions and actual examples"
+      },
+      {
+        "href": "PrimeFactors/AdaptiveByteReadings.lean",
+        "label": "Decoder, prime attainment and lower bound"
+      },
+      {
+        "href": "tests/test_adaptive_byte_readings.py",
+        "label": "All residue pairs and direct sums"
+      }
+    ]
+  },
+  {
+    "id": "adaptive-byte-fixed-pair-impossible",
+    "category": "limits",
+    "title": "Preselecting the same two width-32 questions loses the universal guarantee",
+    "impact": "Even after seeing the product byte, no fixed pair of grid points determines its signed-sum byte on every input in that class. Three preselected points suffice.",
+    "scope": "Every public class equal to 1 modulo 8 at precision 256. The obstruction allows all proper width-32 sites and primes larger than any fixed bound.",
+    "detail": "Only four candidate first questions split the four outputs into two groups of two on the witness examples. All four give the same split. In classes 1 and 25 modulo 32, reading three earlier points also shortens the common scan from 4N/32 to 3N/32.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AdaptiveByteReadings.lean",
+        "label": "Fixed-pair obstruction and exact endpoints"
+      },
+      {
+        "href": "discoveries/two-adaptive-readings-for-eight-sum-bits.md",
+        "label": "Schedules by public class"
+      }
+    ]
+  },
+  {
+    "id": "width384-eight-reading-byte",
+    "category": "gains",
+    "title": "Eight fixed readings recover the signed-sum byte by 35/384 of the product",
+    "impact": "Numerators 4, 8, 17, 20, 23, 24, 29 and 35 determine the byte. An exhaustive comparison shows eight is the minimum fixed menu size at this cutoff.",
+    "scope": "Distinct primes with N equal to 1 modulo 8 and public N modulo 768. The readings are on the width-384 grid. The direct scan still exceeds 2²⁰⁴³ positions for a 2,048-bit product.",
+    "detail": "The last endpoint is sharp even with the full public remainder. Products 30,257 and 3,377 agree through numerator 34 and have signed bytes 50 and 194. Products 65 and 5,057 separately show why using only N modulo 384 can be insufficient even at all 383 proper sites.",
+    "sources": [
+      {
+        "href": "discoveries/eight-readings-for-a-signed-sum-byte-at-width-384.md",
+        "label": "Exact inputs, examples and costs"
+      },
+      {
+        "href": "PrimeFactors/ThreeDyadicSignedByte.lean",
+        "label": "Upper theorem and both obstructions"
+      },
+      {
+        "href": "benchmarks/three-dyadic-signed-byte.json",
+        "label": "Exact fixed-menu search"
+      }
+    ]
+  },
+  {
     "id": "ninth-prefix-early-stopping",
     "category": "gains",
     "title": "A five-bit scan stops when the observed parities leave one answer",

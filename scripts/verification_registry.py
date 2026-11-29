@@ -34,6 +34,7 @@ CHECKS = (
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),
     experiment('ramified_sum_residue', '--check', data=('benchmarks/ramified-sum-residue.json',)),
     experiment('ninth_prefix_stopping', '--check', data=('benchmarks/ninth-prefix-stopping.json',)),
+    experiment('three_dyadic_signed_byte', '--check', data=('benchmarks/three-dyadic-signed-byte.json',)),
     experiment('three_dyadic_prefix_menus', '--check', data=('benchmarks/three-dyadic-prefix-menus.json',)),
     experiment('ninth_prefix_query_counts', '--check', data=('benchmarks/ninth-prefix-query-counts.json',)),
     experiment('joint_dyadic_sum_menus', '--check', data=('benchmarks/joint-dyadic-sum-menus.json',)),

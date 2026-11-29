@@ -1,0 +1,205 @@
+{
+  "width": 384,
+  "public_product_modulus": 768,
+  "eligible_product_panels": 64,
+  "unordered_factor_residue_pairs": 8320,
+  "full_grid_distinguishing_masks": 12215,
+  "minimum_fixed_readings": 8,
+  "verified_eight_site_menu": [
+    4,
+    8,
+    17,
+    20,
+    23,
+    24,
+    29,
+    35
+  ],
+  "original_menu": [
+    4,
+    8,
+    15,
+    17,
+    20,
+    24,
+    35
+  ],
+  "proposed_additions": [
+    {
+      "added": [],
+      "ambiguous_unordered_pairs": 208
+    },
+    {
+      "added": [
+        3
+      ],
+      "ambiguous_unordered_pairs": 80
+    },
+    {
+      "added": [
+        6
+      ],
+      "ambiguous_unordered_pairs": 160
+    },
+    {
+      "added": [
+        30
+      ],
+      "ambiguous_unordered_pairs": 64
+    },
+    {
+      "added": [
+        3,
+        6
+      ],
+      "ambiguous_unordered_pairs": 64
+    },
+    {
+      "added": [
+        3,
+        30
+      ],
+      "ambiguous_unordered_pairs": 16
+    },
+    {
+      "added": [
+        6,
+        30
+      ],
+      "ambiguous_unordered_pairs": 48
+    },
+    {
+      "added": [
+        3,
+        6,
+        30
+      ],
+      "ambiguous_unordered_pairs": 0
+    }
+  ],
+  "shortest_subsets_of_composed": [
+    [
+      3,
+      4,
+      6,
+      8,
+      15,
+      20,
+      24,
+      30,
+      35
+    ]
+  ],
+  "single_additions_to_original": [],
+  "sufficient_two_site_additions_to_original": 53,
+  "example_two_site_addition": [
+    5,
+    6
+  ],
+  "prime_controls": [
+    {
+      "numerator": 3,
+      "matched_sites": "composed ten",
+      "products": [
+        {
+          "n": "19849",
+          "factors": [
+            "23",
+            "863"
+          ],
+          "panel": 649,
+          "sum_byte": 138,
+          "raw_word": 26058621239
+        },
+        {
+          "n": "62857",
+          "factors": [
+            "239",
+            "263"
+          ],
+          "panel": 649,
+          "sum_byte": 10,
+          "raw_word": 30272592995
+        }
+      ]
+    },
+    {
+      "numerator": 6,
+      "matched_sites": "composed ten",
+      "products": [
+        {
+          "n": "913",
+          "factors": [
+            "11",
+            "83"
+          ],
+          "panel": 145,
+          "sum_byte": 162,
+          "raw_word": 31744557676
+        },
+        {
+          "n": "56977",
+          "factors": [
+            "227",
+            "251"
+          ],
+          "panel": 145,
+          "sum_byte": 34,
+          "raw_word": 19078550796
+        }
+      ]
+    },
+    {
+      "numerator": 30,
+      "matched_sites": "composed ten",
+      "products": [
+        {
+          "n": "24617",
+          "factors": [
+            "103",
+            "239"
+          ],
+          "panel": 41,
+          "sum_byte": 170,
+          "raw_word": 30686121806
+        },
+        {
+          "n": "33833",
+          "factors": [
+            "23",
+            "1471"
+          ],
+          "panel": 41,
+          "sum_byte": 42,
+          "raw_word": 26046432799
+        }
+      ]
+    },
+    {
+      "numerator": 35,
+      "matched_sites": "all through 35",
+      "products": [
+        {
+          "n": "30257",
+          "factors": [
+            "79",
+            "383"
+          ],
+          "panel": 305,
+          "sum_byte": 50,
+          "raw_word": 0
+        },
+        {
+          "n": "3377",
+          "factors": [
+            "11",
+            "307"
+          ],
+          "panel": 305,
+          "sum_byte": 194,
+          "raw_word": 17179869184
+        }
+      ]
+    }
+  ]
+}
