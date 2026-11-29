@@ -1,5 +1,41 @@
 [
   {
+    "id": "third-prefix-eighth-sum-bit",
+    "category": "gains",
+    "title": "A third prefix recovers the eighth signed-sum bit for half the eligible product classes",
+    "impact": "The additional reading at 3N/32 distinguishes the sums 50 and 178 for products 481 and 737. Their two original readings and public remainder modulo 256 agree.",
+    "scope": "Given the three parities at N/8, N/16 and 3N/32. Recovery is guaranteed exactly on product residues 1 or 25 modulo 32 among residues congruent to 1 modulo 8.",
+    "detail": "The theorem accepts the measured Jacobi parities for distinct primes directly. A literal scan still reaches N/8.",
+    "sources": [
+      {
+        "href": "discoveries/when-a-third-prefix-reveals-the-next-sum-bit.md",
+        "label": "Class rule and six small products"
+      },
+      {
+        "href": "PrimeFactors/TripledDyadicPrefix.lean",
+        "label": "Measured decoder and classification"
+      }
+    ]
+  },
+  {
+    "id": "joint-one-three-dyadic-ceiling",
+    "category": "limits",
+    "title": "Two classes can hide a sum bit from both ordinary and tripled prefixes at any depth",
+    "impact": "The pairs of products 177 and 689, and 305 and 817, have matching low product bits and prefix parities with oriented sums 66 and 194 modulo 256.",
+    "scope": "Any finite selection of cutoffs N/2ʲ and 3N/2ʲ and any finite number of low product bits. The ambiguous products may change with the requested depth.",
+    "detail": "All four small pairs share the same XOR 56 between factor residues and XOR 184 between their triples. Lifting and primes in arithmetic progressions give arbitrarily large examples in the two classes.",
+    "sources": [
+      {
+        "href": "discoveries/when-a-third-prefix-reveals-the-next-sum-bit.md",
+        "label": "Actual character sums and lifting"
+      },
+      {
+        "href": "PrimeFactors/TripledDyadicPrefixCeiling.lean",
+        "label": "Both prime families at every finite depth"
+      }
+    ]
+  },
+  {
     "id": "two-reciprocal-parities-signed-sum",
     "category": "formulas",
     "title": "Two Jacobi prefix parities determine the prime sum up to sign modulo 128",

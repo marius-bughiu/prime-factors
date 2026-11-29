@@ -1,0 +1,20 @@
+# When a third prefix reveals the next sum bit
+
+For distinct odd primes whose product is 1 modulo 8, the first eighth and first sixteenth of the Jacobi symbol sequence determine the signed prime sum modulo 128. Here a reading is the **parity** of an inclusive sum through the indicated fraction of the product. Take a third reading through `3N/32`, and supply `N mod 256`. The three readings determine the signed sum **modulo 256 for every product that is 1 or 25 modulo 32**. For the other two eligible classes, 9 and 17 modulo 32, every public residue modulo 256 admits two modular pairs with identical readings and different signed sums. The sign convention picks the sum congruent to 2 modulo 8. [Three-reading classification](../PrimeFactors/TripledDyadicPrefix.lean) · [Two-reading result](two-prefix-parities-for-a-signed-prime-sum.md)
+
+| Product | Prime pair | Sum through `N/8` | Sum through `N/16` | Sum through `3N/32` | Signed sum mod 256 |
+|---:|---:|---:|---:|---:|---:|
+| 481 | 13, 37 | 11 | 10 | 9 | 50 |
+| 737 | 11, 67 | 9 | 2 | 6 | 178 |
+| 177 | 3, 59 | 5 | 4 | 5 | 194 |
+| 689 | 13, 53 | 15 | 10 | 3 | 66 |
+| 305 | 5, 61 | 7 | 6 | 3 | 66 |
+| 817 | 19, 43 | 19 | 14 | 15 | 194 |
+
+In the first two rows the products agree modulo 256 and the first two parities agree. The third parity distinguishes the signed sums. Within each of the other two pairs of rows all three parities agree. The table entries are integer Jacobi sums from direct finite summation. Lean verifies the parities separately by counting the multiples of each prime under the endpoint. [Positive control](../PrimeFactors/TripledDyadicPrefix.lean) · [Negative control](../PrimeFactors/TripledDyadicPrefixCeiling.lean)
+
+To see why the extra parity can help, write the factors as `p = 8a + r` and `q = 8b + r`. For their midpoint `H = (p+q)/2`, the identity `H² = N + 16(a−b)²` makes `(a−b)² mod 16` the relevant correction. An odd difference can have square 1 or 9 modulo 16. On the classes 1 and 25 modulo 32, in that odd case the square is 9 precisely when the `3N/32` parity matches bit 5 of `N`, counting from bit zero. For an even difference the first two parities already fix its square modulo 16. This determines the square of the midpoint modulo 256. Two odd square roots congruent to 1 modulo 4 and having the same square modulo 256 agree modulo 128. Doubling therefore fixes the signed sum modulo 256. [Correction and finite verification](../PrimeFactors/TripledDyadicPrefix.lean)
+
+The classes 49 and 177 modulo 256 give a stronger obstruction. For **any finite depth**, there are two products of distinct primes agreeing in all requested low product bits, and in every prefix parity with numerator 1 or 3 and denominator a power of two through that depth. Their signed sums remain 194 and 66 modulo 256. The prime pairs can both be taken above any prescribed lower bound. The products may change with the requested depth. [All-depth obstruction](../PrimeFactors/TripledDyadicPrefixCeiling.lean)
+
+Both small examples share the same two XORs. The bitwise XOR of 3 with 59 equals the XOR of 13 with 53, both 56. Tripling the same four numbers gives matching XORs again, both 184. Adding `256t` to 13 and 53 preserves these two XORs because the common higher bits cancel. The resulting product minus 177 is `512(1+33t+128t²)`. Its odd linear coefficient lets us choose `t` to match each successive product bit. For 5 and 61 compared with 19 and 43, the XORs are again 56 and 184, and the product difference after shifting the second pair is `512(1+31t+128t²)`. This time the two prime products agree with 305, which is 49 modulo 256. Primes in the corresponding odd residue classes realize any finite specification. The comparison concerns supplied parities. Computing all three initial parities by direct summation still reaches `⌊N/8⌋`, with the other two readings available at earlier cutoffs. [Lifting proof](../PrimeFactors/TripledDyadicPrefixCeiling.lean) · [Dyadic lifting identities](../PrimeFactors/DyadicPrefixSumCeiling.lean)

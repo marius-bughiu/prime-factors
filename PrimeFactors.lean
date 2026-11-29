@@ -1724,3 +1724,5 @@ import PrimeFactors.PlusGridMaskTermCost
 import PrimeFactors.NaturalSumLiteralSupport
 import PrimeFactors.DyadicPrefixSignedSum
 import PrimeFactors.DyadicPrefixSumCeiling
+import PrimeFactors.TripledDyadicPrefix
+import PrimeFactors.TripledDyadicPrefixCeiling
