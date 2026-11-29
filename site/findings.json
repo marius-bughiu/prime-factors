@@ -1,5 +1,59 @@
 [
   {
+    "id": "off-diagonal-grid-truncation",
+    "category": "gains",
+    "title": "A shorter list of signed readings separates every unequal-ending pair",
+    "impact": "At seven bits per prime, 15 readings at 70-bit precision distinguish every unequal-ending pair up to swap and common sign. The full schedule uses 16 at 74 bits.",
+    "scope": "Products of distinct odd primes equal to one modulo eight. One extra raw prefix parity at N/L separates the two equal-ending classes.",
+    "detail": "Dropping one order saves four bits of uniform precision at every modulus from 16 upward. Acquiring the readings and the extra prefix remains a separate cost.",
+    "sources": [
+      {
+        "href": "discoveries/when-the-last-grid-reading-matters.md",
+        "label": "Argument, examples and assumptions"
+      },
+      {
+        "href": "PrimeFactors/ShortPositiveGrid.lean",
+        "label": "Lean proof"
+      }
+    ]
+  },
+  {
+    "id": "grid-residue-state-capacity",
+    "category": "formulas",
+    "title": "The number of distinguishable ending pairs is exactly one plus the grid size",
+    "impact": "At modulus 256 each public product panel has 33 states. Six bits can label all 33, while the positive grid uses 32 observations.",
+    "scope": "A fixed product remainder equal to one modulo eight. Encoding a supplied state and computing its label from the product have different costs.",
+    "detail": "Two classes have equal endings at every width. When d is positive, the public remainder modulo 16 selects which oriented factor lane contains them.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-residue-pairs-the-grid-can-name.md",
+        "label": "Argument, examples and assumptions"
+      },
+      {
+        "href": "PrimeFactors/PlusGridOrbitCapacity.lean",
+        "label": "Lean proof"
+      }
+    ]
+  },
+  {
+    "id": "rational-prefix-sign-obstruction",
+    "category": "limits",
+    "title": "Every numerator in a fixed finite menu can miss the sign of the prime sum",
+    "impact": "Genuine prime products with identical parity readings can have sums 2 and 510 modulo 512, even with any prescribed extra finite modulus for the public product.",
+    "scope": "The unrestricted result is unconditional. The 2,048-bit instance with 3,839 cutoffs uses a published prime-count estimate as a Lean premise. The full product and the signed sums contain other information.",
+    "detail": "At modulus 240 the products 161 and 106,481 have equal parities at all their eligible cutoffs. At one fifth their actual signed sums are 3 and 87.",
+    "sources": [
+      {
+        "href": "discoveries/why-rational-prefix-parities-miss-the-sum-sign.md",
+        "label": "Argument, examples and assumptions"
+      },
+      {
+        "href": "PrimeFactors/FiniteRationalPrefixAmbiguity.lean",
+        "label": "Lean proof"
+      }
+    ]
+  },
+  {
     "id": "all-width-native-prime-endings",
     "category": "gains",
     "title": "Signed readings recover both prime endings at every power-of-two width",

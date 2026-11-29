@@ -1,5 +1,35 @@
 [
   {
+    "id": "rational-prefix-sign-control-124439041",
+    "description": "Chosen product for testing the sign ambiguity of fixed rational Jacobi prefixes.",
+    "n": "124439041",
+    "max_steps": 366,
+    "status": "complete",
+    "factors": ["8641", "14401"],
+    "remaining": [],
+    "fermat_steps": 366
+  },
+  {
+    "id": "rational-prefix-sign-control-130613761",
+    "description": "Chosen product for testing the sign ambiguity of fixed rational Jacobi prefixes.",
+    "n": "130613761",
+    "max_steps": 91,
+    "status": "complete",
+    "factors": ["10079", "12959"],
+    "remaining": [],
+    "fermat_steps": 91
+  },
+  {
+    "id": "rational-prefix-sign-control-106481",
+    "description": "Chosen product for testing the sign ambiguity of fixed rational Jacobi prefixes.",
+    "n": "106481",
+    "max_steps": 19,
+    "status": "complete",
+    "factors": ["233", "457"],
+    "remaining": [],
+    "fermat_steps": 19
+  },
+  {
     "id": "all-width-grid-control-1921",
     "description": "Chosen small prime product for the all-width leading-parity comparison.",
     "n": "1921",

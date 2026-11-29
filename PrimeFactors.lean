@@ -1706,3 +1706,6 @@ import PrimeFactors.PlusGridNewtonInversion
 import PrimeFactors.AllWidthGridScale
 import PrimeFactors.AllWidthNativeClassification
 import PrimeFactors.AllWidthObservedDigits
+import PrimeFactors.PlusGridOrbitCapacity
+import PrimeFactors.ShortPositiveGrid
+import PrimeFactors.FiniteRationalPrefixAmbiguity
