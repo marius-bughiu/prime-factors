@@ -1,0 +1,9 @@
+[
+  {"modulus": 8, "rank": 2, "pair_vectors": 2, "lower_pair_vectors": 1, "with_product": 4, "joint_orbit_sizes": {"2": 3, "4": 1}},
+  {"modulus": 16, "rank": 3, "pair_vectors": 4, "lower_pair_vectors": 2, "with_product": 12, "joint_orbit_sizes": {"2": 6, "4": 6}},
+  {"modulus": 32, "rank": 5, "pair_vectors": 14, "lower_pair_vectors": 7, "with_product": 40, "joint_orbit_sizes": {"2": 12, "4": 28}},
+  {"modulus": 64, "rank": 9, "pair_vectors": 58, "lower_pair_vectors": 29, "with_product": 144, "joint_orbit_sizes": {"2": 24, "4": 120}},
+  {"modulus": 128, "rank": 17, "pair_vectors": 242, "lower_pair_vectors": 121, "with_product": 544, "joint_orbit_sizes": {"2": 48, "4": 496}},
+  {"modulus": 256, "rank": 33, "pair_vectors": 994, "lower_pair_vectors": 497, "with_product": 2112, "joint_orbit_sizes": {"2": 96, "4": 2016}},
+  {"modulus": 512, "rank": 65, "pair_vectors": 4034, "lower_pair_vectors": 2017, "with_product": 8320, "joint_orbit_sizes": {"2": 192, "4": 8128}}
+]

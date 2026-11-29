@@ -1648,3 +1648,6 @@ import PrimeFactors.JacobiResidueLift
 import PrimeFactors.PellUnitOddPart
 import PrimeFactors.FixedSixteenWeightMinimum
 import PrimeFactors.EulerReadingsClassNumber
+import PrimeFactors.HalfIndicatorKernel
+import PrimeFactors.QuadraticLSeriesPrecision
+import PrimeFactors.KnownMagnitudeLValues

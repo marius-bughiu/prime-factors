@@ -1,5 +1,113 @@
 [
   {
+    "id": "known-size-lvalue-rounding",
+    "category": "formulas",
+    "title": "The known product fixes the precision needed at s = 1",
+    "impact": "Given the two quadratic L-values at one to absolute error at most 2⁻¹⁰²⁴ each, nearest-integer rounding recovers the full first-eighth sum and its square decision for any eligible 2,048-bit product.",
+    "scope": "Products of distinct odd primes equal to one modulo eight. The analytic class-number formulas and the finite-period formulas are explicit premises.",
+    "detail": "If both class numbers are known to be multiples of four, a common error of 2⁻¹⁰²³ suffices. The result provides an accuracy target for an estimator.",
+    "sources": [
+      {
+        "href": "PrimeFactors/KnownMagnitudeLValues.lean",
+        "label": "Weighted rounding and full-size bounds"
+      },
+      {
+        "href": "discoveries/rounding-quadratic-l-values-at-a-known-product.md",
+        "label": "Precision and known-magnitude normalization"
+      }
+    ]
+  },
+  {
+    "id": "same-rounded-lvalues-opposite-bits",
+    "category": "formulas",
+    "title": "The same two estimates give opposite correct answers after using the product size",
+    "impact": "The estimates 2.0137 and 0.5673 round to an even first-eighth sum of 2,990 for 44,502,761 and an odd sum of 2,991 for 44,544,809.",
+    "scope": "Two chosen 26-bit products with the same residue modulo 64 and a size difference below 0.095%. PARI certified all four ordinary field class numbers.",
+    "detail": "Both scaled results use the known square root of the input. A collision between approximated L-values alone can therefore leave enough information for rounding at the actual input.",
+    "sources": [
+      {
+        "href": "experiments/known_magnitude_class_numbers.gp",
+        "label": "Independent class-number certification"
+      },
+      {
+        "href": "discoveries/rounding-quadratic-l-values-at-a-known-product.md",
+        "label": "Rational bounds and worked pair"
+      }
+    ]
+  },
+  {
+    "id": "uniform-quadratic-lseries-precision",
+    "category": "limits",
+    "title": "Complete quadratic L-functions can agree to 85 bits of absolute precision",
+    "impact": "For each of the four common prime endings, more than 2¹⁰³⁰ balanced 2,048-bit products have both quadratic L-functions within 2⁻⁸⁵ of the same two references at every complex argument with real part at least eight.",
+    "scope": "Both twists, −4 and −8, and every imaginary height. The population uses a published unconditional prime-count bound. The model permits an absolute error of the specified magnitude.",
+    "detail": "The signed series agree coefficient by coefficient through 4,096. A telescoping sum bounds the entire tail uniformly. Observing the product or using another part of the complex plane gives more information.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticLSeriesPrecision.lean",
+        "label": "Uniform series bound and product families"
+      },
+      {
+        "href": "discoveries/how-closely-quadratic-l-functions-can-agree.md",
+        "label": "Reference functions, assumptions and interval controls"
+      }
+    ]
+  },
+  {
+    "id": "two-quadratic-lseries-intervals",
+    "category": "limits",
+    "title": "Exact values can differ long after the first Euler factors agree",
+    "impact": "Two chosen 29-bit products have identical quadratic signs at every prime through 19. At s=8 the two differences for the two field twists are both between 2.27 and 2.39 times 10⁻¹¹. At s=16 both are between 3.23 and 3.24 times 10⁻²².",
+    "scope": "A fixed pair of positive products with opposite square statuses for 2. The intervals enclose full series differences at real arguments.",
+    "detail": "The calculation uses 128 odd terms through index 255 and a rigorous absolute tail bound. Every reported interval excludes zero.",
+    "sources": [
+      {
+        "href": "experiments/quadratic_lseries_precision.py",
+        "label": "Exact-rational calculation"
+      },
+      {
+        "href": "discoveries/how-closely-quadratic-l-functions-can-agree.md",
+        "label": "Four measured intervals"
+      }
+    ]
+  },
+  {
+    "id": "half-indicator-pair-classification",
+    "category": "formulas",
+    "title": "All half-interval parities together have exactly 14 possible pair outcomes modulo 32",
+    "impact": "For the 136 unordered pairs of odd residues modulo 32, the complete vector of all odd-multiplier parities has 14 values. Including the product residue separates 40 classes.",
+    "scope": "The observations tell whether each odd multiplier puts an odd number of the two residues in the upper half. Every reading is assumed available.",
+    "detail": "A general binary kernel theorem explains every collision for powers of two. Enumeration independently checks every unordered pair at moduli 8 through 512.",
+    "sources": [
+      {
+        "href": "PrimeFactors/HalfIndicatorKernel.lean",
+        "label": "Kernel and pair classification"
+      },
+      {
+        "href": "discoveries/what-all-the-half-indicators-determine.md",
+        "label": "Symmetries, ranks and joint counts"
+      }
+    ]
+  },
+  {
+    "id": "half-indicator-basis",
+    "category": "formulas",
+    "title": "The binary rank grows by a known amount at each precision",
+    "impact": "At modulus 512 the 256 odd-multiplier rows have rank 65. The first 64 powers-of-five rows and their antipodal reading determine the whole vector.",
+    "scope": "For modulus 2H at least eight, put M=H/4. The full rank is M+1. For pairs of residues the total coefficient mass is even and M rows suffice.",
+    "detail": "The proof works by halving any binary profile that flips after M steps. Recovering the parity measurements from the product has a separate cost.",
+    "sources": [
+      {
+        "href": "PrimeFactors/HalfIndicatorKernel.lean",
+        "label": "Independence and sufficient rows"
+      },
+      {
+        "href": "discoveries/what-all-the-half-indicators-determine.md",
+        "label": "Counts and measurement model"
+      }
+    ]
+  },
+  {
     "id": "higher-cyclotomic-genus-reading",
     "category": "formulas",
     "title": "A class-group rank selects between two endings modulo 16",
