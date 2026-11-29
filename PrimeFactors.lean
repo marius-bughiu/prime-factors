@@ -1699,3 +1699,5 @@ import PrimeFactors.SixReadingsPrimeSum
 import PrimeFactors.PrimeGridActualPopulation
 import PrimeFactors.SeventhGridDiagonalBit
 import PrimeFactors.SixReadingSumPopulation
+import PrimeFactors.BoxSmoothedJacobiPrefix
+import PrimeFactors.RawPrefixSumSampling

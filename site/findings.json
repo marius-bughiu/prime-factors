@@ -1,5 +1,49 @@
 [
   {
+    "id": "raw-prefix-minima-for-prime-sums",
+    "category": "gains",
+    "title": "Three adaptive prefix parities identify the opposite prime-sum pair",
+    "impact": "Six fixed readings suffice through 17/64 of the period. Four sites chosen from the public remainder suffice without adapting to answers. Seven possible outputs require at least three binary replies.",
+    "scope": "Odd numerators through 31 at denominator 64 for products equal to one modulo eight. The direct scan and the cost of acquiring each parity remain separate.",
+    "detail": "The minimum largest cutoff for four preselected sites ranges from 7/64 to 17/64 across the eight public remainders. Fewer adaptive replies can require a longer scan.",
+    "sources": [
+      {
+        "href": "discoveries/how-far-to-read-for-the-prime-sum-modulo-512.md",
+        "label": "Exact menu and cutoff choices"
+      },
+      {
+        "href": "PrimeFactors/RawPrefixSumSampling.lean",
+        "label": "Optimality and prime realizations"
+      },
+      {
+        "href": "benchmarks/raw-prefix-sum-sampling.json",
+        "label": "Bounded exhaustive controls"
+      }
+    ]
+  },
+  {
+    "id": "single-cutoff-box-jacobi-prefix",
+    "category": "gains",
+    "title": "One chosen Jacobi prefix can be rounded from a square-root-scale sample schedule",
+    "impact": "At 33,673 the first eighth needs 1,596 distinct character positions, compared with 4,209 direct terms. Computing the smoothing weights takes another 7,999 cells.",
+    "scope": "One cutoff of an odd primitive squarefree quadratic character, assuming its classical signed Gauss-sum formula. Endpoint corrections depend on that cutoff.",
+    "detail": "The sufficient count is at most 4⌊√(Nr)⌋+1 with r=⌈log₂(8N)⌉. Nine certified interval examples recover their direct integer sums; the full-width sufficient count remains impractical.",
+    "sources": [
+      {
+        "href": "discoveries/smoothing-one-jacobi-prefix-at-a-time.md",
+        "label": "Estimate, rounding and cost"
+      },
+      {
+        "href": "PrimeFactors/BoxSmoothedJacobiPrefix.lean",
+        "label": "Finite smoothing theorem"
+      },
+      {
+        "href": "benchmarks/box-smoothed-jacobi-prefix.json",
+        "label": "Independent intervals"
+      }
+    ]
+  },
+  {
     "id": "six-signed-readings-prime-sum-mod512",
     "category": "gains",
     "title": "Six readings narrow fourteen possible factor sums modulo 512 to two",
