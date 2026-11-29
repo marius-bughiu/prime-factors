@@ -1,5 +1,25 @@
 [
   {
+    "id": "coupled-divisor-bins-221",
+    "description": "Independent prime-factor certificate for the period-70 cancellation of the divisor sum of 407.",
+    "n": "221",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "17"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "coupled-divisor-bins-323",
+    "description": "Independent prime-factor certificate for the period-120 cancellation of the divisor sums of 143 and 203.",
+    "n": "323",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "19"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "prime-grid-window-rich-37909",
     "description": "Ordinary Fermat baseline at the 16-bit input retaining three other balanced semiprimes for every period through eight.",
     "n": "37909",

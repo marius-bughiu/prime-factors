@@ -1541,3 +1541,8 @@ import PrimeFactors.PrimeGridWindowExamples
 import PrimeFactors.SignedGridDivisorResponse
 import PrimeFactors.SignedGridPrimeAliases
 import PrimeFactors.SignedGridExamples
+import PrimeFactors.CoupledDivisorBin
+import PrimeFactors.SharedOffsetPrecision
+import PrimeFactors.CoupledProjectionPrecision
+import PrimeFactors.WheelCoreCollision
+import PrimeFactors.SimultaneousWheelCoreCollision

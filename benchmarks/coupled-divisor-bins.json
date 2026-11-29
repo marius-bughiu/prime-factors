@@ -1,0 +1,756 @@
+{
+  "control_selection": "221 and 323 are previously explored positive examples. 35 is a previously explored control where the first coupled period is longer.",
+  "selection_model": "Assume n is a product of distinct primes above 3. Through degree 4n, strip powers of 2 and 3. Treat core n and every remaining composite core as separate formal divisor sums. Off-target trial divisions return only a primality flag. A genuine pair must cancel a nonempty nuisance support and retain positive target gain. Minimize period, then normalized error amplification, then residues.",
+  "observation_model": "Each normalized reading directly measures the chosen real linear projection at a conjugate-pair representative. Raw complex acquisition instead rounds each independent real and imaginary component before combining. The digital simulation explicitly visits every ordered product through 4n, including n.",
+  "pi_certificate": {
+    "pi_lower": "82897734054435918961108/26387168299946630859375",
+    "pi_upper": "471661273023004128472/150134446131591796875",
+    "cosine_table_bracket": [
+      "392699/125000",
+      "3141593/1000000"
+    ],
+    "atan_terms_including_next": [
+      7,
+      3
+    ]
+  },
+  "controls": [
+    {
+      "n": "35",
+      "shared_discovery_setup": {
+        "wheel_divmods": 482,
+        "primality_sqrts": 45,
+        "primality_remainders": 266,
+        "degrees_prepared": 139
+      },
+      "single": {
+        "period": 9,
+        "equations": [
+          {
+            "residue": 6,
+            "constant": 810,
+            "sigma": {
+              "35": 4
+            }
+          }
+        ],
+        "weights": [
+          1
+        ],
+        "gain": 4,
+        "intercept": 954,
+        "error_amplification": "1/4",
+        "discovery_work": {
+          "periods": 9,
+          "bins_built": 45,
+          "symbolic_coefficient_additions": 207,
+          "degree_mod_classifications": 1251,
+          "single_bins_considered": 45,
+          "solutions_at_first_period": 1
+        },
+        "certificate": {
+          "canceled_without_query": [],
+          "verified_prime_cores": [
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            41
+          ],
+          "work": {
+            "wheel_divmods": 61,
+            "indexed_degrees": 15,
+            "primality_sqrts": 9,
+            "primality_remainders": 24
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 69,
+          "ordered_product_residues_and_additions": 440,
+          "occupied_bins": 9,
+          "coefficient_mass": 6198
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "12",
+            "sum_radius": "200447810441003418531677/2051246445346098000000000",
+            "even_interval": [
+              12,
+              12
+            ],
+            "uniform_reading_error": "200447810441003418531677/512811611336524500000000",
+            "factors": [
+              "5",
+              "7"
+            ]
+          },
+          "work": {
+            "real_readings": 5,
+            "rounding_operations": 5,
+            "rational_horner_steps": 60,
+            "shifted_bin_weighted_additions": 9,
+            "cosine_weighted_additions": 45
+          }
+        },
+        "exact_bins": [
+          1002
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 10,
+            "modular_inverses": 9,
+            "diagonal_hits": 0,
+            "progression_groups": 8
+          }
+        ]
+      },
+      "coupled": {
+        "period": 18,
+        "equations": [
+          {
+            "residue": 10,
+            "constant": 257,
+            "sigma": {
+              "25": 7
+            }
+          },
+          {
+            "residue": 14,
+            "constant": 117,
+            "sigma": {
+              "25": 3,
+              "35": 7
+            }
+          }
+        ],
+        "weights": [
+          -3,
+          7
+        ],
+        "gain": 49,
+        "intercept": 1812,
+        "error_amplification": "10/49",
+        "discovery_work": {
+          "periods": 18,
+          "bins_built": 171,
+          "symbolic_coefficient_additions": 414,
+          "degree_mod_classifications": 2502,
+          "all_unordered_pairs": 969,
+          "signature_gcds": 322,
+          "signature_integer_divisions": 322,
+          "nonempty_signatures": 134,
+          "matching_pairs_examined": 2,
+          "solutions_at_first_period": 2
+        },
+        "certificate": {
+          "canceled_without_query": [
+            7,
+            25
+          ],
+          "verified_prime_cores": [
+            5,
+            13,
+            17,
+            23,
+            41,
+            43,
+            59,
+            61
+          ],
+          "work": {
+            "wheel_divmods": 65,
+            "indexed_degrees": 16,
+            "primality_sqrts": 8,
+            "primality_remainders": 31
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 69,
+          "ordered_product_residues_and_additions": 440,
+          "occupied_bins": 18,
+          "coefficient_mass": 6198
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "5287/441",
+            "sum_radius": "734378878307910251924759/7179362558711343000000000",
+            "even_interval": [
+              12,
+              12
+            ],
+            "uniform_reading_error": "734378878307910251924759/1465176032390070000000000",
+            "factors": [
+              "5",
+              "7"
+            ]
+          },
+          "work": {
+            "real_readings": 10,
+            "rounding_operations": 10,
+            "rational_horner_steps": 120,
+            "shifted_bin_weighted_additions": 36,
+            "cosine_weighted_additions": 180
+          }
+        },
+        "exact_bins": [
+          474,
+          546
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 10,
+            "modular_inverses": 7,
+            "diagonal_hits": 2,
+            "progression_groups": 4
+          },
+          {
+            "row_gcds": 10,
+            "modular_inverses": 7,
+            "diagonal_hits": 0,
+            "progression_groups": 6
+          }
+        ],
+        "raw_complex": {
+          "result": {
+            "sum_center": "2642589076457/220500000000",
+            "sum_radius": "297850355973590708217499/2081590327673703000000000",
+            "even_interval": [
+              12,
+              12
+            ],
+            "uniform_reading_error": "297850355973590708217499/424814352586470000000000",
+            "factors": [
+              "5",
+              "7"
+            ]
+          },
+          "component_error": "506201962184760686106139/1025623222673049000000000",
+          "phase_application_error": "3181655760650310917851/1025623222673049000000000",
+          "work": {
+            "raw_real_readings": 10,
+            "field_weighted_additions": 324,
+            "phase_weighted_additions": 40,
+            "raw_imaginary_readings": 8,
+            "rational_horner_steps": 228,
+            "complex_to_real_dots": 10
+          }
+        },
+        "separate_phase_readings": {
+          "two_per_node": 20,
+          "endpoint_reuse_only": 18,
+          "all_collinear_phase_reuse": 18
+        }
+      },
+      "post_replay_trial": {
+        "factors": [
+          "5",
+          "7"
+        ],
+        "product_remainders": 1,
+        "primality": {
+          "primality_sqrts": 2,
+          "primality_remainders": 2
+        }
+      }
+    },
+    {
+      "n": "221",
+      "shared_discovery_setup": {
+        "wheel_divmods": 3082,
+        "primality_sqrts": 293,
+        "primality_remainders": 3763,
+        "degrees_prepared": 883
+      },
+      "single": {
+        "period": 95,
+        "equations": [
+          {
+            "residue": 29,
+            "constant": 1119,
+            "sigma": {
+              "221": 7
+            }
+          }
+        ],
+        "weights": [
+          1
+        ],
+        "gain": 7,
+        "intercept": 2673,
+        "error_amplification": "1/7",
+        "discovery_work": {
+          "periods": 95,
+          "bins_built": 4560,
+          "symbolic_coefficient_additions": 30495,
+          "degree_mod_classifications": 83885,
+          "single_bins_considered": 4560,
+          "solutions_at_first_period": 2
+        },
+        "certificate": {
+          "canceled_without_query": [],
+          "verified_prime_cores": [
+            7,
+            29,
+            31,
+            73,
+            157,
+            263,
+            347,
+            409,
+            599
+          ],
+          "work": {
+            "wheel_divmods": 33,
+            "indexed_degrees": 10,
+            "primality_sqrts": 9,
+            "primality_remainders": 101
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 441,
+          "ordered_product_residues_and_additions": 4376,
+          "occupied_bins": 95,
+          "coefficient_mass": 251173
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "30",
+            "sum_radius": "58074045418796079743501/662710390034893200000000",
+            "even_interval": [
+              30,
+              30
+            ],
+            "uniform_reading_error": "58074045418796079743501/94672912862127600000000",
+            "factors": [
+              "13",
+              "17"
+            ]
+          },
+          "work": {
+            "real_readings": 48,
+            "rounding_operations": 48,
+            "rational_horner_steps": 576,
+            "shifted_bin_weighted_additions": 95,
+            "cosine_weighted_additions": 4560
+          }
+        },
+        "exact_bins": [
+          2883
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 28,
+            "modular_inverses": 22,
+            "diagonal_hits": 0,
+            "progression_groups": 14
+          }
+        ]
+      },
+      "coupled": {
+        "period": 70,
+        "equations": [
+          {
+            "residue": 44,
+            "constant": 2472,
+            "sigma": {
+              "221": 7,
+              "407": 3
+            }
+          },
+          {
+            "residue": 57,
+            "constant": 162,
+            "sigma": {
+              "407": 1
+            }
+          }
+        ],
+        "weights": [
+          1,
+          -3
+        ],
+        "gain": 7,
+        "intercept": 3540,
+        "error_amplification": "4/7",
+        "discovery_work": {
+          "periods": 70,
+          "bins_built": 2485,
+          "symbolic_coefficient_additions": 22470,
+          "degree_mod_classifications": 61810,
+          "all_unordered_pairs": 57155,
+          "signature_gcds": 20617,
+          "signature_integer_divisions": 20617,
+          "nonempty_signatures": 2474,
+          "matching_pairs_examined": 1,
+          "solutions_at_first_period": 1
+        },
+        "certificate": {
+          "canceled_without_query": [
+            19,
+            89,
+            127,
+            197,
+            337,
+            407
+          ],
+          "verified_prime_cores": [
+            11,
+            23,
+            29,
+            31,
+            53,
+            151,
+            229,
+            547,
+            617,
+            757,
+            827
+          ],
+          "work": {
+            "wheel_divmods": 86,
+            "indexed_degrees": 25,
+            "primality_sqrts": 11,
+            "primality_remainders": 142
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 441,
+          "ordered_product_residues_and_additions": 4376,
+          "occupied_bins": 70,
+          "coefficient_mass": 251173
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "7354/245",
+            "sum_radius": "156270293510856977379541/468219297307261500000000",
+            "even_interval": [
+              30,
+              30
+            ],
+            "uniform_reading_error": "156270293510856977379541/267553884175578000000000",
+            "factors": [
+              "13",
+              "17"
+            ]
+          },
+          "work": {
+            "real_readings": 36,
+            "rounding_operations": 36,
+            "rational_horner_steps": 432,
+            "shifted_bin_weighted_additions": 140,
+            "cosine_weighted_additions": 2520
+          }
+        },
+        "exact_bins": [
+          5604,
+          618
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 28,
+            "modular_inverses": 19,
+            "diagonal_hits": 1,
+            "progression_groups": 14
+          },
+          {
+            "row_gcds": 28,
+            "modular_inverses": 9,
+            "diagonal_hits": 0,
+            "progression_groups": 3
+          }
+        ],
+        "raw_complex": {
+          "result": {
+            "sum_center": "7347931101117/245000000000",
+            "sum_radius": "513921064922578995615839/892110140431587000000000",
+            "even_interval": [
+              30,
+              30
+            ],
+            "uniform_reading_error": "513921064922578995615839/509777223103764000000000",
+            "factors": [
+              "13",
+              "17"
+            ]
+          },
+          "component_error": "59069173707295296925811/94672912862127600000000",
+          "phase_application_error": "59508974783663753382187/473364564310638000000000",
+          "work": {
+            "raw_real_readings": 36,
+            "field_weighted_additions": 4900,
+            "phase_weighted_additions": 144,
+            "raw_imaginary_readings": 34,
+            "rational_horner_steps": 852,
+            "complex_to_real_dots": 36
+          }
+        },
+        "separate_phase_readings": {
+          "two_per_node": 72,
+          "endpoint_reuse_only": 70,
+          "all_collinear_phase_reuse": 70
+        }
+      },
+      "post_replay_trial": {
+        "factors": [
+          "13",
+          "17"
+        ],
+        "product_remainders": 4,
+        "primality": {
+          "primality_sqrts": 2,
+          "primality_remainders": 5
+        }
+      }
+    },
+    {
+      "n": "323",
+      "shared_discovery_setup": {
+        "wheel_divmods": 4511,
+        "primality_sqrts": 429,
+        "primality_remainders": 6387,
+        "degrees_prepared": 1291
+      },
+      "single": {
+        "period": 165,
+        "equations": [
+          {
+            "residue": 144,
+            "constant": 3043,
+            "sigma": {
+              "323": 4
+            }
+          }
+        ],
+        "weights": [
+          1
+        ],
+        "gain": 4,
+        "intercept": 4339,
+        "error_amplification": "1/4",
+        "discovery_work": {
+          "periods": 165,
+          "bins_built": 13695,
+          "symbolic_coefficient_additions": 84975,
+          "degree_mod_classifications": 213015,
+          "single_bins_considered": 13695,
+          "solutions_at_first_period": 1
+        },
+        "certificate": {
+          "canceled_without_query": [],
+          "verified_prime_cores": [
+            7,
+            67,
+            71,
+            79,
+            103
+          ],
+          "work": {
+            "wheel_divmods": 34,
+            "indexed_degrees": 7,
+            "primality_sqrts": 5,
+            "primality_remainders": 31
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 645,
+          "ordered_product_residues_and_additions": 6878,
+          "occupied_bins": 165,
+          "coefficient_mass": 536931
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "11887/330",
+            "sum_radius": "525113908879321712603599/2734995260461464000000000",
+            "even_interval": [
+              36,
+              36
+            ],
+            "uniform_reading_error": "525113908879321712603599/683748815115366000000000",
+            "factors": [
+              "17",
+              "19"
+            ]
+          },
+          "work": {
+            "real_readings": 83,
+            "rounding_operations": 83,
+            "rational_horner_steps": 996,
+            "shifted_bin_weighted_additions": 165,
+            "cosine_weighted_additions": 13695
+          }
+        },
+        "exact_bins": [
+          4483
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 34,
+            "modular_inverses": 24,
+            "diagonal_hits": 1,
+            "progression_groups": 14
+          }
+        ]
+      },
+      "coupled": {
+        "period": 120,
+        "equations": [
+          {
+            "residue": 18,
+            "constant": 3286,
+            "sigma": {
+              "143": 12,
+              "203": 12
+            }
+          },
+          {
+            "residue": 92,
+            "constant": 1071,
+            "sigma": {
+              "143": 7,
+              "203": 7,
+              "323": 7
+            }
+          }
+        ],
+        "weights": [
+          -7,
+          12
+        ],
+        "gain": 84,
+        "intercept": 17066,
+        "error_amplification": "19/84",
+        "discovery_work": {
+          "periods": 120,
+          "bins_built": 7260,
+          "symbolic_coefficient_additions": 61800,
+          "degree_mod_classifications": 154920,
+          "all_unordered_pairs": 287980,
+          "signature_gcds": 58244,
+          "signature_integer_divisions": 58244,
+          "nonempty_signatures": 7238,
+          "matching_pairs_examined": 1,
+          "solutions_at_first_period": 1
+        },
+        "certificate": {
+          "canceled_without_query": [
+            23,
+            83,
+            143,
+            203
+          ],
+          "verified_prime_cores": [
+            7,
+            41,
+            43,
+            53,
+            61,
+            103,
+            113,
+            163,
+            173,
+            233,
+            263,
+            293
+          ],
+          "work": {
+            "wheel_divmods": 93,
+            "indexed_degrees": 22,
+            "primality_sqrts": 12,
+            "primality_remainders": 109
+          }
+        },
+        "histogram_setup": {
+          "row_divisions": 645,
+          "ordered_product_residues_and_additions": 6878,
+          "occupied_bins": 120,
+          "coefficient_mass": 536931
+        },
+        "normalized_projection": {
+          "result": {
+            "sum_center": "121003/3360",
+            "sum_radius": "71274084297928483141977511/516914104227216696000000000",
+            "even_interval": [
+              36,
+              36
+            ],
+            "uniform_reading_error": "71274084297928483141977511/116921047384727586000000000",
+            "factors": [
+              "17",
+              "19"
+            ]
+          },
+          "work": {
+            "real_readings": 61,
+            "rounding_operations": 61,
+            "rational_horner_steps": 732,
+            "shifted_bin_weighted_additions": 240,
+            "cosine_weighted_additions": 7320
+          }
+        },
+        "exact_bins": [
+          8182,
+          6447
+        ],
+        "direct_exact_bin_work": [
+          {
+            "row_gcds": 34,
+            "modular_inverses": 20,
+            "diagonal_hits": 0,
+            "progression_groups": 13
+          },
+          {
+            "row_gcds": 34,
+            "modular_inverses": 15,
+            "diagonal_hits": 0,
+            "progression_groups": 11
+          }
+        ],
+        "raw_complex": {
+          "result": {
+            "sum_center": "8638206100861/240000000000",
+            "sum_radius": "76589477998219825503269/250416881524656000000000",
+            "even_interval": [
+              36,
+              36
+            ],
+            "uniform_reading_error": "76589477998219825503269/56641913678196000000000",
+            "factors": [
+              "17",
+              "19"
+            ]
+          },
+          "component_error": "104758716752718920963861/136749763023073200000000",
+          "phase_application_error": "183750630227141238187873/683748815115366000000000",
+          "work": {
+            "raw_real_readings": 61,
+            "field_weighted_additions": 14400,
+            "phase_weighted_additions": 244,
+            "raw_imaginary_readings": 59,
+            "rational_horner_steps": 732,
+            "complex_to_real_dots": 61
+          }
+        },
+        "separate_phase_readings": {
+          "two_per_node": 122,
+          "endpoint_reuse_only": 120,
+          "all_collinear_phase_reuse": 119
+        }
+      },
+      "post_replay_trial": {
+        "factors": [
+          "17",
+          "19"
+        ],
+        "product_remainders": 5,
+        "primality": {
+          "primality_sqrts": 2,
+          "primality_remainders": 6
+        }
+      }
+    }
+  ]
+}

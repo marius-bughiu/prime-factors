@@ -1,5 +1,99 @@
 [
   {
+    "id": "coupled-divisor-bin-readings",
+    "category": "gains",
+    "title": "Two bins cancel both unknown divisor sums at 323",
+    "impact": "A product-only search reduces 83 real readings to 61 at 323 and 48 to 36 at 221. The reconstructed sums give 17 × 19 and 13 × 17.",
+    "scope": "Selected small examples, degree cutoff 4N and direct access to the chosen real projections. At 35 the count doubles from five to ten.",
+    "detail": "At 323, grouping proportional rows leaves one pair to compare from 287,980 possible pairs. Building the groups takes 154,920 degree classifications. Five product remainder tests already split 323.",
+    "sources": [
+      {
+        "href": "PrimeFactors/CoupledDivisorBin.lean",
+        "label": "Checked cancellation and recovery"
+      },
+      {
+        "href": "benchmarks/coupled-divisor-bins.json",
+        "label": "Complete search and acquisition costs"
+      },
+      {
+        "href": "discoveries/cancelling-shared-divisor-sums-between-two-bins.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "coupled-phase-precision",
+    "category": "gains",
+    "title": "At 323 the projection angle can tolerate six units of error",
+    "impact": "Using a different unit projection at each of 61 positions keeps the error in the prime sum below one, even when every reading has error six.",
+    "scope": "A 323 precision theorem. The bounded digital replay separately measures the fixed projection.",
+    "detail": "The mean squared weight is 193. The sum error is at most 6√193/84. A raw complex sample within distance six gives the same guarantee and uses 120 independent real components across the grid.",
+    "sources": [
+      {
+        "href": "PrimeFactors/CoupledProjectionPrecision.lean",
+        "label": "Orthogonality and factor recovery"
+      },
+      {
+        "href": "discoveries/cancelling-shared-divisor-sums-between-two-bins.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "proportional-bin-minimax",
+    "category": "limits",
+    "title": "When every bin shares one unknown offset, the best pair is optimal",
+    "impact": "Lean proves that a pair with the greatest slope difference per unit of combined noise attains the smallest possible worst-case signal error, even against estimators that read every bin.",
+    "scope": "Real signals and offsets, finitely many rows, positive independent error bounds and at least two different slopes.",
+    "detail": "At 323, absolute error one on each of the two bin sums gives the sharp error radius 19/84 in this model. The proof constructs different signals compatible with the very same observations.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SharedOffsetPrecision.lean",
+        "label": "Optimal estimator and ambiguity construction"
+      },
+      {
+        "href": "discoveries/cancelling-shared-divisor-sums-between-two-bins.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "wheel-collisions-one-grid",
+    "category": "limits",
+    "title": "Every short grid at full size gives other composites the target’s weights",
+    "impact": "For every period through 2⁴⁰, at least 2¹⁹⁵⁸ distinct composite remainders after removing powers of two and three enter the bins with the same coefficients as the target.",
+    "scope": "N ≥ 2²⁰⁴⁶ coprime to six, degree cutoff 4N and a separate unknown divisor sum for each surviving composite.",
+    "detail": "Each constructed integer lies between 4N/5 and N. Its four multiples land with the target’s four multiples under every bin weighting. Factoring further into the residuals adds arithmetic beyond this rule.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WheelCoreCollision.lean",
+        "label": "Explicit family and proof of no isolation"
+      },
+      {
+        "href": "discoveries/cancelling-shared-divisor-sums-between-two-bins.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "wheel-collisions-fifty-grids",
+    "category": "limits",
+    "title": "Fifty grids can share over two billion indistinguishable composite terms",
+    "impact": "For any choice of up to fifty periods through 2⁴⁰, at least 2³¹ distinct residual composites enter every chosen grid with the exact same coefficients as the target.",
+    "scope": "Every 2,048-bit N coprime to six, cutoff 4N, after stripping factors of two and three. This bounds linear cancellation in the stated model.",
+    "detail": "One arithmetic progression supplies the same witnesses across all fifty grids. Each grid can choose its own weights, and its period may depend on the input.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SimultaneousWheelCoreCollision.lean",
+        "label": "Common progression and fifty-grid bound"
+      },
+      {
+        "href": "discoveries/cancelling-shared-divisor-sums-between-two-bins.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
     "id": "minimum-corrected-divisor-grids",
     "category": "gains",
     "title": "Known divisor sums shrink the grids for 35, 77 and 91",
