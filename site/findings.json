@@ -1,5 +1,41 @@
 [
   {
+    "id": "sparse-residue-decoder-24-lifts",
+    "category": "gains",
+    "title": "An ambiguous five-bit reading needs at most 24 new residue checks",
+    "impact": "The decoder starts with 256 ordered pairs and tests at most 24 children at each refinement. Even a 2,048-bit product needs at most 49,264 such row tests.",
+    "scope": "Distinct primes with product 1 modulo 8. This counts the small residue calculation after the public parities are supplied. Directly measuring those parities still reaches 3N/32.",
+    "detail": "At each width, all six possible ambiguous pairs have four lifts apiece. The update reads two new parities and returns exactly the rows a fresh census would find. For the chosen product 26,441 the six pairs have four surviving children, all giving signed sum 10 modulo 32.",
+    "sources": [
+      {
+        "label": "Decoder and checked example",
+        "href": "discoveries/refining-only-the-ambiguous-sum-residues.md"
+      },
+      {
+        "label": "Refinement and total budget",
+        "href": "PrimeFactors/NinthPrefixResidueDecoder.lean"
+      }
+    ]
+  },
+  {
+    "id": "optimal-width-128-sum-guess",
+    "category": "limits",
+    "title": "The best early guess still misses about one in three ambiguous products",
+    "impact": "When the product ends in 9 modulo 128 and the first fourteen parities are even, 10 is the best five-bit answer. It is wrong on 33.248%–33.419% of products with that observation.",
+    "scope": "Products of primes in the two specified 1,024-bit intervals, with N equal to 1 modulo 8. The estimates use published prime-count bounds at three endpoints as Lean premises.",
+    "detail": "The ambiguous observation occurs for 0.58370%–0.58818% of these products. All other observations fix the answer exactly, giving an overall error rate of 0.19456%–0.19607%. A fifteenth reading resolves the ambiguity.",
+    "sources": [
+      {
+        "label": "Optimal guess and prime intervals",
+        "href": "discoveries/when-guessing-ten-is-optimal-before-one-ninth.md"
+      },
+      {
+        "label": "Error set and optimality proof",
+        "href": "PrimeFactors/NinthPredictionPrimeFrequency.lean"
+      }
+    ]
+  },
+  {
     "id": "product-dependent-short-dyadic-grid",
     "category": "gains",
     "title": "A product-dependent dyadic grid avoids the one-ninth exception",

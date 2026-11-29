@@ -1754,3 +1754,5 @@ import PrimeFactors.DirectPrefixMidpointCost
 import PrimeFactors.ProductDependentNinthPrefix
 import PrimeFactors.ProductDependentPrefixByte
 import PrimeFactors.AdaptiveByteFrequency
+import PrimeFactors.NinthPrefixResidueDecoder
+import PrimeFactors.NinthPredictionPrimeFrequency
