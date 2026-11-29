@@ -1,0 +1,134 @@
+{
+  "method": "Each folded row weights both divisor orders and counts the diagonal once. Dyadic blocks use exact quadratic inequalities to partition rational floor levels. Three integer floor moments sum each run. The grouped modular reads reduce the running prefix after each update. Individual moments and geometry use exact integers. The scalar reference sums y(y+2x+1) per row, applies a closed polynomial correction and halves once. Its modular reads reduce modulo 2m every 4096 rows and before halving.",
+  "selection": "The eight-bit worked control uses grouping for blocks longer than one. The holdout uses the first distinct hash-derived twenty-bit primes giving a forty-bit product, seed grouped-prefix-holdout-v1. Its two prefix evaluators receive only the cutoffs and modulus. Blocks of width at most 16 use scalar rows.",
+  "worked": {
+    "n": "32881",
+    "modulus": 7,
+    "scalar_block_limit": 1,
+    "ordinary_prefixes": [
+      "348605766",
+      "348606148"
+    ],
+    "residues": [
+      5,
+      2
+    ],
+    "recovered_sum": 382,
+    "factors": [
+      "131",
+      "251"
+    ],
+    "grouped_work_for_two_modular_prefixes": {
+      "cube_root_tests": 12,
+      "degree_square_roots": 2,
+      "initial_scalar_rows": 62,
+      "shells": 6,
+      "blocks": 158,
+      "short_blocks": 66,
+      "short_shell_count_quotients": 2,
+      "short_block_scalar_rows": 66,
+      "cf_divmods": 264,
+      "level_endpoint_quotients": 184,
+      "level_square_roots": 56,
+      "runs": 121,
+      "fused_states": 145,
+      "moment_divmods": 290,
+      "moment_height_quotients": 145,
+      "tested_thresholds": 30,
+      "threshold_endpoint_quotients": 60,
+      "moment_transposes": 24,
+      "accumulator_updates": 249,
+      "variable_quotients_and_divmods": 1073,
+      "small_fixed_quotients": 819,
+      "accumulator_modulus_reductions": 249
+    },
+    "optimized_scalar_work_for_two_modular_prefixes": {
+      "row_quotients": 360,
+      "row_products": 360,
+      "final_halvings": 2,
+      "modulus_reductions": 4,
+      "exact_max_accumulator_bits": 30,
+      "modular_max_accumulator_bits": 30
+    },
+    "direct_folded_rows": 360,
+    "trial_remainders": 2
+  },
+  "holdout": {
+    "n": "678499402121",
+    "modulus": 32767,
+    "scalar_block_limit": 16,
+    "ordinary_prefixes": [
+      "148451387432537164673632",
+      "148451387432537166328282"
+    ],
+    "residues": [
+      14011,
+      30311
+    ],
+    "recovered_sum": 1654650,
+    "factors": [
+      "750077",
+      "904573"
+    ],
+    "grouped_work_for_two_modular_prefixes": {
+      "cube_root_tests": 28,
+      "degree_square_roots": 2,
+      "initial_scalar_rows": 17572,
+      "shells": 14,
+      "blocks": 113622,
+      "short_blocks": 87880,
+      "short_shell_count_quotients": 10,
+      "short_block_scalar_rows": 544856,
+      "cf_divmods": 131334,
+      "level_endpoint_quotients": 51484,
+      "level_square_roots": 17589,
+      "runs": 37653,
+      "fused_states": 120686,
+      "moment_divmods": 241372,
+      "moment_height_quotients": 120686,
+      "moment_transposes": 83033,
+      "tested_thresholds": 11763,
+      "threshold_endpoint_quotients": 23526,
+      "accumulator_updates": 600081,
+      "variable_quotients_and_divmods": 1130840,
+      "small_fixed_quotients": 999822,
+      "accumulator_modulus_reductions": 600081
+    },
+    "optimized_scalar_work_for_two_modular_prefixes": {
+      "row_quotients": 1647418,
+      "row_products": 1647418,
+      "final_halvings": 2,
+      "modulus_reductions": 406,
+      "exact_max_accumulator_bits": 78,
+      "modular_max_accumulator_bits": 78
+    },
+    "direct_folded_rows": 1647418,
+    "trial_remainders": 51505
+  },
+  "worked_degree_sieve": {
+    "maximum_degree": 32881,
+    "prefix_additions": 32880,
+    "divisor_sieve_additions": 347071
+  },
+  "worked_existing_moments": {
+    "cube_root_tests": 6,
+    "degree_square_roots": 1,
+    "initial_scalar_rows": 31,
+    "shells": 3,
+    "blocks": 79,
+    "short_blocks": 33,
+    "short_shell_count_quotients": 1,
+    "short_block_scalar_rows": 33,
+    "cf_divmods": 132,
+    "level_endpoint_quotients": 92,
+    "level_square_roots": 28,
+    "runs": 61,
+    "moment_divmods": 876,
+    "moment_height_quotients": 219,
+    "generic_states": 657,
+    "tested_thresholds": 15,
+    "threshold_endpoint_quotients": 30,
+    "accumulator_updates": 125,
+    "variable_quotients_and_divmods": 1414
+  }
+}

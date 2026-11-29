@@ -1,5 +1,133 @@
 [
   {
+    "id": "weighted-prefix-cube-root-blocks",
+    "category": "gains",
+    "title": "Exact divisor prefixes can be grouped into cube-root-size work",
+    "impact": "Every cutoff can be split into O(D¹ᐟ³ log D) blocks. Each has at most seven runs, with a logarithmic number of Euclidean calls per run.",
+    "scope": "A general reduction for the exact weighted prefix in both readings. Each arithmetic operation acts on integers whose lengths grow with the cutoff.",
+    "detail": "For a 2,048-bit cutoff the schedule has at most 342 × 2⁶⁸³ blocks. Even the initial cube-root scan remains impractical. Existing methods also achieve cube-root exponents for related hyperbola computations.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReciprocalPrefixBlocks.lean",
+        "label": "Coverage, four levels and at most seven runs"
+      },
+      {
+        "href": "PrimeFactors/ReciprocalFloorMoments.lean",
+        "label": "Moment evaluator and recursion bound"
+      },
+      {
+        "href": "PrimeFactors/GroupedDivisorPrefix.lean",
+        "label": "Equality to the weighted divisor prefix"
+      },
+      {
+        "href": "discoveries/grouping-rows-of-the-exact-divisor-prefix.md",
+        "label": "Derivation, measured costs and prior work"
+      }
+    ]
+  },
+  {
+    "id": "one-threshold-terminal-divisor-mass",
+    "category": "gains",
+    "title": "One square root sums the last 2⁵¹¹ rows at any 2,048-bit cutoff",
+    "impact": "After finding the square root of the public cutoff, one further integer square root and a fixed number of arithmetic operations give this entire terminal sum exactly.",
+    "scope": "The final consecutive rows below and including the square root. The full prefix contains at least 2¹⁰²³−1 rows.",
+    "detail": "Each row has one of two consecutive quotient corrections. Their weighted difference is constant, so the crossing position determines the full correction. In a synthetic full-size example, each level occupies exactly half the band.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReciprocalTerminalRows.lean",
+        "label": "Weighted identity and full-size controls"
+      },
+      {
+        "href": "discoveries/the-last-rows-of-a-divisor-prefix.md",
+        "label": "Closed form, strict thresholds and worked sums"
+      }
+    ]
+  },
+  {
+    "id": "grouped-prefix-forty-bit-holdout",
+    "category": "cases",
+    "title": "Grouped divisor readings recover a held-out 40-bit product",
+    "impact": "Residues 14,011 and 30,311 modulo 32,767 give the factor sum 1,654,650 and the primes 750,077 and 904,573.",
+    "scope": "A hash-selected product of two twenty-bit primes. The prefix evaluators receive only the cutoffs and modulus. Reconstruction also uses the common factor width.",
+    "detail": "Two grouped readings took 600,081 updates versus 1,647,418 scalar rows. Trial division found the factor in 51,505 remainders. The optimized scalar evaluator was faster on all machine-timed cutoffs through 52 bits.",
+    "sources": [
+      {
+        "href": "benchmarks/grouped-reciprocal-prefix.json",
+        "label": "Selection rule, raw readings and operation counts"
+      },
+      {
+        "href": "experiments/grouped_reciprocal_prefix.py",
+        "label": "Grouped and optimized scalar evaluators"
+      },
+      {
+        "href": "#grouped-prefix-holdout-678499402121",
+        "label": "Independent product and primality certificate"
+      },
+      {
+        "href": "discoveries/grouping-rows-of-the-exact-divisor-prefix.md",
+        "label": "Derivation, measured costs and prior work"
+      }
+    ]
+  },
+  {
+    "id": "grouped-prefix-certify-whole-run",
+    "category": "formulas",
+    "title": "Two square roots certify an entire run of equal labels",
+    "impact": "A sound and complete interval check verifies the label at every row. A 171-row example contributes 2,409,883,377,765 in three Euclidean calls after checking the interval.",
+    "scope": "Positive starting coordinate and numerator, nonempty consecutive rows. A positive denominator gives the exact folded mass.",
+    "detail": "Checking just the two endpoint labels accepts a five-row interval with a lower interior label. Testing both quadratic thresholds detects the dip.",
+    "sources": [
+      {
+        "href": "PrimeFactors/GroupedPrefixTrace.lean",
+        "label": "Checked full coverage and exact prefix"
+      },
+      {
+        "href": "PrimeFactors/GroupedPrefixCertificate.lean",
+        "label": "Checker, equivalence and both examples"
+      },
+      {
+        "href": "discoveries/grouping-rows-of-the-exact-divisor-prefix.md",
+        "label": "Derivation, measured costs and prior work"
+      }
+    ]
+  },
+  {
+    "id": "divisor-prefix-mod-three-nine",
+    "category": "formulas",
+    "title": "A prefix difference modulo three can determine the factor sum modulo nine",
+    "impact": "For a semiprime equal to one modulo three, the reading selects N+1 or −(N+1) modulo nine. A product equal to two modulo three already fixes the difference modulo three.",
+    "scope": "Distinct prime factors. Computing the reading by the proved quotient-count formula takes square-root work.",
+    "detail": "Both 2,623 and 3,127 are 31 modulo 36 and have two six-bit primes. Their factor sums occupy opposite branches, respectively 5 and 4 modulo nine.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorPrefixModThree.lean",
+        "label": "Quotient count, lift and same-residue controls"
+      },
+      {
+        "href": "discoveries/what-the-low-prefix-residues-reveal.md",
+        "label": "Low-residue formulas and examples"
+      }
+    ]
+  },
+  {
+    "id": "divisor-prefix-parity-two-square-roots",
+    "category": "formulas",
+    "title": "Two square roots give the parity of an entire divisor prefix",
+    "impact": "For every cutoff, the parity depends only on its square root, its half and the square root of that half.",
+    "scope": "Unconditional for all nonnegative cutoffs. Adjacent readings coincide at products of two distinct odd primes.",
+    "detail": "Both readings are zero at 65 and one at 323. The cheaply computed parity reveals no unknown bit of the factor sum on these inputs or any other distinct odd-prime pair.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorPrefixParity.lean",
+        "label": "Closed parity, square characterization and examples"
+      },
+      {
+        "href": "discoveries/what-the-low-prefix-residues-reveal.md",
+        "label": "Low-residue formulas and examples"
+      }
+    ]
+  },
+  {
     "id": "exact-divisor-bin-reference",
     "category": "gains",
     "title": "A full-size reference bin can be evaluated without visiting every degree",

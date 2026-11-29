@@ -1,5 +1,15 @@
 [
   {
+    "id": "grouped-prefix-holdout-678499402121",
+    "description": "Independent bounded Fermat certificate for the hash-selected 40-bit product used to check the grouped divisor-prefix readings.",
+    "n": "678499402121",
+    "max_steps": 3615,
+    "status": "complete",
+    "factors": ["750077", "904573"],
+    "remaining": [],
+    "fermat_steps": 3615
+  },
+  {
     "id": "fixed-bin-same-residues-87953",
     "description": "Independent certificate for the nine-bit target with the smallest residual in the group congruent to 437 modulo 156.",
     "n": "87953",
