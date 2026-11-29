@@ -16,7 +16,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import benchmark_state
-from scripts.verification_registry import CHECKS, RESEARCH, REVIEWED_GENERATORS, Check, experiment
+from scripts.verification_registry import (CHECKS, RESEARCH, REVIEWED_GENERATORS,
+                                           COMPATIBLE_PLANNER, Check, experiment)
 
 PINS = ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'scripts/fetch-cache.sh',
         'scripts/benchmark_state.py')
@@ -129,8 +130,10 @@ class Inputs:
         return entries
 
     def lean_sources(self, check, python):
-        """Follow only checked source roots. All other recipes retain the full library."""
+        """Follow checked roots, use the full library, or decline untracked inputs."""
         broad = {*self.group('PrimeFactors'), self.root/'PrimeFactors.lean'}
+        recipe = REVIEWED_GENERATORS.get(check)
+        pinned_outputs = recipe.get('output_sha256') if recipe else None
         if len(check.command) == 4 and check.command[:3] == ('lake', 'env', 'lean'):
             name = check.command[3]
             path = Path(name)
@@ -138,12 +141,19 @@ class Inputs:
                     or path.is_absolute() or '..' in path.parts):
                 return broad
             todo = [path]
-        elif python and check in REVIEWED_GENERATORS:
-            recipe = REVIEWED_GENERATORS[check]
+        elif recipe:
             fixtures = dict(self.entries(self.root/name for name in check.data))
-            if (fixtures != recipe['fixtures'] or
+            if (not python or fixtures != recipe['fixtures'] or
                     digest(canonical(self.entries(python))) != recipe['driver_sha256']):
+                if pinned_outputs is not None:
+                    # Changed generators can read undeclared files or generate new Lean IO.
+                    raise UntrackedProcess(f'{check.name} has unreviewed generator inputs')
                 return broad
+            if pinned_outputs is not None:
+                for path in python:
+                    # These drivers locate their fixtures relative to __file__.resolve().
+                    if path.resolve() != self.root.resolve()/path.relative_to(self.root):
+                        raise UntrackedProcess(path.relative_to(self.root))
             todo = [Path(name) for name in recipe['roots']]
         else:
             return broad
@@ -153,6 +163,8 @@ class Inputs:
             if path in files:
                 continue
             if not path.is_file():
+                if pinned_outputs is not None:
+                    raise UntrackedProcess(path.relative_to(self.root))
                 return broad
             if path.resolve() != self.root.resolve()/path.relative_to(self.root):
                 raise UntrackedProcess(path.relative_to(self.root))
@@ -166,7 +178,7 @@ class Inputs:
 
     def fingerprint(self, check, environment):
         root = self.root
-        files = {root/'scripts/verify_checks.py', *(root/p for p in PINS)}
+        files = {root/p for p in PINS}
         if check.name == 'unit-tests':
             # Tests invoke subprocesses, discover new files and read many parts of the checkout.
             files.update(self.group('.'))
@@ -190,16 +202,29 @@ class Inputs:
         # registry. Registering a separate receipt does not change this specification.
         specification = (check.name, check.command, check.data, check.lean, check.outputs,
                          REVIEWED_GENERATORS.get(check))
-        return digest(canonical([SCHEMA, specification, environment, self.entries(files)]))
+        planner = root/'scripts/verify_checks.py'
+        rows = self.entries(files | {planner})
+        # For receipts whose behavior the reviewed revision did not change, keep
+        # their original planner identity. A check reading the planner as data
+        # always uses its actual bytes, as does any later planner revision.
+        if planner not in files and not (REVIEWED_GENERATORS.get(check) or {}).get('output_sha256'):
+            current, previous = COMPATIBLE_PLANNER
+            rows = [(name, previous if name == 'scripts/verify_checks.py' and sha == current else sha)
+                    for name, sha in rows]
+        return digest(canonical([SCHEMA, specification, environment, rows]))
 
 
-def load_outputs(path, check, key):
+def match_output_pins(outputs, pins):
+    return pins is None or {name: output['sha256'] for name, output in outputs.items()} == pins
+
+
+def load_outputs(path, check, key, pins):
     try:
         record = json.loads(path.read_text())
         if record['schema'] != SCHEMA or record['fingerprint'] != key or record['status'] != 'success':
             return None
         outputs = record['outputs']
-        if set(outputs) != set(check.outputs):
+        if set(outputs) != set(check.outputs) or not match_output_pins(outputs, pins):
             return None
         for output in outputs.values():
             if digest(output['source'].encode('utf-8')) != output['sha256']:
@@ -225,22 +250,24 @@ def atomic_write(path, data, *, public=False):
 
 def run(check, inputs, environment, cache, execute=subprocess.run):
     root = inputs.root
-    if cache is None:
+    pins = (REVIEWED_GENERATORS.get(check) or {}).get('output_sha256')
+    key = None
+    if cache is not None:
+        try:
+            key = inputs.fingerprint(check, environment)
+        except UntrackedProcess as error:
+            print(f'  Running in full because {error} may use untracked inputs.', flush=True)
+    if key is None and pins is None:
         execute(check.command, cwd=root, check=True)
         return 'ran'
-    try:
-        key = inputs.fingerprint(check, environment)
-    except UntrackedProcess as error:
-        print(f'  Running in full because {error} may use untracked inputs.', flush=True)
-        execute(check.command, cwd=root, check=True)
-        return 'ran'
-    record = cache/'checks'/(check.name + '.json')
     proofs = root/'build/site/proofs'
-    outputs = load_outputs(record, check, key)
-    if outputs is not None:
-        for name, output in outputs.items():
-            atomic_write(proofs/name, output['source'].encode('utf-8'), public=True)
-        return 'reused'
+    if key is not None:
+        record = cache/'checks'/(check.name + '.json')
+        outputs = load_outputs(record, check, key, pins)
+        if outputs is not None:
+            for name, output in outputs.items():
+                atomic_write(proofs/name, output['source'].encode('utf-8'), public=True)
+            return 'reused'
 
     # Old files cannot stand in for outputs a successful command was expected to generate.
     for name in check.outputs:
@@ -250,8 +277,13 @@ def run(check, inputs, environment, cache, execute=subprocess.run):
     for name in check.outputs:
         data = (proofs/name).read_bytes()
         outputs[name] = dict(source=data.decode('utf-8'), sha256=digest(data))
+    if key is None:
+        return 'ran'
     if Inputs(root, cache).fingerprint(check, environment) != key:
         raise RuntimeError(f'{check.name}: verification inputs changed during the check')
+    if not match_output_pins(outputs, pins):
+        print(f'  {check.name}: the kernel checked other output bytes; leaving this result uncached.', flush=True)
+        return 'ran'
     atomic_write(record, canonical(dict(schema=SCHEMA, fingerprint=key, status='success', outputs=outputs)))
     return 'ran'
 

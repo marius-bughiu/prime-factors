@@ -217,6 +217,35 @@ REVIEWED_GENERATORS = {
         'roots': ('PrimeFactors/ThreeRootTargets.lean', 'PrimeFactors/Certificate.lean',
                   'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
     },
+    # Both commands publish their fresh and crossed kernel-checked proofs.
+    # Exact output bytes are required before a narrow record may be saved or restored.
+    **{
+        experiment(name, '--check', lean=True, proof=prefix, data=(
+                fixture, 'benchmarks/unit-quartic.json', 'research/certified-control.json')): {
+            'driver_sha256': driver,
+            'fixtures': {
+                fixture: fixture_hash,
+                'benchmarks/unit-quartic.json': '407253ee9b4eb36df4cd324821d2bcc727e0e90e7ebb54a8301d9aca259be1fc',
+                'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925',
+            },
+            'output_sha256': {f'{prefix}-fresh-2048.lean': fresh, f'{prefix}-crossed-2048.lean': crossed},
+            'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSignature.lean',
+                      'PrimeFactors/JacobiScaleValuations.lean', 'PrimeFactors/PartialOrder.lean', *extra_roots),
+        }
+        for name, prefix, fixture, driver, fixture_hash, fresh, crossed, extra_roots in (
+            ('opposite_scale_valuations', 'opposite-scale-valuations', 'benchmarks/opposite-scale-valuations.json',
+             '5e4abe42be182c1ef8db6b1bae93c9d5a0e91f88e0a32fbd6e8961e576b0ff73',
+             'a666e213792300be89e7df756daff84a8043c6a17a44b41d1672e7990f24e06d',
+             '948fdec98dcdd88a2b595a4b839117debdd269cefc3de48185919fd5b7161af3',
+             '8b0353eec799851f1c9e95cb4f997c7767ddb7d720c18e303f995b35199a9c56',
+             ('PrimeFactors/SuccessorSquareScale.lean',)),
+            ('jacobi_scale_valuations', 'jacobi-scale-valuations', 'benchmarks/jacobi-scale-valuations.json',
+             '94715beaa035c255731566f0ab95507a0be8158f8f29ad8e7b78cc6b3ecb75e0',
+             'fc1fee83147951da2f086b7232974636ce63720acd6ce74df9f419af9c09ead1',
+             'cdbd6099f7614105d91719310ff4a94ff1bf9ce562292f871d8ca4d2887db224',
+             '321ba3a619de6ac663c3c35c893ca95df18280f228c688c354e16d5f211b6ca9', ()),
+        )
+    },
     # Each command checks two generated proofs with the same fixed import.
     # The source-list digest covers their individual SHA-256 hashes in check order.
     experiment('many_character_receipt', '--verify', lean=True, data=(
@@ -282,3 +311,12 @@ REVIEWED_GENERATORS = {
         )
     },
 }
+
+
+# The first planner adds cache-boundary checks only for the new output-pinned
+# recipes. All other receipts keep the prior keys when the planner itself is
+# solely a verifier dependency. Unknown future planner bytes match neither.
+COMPATIBLE_PLANNER = (
+    "a2740744555f7fa5950c7bf7a1daa259a16783b671471ddbf7747aee2e4181e9",
+    "f8de19a93369b7308490dd7230042b3c272a54fcd1a8952415a4cd17364c6199",
+)

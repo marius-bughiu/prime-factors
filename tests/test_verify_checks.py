@@ -1,3 +1,6 @@
+from contextlib import redirect_stdout
+from importlib import import_module
+from io import StringIO
 import json
 from pathlib import Path
 import runpy
@@ -163,19 +166,30 @@ class VerifyChecksTests(unittest.TestCase):
         inputs = Inputs(self.root)
         driver = verify_checks.digest(verify_checks.canonical(inputs.entries(sources)))
         fixtures = dict(inputs.entries(self.root/fixture for fixture in check.data))
-        pinned = patch.dict(verify_checks.REVIEWED_GENERATORS, {
-            check: {**recipe, 'driver_sha256': driver, 'fixtures': fixtures},
-        })
+        review = {**recipe, 'driver_sha256': driver, 'fixtures': fixtures}
+        if 'output_sha256' in recipe:
+            review['output_sha256'] = {
+                name: verify_checks.digest(self.reviewed_proof(name).encode()) for name in check.outputs
+            }
+        pinned = patch.dict(verify_checks.REVIEWED_GENERATORS, {check: review})
         pinned.start()
         self.addCleanup(pinned.stop)
         return check
+
+    @staticmethod
+    def reviewed_proof(name):
+        return f'-- {name}\nexample : True := trivial\n'
+
+    def publish_outputs(self, check):
+        for name in check.outputs:
+            self.put('build/site/proofs/' + name, self.reviewed_proof(name))
 
     def test_reviewed_generator_closures_reuse_and_track_opaque_and_transitive_imports(self):
         for reviewed in verify_checks.REVIEWED_GENERATORS:
             name = reviewed.name
             with self.subTest(name=name):
                 check = self.reviewed_recipe(name)
-                execute = Mock()
+                execute = Mock(side_effect=lambda *a, **kw: self.publish_outputs(check))
                 def once():
                     return run(check, Inputs(self.root), 'runtime', self.cache, execute)
 
@@ -192,6 +206,113 @@ class VerifyChecksTests(unittest.TestCase):
                 self.put('PrimeFactors/Theorem.lean', 'run_cmd do IO.println "external input"')
                 self.assertEqual([once(), once()], ['ran', 'ran'])
                 self.put('PrimeFactors/Theorem.lean', '#check Nat\n')
+
+    def test_output_pins_guard_both_recording_and_restoration_only_for_reviewed_inputs(self):
+        check = self.reviewed_recipe('opposite_scale_valuations')
+        execute = Mock(side_effect=lambda *a, **kw: self.publish_outputs(check))
+        def once():
+            return run(check, Inputs(self.root), 'test', self.cache, execute)
+
+        self.assertEqual(once(), 'ran')
+        first, second = check.outputs
+        folder = self.root/'build/site/proofs'
+        (folder/first).unlink()
+        (folder/second).write_text('damaged')
+        self.assertEqual(once(), 'reused')
+        for name in check.outputs:
+            self.assertEqual((folder/name).read_text(), self.reviewed_proof(name))
+
+        record = self.cache/'checks'/(check.name + '.json')
+        data = json.loads(record.read_text())
+        # Internally consistent edited bytes must also match the independent review.
+        text = '-- externally changed proof\n'
+        data['outputs'][first] = dict(source=text, sha256=verify_checks.digest(text.encode()))
+        record.write_text(json.dumps(data))
+        self.assertEqual(once(), 'ran')
+        self.assertEqual((folder/first).read_text(), self.reviewed_proof(first))
+
+        def publish_changed(*a, **kw):
+            self.publish_outputs(check)
+            (folder/first).write_text(text)
+        execute.side_effect = publish_changed
+        record.unlink()
+        self.assertEqual(once(), 'ran')
+        self.assertFalse(record.exists())
+
+        # An intentional driver or fixture edit admits new kernel-checked bytes,
+        # with no assumptions about what other files the new generator may read.
+        fixture = self.root/check.data[0]
+        original = fixture.read_bytes()
+        fixture.write_text('updated fixture')
+        self.assertEqual([once(), once()], ['ran', 'ran'])
+        self.assertFalse(record.exists())
+        execute.side_effect = lambda *a, **kw: self.put('build/site/proofs/' + first, text)
+        with self.assertRaises(FileNotFoundError):
+            once()  # A previous copy of the missing second artifact cannot survive.
+        execute.side_effect = publish_changed
+        fixture.write_bytes(original)
+        module = self.root/'experiments/shared.py'
+        outside = self.root.parent/'same-source-different-location.py'
+        module.rename(outside)
+        module.symlink_to(outside)
+        self.assertEqual([once(), once()], ['ran', 'ran'])
+        self.assertFalse(record.exists())
+
+    def test_exact_planner_transition_preserves_only_unaffected_verifier_dependencies(self):
+        planner = self.root/'scripts/verify_checks.py'
+        old = verify_checks.digest(planner.read_bytes())
+        new_source = '# exact compatible revision'
+        new = verify_checks.digest(new_source.encode())
+        engine_data = experiment('driver', '--check', data=('scripts/verify_checks.py',))
+        published = self.reviewed_recipe('jacobi_scale_valuations')
+        old_keys = [self.key(c) for c in (self.check, engine_data, published)]
+        with patch.object(verify_checks, 'COMPATIBLE_PLANNER', (new, old)):
+            planner.write_text(new_source)
+            self.assertEqual(self.key(), old_keys[0])
+            self.assertNotEqual(self.key(engine_data), old_keys[1])
+            self.assertNotEqual(self.key(published), old_keys[2])
+            planner.write_text(new_source + ' other change')
+            self.assertNotEqual(self.key(), old_keys[0])
+
+    def test_pinned_scale_generators_emit_exact_reviewed_proofs_and_imports(self):
+        actual = verify_checks.ROOT
+        from experiments import offset_winner_positions
+        for check, recipe in verify_checks.REVIEWED_GENERATORS.items():
+            if check.name not in ('opposite_scale_valuations', 'jacobi_scale_valuations'):
+                continue
+            with self.subTest(name=check.name):
+                inputs = Inputs(actual)
+                sources = verify_checks.local_imports(actual, actual/(check.command[2].replace('.', '/') + '.py'))
+                if (dict(inputs.entries(actual/name for name in check.data)) != recipe['fixtures'] or
+                        verify_checks.digest(verify_checks.canonical(inputs.entries(sources))) != recipe['driver_sha256']):
+                    continue  # An edited recipe is allowed to run uncached.
+                self.assertLess(len(inputs.lean_sources(check, sources)), len(inputs.group('PrimeFactors')))
+                driver = import_module(check.command[2])
+                for filename in check.data:
+                    target = self.root/filename
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes((actual/filename).read_bytes())
+                checked = {}
+                roots = set()
+                reads = set()
+                read_text = Path.read_text
+                def read_fixture(path, *args, **kwargs):
+                    reads.add(path.relative_to(self.root).as_posix())
+                    return read_text(path, *args, **kwargs)
+                def capture(path, theorem):
+                    self.assertEqual(theorem, driver.CHECKED)
+                    data = path.read_bytes()
+                    self.assertEqual(path.parent, self.root/'build/site/proofs')
+                    checked[path.name] = verify_checks.digest(data)
+                    roots.update(verify_checks.benchmark_state.project_imports(data.decode('utf-8')))
+                with patch.object(driver, 'ROOT', self.root), patch.object(driver, 'FIXTURE', self.root/check.data[0]), \
+                        patch.object(offset_winner_positions, 'ROOT', self.root), \
+                        patch.object(driver, 'verify_file', capture), patch('sys.argv', list(check.command[2:])), \
+                        patch.object(Path, 'read_text', read_fixture), redirect_stdout(StringIO()):
+                    driver.main()
+                self.assertEqual(checked, recipe['output_sha256'])
+                self.assertEqual(roots, set(recipe['roots']))
+                self.assertEqual(reads, set(check.data))
 
     def test_changed_review_metadata_invalidates_only_the_affected_receipt(self):
         first = self.reviewed_recipe('negative_menu_control')
@@ -219,9 +340,13 @@ class VerifyChecksTests(unittest.TestCase):
                 other = self.put('PrimeFactors/Other.lean', '')
 
                 def assert_broad(variant):
-                    key = self.key(variant)
-                    other.write_text(other.read_text() + '-- unrelated change\n')
-                    self.assertNotEqual(self.key(variant), key)
+                    try:
+                        key = self.key(variant)
+                    except verify_checks.UntrackedProcess:
+                        self.assertIn('output_sha256', verify_checks.REVIEWED_GENERATORS[check])
+                    else:
+                        other.write_text(other.read_text() + '-- unrelated change\n')
+                        self.assertNotEqual(self.key(variant), key)
 
                 assert_broad(experiment(name, '--different', data=check.data, lean=True))
                 for fixture in check.data:
