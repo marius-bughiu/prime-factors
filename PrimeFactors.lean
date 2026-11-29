@@ -1606,3 +1606,8 @@ import PrimeFactors.EightResidueSumImage
 import PrimeFactors.FourDyadicSumBranches
 import PrimeFactors.DyadicSquareDecisionControls
 import PrimeFactors.DyadicSquareDecisionReadout
+import PrimeFactors.WedgeColumns
+import PrimeFactors.WedgeTerminalRows
+import PrimeFactors.WedgeTerminalPopulation
+import PrimeFactors.WedgeCharacterHyperbola
+import PrimeFactors.WedgeCharacterRuns

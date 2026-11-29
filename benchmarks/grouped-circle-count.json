@@ -1,0 +1,86 @@
+{
+  "selection": "For each fixed bit width b use D=2^b-17 and scalar fallback width 16.",
+  "accounting": "A scalar character row uses one division. A Euclidean floor-sum state uses two divmods and one height division. Counts also include slope and endpoint divisions and the square roots for the reciprocal cutoff, diagonal and levels. Fixed small denominators, additions, multiplications and comparisons are outside the variable quotient count. Geometric evaluation uses one integer square root per positive row plus one to find the final row. The column scan uses one per outer column and two to locate its endpoints. All inner columns are summed as a triangle.",
+  "worked_run": {
+    "cutoff": "1099511627759",
+    "left": 330304,
+    "right": 330335,
+    "level": 86544053,
+    "p": 131,
+    "q": 13,
+    "lane_1": 26629081,
+    "lane_3": 26628921,
+    "shifted_by_3": 26629053,
+    "shifted_by_1": 26629036,
+    "signed_total": 177
+  },
+  "controls": [
+    {
+      "bits": 24,
+      "cutoff": "16777199",
+      "wedge": "6584865",
+      "scalar_block_limit": 16,
+      "geometric_rows": 2896,
+      "geometric_columns": 1199,
+      "reciprocal_rows": 4095,
+      "grouped_work": {
+        "cube_root_tests": 8,
+        "scalar_rows": 4095,
+        "floor_sum_calls": 0,
+        "floor_sum_states": 0,
+        "variable_quotients_and_divmods": 4095,
+        "integer_square_roots": 2
+      }
+    },
+    {
+      "bits": 32,
+      "cutoff": "4294967279",
+      "wedge": "1686573581",
+      "scalar_block_limit": 16,
+      "geometric_rows": 46340,
+      "geometric_columns": 19195,
+      "reciprocal_rows": 65535,
+      "grouped_work": {
+        "cube_root_tests": 11,
+        "scalar_rows": 52031,
+        "grouped_blocks": 422,
+        "cf_divmods": 1911,
+        "level_endpoint_quotients": 844,
+        "level_square_roots": 377,
+        "runs": 672,
+        "grouped_rows": 13504,
+        "tested_thresholds": 238,
+        "threshold_endpoint_quotients": 476,
+        "floor_sum_calls": 2688,
+        "floor_sum_states": 7803,
+        "variable_quotients_and_divmods": 78671,
+        "integer_square_roots": 379
+      }
+    },
+    {
+      "bits": 40,
+      "cutoff": "1099511627759",
+      "wedge": "431776311210",
+      "scalar_block_limit": 16,
+      "geometric_rows": 741455,
+      "geometric_columns": 307120,
+      "reciprocal_rows": 1048575,
+      "grouped_work": {
+        "cube_root_tests": 14,
+        "scalar_rows": 330303,
+        "grouped_blocks": 16384,
+        "cf_divmods": 84244,
+        "level_endpoint_quotients": 32768,
+        "level_square_roots": 11142,
+        "runs": 24026,
+        "grouped_rows": 718272,
+        "tested_thresholds": 7528,
+        "threshold_endpoint_quotients": 15056,
+        "floor_sum_calls": 96104,
+        "floor_sum_states": 274330,
+        "variable_quotients_and_divmods": 1285361,
+        "integer_square_roots": 11144
+      }
+    }
+  ]
+}

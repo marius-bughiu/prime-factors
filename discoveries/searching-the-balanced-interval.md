@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Scanning the shorter side of the circle uses under 41.429% of the individual square roots in the original scan at full size. The final $2^{511}$ original rows admit a separate exact formula. An unconditional count shows how rarely this band contains an exact representation of an eligible product. [Proofs and timed comparisons](counting-the-circle-with-fewer-square-roots.md)
+
 For every product of two distinct odd primes, one supplied square-residuosity answer selects the exact factor sum modulo 16. A second answer on the branch $N\equiv1\bmod8$ can raise that precision to six or seven bits. Among full-size products with any fixed 160-bit suffix ending in 001, four sum remainders modulo 32 occur with nearly equal frequency under the stated prime-count estimates. [Required decisions, precision table and conditioned counts](what-one-square-decision-tells-us-about-the-prime-sum.md)
 
 One-prime and two-prime counts together recover the circle count modulo four. At 493 only the pair term sees the bit that distinguishes the two possible factor sums modulo eight. Reading the same equations in reverse recovers the parity of a prime count, with as many as $3\cdot2^{683}$ distinct circle arguments in the proved full-size schedule for one prime-power count. [Proof, prime-count inputs and direct costs](which-prime-powers-determine-the-circle-count.md)

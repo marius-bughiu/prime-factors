@@ -1,5 +1,15 @@
 [
   {
+    "id": "diagonal-circle-terminal-100017",
+    "description": "Independent certificate with multiplicity for the cutoff whose last twelve rows contain the strict circle point (216,231).",
+    "n": "100017",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["3", "3", "11113"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "positive-two-square-568759",
     "description": "A square root of two selects 8 modulo 16 for the factor sum of this chosen 20-bit product.",
     "n": "568759",

@@ -1,5 +1,95 @@
 [
   {
+    "id": "wedge-shorter-columns",
+    "category": "gains",
+    "title": "Scanning the other coordinate cuts the circle count to 41.43% of the roots",
+    "impact": "At every 2,048-bit cutoff the shorter column scan uses between 41.420% and 41.429% as many individual square roots as the original row scan.",
+    "scope": "The formula counts strict pairs of positive coordinates in the whole disk. There are still on the order of the square root of the input many columns.",
+    "detail": "All columns below the diagonal add to a triangle. The 62-bit control has 628,983,398 remaining columns.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeColumns.lean",
+        "label": "Column identity and full-size bounds"
+      },
+      {
+        "href": "discoveries/counting-the-circle-with-fewer-square-roots.md",
+        "label": "Geometry, worked examples and timings"
+      }
+    ]
+  },
+  {
+    "id": "wedge-four-affine-floors",
+    "category": "formulas",
+    "title": "Four sums of floors give the exact contribution of a grouped circle interval",
+    "impact": "For 32 rows at the 40-bit cutoff the four totals cancel to 177. The same formula holds on every interval with a certified affine quotient.",
+    "scope": "The weighted identity for the disk uses Jacobi’s two-square formula. The reciprocal block schedule gives a cube-root bound up to logarithmic factors in whole-integer operations.",
+    "detail": "The evaluator checks the character on two residue classes and two shifts of the quotient.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeCharacterRuns.lean",
+        "label": "Certified intervals and worked example"
+      },
+      {
+        "href": "discoveries/counting-the-circle-with-fewer-square-roots.md",
+        "label": "Geometry, worked examples and timings"
+      }
+    ]
+  },
+  {
+    "id": "circle-three-costs",
+    "category": "cases",
+    "title": "Direct columns take 50.77 CPU seconds on a 62-bit exact count",
+    "impact": "The original row sum took 112.17 seconds and the grouped character sum took 97.31. All three returned 1,811,004,862,686,263,714.",
+    "scope": "One arm64 host with Python 3.9.6. The 58- and 62-bit comparisons are single measurements. Timings cover one count.",
+    "detail": "Direct columns also had the lowest measured time at the 40- and 58-bit cutoffs.",
+    "sources": [
+      {
+        "href": "benchmarks/grouped-circle-count.json",
+        "label": "Deterministic controls and operation counts"
+      },
+      {
+        "href": "discoveries/counting-the-circle-with-fewer-square-roots.md",
+        "label": "Geometry, worked examples and timings"
+      }
+    ]
+  },
+  {
+    "id": "wedge-three-root-terminal",
+    "category": "formulas",
+    "title": "Three square roots give the whole subtotal of the final 2⁵¹¹ circle rows",
+    "impact": "At every 2,048-bit cutoff each of these rows ends on one of two neighboring diagonals. Only one point in the band can lie on the circle itself.",
+    "scope": "The subtotal replaces the last rows of the smaller-coordinate scan. More than 2¹⁰²² earlier rows remain.",
+    "detail": "At 100,017 the final twelve rows contribute 140 points. Exactly one lies on the circle, at (216, 231).",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeTerminalRows.lean",
+        "label": "Proof of subtotal and exact representation test"
+      },
+      {
+        "href": "discoveries/counting-the-circle-with-fewer-square-roots.md",
+        "label": "Geometry, worked examples and timings"
+      }
+    ]
+  },
+  {
+    "id": "wedge-terminal-share",
+    "category": "limits",
+    "title": "Fewer than one in 2⁴⁸⁹ eligible prime products has an exact hit in the final rows",
+    "impact": "A single candidate checks for an exact sum of squares in this band. An unconditional count bounds how rarely it succeeds.",
+    "scope": "All sorted pairs of distinct 1,024-bit primes with a 2,048-bit product. The band consists of the final 2⁵¹¹ smaller-coordinate rows.",
+    "detail": "The gap is odd and small. One phase modulo five is impossible, which reduces the number of coordinate pairs to count.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeTerminalPopulation.lean",
+        "label": "Counting proof and population bound"
+      },
+      {
+        "href": "discoveries/counting-the-circle-with-fewer-square-roots.md",
+        "label": "Geometry, worked examples and timings"
+      }
+    ]
+  },
+  {
     "id": "all-odd-one-square-sum",
     "category": "formulas",
     "title": "One square decision determines four low sum bits for every odd semiprime",
