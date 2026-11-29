@@ -2,6 +2,8 @@
 
 Six signed low-26-bit quadratic readings at orders zero through −10 select two opposite possibilities for the prime sum modulo 512. The public product by itself permits fourteen modular sums. A seventh-degree measurement at sufficient precision separates the two equal-ending classes and gives two sum residues modulo 4096 in that branch. [Six-reading theorem](six-readings-for-the-low-bits-of-the-prime-sum.md) · [Extra diagonal digit](which-extra-reading-separates-equal-prime-endings.md)
 
+For the five-bit sum, widths divisible by three can beat the power-of-two cutoff. At width 384, seven readings through $35N/384$ suffice. At width 96, four through $3N/32$ suffice. A new prime-pair obstruction persists below $N/11$ for every fixed $3·2^k$ grid. [How the denominator changes the bound](crossing-one-ninth-with-a-factor-of-three-in-the-grid.md)
+
 In the two separated 1,024-bit prime intervals, six prefix readings determine one signed-sum residue modulo 256 for 96.863%–96.887% of eligible products. A seventh at $3N/128$ raises the range to 97.647%–97.666%. The remaining three readings in the ten-site study leave the exact same possible answers. [Six-reading population](how-often-six-prefixes-determine-the-signed-sum.md) · [One additional reading](what-one-more-prefix-resolves-in-the-low-byte.md)
 
 The same one-ninth schedule also recovers the signed sum modulo 64 and modulo 128. The latter needs the public product modulo both 128 and the grid width. Products 697 and 3,961 show why at width 64, even when every reading on that grid is available. [Two more sum bits from the same scan](seven-sum-bits-at-the-first-ninth.md)

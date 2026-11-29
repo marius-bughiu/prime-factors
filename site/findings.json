@@ -1,5 +1,49 @@
 [
   {
+    "id": "three-dyadic-five-bit-cutoff",
+    "category": "gains",
+    "title": "A width divisible by three lets five sum bits be read before one ninth",
+    "impact": "At width 384, seven readings end at 35N/384, about 18% fewer direct scan positions than N/9. This is the earliest sufficient endpoint on that grid.",
+    "scope": "Distinct primes with N equal to 1 modulo 8, knowing N modulo 384. The four-reading width-96 decoder instead stops at 3N/32. If 3 divides N its public remainder suffices.",
+    "detail": "The width-384 schedule uses numerators 4, 8, 15, 17, 20, 24 and 35. Its first 34 grid parities can all agree on different answers, as they do for 30,257 and 3,377. The common scan on a 2,048-bit product still visits more than 2²⁰⁴³ positions.",
+    "sources": [
+      {
+        "href": "discoveries/crossing-one-ninth-with-a-factor-of-three-in-the-grid.md",
+        "label": "Schedules and prime examples"
+      },
+      {
+        "href": "PrimeFactors/ThreeDyadicPrefixMenus.lean",
+        "label": "Decoders from actual readings"
+      },
+      {
+        "href": "benchmarks/three-dyadic-prefix-menus.json",
+        "label": "Bounded census"
+      }
+    ]
+  },
+  {
+    "id": "eleventh-grid-obstruction",
+    "category": "limits",
+    "title": "Below one eleventh, another pair of prime endings hides the fifth sum bit",
+    "impact": "On a width-384 grid, both selected products have even readings through numerator 34. Their next signed character sums are 30 and 13, and their signed factor sums are 18 and 2 modulo 32.",
+    "scope": "Finite grids whose denominators divide a common half-period coprime to 5 and 11, including widths 3·2ᵏ. The paired products can agree on any fixed number of low product bits and have arbitrarily large prime factors.",
+    "detail": "A special pair of modular factorizations has the same product and equal early floor parities at every listed denominator. The general lower bound is 1/11. The separate width-384 upper bound lies 1/4224 above it.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EleventhPrefixObstruction.lean",
+        "label": "General obstruction and prime realizations"
+      },
+      {
+        "href": "discoveries/crossing-one-ninth-with-a-factor-of-three-in-the-grid.md",
+        "label": "Derivation and scope"
+      },
+      {
+        "href": "tests/test_three_dyadic_prefix_menus.py",
+        "label": "Independent smaller examples"
+      }
+    ]
+  },
+  {
     "id": "six-dyadic-prime-population",
     "category": "cases",
     "title": "Six prefix parities resolve the low-byte sum for about 96.88% of a specified prime population",

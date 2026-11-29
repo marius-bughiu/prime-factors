@@ -1,5 +1,25 @@
 [
   {
+    "id": "three-grid-control-30257",
+    "description": "Chosen prime product in the width-384 obstruction, with its first distinguishing parity at numerator 35.",
+    "n": "30257",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["79", "383"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "three-grid-control-3377",
+    "description": "Chosen prime product in the width-384 obstruction, with its first distinguishing parity at numerator 35.",
+    "n": "3377",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "307"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "seventh-reading-control-1073",
     "description": "Chosen product whose previously ambiguous six-reading word is resolved by the extra parity through 3N/128.",
     "n": "1073",
