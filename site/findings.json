@@ -1,5 +1,77 @@
 [
   {
+    "id": "circle-two-chart-partition",
+    "category": "formulas",
+    "title": "Columns and diagonals count the whole circle sector with a closed polygon in the middle",
+    "impact": "At 1,105 the polygon contains 364 points, four outer columns contain 39 and two upper diagonals contain 5. Together they give all 408 points.",
+    "scope": "Every nonnegative integer cutoff. The split and the count use only the cutoff.",
+    "detail": "The diagonal count comes from the parity and maximum of the difference between the coordinates.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeTwoCharts.lean",
+        "label": "Complete partition and exact formula"
+      },
+      {
+        "href": "discoveries/counting-the-circle-in-columns-and-diagonals.md",
+        "label": "Proof outline and comparison"
+      }
+    ]
+  },
+  {
+    "id": "circle-two-chart-optimum",
+    "category": "gains",
+    "title": "Two neighboring cutoffs suffice to choose the cheapest column and diagonal split",
+    "impact": "At full size the optimal split takes between 17.814% and 17.816% of the integer radius in scanned roots. Ordinary columns take about 29.29%.",
+    "scope": "The optimum covers all legal splits of these two kinds of slices. Each method also uses a constant number of setup roots.",
+    "detail": "At the 62-bit control the optimum still calls for 382,564,729 scan roots. The full calculation grows with the square root of the cutoff.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeChartBudget.lean",
+        "label": "Optimality, rational bounds and controls"
+      },
+      {
+        "href": "discoveries/counting-the-circle-in-columns-and-diagonals.md",
+        "label": "Proof outline and comparison"
+      }
+    ]
+  },
+  {
+    "id": "circle-two-chart-timings",
+    "category": "cases",
+    "title": "Mixing columns and diagonals cuts measured CPU time by about a quarter",
+    "impact": "At 48 bits the median fell from 0.3282 to 0.2475 seconds. The totals agreed at every cutoff through 4,096.",
+    "scope": "Python 3.9.6 on one arm64 machine. The 40-bit comparison used seven runs and the 48-bit comparison used five. Times include setup.",
+    "detail": "The 48-bit input required 2,988,786 scanned roots across both charts, compared with 4,913,932 for columns alone.",
+    "sources": [
+      {
+        "href": "benchmarks/two-chart-circle.json",
+        "label": "Control counts and accounting"
+      },
+      {
+        "href": "discoveries/counting-the-circle-in-columns-and-diagonals.md",
+        "label": "Proof outline and comparison"
+      }
+    ]
+  },
+  {
+    "id": "disk-directional-maximum",
+    "category": "formulas",
+    "title": "One residue test determines how far the disk reaches in a short integer direction",
+    "impact": "For a 2,048-bit cutoff, every primitive integer direction of length at most 2³⁴² reaches the top rounded line or its immediate predecessor. One modular distance test picks the line.",
+    "scope": "The result concerns lattice points anywhere inside the disk. A separate equality is required for a point to lie on the circle itself.",
+    "detail": "In direction (3, 1), the top line at cutoff 23 is empty. The maximum is 14 at (4, 2), whose squared norm is 20.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DiskDirectionalSupport.lean",
+        "label": "Support, exact shell criterion and both outcomes"
+      },
+      {
+        "href": "discoveries/counting-the-circle-in-columns-and-diagonals.md",
+        "label": "Proof outline and comparison"
+      }
+    ]
+  },
+  {
     "id": "wedge-shorter-columns",
     "category": "gains",
     "title": "Scanning the other coordinate cuts the circle count to 41.43% of the roots",

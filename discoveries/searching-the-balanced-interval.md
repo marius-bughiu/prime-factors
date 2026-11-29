@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Counting the disk in both columns and diagonals requires fewer roots than either original coordinate scan. Lean verifies the cheapest cutoff for this family, and the timed 48-bit example was about a quarter faster than the direct columns. [Exact count, optimal split and separate shell criterion](counting-the-circle-in-columns-and-diagonals.md)
+
 Scanning the shorter side of the circle uses under 41.429% of the individual square roots in the original scan at full size. The final $2^{511}$ original rows admit a separate exact formula. An unconditional count shows how rarely this band contains an exact representation of an eligible product. [Proofs and timed comparisons](counting-the-circle-with-fewer-square-roots.md)
 
 For every product of two distinct odd primes, one supplied square-residuosity answer selects the exact factor sum modulo 16. A second answer on the branch $N\equiv1\bmod8$ can raise that precision to six or seven bits. Among full-size products with any fixed 160-bit suffix ending in 001, four sum remainders modulo 32 occur with nearly equal frequency under the stated prime-count estimates. [Required decisions, precision table and conditioned counts](what-one-square-decision-tells-us-about-the-prime-sum.md)

@@ -1,0 +1,132 @@
+{
+  "selection": "Use 0, 65, 1105 and D=2^b-17 for b=24,32,40. Choose the better of the two integers nearest the continuous peak B=2*sqrt(D/5), comparing 2*B+A and favoring the smaller B on a tie. The search uses only D.",
+  "accounting": "Scan-root counts exclude setup. Columns use two setup roots. The two-chart method uses roots for R and C, the floor of the continuous peak, and A on one or two candidate columns. Counting the core takes a fixed number of integer operations; each diagonal scan root also needs a parity adjustment.",
+  "controls": [
+    {
+      "cutoff": "0",
+      "wedge": "0",
+      "h": 0,
+      "r": 0,
+      "cmax": 0,
+      "b": 0,
+      "a": 0,
+      "k": 0,
+      "counts": {
+        "core": "0",
+        "outer_columns": "0",
+        "diagonal_cap": "0"
+      },
+      "column_scan_roots": 0,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 0,
+      "diagonal_scan_roots": 0,
+      "two_chart_scan_roots": 0,
+      "two_chart_setup_roots": 4
+    },
+    {
+      "cutoff": "65",
+      "wedge": "20",
+      "h": 5,
+      "r": 8,
+      "cmax": 11,
+      "b": 7,
+      "a": 4,
+      "k": 11,
+      "counts": {
+        "core": "19",
+        "outer_columns": "1",
+        "diagonal_cap": "0"
+      },
+      "column_scan_roots": 3,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 1,
+      "diagonal_scan_roots": 0,
+      "two_chart_scan_roots": 1,
+      "two_chart_setup_roots": 5
+    },
+    {
+      "cutoff": "1105",
+      "wedge": "408",
+      "h": 23,
+      "r": 33,
+      "cmax": 47,
+      "b": 29,
+      "a": 16,
+      "k": 45,
+      "counts": {
+        "core": "364",
+        "outer_columns": "39",
+        "diagonal_cap": "5"
+      },
+      "column_scan_roots": 10,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 4,
+      "diagonal_scan_roots": 2,
+      "two_chart_scan_roots": 6,
+      "two_chart_setup_roots": 5
+    },
+    {
+      "cutoff": "16777199",
+      "wedge": "6584865",
+      "h": 2896,
+      "r": 4095,
+      "cmax": 5792,
+      "b": 3663,
+      "a": 1832,
+      "k": 5495,
+      "counts": {
+        "core": "5868813",
+        "outer_columns": "533806",
+        "diagonal_cap": "182246"
+      },
+      "column_scan_roots": 1199,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 432,
+      "diagonal_scan_roots": 297,
+      "two_chart_scan_roots": 729,
+      "two_chart_setup_roots": 5
+    },
+    {
+      "cutoff": "4294967279",
+      "wedge": "1686573581",
+      "h": 46340,
+      "r": 65535,
+      "cmax": 92681,
+      "b": 58617,
+      "a": 29308,
+      "k": 87925,
+      "counts": {
+        "core": "1503192666",
+        "outer_columns": "136669235",
+        "diagonal_cap": "46711680"
+      },
+      "column_scan_roots": 19195,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 6918,
+      "diagonal_scan_roots": 4756,
+      "two_chart_scan_roots": 11674,
+      "two_chart_setup_roots": 5
+    },
+    {
+      "cutoff": "1099511627759",
+      "wedge": "431776311210",
+      "h": 741455,
+      "r": 1048575,
+      "cmax": 1482910,
+      "b": 937874,
+      "a": 468939,
+      "k": 1406813,
+      "counts": {
+        "core": "384828342445",
+        "outer_columns": "34990768469",
+        "diagonal_cap": "11957200296"
+      },
+      "column_scan_roots": 307120,
+      "column_setup_roots": 2,
+      "outer_scan_roots": 110701,
+      "diagonal_scan_roots": 76097,
+      "two_chart_scan_roots": 186798,
+      "two_chart_setup_roots": 5
+    }
+  ]
+}

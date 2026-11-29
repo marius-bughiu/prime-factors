@@ -1611,3 +1611,8 @@ import PrimeFactors.WedgeTerminalRows
 import PrimeFactors.WedgeTerminalPopulation
 import PrimeFactors.WedgeCharacterHyperbola
 import PrimeFactors.WedgeCharacterRuns
+import PrimeFactors.WedgeChartCore
+import PrimeFactors.WedgeChartDiagonal
+import PrimeFactors.WedgeChartBudget
+import PrimeFactors.WedgeTwoCharts
+import PrimeFactors.DiskDirectionalSupport
