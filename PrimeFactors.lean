@@ -1728,3 +1728,4 @@ import PrimeFactors.TripledDyadicPrefix
 import PrimeFactors.TripledDyadicPrefixCeiling
 import PrimeFactors.DyadicDifferencePrecision
 import PrimeFactors.DyadicDifferenceSharpness
+import PrimeFactors.JointDyadicSumClasses

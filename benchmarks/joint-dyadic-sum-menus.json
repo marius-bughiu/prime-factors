@@ -1,0 +1,257 @@
+{
+  "sites": [
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "public_classes": 32,
+  "candidate_menus": 1024,
+  "best_classes_by_menu_size": [
+    0,
+    0,
+    0,
+    16,
+    24,
+    28,
+    30,
+    30,
+    30,
+    30,
+    30
+  ],
+  "six_readings": {
+    "sites": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "observed_states": 398,
+    "ambiguous": [
+      {
+        "panel": 49,
+        "word": 17,
+        "answers": {
+          "66": 16,
+          "194": 16
+        }
+      },
+      {
+        "panel": 49,
+        "word": 25,
+        "answers": {
+          "66": 16,
+          "194": 16
+        }
+      },
+      {
+        "panel": 177,
+        "word": 17,
+        "answers": {
+          "66": 16,
+          "194": 16
+        }
+      },
+      {
+        "panel": 177,
+        "word": 25,
+        "answers": {
+          "66": 16,
+          "194": 16
+        }
+      }
+    ],
+    "ordered_residue_pairs": 4096,
+    "pairs_with_one_sum": 3968
+  },
+  "minimum_by_public_class": {
+    "3": 26,
+    "4": 4,
+    "unresolved": 2
+  },
+  "unresolved_classes": [
+    49,
+    177
+  ],
+  "cutoffs": [
+    {
+      "last_endpoint": "1/128",
+      "resolved_classes": 0,
+      "fewest_readings": 0,
+      "ordered_pairs_with_one_sum": 0
+    },
+    {
+      "last_endpoint": "1/64",
+      "resolved_classes": 0,
+      "fewest_readings": 0,
+      "ordered_pairs_with_one_sum": 544
+    },
+    {
+      "last_endpoint": "3/128",
+      "resolved_classes": 0,
+      "fewest_readings": 0,
+      "ordered_pairs_with_one_sum": 1096
+    },
+    {
+      "last_endpoint": "1/32",
+      "resolved_classes": 0,
+      "fewest_readings": 0,
+      "ordered_pairs_with_one_sum": 1984
+    },
+    {
+      "last_endpoint": "3/64",
+      "resolved_classes": 4,
+      "fewest_readings": 4,
+      "ordered_pairs_with_one_sum": 2640
+    },
+    {
+      "last_endpoint": "1/16",
+      "resolved_classes": 10,
+      "fewest_readings": 6,
+      "ordered_pairs_with_one_sum": 3280
+    },
+    {
+      "last_endpoint": "3/32",
+      "resolved_classes": 26,
+      "fewest_readings": 6,
+      "ordered_pairs_with_one_sum": 3856
+    },
+    {
+      "last_endpoint": "1/8",
+      "resolved_classes": 30,
+      "fewest_readings": 6,
+      "ordered_pairs_with_one_sum": 4000
+    },
+    {
+      "last_endpoint": "3/16",
+      "resolved_classes": 30,
+      "fewest_readings": 6,
+      "ordered_pairs_with_one_sum": 4000
+    },
+    {
+      "last_endpoint": "3/8",
+      "resolved_classes": 30,
+      "fewest_readings": 6,
+      "ordered_pairs_with_one_sum": 4000
+    }
+  ],
+  "direct_controls": [
+    {
+      "n": 305,
+      "factors": [
+        "5",
+        "61"
+      ],
+      "panel": 49,
+      "signed_sum": 66,
+      "raw_word": 161
+    },
+    {
+      "n": 817,
+      "factors": [
+        "19",
+        "43"
+      ],
+      "panel": 49,
+      "signed_sum": 194,
+      "raw_word": 161
+    },
+    {
+      "n": 177,
+      "factors": [
+        "3",
+        "59"
+      ],
+      "panel": 177,
+      "signed_sum": 194,
+      "raw_word": 689
+    },
+    {
+      "n": 689,
+      "factors": [
+        "13",
+        "53"
+      ],
+      "panel": 177,
+      "signed_sum": 66,
+      "raw_word": 689
+    },
+    {
+      "n": 481,
+      "factors": [
+        "13",
+        "37"
+      ],
+      "panel": 225,
+      "signed_sum": 50,
+      "raw_word": 953
+    },
+    {
+      "n": 737,
+      "factors": [
+        "11",
+        "67"
+      ],
+      "panel": 225,
+      "signed_sum": 178,
+      "raw_word": 309
+    }
+  ]
+}

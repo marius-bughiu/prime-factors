@@ -1,5 +1,45 @@
 [
   {
+    "id": "six-dyadic-control-1329",
+    "description": "Chosen genuine prime product realizing one answer to an ambiguous six-reading observation.",
+    "n": "1329",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["3", "443"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "six-dyadic-control-2353",
+    "description": "Chosen genuine prime product realizing one answer to an ambiguous six-reading observation.",
+    "n": "2353",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "181"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "six-dyadic-control-1969",
+    "description": "Chosen genuine prime product realizing one answer to an ambiguous six-reading observation.",
+    "n": "1969",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "179"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "six-dyadic-control-3505",
+    "description": "Chosen genuine prime product realizing one answer to an ambiguous six-reading observation.",
+    "n": "3505",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "701"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "dyadic-precision-control-2561",
     "description": "Chosen prime product for the precision law at the first two unequal digits.",
     "n": "2561",

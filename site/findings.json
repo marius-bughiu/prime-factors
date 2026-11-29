@@ -1,5 +1,49 @@
 [
   {
+    "id": "six-joint-prefixes-eighth-bit",
+    "category": "gains",
+    "title": "Six supplied parities resolve the signed sum modulo 256 on 30 of 32 product remainders",
+    "impact": "Of 398 attainable combinations of public remainder and six-bit answer, only four can have two different sums. In every ambiguous combination the answers are exactly 66 and 194.",
+    "scope": "Distinct prime factors and product congruent to 1 modulo 8. The six actual character sums stop at N/8, N/32, N/64, N/128, 3N/32 and 3N/64.",
+    "detail": "Small prime products realize both answers at all four exceptions. Among 4,096 equally weighted ordered modular pairs, 3,968 give a unique answer. This count describes residues.",
+    "sources": [
+      {
+        "href": "discoveries/six-prefix-parities-for-the-signed-sum-modulo-256.md",
+        "label": "Six sites and eight prime witnesses"
+      },
+      {
+        "href": "PrimeFactors/JointDyadicSumClasses.lean",
+        "label": "Exact answer set from actual parities"
+      },
+      {
+        "href": "benchmarks/joint-dyadic-sum-menus.json",
+        "label": "Counts by word and public class"
+      }
+    ]
+  },
+  {
+    "id": "joint-dyadic-static-menu-cost",
+    "category": "limits",
+    "title": "Five fixed readings cover at most 28 public classes in the ten-site menu",
+    "impact": "Three, four, five and six fixed readings can cover at most 16, 24, 28 and 30 of the 32 eligible classes. When the known public class selects the menu, three readings cover 26 classes and four cover four more.",
+    "scope": "All 1,024 subsets of the ten endpoints mN/2ʲ with m=1 or 3 and j=3 through 7. A class is covered only when every compatible pair has a unique signed sum modulo 256.",
+    "detail": "With every permitted endpoint through 3N/32, 3,856 of the 4,096 ordered pairs have one answer. Extending the scan through N/8 increases this count to 4,000.",
+    "sources": [
+      {
+        "href": "discoveries/counting-the-cost-of-six-dyadic-prefix-readings.md",
+        "label": "Menu cost and scan lengths"
+      },
+      {
+        "href": "experiments/joint_dyadic_sum_menus.py",
+        "label": "Full finite enumeration"
+      },
+      {
+        "href": "tests/test_joint_dyadic_sum_menus.py",
+        "label": "Independent floor-based check"
+      }
+    ]
+  },
+  {
     "id": "first-two-xor-digits-sum-precision",
     "category": "formulas",
     "title": "The first two unequal prime digits give a formula for the number of known sum bits",
