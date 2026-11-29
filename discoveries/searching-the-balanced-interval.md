@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One-prime and two-prime counts together recover the circle count modulo four. At 493 only the pair term sees the bit that distinguishes the two possible factor sums modulo eight. Reading the same equations in reverse recovers the parity of a prime count, with as many as $3\cdot2^{683}$ distinct circle arguments in the proved full-size schedule for one prime-power count. [Proof, prime-count inputs and direct costs](which-prime-powers-determine-the-circle-count.md)
+
 More than one in 9,555 eligible 2,048-bit products has a unique useful auxiliary prime in a band containing more than $2^{503}$ primes. Even an optimal choice within a fixed sublist of $2^{80}$ band primes covers fewer than one in $2^{416}$ eligible products. [Unconditional finite-width coverage and the cost of finding the prime](how-often-a-large-prime-divides-the-factor-gap.md)
 
 With a fixed 511-bit prime modulus, fewer than one in $2^{497}$ actual prime pairs in the specified full-size interval get the complete sum lift. A character estimate gives the relative frequency to 471 bits. An independent circle test decides a single factor-sum bit, and grouping adjacent prefix differences puts at most eight quadratic candidates in each of up to $2^{683}$ blocks. [Prime population and assumptions](how-often-prime-factors-share-a-remainder.md) · [Circle and block measurements](what-survives-the-adjacent-divisor-prefix.md)

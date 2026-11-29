@@ -1,5 +1,15 @@
 [
   {
+    "id": "three-split-primes-1105",
+    "description": "Independent prime-factor certificate for the first circle cutoff at which the single-prime and two-prime terms together miss four lattice points.",
+    "n": "1105",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "13", "17"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "equal-remainder-product-44503",
     "description": "Independent prime-factor certificate for the only equal-remainder pair among the ten classroom products congruent to four modulo seven.",
     "n": "44503",

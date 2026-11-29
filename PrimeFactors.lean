@@ -1590,3 +1590,13 @@ import PrimeFactors.PrimeResidueConditionalFrequency
 import PrimeFactors.PrimeGapMenuLimit
 import PrimeFactors.PrimeGapBandPopulation
 import PrimeFactors.PrimePairSieveFrequency
+import PrimeFactors.PrimeGapMidpointFibers
+import PrimeFactors.WedgeParitySupport
+import PrimeFactors.WedgePrimePowerTail
+import PrimeFactors.WedgeSecondOrder
+import PrimeFactors.WedgePairPowerPrefix
+import PrimeFactors.WedgeParityInverse
+import PrimeFactors.PrimePowerPrefixInverse
+import PrimeFactors.WedgePrimePowerReadout
+import PrimeFactors.WedgeInverseQueryCost
+import PrimeFactors.WedgeFirstOmissions

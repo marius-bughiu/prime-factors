@@ -1,0 +1,206 @@
+{
+  "census": {
+    "cutoffs": 4097,
+    "maximum": 4096,
+    "matching_parities": 4097,
+    "unequal_integer_counts": 4032,
+    "first_unequal_integer_count": 65,
+    "first_power_wrong_parities": 1923,
+    "first_cutoff_requiring_higher_powers": 25,
+    "maximum_absolute_integer_difference": 708,
+    "shells_with_excess_wedge_multiplicity": 339,
+    "prime_table_setup": {
+      "sieve_flag_entries": 4097,
+      "sieve_mark_writes": 6531,
+      "sieve_candidate_flags_read": 63,
+      "sieve_output_flags_read": 4095,
+      "primes_tested_mod_four": 564,
+      "split_primes": 276,
+      "table_indicator_entries": 4097,
+      "table_indicator_updates": 276,
+      "table_entries": 4097,
+      "table_prefix_additions": 4096
+    },
+    "geometric_setup": {
+      "row_square_roots": 45,
+      "visited_wedge_points": 1552
+    },
+    "enumerated_first_power_representations": 788,
+    "enumerated_higher_power_representations": 56
+  },
+  "controls": [
+    {
+      "cutoff": 24,
+      "wedge_count": 5,
+      "first_power_mass": 5,
+      "higher_power_mass": 0,
+      "total_support_mass": 5
+    },
+    {
+      "cutoff": 25,
+      "wedge_count": 6,
+      "first_power_mass": 5,
+      "higher_power_mass": 1,
+      "total_support_mass": 6
+    },
+    {
+      "cutoff": 64,
+      "wedge_count": 18,
+      "first_power_mass": 16,
+      "higher_power_mass": 2,
+      "total_support_mass": 18
+    },
+    {
+      "cutoff": 65,
+      "wedge_count": 20,
+      "first_power_mass": 16,
+      "higher_power_mass": 2,
+      "total_support_mass": 18
+    },
+    {
+      "cutoff": 125,
+      "wedge_count": 41,
+      "first_power_mass": 33,
+      "higher_power_mass": 4,
+      "total_support_mass": 37
+    }
+  ],
+  "second_order": {
+    "matching_mod_four": 4097,
+    "first_cutoff_requiring_two_prime_correction": 65,
+    "wrong_residues_without_two_prime_correction": 1867,
+    "first_unequal_corrected_integer_count": 1105,
+    "unequal_corrected_integer_counts": 2992,
+    "shells_with_positive_corrected_surplus": 11,
+    "maximum_corrected_surplus": 44,
+    "two_prime_setup": {
+      "smaller_primes_visited": 8,
+      "prime_pair_product_tests": 149,
+      "qualifying_prime_pairs": 141,
+      "prime_power_products": 164
+    },
+    "enumerated_two_prime_representations": 332,
+    "adjacent_semiprimes": {
+      "distinct_odd_products_one_mod_four": 398,
+      "two_prime_shell_one_and_sum_equals_product_plus_one_mod_eight": 141,
+      "two_prime_shell_zero_and_other_sum_mod_eight": 257
+    },
+    "boundary_controls": [
+      {
+        "cutoff": 65,
+        "wedge": [
+          18,
+          20
+        ],
+        "one_prime": [
+          18,
+          18
+        ],
+        "two_prime": [
+          0,
+          1
+        ]
+      },
+      {
+        "cutoff": 437,
+        "wedge": [
+          154,
+          154
+        ],
+        "one_prime": [
+          116,
+          116
+        ],
+        "two_prime": [
+          19,
+          19
+        ]
+      },
+      {
+        "cutoff": 493,
+        "wedge": [
+          175,
+          177
+        ],
+        "one_prime": [
+          129,
+          129
+        ],
+        "two_prime": [
+          23,
+          24
+        ]
+      },
+      {
+        "cutoff": 1105,
+        "wedge": [
+          404,
+          408
+        ],
+        "one_prime": [
+          264,
+          264
+        ],
+        "two_prime": [
+          70,
+          70
+        ]
+      }
+    ]
+  },
+  "larger_control": {
+    "prime_table_setup": {
+      "sieve_flag_entries": 65537,
+      "sieve_mark_writes": 123951,
+      "sieve_candidate_flags_read": 255,
+      "sieve_output_flags_read": 65535,
+      "primes_tested_mod_four": 6542,
+      "split_primes": 3257,
+      "table_indicator_entries": 65537,
+      "table_indicator_updates": 3257,
+      "table_entries": 65537,
+      "table_prefix_additions": 65536
+    },
+    "measurement": {
+      "cutoff": 65536,
+      "wedge_count": 25514,
+      "direct_wedge_row_square_roots": 181,
+      "first_power_mass": 9480,
+      "higher_power_mass": 310,
+      "total_support_mass": 9790,
+      "common_parity": 0,
+      "full_first_power_reads": 99,
+      "first_power_parity_work": {
+        "ungrouped_terms": 194,
+        "quotient_groups": 126,
+        "group_endpoint_square_roots": 126,
+        "variable_integer_quotients": 252,
+        "distinct_arguments": 99,
+        "prime_count_table_reads": 80
+      },
+      "higher_power_work": {
+        "prime_range_square_roots": 2,
+        "split_prime_range_searches": 2,
+        "split_prime_visits": 43,
+        "prime_power_terms": 60,
+        "term_square_roots": 60,
+        "term_quotients": 60
+      },
+      "two_prime_mass": 6348,
+      "corrected_mass": 22486,
+      "common_mod_four": 2,
+      "first_power_mod_four_table_reads": 95,
+      "two_prime_setup": {
+        "smaller_primes_visited": 24,
+        "prime_pair_product_tests": 2379,
+        "qualifying_prime_pairs": 2355,
+        "prime_power_products": 2697
+      },
+      "two_prime_evaluation": {
+        "variable_quotients": 2697,
+        "halvings": 2697,
+        "term_square_roots": 5394
+      }
+    }
+  }
+}

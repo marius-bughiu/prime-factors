@@ -1,5 +1,147 @@
 [
   {
+    "id": "first-omitted-circle-points",
+    "category": "formulas",
+    "title": "The first missing circle points occur exactly at 65 and 1,105",
+    "impact": "The single-prime formula gives the full integer count up to 64. Including pairs extends exact equality through 1,104. Once either formula falls short, it stays below the true count.",
+    "scope": "All integer cutoffs under Jacobi’s two-square counting identity. The two formulas continue to give the correct parity and residue modulo four at larger cutoffs.",
+    "detail": "Any nonzero contribution from three primes needs three different prime divisors congruent to one modulo four. The smallest possible product is 5 × 13 × 17, where the circle gains four points missed by both lower terms.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeFirstOmissions.lean",
+        "label": "First failures and persistent integer surplus"
+      },
+      {
+        "href": "#three-split-primes-1105",
+        "label": "Prime certificate at the second threshold"
+      }
+    ]
+  },
+  {
+    "id": "wedge-pair-prime-powers",
+    "category": "formulas",
+    "title": "A pair of prime powers supplies the circle bit that single primes miss",
+    "impact": "At 493 the one-prime count stays at 129 while the two-prime count rises from 23 to 24. This accounts for the two new circle points and selects the correct sum modulo eight.",
+    "scope": "For every cutoff the strict circle count equals the one-prime term plus twice the pair term plus a nonnegative multiple of four. The geometric equality takes Jacobi’s two-square counting identity as a premise.",
+    "detail": "The formula uses primes congruent to one modulo four. At 437 both prime terms stay flat. Both products leave the same remainder modulo eight.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgePairPowerPrefix.lean",
+        "label": "Pair sum and exact remainder"
+      },
+      {
+        "href": "PrimeFactors/WedgeSecondOrder.lean",
+        "label": "Local expansion"
+      },
+      {
+        "href": "discoveries/which-prime-powers-determine-the-circle-count.md",
+        "label": "Worked comparison and formula"
+      }
+    ]
+  },
+  {
+    "id": "wedge-pair-prefix-census",
+    "category": "limits",
+    "title": "Counting prime pairs took 5,394 square roots where 181 direct rows sufficed",
+    "impact": "At cutoff 65,536 the pair formula and the direct circle count both gave two modulo four. The pair term alone visited 2,697 products of prime powers.",
+    "scope": "Measured operations on a fixed cutoff. Across every cutoff through 4,096 the pair correction gave the right residue. Omitting it failed at 1,867 cutoffs.",
+    "detail": "The two-term integer count first fell short by four at 1,105. The measurement records the cost of building the prime table separately.",
+    "sources": [
+      {
+        "href": "benchmarks/wedge-parity-support.json",
+        "label": "Operation counts and exhaustive controls"
+      },
+      {
+        "href": "#three-split-primes-1105",
+        "label": "Checked factorization of 1,105"
+      },
+      {
+        "href": "discoveries/which-prime-powers-determine-the-circle-count.md",
+        "label": "How the counts were compared"
+      }
+    ]
+  },
+  {
+    "id": "midpoint-product-square-fibers",
+    "category": "gains",
+    "title": "A qualifying product has at most two midpoints to test for a fixed large prime",
+    "impact": "After finding the signed modular roots for a specified 511-bit prime, at most two ordinary square tests recognize an equal-remainder prime pair from its full product.",
+    "scope": "Products of two primes in the stated upper interval of 1,024-bit primes. Fewer than one in 2⁴⁹⁷ pairs qualifies for this modulus.",
+    "detail": "If only the product residue modulo the prime squared is supplied, at most four integer midpoints remain. More than 2⁹⁹⁸ distinct residues contain a genuine hit.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGapMidpointFibers.lean",
+        "label": "Midpoints, occupancy and the two tests"
+      },
+      {
+        "href": "discoveries/how-often-prime-factors-share-a-remainder.md",
+        "label": "Population and cost"
+      }
+    ]
+  },
+  {
+    "id": "wedge-split-prime-power-parity",
+    "category": "formulas",
+    "title": "Square and twice-square multiples of prime powers give the circle parity",
+    "impact": "For the strict circle count, prime powers contribute at both square scales. At 25, keeping only first powers already gives the wrong bit.",
+    "scope": "All positive cutoffs, under Jacobi’s two-square counting identity. Every prime in the formula is one modulo four.",
+    "detail": "At each exponent j and each scale, at most 2T+1 distinct prime-count arguments occur when the cutoff is below (T+1)ʲ⁺². Across both scales the total contribution from powers j≥3 is less than four times the square root of the cutoff.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeParitySupport.lean",
+        "label": "Prime-power sums and prime-count queries"
+      },
+      {
+        "href": "PrimeFactors/WedgePrimePowerTail.lean",
+        "label": "Higher-power contribution"
+      },
+      {
+        "href": "discoveries/which-prime-powers-determine-the-circle-count.md",
+        "label": "Parity, precision and examples"
+      }
+    ]
+  },
+  {
+    "id": "wedge-prime-count-inversion",
+    "category": "formulas",
+    "title": "Circle parities also determine a prime-count bit in reverse",
+    "impact": "From circle counts at explicit integer cutoffs, the inverse recovers the parity of the number of primes up to D that leave one modulo four.",
+    "scope": "Under Jacobi’s two-square counting identity. For D below 2²⁰⁴⁸ at most 78 exponent readings can have cutoffs of 65,536 or higher, including the original full-size cutoff.",
+    "detail": "The first inversion retains squares and twice squares of odd squarefree integers. A second inversion over squarefree exponents removes repeated powers of the same prime.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeParityInverse.lean",
+        "label": "Inverse arithmetic function"
+      },
+      {
+        "href": "PrimeFactors/WedgePrimePowerReadout.lean",
+        "label": "Prime-count parity from circle readings"
+      },
+      {
+        "href": "PrimeFactors/PrimePowerPrefixInverse.lean",
+        "label": "Exponent inversion and full-size cutoffs"
+      }
+    ]
+  },
+  {
+    "id": "wedge-inverse-quotient-cost",
+    "category": "limits",
+    "title": "Seven circle readings survive cancellation at 323",
+    "impact": "At cutoff 323, four copies of the reading at one and two at six cancel. The remaining arguments are 2, 3, 12, 17, 35, 161 and 323.",
+    "scope": "This recovers one prime-power count modulo two under the stated Jacobi premise. For a 2,048-bit cutoff the grouped upper bound is 3·2⁶⁸³ distinct arguments.",
+    "detail": "For each argument the exact coefficient counts odd squarefree integers in two explicit intervals. Computing these coefficients and evaluating the circle readings both carry costs.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WedgeInverseQueryCost.lean",
+        "label": "Kernel-checked cutoffs and coefficient algorithm"
+      },
+      {
+        "href": "discoveries/which-prime-powers-determine-the-circle-count.md",
+        "label": "Inverse and evaluation costs"
+      }
+    ]
+  },
+  {
     "id": "prime-gap-band-unconditional-9555",
     "category": "gains",
     "title": "More than one in 9,555 full-size products has a large prime dividing the factor gap",
