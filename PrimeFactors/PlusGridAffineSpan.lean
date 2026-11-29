@@ -112,9 +112,23 @@ private theorem siblings (d : ℕ) (w f g v : ℕ → Bit)
   dsimp [l,r] at left right
   linear_combination left+right
 
-private theorem sibling_zero {d n : ℕ} {w : ℕ → Bit} {c : Bit}
+/-- A weighted parity is unchanged by the simultaneous one-bit lift. -/
+def LiftInvariant (d n : ℕ) (w : ℕ → Bit) : Prop :=
+  ∀ p q, Odd p → Odd q → p*q≡n [MOD width (d+1)] →
+    weighted (d+1) w (raw (width (d+1)) (p+width d) (q+width d)) =
+      weighted (d+1) w (raw (width (d+1)) p q)
+
+private theorem invariant_of_constant {d n : ℕ} {w : ℕ → Bit} {c : Bit}
     (all : ∀ p q, Odd p → Odd q → p*q≡n [MOD width (d+1)] →
-      weighted (d+1) w (raw (width (d+1)) p q)=c)
+      weighted (d+1) w (raw (width (d+1)) p q)=c) : LiftInvariant d n w := by
+  intro p q po qo prod
+  have evenH : Even (width d):=even_iff_two_dvd.mpr ((by decide : 2∣4).trans (four_width d))
+  have fine : (p+width d)*(q+width d)≡n [MOD width (d+1)] := by
+    rw [width_succ] at prod ⊢
+    exact (common_lift evenH po qo).trans prod
+  exact (all _ _ (po.add_even evenH) (qo.add_even evenH) fine).trans (all p q po qo prod).symm
+
+private theorem sibling_zero {d n : ℕ} {w : ℕ → Bit} (inv : LiftInvariant d n w)
     {p q : ℕ} (po : Odd p) (qo : Odd q) (prod : p*q≡n [MOD 2*width d]) :
     weighted d (fun i=>w (2*i)+w (2*i+1))
       (fun b=>(((p+q+width d)/2:ℕ):Bit)+(half (width d) b p:Bit)+(half (width d) b q:Bit))=0 := by
@@ -122,10 +136,9 @@ private theorem sibling_zero {d n : ℕ} {w : ℕ → Bit} {c : Bit}
   have evenH : Even h:=even_iff_two_dvd.mpr ((by decide : 2∣4).trans (four_width d))
   have lp : 0<h:=by dsimp [h,width]; positivity
   have diff:=lift_difference lp evenH po qo
-  rw [width_succ] at all
-  have a:=all p q po qo prod
-  have b:=all (p+h) (q+h) (po.add_even evenH) (qo.add_even evenH)
-    ((common_lift evenH po qo).trans prod)
+  unfold LiftInvariant at inv
+  rw [width_succ] at inv
+  have agree:=inv p q po qo prod
   have delta:=siblings d w (raw (2*h) (p+h) (q+h)) (raw (2*h) p q)
     (fun i=>(((p+q+h)/2:ℕ):Bit)+(half h i p:Bit)+(half h i q:Bit)) (by
       intro i il sel
@@ -134,7 +147,66 @@ private theorem sibling_zero {d n : ℕ} {w : ℕ → Bit} {c : Bit}
       have bound : i<h := by change i<h/2 at il; omega
       have ro:=Nat.odd_iff.mpr (show (h-i)%2=1 by omega)
       exact ⟨diff i io,by rw [diff (h-i) ro,half_reflect po io il,half_reflect qo io il]⟩)
-  rw [←delta,b,a,CharTwo.add_self_eq_zero]
+  rw [←delta,agree,CharTwo.add_self_eq_zero]
+
+private theorem siblings_of_coarse {d n : ℕ} (one : n%8=1) (w : ℕ → Bit) (inv : LiftInvariant d n w)
+    (ih : ∀ (v : ℕ → Bit) (c : Bit), (∀ p q, Odd p → Odd q → p*q≡n [MOD width d] →
+      weighted d v (raw (width d) p q)=c) → (∀ i<2^d,v i=0) ∧ c=0) :
+    ∀ i<2^d, w (2*i)=w (2*i+1) := by
+  let h:=width d
+  let l:=fun i=>w (2*i)
+  let r:=fun i=>w (2*i+1)
+  let v:=fun i=>l i+r i
+  let W:=weighted d v
+  have lp : 0<h:=by dsimp [h,width]; positivity
+  have four : 4∣h:=four_width d
+  have two : 2∣h:=(by decide : 2∣4).trans four
+  have fine : 2*h=2^(d+4) := by dsimp [h,width]; rw [pow_add]; ring
+  obtain ⟨x,xx⟩:=root one (d+4)
+  rw [←fine] at xx
+  have xo : Odd x := by
+    have := xx.of_dvd (two.trans (dvd_mul_left h 2))
+    change (x*x)%2=n%2 at this
+    rw [Nat.mul_mod] at this
+    rw [Nat.odd_iff]
+    rcases Nat.mod_two_eq_zero_or_one x with even | odd
+    · rw [even] at this; omega
+    · exact odd
+  have erase : W (fun _=>1)=0 := by
+    have z:=sibling_zero inv xo xo xx
+    have odd : Odd ((x+x+h)/2) := by
+      obtain ⟨k,hk⟩:=four
+      have := Nat.odd_iff.mp xo
+      rw [Nat.odd_iff,hk]; omega
+    change weighted d v (fun b=>(((x+x+h)/2:ℕ):Bit)+(half h b x:Bit)+(half h b x:Bit))=0 at z
+    simpa only [PrimeFactors.JacobiResidueLift.odd_cast odd,add_assoc (1:Bit),CharTwo.add_self_eq_zero,add_zero] using z
+  have coarse (p q : ℕ) (po : Odd p) (qo : Odd q) (prod : p*q≡n [MOD h]) :
+      W (raw h p q)=W (fun b=>(half h b (n%h):Bit)) := by
+    obtain ⟨Q,refineQ,prodQ⟩:=lift_pair po prod
+    have Qodd:=Nat.odd_iff.mpr (Eq.trans (refineQ.of_dvd two).symm (Nat.odd_iff.mp qo))
+    have reduced (b : ℕ) : raw h p q b=raw h p Q b := by
+      have u:=reduce_factors lp two po qo b
+      have v':=reduce_factors lp two po Qodd b
+      change q%h=Q%h at refineQ
+      rw [refineQ] at u
+      exact (ZMod.natCast_eq_natCast_iff ..).mpr (u.trans v'.symm)
+    have zero:=sibling_zero inv po Qodd prodQ
+    have cz:=constant d erase ((((p+Q+h)/2:ℕ):Bit))
+    have z : weighted d v (fun b=>(half h b p:Bit)+(half h b Q:Bit))=0 := by
+      change weighted d v (fun b=>(((p+Q+h)/2:ℕ):Bit)+(half h b p:Bit)+(half h b Q:Bit))=0 at zero
+      rw [add_read,add_read,cz,zero_add] at zero
+      rw [add_read]
+      exact zero
+    have PQ : (p*Q)%h=n%h:=prodQ.of_dvd (dvd_mul_left h 2)
+    have eq:=congr_read d v (f:=raw h p q)
+      (g:=fun b=>(half h b (n%h):Bit)+((p*Q/h:ℕ):Bit)+((half h b p:Bit)+(half h b Q:Bit)))
+      (fun b _ sel=>by rw [reduced b,raw,PlusGridParityKernel.split_raw lp p Q b (Nat.odd_iff.mpr (by omega)),PQ]; abel)
+    rw [add_read,add_read,constant d erase,z,add_zero,add_zero] at eq
+    exact eq
+  obtain ⟨weights,_⟩:=ih v _ coarse
+  intro i hi
+  apply sub_eq_zero.mp
+  simpa only [CharTwo.sub_eq_add] using weights i hi
 
 /-- No nonzero binary weighting of the recursively ordered raw parities is
 constant across the entire fixed product panel. -/
@@ -152,57 +224,9 @@ theorem independent (d n : ℕ) (one : n%8=1) (w : ℕ → Bit) (c : Bit)
     let h:=width d
     let l:=fun i=>w (2*i)
     let r:=fun i=>w (2*i+1)
-    let v:=fun i=>l i+r i
-    let W:=weighted d v
     have lp : 0<h:=by dsimp [h,width]; positivity
-    have four : 4∣h:=four_width d
-    have two : 2∣h:=(by decide : 2∣4).trans four
-    have fine : 2*h=2^(d+4) := by dsimp [h,width]; rw [pow_add]; ring
-    obtain ⟨x,xx⟩:=root one (d+4)
-    rw [←fine] at xx
-    have xo : Odd x := by
-      have := xx.of_dvd (two.trans (dvd_mul_left h 2))
-      change (x*x)%2=n%2 at this
-      rw [Nat.mul_mod] at this
-      rw [Nat.odd_iff]
-      rcases Nat.mod_two_eq_zero_or_one x with even | odd
-      · rw [even] at this; omega
-      · exact odd
-    have erase : W (fun _=>1)=0 := by
-      have z:=sibling_zero all xo xo xx
-      have odd : Odd ((x+x+h)/2) := by
-        obtain ⟨k,hk⟩:=four
-        have := Nat.odd_iff.mp xo
-        rw [Nat.odd_iff,hk]; omega
-      change weighted d v (fun b=>(((x+x+h)/2:ℕ):Bit)+(half h b x:Bit)+(half h b x:Bit))=0 at z
-      simpa only [PrimeFactors.JacobiResidueLift.odd_cast odd,add_assoc (1:Bit),CharTwo.add_self_eq_zero,add_zero] using z
-    have coarse (p q : ℕ) (po : Odd p) (qo : Odd q) (prod : p*q≡n [MOD h]) :
-        W (raw h p q)=W (fun b=>(half h b (n%h):Bit)) := by
-      obtain ⟨Q,refineQ,prodQ⟩:=lift_pair po prod
-      have Qodd:=Nat.odd_iff.mpr (Eq.trans (refineQ.of_dvd two).symm (Nat.odd_iff.mp qo))
-      have reduced (b : ℕ) : raw h p q b=raw h p Q b := by
-        have u:=reduce_factors lp two po qo b
-        have v':=reduce_factors lp two po Qodd b
-        change q%h=Q%h at refineQ
-        rw [refineQ] at u
-        exact (ZMod.natCast_eq_natCast_iff ..).mpr (u.trans v'.symm)
-      have zero:=sibling_zero all po Qodd prodQ
-      have cz:=constant d erase ((((p+Q+h)/2:ℕ):Bit))
-      have z : weighted d v (fun b=>(half h b p:Bit)+(half h b Q:Bit))=0 := by
-        change weighted d v (fun b=>(((p+Q+h)/2:ℕ):Bit)+(half h b p:Bit)+(half h b Q:Bit))=0 at zero
-        rw [add_read,add_read,cz,zero_add] at zero
-        rw [add_read]
-        exact zero
-      have PQ : (p*Q)%h=n%h:=prodQ.of_dvd (dvd_mul_left h 2)
-      have eq:=congr_read d v (f:=raw h p q)
-        (g:=fun b=>(half h b (n%h):Bit)+((p*Q/h:ℕ):Bit)+((half h b p:Bit)+(half h b Q:Bit)))
-        (fun b _ sel=>by rw [reduced b,raw,PlusGridParityKernel.split_raw lp p Q b (Nat.odd_iff.mpr (by omega)),PQ]; abel)
-      rw [add_read,add_read,constant d erase,z,add_zero,add_zero] at eq
-      exact eq
-    obtain ⟨weights,_⟩:=ih v _ coarse
-    have equal (i : ℕ) (hi : i<2^d) : l i=r i := by
-      apply sub_eq_zero.mp
-      simpa only [CharTwo.sub_eq_add] using weights i hi
+    have two : 2∣h:=(by decide : 2∣4).trans (four_width d)
+    have equal : ∀ i<2^d,l i=r i:=siblings_of_coarse one w (invariant_of_constant all) ih
     have second (p q : ℕ) (po : Odd p) (qo : Odd q) (prod : p*q≡n [MOD h]) :
         weighted d l (raw h p q)=c := by
       obtain ⟨Q,refineQ,prodQ⟩:=lift_pair po prod
@@ -225,5 +249,11 @@ theorem independent (d n : ℕ) (one : n%8=1) (w : ℕ → Bit) (c : Bit)
     rcases (show i=2*(i/2) ∨ i=2*(i/2)+1 by omega) with e|e
     · exact e ▸ lw (i/2) small
     · exact e ▸ ((equal _ small).symm.trans (lw _ small))
+
+/-- A check invariant under every simultaneous lift has equal weights on
+every pair of reflected numerator positions. -/
+theorem equal_siblings {d n : ℕ} (one : n%8=1) (w : ℕ → Bit) (inv : LiftInvariant d n w) :
+    ∀ i<2^d,w (2*i)=w (2*i+1) :=
+  siblings_of_coarse one w inv (independent d n one)
 
 end PrimeFactors.PlusGridAffineSpan

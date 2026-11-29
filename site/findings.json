@@ -1,5 +1,49 @@
 [
   {
+    "id": "natural-sum-affine-mask-half-grid",
+    "category": "formulas",
+    "title": "The top signed-sum bit uses exactly one reading from every reflected pair",
+    "impact": "At denominator 64, the bit worth 256 in the signed prime sum modulo 512 has a fixed parity formula. Every valid formula uses four of the eight raw grid entries.",
+    "scope": "All powers of two L≥16 and all public product residues congruent to 1 modulo 8. The formula may XOR selected entries with a constant. It assumes the entries are available.",
+    "detail": "There is an affine formula for every public residue modulo 8L. Adding 4L to that residue flips its constant. Smaller lifts can change the selected entries.",
+    "sources": [
+      {
+        "href": "discoveries/why-the-highest-sum-bit-uses-half-the-raw-grid.md",
+        "label": "Worked grid and cost"
+      },
+      {
+        "href": "PrimeFactors/PlusGridNaturalSumExistence.lean",
+        "label": "Existence and exact weight"
+      },
+      {
+        "href": "PrimeFactors/PlusGridNaturalSum.lean",
+        "label": "Reflected pairs and public lifts"
+      }
+    ]
+  },
+  {
+    "id": "natural-sum-literal-expansion-cost",
+    "category": "limits",
+    "title": "Cancelling repeated Jacobi terms still leaves nearly three sixteenths of the product",
+    "impact": "Expanding the parity formula at denominator 128 leaves more than 3N/16−4 indexed terms, even after every repeated position is cancelled. Two masks at N=65 leave 12 and 16 positions.",
+    "scope": "Literal expansion of affine formulas on this specific dyadic grid. Other ways to evaluate a character sum can use different operations.",
+    "detail": "The geometric bound holds for every one-per-sibling mask. The exact minimum over all such masks is the sum of the smaller rounded interval length in each block. A minimizing mask need not represent the desired bit.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-jacobi-terms-survive-the-sum-bit-mask.md",
+        "label": "Intervals and checked controls"
+      },
+      {
+        "href": "PrimeFactors/NaturalSumLiteralSupport.lean",
+        "label": "Application to sum-bit formulas"
+      },
+      {
+        "href": "PrimeFactors/PlusGridMaskTermCost.lean",
+        "label": "Exact geometric minimum"
+      }
+    ]
+  },
+  {
     "id": "eighth-grid-misses-aligned-prime-sums",
     "category": "limits",
     "title": "The first eighth of the grid can miss a sum bit even when its sign is known",

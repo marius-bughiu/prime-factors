@@ -1718,3 +1718,7 @@ import PrimeFactors.LastGridPrimeFrequency
 import PrimeFactors.DelayedGridSeparation
 import PrimeFactors.EighthPrefixPrimeSums
 import PrimeFactors.QuarterEndpointRecovery
+import PrimeFactors.PlusGridNaturalSum
+import PrimeFactors.PlusGridNaturalSumExistence
+import PrimeFactors.PlusGridMaskTermCost
+import PrimeFactors.NaturalSumLiteralSupport
