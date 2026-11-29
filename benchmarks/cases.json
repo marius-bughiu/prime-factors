@@ -1,5 +1,25 @@
 [
   {
+    "id": "dyadic-ceiling-control-72217",
+    "description": "Chosen prime product with the same seven reciprocal-prefix parities and different eighth signed-sum bit.",
+    "n": "72217",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["257", "281"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "dyadic-ceiling-control-24601",
+    "description": "Chosen prime product with the same seven reciprocal-prefix parities and different eighth signed-sum bit.",
+    "n": "24601",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["73", "337"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "delayed-grid-control-3713",
     "description": "Chosen small prime product for delayed grid or common-product sum comparisons.",
     "n": "3713",

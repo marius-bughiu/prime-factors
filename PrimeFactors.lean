@@ -1722,3 +1722,5 @@ import PrimeFactors.PlusGridNaturalSum
 import PrimeFactors.PlusGridNaturalSumExistence
 import PrimeFactors.PlusGridMaskTermCost
 import PrimeFactors.NaturalSumLiteralSupport
+import PrimeFactors.DyadicPrefixSignedSum
+import PrimeFactors.DyadicPrefixSumCeiling

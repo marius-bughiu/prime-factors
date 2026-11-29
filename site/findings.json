@@ -1,5 +1,49 @@
 [
   {
+    "id": "two-reciprocal-parities-signed-sum",
+    "category": "formulas",
+    "title": "Two Jacobi prefix parities determine the prime sum up to sign modulo 128",
+    "impact": "Readings through N/8 and N/16 give the unique signed sum congruent to 2 modulo 8. The products 57, 185 and 697 all leave remainder 57 modulo 128 and yield three different answers.",
+    "scope": "Distinct prime factors and N congruent to 1 modulo 8. The public input also includes N modulo 128. A shared direct scan still uses at least 2²⁰⁴⁴ positions at 2,048 bits.",
+    "detail": "Depending on the two bits, adding 0, 16 or 64 to N gives the square of the midpoint modulo 128. A polynomial then gives the oriented sum. Independent signed scans check all 61 eligible pairs with both primes at most 97.",
+    "sources": [
+      {
+        "href": "discoveries/two-prefix-parities-for-a-signed-prime-sum.md",
+        "label": "Formula and worked examples"
+      },
+      {
+        "href": "PrimeFactors/DyadicPrefixSignedSum.lean",
+        "label": "Verified decoder and controls"
+      },
+      {
+        "href": "tests/test_dyadic_prefix_signed_sum.py",
+        "label": "Direct signed scans"
+      }
+    ]
+  },
+  {
+    "id": "dyadic-reciprocal-eighth-bit-ceiling",
+    "category": "limits",
+    "title": "Every finite list of reciprocal dyadic prefix parities can miss the eighth signed-sum bit",
+    "impact": "For 72,217 and 24,601, all seven readings from N/2 through N/128 are even. Both products are 25 modulo 256, but their signed prime sums are 26 and 154 modulo 256.",
+    "scope": "All finite menus using only parities at N/2ʲ and any finite number of low product bits. There are matching pairs of products above any prescribed lower bound on the primes.",
+    "detail": "The construction holds both the product residue and the XOR of the factor residues fixed while changing the eighth sum bit. It concerns this particular family of binary observations.",
+    "sources": [
+      {
+        "href": "discoveries/why-reciprocal-dyadic-prefixes-miss-the-eighth-sum-bit.md",
+        "label": "Ambiguity and lifting argument"
+      },
+      {
+        "href": "PrimeFactors/DyadicPrefixSumCeiling.lean",
+        "label": "All-depth realization with primes"
+      },
+      {
+        "href": "tests/test_dyadic_prefix_ceiling.py",
+        "label": "Direct controls and lifts"
+      }
+    ]
+  },
+  {
     "id": "natural-sum-affine-mask-half-grid",
     "category": "formulas",
     "title": "The top signed-sum bit uses exactly one reading from every reflected pair",
