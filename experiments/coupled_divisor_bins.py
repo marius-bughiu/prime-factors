@@ -120,21 +120,26 @@ def paired_choices(n, period, rows, constants, work):
             yield GridChoice(period, (i, j), (u, v), gain, base)
 
 
+def grid_rows(terms, m, work):
+    constants = [0]*m
+    rows = [Counter() for _ in range(m)]
+    work['bins_built'] += m
+    for degree, constant, core, gain in terms:
+        r = degree % m
+        constants[r] += constant
+        if core is not None:
+            rows[r][core] += gain
+            work['symbolic_coefficient_additions'] += 1
+    work['degree_mod_classifications'] += len(terms)
+    return rows, constants
+
+
 def search(n, terms, paired, limit):
     """First period, then least error amplification, then lexicographic residue order."""
     work = Counter()
     for m in range(1, limit + 1):
         work['periods'] += 1
-        constants = [0]*m
-        rows = [Counter() for _ in range(m)]
-        work['bins_built'] += m
-        for degree, constant, core, gain in terms:
-            r = degree % m
-            constants[r] += constant
-            if core is not None:
-                rows[r][core] += gain
-                work['symbolic_coefficient_additions'] += 1
-        work['degree_mod_classifications'] += len(terms)
+        rows, constants = grid_rows(terms, m, work)
         choices = []
         if paired:
             choices.extend(paired_choices(n, m, rows, constants, work))
@@ -200,19 +205,19 @@ def cosine_table(period):
     return lookup
 
 
-def read_sum(n, choice, readings, error):
+def read_sum(n, choice, readings, error, require_split=True):
     mean = fourier.mirrored_mean(choice.period, readings)
     center = (choice.norm*mean-choice.intercept)/choice.gain
     radius = choice.amplification*error
     first, last = fourier.even_bounds(center, radius)
     split = fourier.split_from_sum(n, first) if first == last else None
-    if split is None:
+    if split is None and require_split:
         raise ArithmeticError('Rounded samples did not certify a unique split')
     return dict(sum_center=str(center), sum_radius=str(radius), even_interval=[first, last],
-                uniform_reading_error=str(error), factors=[str(p) for p in split])
+                uniform_reading_error=str(error), factors=[str(p) for p in split] if split else None)
 
 
-def projected_readings(n, choice, bins):
+def projected_readings(n, choice, bins, require_split=True):
     m, half = choice.period, choice.period//2 + 1
     # Move each phase into the real-coefficient polynomial before sampling it.
     shifted = Counter()
@@ -229,10 +234,10 @@ def projected_readings(n, choice, bins):
     work = dict(real_readings=half, rounding_operations=half, rational_horner_steps=12*half,
                 shifted_bin_weighted_additions=len(choice.weights)*len(occupied),
                 cosine_weighted_additions=len(terms)*half)
-    return dict(result=read_sum(n, choice, samples, error), work=work)
+    return dict(result=read_sum(n, choice, samples, error, require_split), work=work)
 
 
-def raw_readings(n, choice, bins):
+def raw_readings(n, choice, bins, require_split=True):
     """Quantize the complex field first, then apply an approximate phase to the rounded data."""
     m, half = choice.period, choice.period//2 + 1
     fine = lcm(m, 4)  # sin(x) = cos(pi/2-x), also for odd periods.
@@ -268,7 +273,7 @@ def raw_readings(n, choice, bins):
     error = Fraction(99, 70)*component_error + phase_error
     work['rational_horner_steps'] = 12*(fine//2+1)
     work['complex_to_real_dots'] = half
-    return dict(result=read_sum(n, choice, projected, error), component_error=str(component_error),
+    return dict(result=read_sum(n, choice, projected, error, require_split), component_error=str(component_error),
                 phase_application_error=str(phase_error), work=dict(work))
 
 

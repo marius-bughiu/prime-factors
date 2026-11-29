@@ -1,0 +1,1477 @@
+{
+  "population": "All 36 products of two distinct primes in [5,31]. All three searches try successive periods up to the input, stopping at their first solution. Triples must use all three weights with exactly two independent nuisance directions.",
+  "comparison_with_shortest_single_or_pair": {
+    "shorter": 8,
+    "tied": 7,
+    "longer": 21
+  },
+  "costs": {
+    "setup": {
+      "wheel_divmods": 144376,
+      "primality_sqrts": 13716,
+      "primality_remainders": 220216,
+      "degrees_prepared": 41324
+    },
+    "single": {
+      "periods": 4334,
+      "bins_built": 506190,
+      "symbolic_coefficient_additions": 3694556,
+      "degree_mod_classifications": 8326874,
+      "single_bins_considered": 506190,
+      "solutions_at_first_period": 39
+    },
+    "pair": {
+      "periods": 3584,
+      "bins_built": 299707,
+      "symbolic_coefficient_additions": 2847321,
+      "degree_mod_classifications": 6476536,
+      "all_unordered_pairs": 22547773,
+      "signature_gcds": 2722197,
+      "signature_integer_divisions": 2722197,
+      "nonempty_signatures": 299056,
+      "matching_pairs_examined": 54,
+      "solutions_at_first_period": 51
+    },
+    "triple": {
+      "periods": 3674,
+      "bins_built": 327926,
+      "symbolic_coefficient_additions": 2980721,
+      "degree_mod_classifications": 6762190,
+      "incidences_indexed": 2854610,
+      "initial_column_sizes_checked": 1233266,
+      "peeling_queue_pops": 1227855,
+      "peeled_rows": 320405,
+      "incidences_removed": 2838724,
+      "remaining_target_rows": 196,
+      "anchor_peer_pairs": 4178,
+      "required_column_sizes_checked": 17165,
+      "third_row_visits": 10479,
+      "support_containment_checks": 3143,
+      "triples_passing_support": 103,
+      "cross_products": 91,
+      "three_term_dots": 198,
+      "solutions_at_first_period": 63
+    }
+  },
+  "pi_certificate": {
+    "pi_lower": "82897734054435918961108/26387168299946630859375",
+    "pi_upper": "471661273023004128472/150134446131591796875",
+    "cosine_table_bracket": [
+      "392699/125000",
+      "3141593/1000000"
+    ],
+    "atan_terms_including_next": [
+      7,
+      3
+    ]
+  },
+  "census": [
+    {
+      "n": "35",
+      "single": {
+        "period": 9,
+        "normalized_readings": 5,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 18,
+        "normalized_readings": 10,
+        "gain": 49,
+        "error_amplification": "10/49"
+      },
+      "triple": {
+        "period": 17,
+        "normalized_readings": 9,
+        "gain": 84,
+        "error_amplification": "17/84"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "55",
+      "single": {
+        "period": 14,
+        "normalized_readings": 8,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 14,
+        "normalized_readings": 8,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 12,
+        "normalized_readings": 7,
+        "gain": 32,
+        "error_amplification": "17/32"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "65",
+      "single": {
+        "period": 21,
+        "normalized_readings": 11,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 24,
+        "normalized_readings": 13,
+        "gain": 84,
+        "error_amplification": "19/84"
+      },
+      "triple": {
+        "period": 21,
+        "normalized_readings": 11,
+        "gain": 52,
+        "error_amplification": "127/52"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "77",
+      "single": {
+        "period": 15,
+        "normalized_readings": 8,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 20,
+        "normalized_readings": 11,
+        "gain": 21,
+        "error_amplification": "19/21"
+      },
+      "triple": {
+        "period": 25,
+        "normalized_readings": 13,
+        "gain": 63,
+        "error_amplification": "13/63"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "85",
+      "single": {
+        "period": 33,
+        "normalized_readings": 17,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 28,
+        "normalized_readings": 15,
+        "gain": 196,
+        "error_amplification": "43/196"
+      },
+      "triple": {
+        "period": 21,
+        "normalized_readings": 11,
+        "gain": 52,
+        "error_amplification": "61/52"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "91",
+      "single": {
+        "period": 20,
+        "normalized_readings": 11,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 20,
+        "normalized_readings": 11,
+        "gain": 7,
+        "error_amplification": "11/7"
+      },
+      "triple": {
+        "period": 20,
+        "normalized_readings": 11,
+        "gain": 21,
+        "error_amplification": "97/21"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "95",
+      "single": {
+        "period": 33,
+        "normalized_readings": 17,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 28,
+        "normalized_readings": 15,
+        "gain": 28,
+        "error_amplification": "5/28"
+      },
+      "triple": {
+        "period": 28,
+        "normalized_readings": 15,
+        "gain": 84,
+        "error_amplification": "79/84"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "115",
+      "single": {
+        "period": 28,
+        "normalized_readings": 15,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 42,
+        "normalized_readings": 22,
+        "gain": 12,
+        "error_amplification": "3/4"
+      },
+      "triple": {
+        "period": 36,
+        "normalized_readings": 19,
+        "gain": 7644,
+        "error_amplification": "1873/7644"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "119",
+      "single": {
+        "period": 40,
+        "normalized_readings": 21,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 20,
+        "normalized_readings": 11,
+        "gain": 105,
+        "error_amplification": "22/105"
+      },
+      "triple": {
+        "period": 30,
+        "normalized_readings": 16,
+        "gain": 156,
+        "error_amplification": "55/156"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "133",
+      "single": {
+        "period": 40,
+        "normalized_readings": 21,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 50,
+        "normalized_readings": 26,
+        "gain": 49,
+        "error_amplification": "10/49"
+      },
+      "triple": {
+        "period": 44,
+        "normalized_readings": 23,
+        "gain": 105,
+        "error_amplification": "34/21"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "143",
+      "single": {
+        "period": 50,
+        "normalized_readings": 26,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 35,
+        "normalized_readings": 18,
+        "gain": 28,
+        "error_amplification": "5/28"
+      },
+      "triple": {
+        "period": 64,
+        "normalized_readings": 33,
+        "gain": 12,
+        "error_amplification": "2/3"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "145",
+      "single": {
+        "period": 63,
+        "normalized_readings": 32,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 54,
+        "normalized_readings": 28,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 44,
+        "normalized_readings": 23,
+        "gain": 2604,
+        "error_amplification": "121/651"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "155",
+      "single": {
+        "period": 69,
+        "normalized_readings": 35,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 56,
+        "normalized_readings": 29,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 42,
+        "normalized_readings": 22,
+        "gain": 468,
+        "error_amplification": "623/468"
+      },
+      "direct_trial_remainders": 1
+    },
+    {
+      "n": "161",
+      "single": {
+        "period": 45,
+        "normalized_readings": 23,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 50,
+        "normalized_readings": 26,
+        "gain": 9,
+        "error_amplification": "10/9"
+      },
+      "triple": {
+        "period": 55,
+        "normalized_readings": 28,
+        "gain": 16,
+        "error_amplification": "7/8"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "187",
+      "single": {
+        "period": 35,
+        "normalized_readings": 18,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 65,
+        "normalized_readings": 33,
+        "gain": 45,
+        "error_amplification": "16/45"
+      },
+      "triple": {
+        "period": 40,
+        "normalized_readings": 21,
+        "gain": 105,
+        "error_amplification": "10/21"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "203",
+      "single": {
+        "period": 85,
+        "normalized_readings": 43,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 55,
+        "normalized_readings": 28,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 90,
+        "normalized_readings": 46,
+        "gain": 196,
+        "error_amplification": "23/49"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "209",
+      "single": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 85,
+        "normalized_readings": 43,
+        "gain": 2,
+        "error_amplification": "5"
+      },
+      "triple": {
+        "period": 60,
+        "normalized_readings": 31,
+        "gain": 84,
+        "error_amplification": "11/42"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "217",
+      "single": {
+        "period": 90,
+        "normalized_readings": 46,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 60,
+        "normalized_readings": 31,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 60,
+        "normalized_readings": 31,
+        "gain": 668,
+        "error_amplification": "243/668"
+      },
+      "direct_trial_remainders": 2
+    },
+    {
+      "n": "221",
+      "single": {
+        "period": 95,
+        "normalized_readings": 48,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 7,
+        "error_amplification": "4/7"
+      },
+      "triple": {
+        "period": 56,
+        "normalized_readings": 29,
+        "gain": 105,
+        "error_amplification": "10/21"
+      },
+      "direct_trial_remainders": 4
+    },
+    {
+      "n": "247",
+      "single": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 100,
+        "normalized_readings": 51,
+        "gain": 105,
+        "error_amplification": "43/105"
+      },
+      "triple": {
+        "period": 92,
+        "normalized_readings": 47,
+        "gain": 84,
+        "error_amplification": "11/42"
+      },
+      "direct_trial_remainders": 4
+    },
+    {
+      "n": "253",
+      "single": {
+        "period": 119,
+        "normalized_readings": 60,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 28,
+        "error_amplification": "5/28"
+      },
+      "triple": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 245,
+        "error_amplification": "9/49"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "299",
+      "single": {
+        "period": 70,
+        "normalized_readings": 36,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 135,
+        "normalized_readings": 68,
+        "gain": 4,
+        "error_amplification": "7/4"
+      },
+      "triple": {
+        "period": 100,
+        "normalized_readings": 51,
+        "gain": 1575,
+        "error_amplification": "526/1575"
+      },
+      "direct_trial_remainders": 4
+    },
+    {
+      "n": "319",
+      "single": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 125,
+        "normalized_readings": 63,
+        "gain": 15,
+        "error_amplification": "28/15"
+      },
+      "triple": {
+        "period": 120,
+        "normalized_readings": 61,
+        "gain": 60,
+        "error_amplification": "8/15"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "323",
+      "single": {
+        "period": 165,
+        "normalized_readings": 83,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 120,
+        "normalized_readings": 61,
+        "gain": 84,
+        "error_amplification": "19/84"
+      },
+      "triple": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 4,
+        "error_amplification": "3"
+      },
+      "direct_trial_remainders": 5
+    },
+    {
+      "n": "341",
+      "single": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 130,
+        "normalized_readings": 66,
+        "gain": 49,
+        "error_amplification": "19/49"
+      },
+      "triple": {
+        "period": 130,
+        "normalized_readings": 66,
+        "gain": 540,
+        "error_amplification": "167/270"
+      },
+      "direct_trial_remainders": 3
+    },
+    {
+      "n": "377",
+      "single": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 100,
+        "normalized_readings": 51,
+        "gain": 28,
+        "error_amplification": "5/28"
+      },
+      "triple": {
+        "period": 132,
+        "normalized_readings": 67,
+        "gain": 84,
+        "error_amplification": "11/42"
+      },
+      "direct_trial_remainders": 4
+    },
+    {
+      "n": "391",
+      "single": {
+        "period": 165,
+        "normalized_readings": 83,
+        "gain": 4,
+        "error_amplification": "1/4"
+      },
+      "pair": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 8,
+        "error_amplification": "9/8"
+      },
+      "triple": {
+        "period": 150,
+        "normalized_readings": 76,
+        "gain": 3276,
+        "error_amplification": "2077/3276"
+      },
+      "direct_trial_remainders": 5
+    },
+    {
+      "n": "403",
+      "single": {
+        "period": 140,
+        "normalized_readings": 71,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 150,
+        "normalized_readings": 76,
+        "gain": 12,
+        "error_amplification": "1/3"
+      },
+      "triple": {
+        "period": 154,
+        "normalized_readings": 78,
+        "gain": 156,
+        "error_amplification": "5/12"
+      },
+      "direct_trial_remainders": 4
+    },
+    {
+      "n": "437",
+      "single": {
+        "period": 140,
+        "normalized_readings": 71,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 48,
+        "error_amplification": "25/48"
+      },
+      "triple": {
+        "period": 105,
+        "normalized_readings": 53,
+        "gain": 16,
+        "error_amplification": "45/16"
+      },
+      "direct_trial_remainders": 6
+    },
+    {
+      "n": "493",
+      "single": {
+        "period": 230,
+        "normalized_readings": 116,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 165,
+        "normalized_readings": 83,
+        "gain": 48,
+        "error_amplification": "25/48"
+      },
+      "triple": {
+        "period": 210,
+        "normalized_readings": 106,
+        "gain": 156,
+        "error_amplification": "55/156"
+      },
+      "direct_trial_remainders": 5
+    },
+    {
+      "n": "527",
+      "single": {
+        "period": 220,
+        "normalized_readings": 111,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 195,
+        "normalized_readings": 98,
+        "gain": 112,
+        "error_amplification": "67/112"
+      },
+      "triple": {
+        "period": 195,
+        "normalized_readings": 98,
+        "gain": 16,
+        "error_amplification": "67/8"
+      },
+      "direct_trial_remainders": 5
+    },
+    {
+      "n": "551",
+      "single": {
+        "period": 280,
+        "normalized_readings": 141,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 210,
+        "normalized_readings": 106,
+        "gain": 84,
+        "error_amplification": "19/84"
+      },
+      "triple": {
+        "period": 231,
+        "normalized_readings": 116,
+        "gain": 48,
+        "error_amplification": "29/48"
+      },
+      "direct_trial_remainders": 6
+    },
+    {
+      "n": "589",
+      "single": {
+        "period": 340,
+        "normalized_readings": 171,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 210,
+        "normalized_readings": 106,
+        "gain": 28,
+        "error_amplification": "2/7"
+      },
+      "triple": {
+        "period": 220,
+        "normalized_readings": 111,
+        "gain": 1575,
+        "error_amplification": "379/1575"
+      },
+      "direct_trial_remainders": 6
+    },
+    {
+      "n": "667",
+      "single": {
+        "period": 350,
+        "normalized_readings": 176,
+        "gain": 3,
+        "error_amplification": "1/3"
+      },
+      "pair": {
+        "period": 210,
+        "normalized_readings": 106,
+        "gain": 84,
+        "error_amplification": "19/84"
+      },
+      "triple": {
+        "period": 220,
+        "normalized_readings": 111,
+        "gain": 280,
+        "error_amplification": "1/4"
+      },
+      "direct_trial_remainders": 7
+    },
+    {
+      "n": "713",
+      "single": {
+        "period": 385,
+        "normalized_readings": 193,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 280,
+        "normalized_readings": 141,
+        "gain": 217,
+        "error_amplification": "59/217"
+      },
+      "triple": {
+        "period": 255,
+        "normalized_readings": 128,
+        "gain": 336,
+        "error_amplification": "229/336"
+      },
+      "direct_trial_remainders": 7
+    },
+    {
+      "n": "899",
+      "single": {
+        "period": 490,
+        "normalized_readings": 246,
+        "gain": 7,
+        "error_amplification": "1/7"
+      },
+      "pair": {
+        "period": 380,
+        "normalized_readings": 191,
+        "gain": 105,
+        "error_amplification": "22/105"
+      },
+      "triple": {
+        "period": 420,
+        "normalized_readings": 211,
+        "gain": 240,
+        "error_amplification": "203/240"
+      },
+      "direct_trial_remainders": 9
+    }
+  ],
+  "controls": [
+    {
+      "n": "77",
+      "discovery_work": {
+        "setup": {
+          "wheel_divmods": 1069,
+          "primality_sqrts": 101,
+          "primality_remainders": 840,
+          "degrees_prepared": 307
+        },
+        "single": {
+          "periods": 15,
+          "bins_built": 120,
+          "symbolic_coefficient_additions": 1185,
+          "degree_mod_classifications": 4605,
+          "single_bins_considered": 120,
+          "solutions_at_first_period": 1
+        },
+        "pair": {
+          "periods": 20,
+          "bins_built": 210,
+          "symbolic_coefficient_additions": 1580,
+          "degree_mod_classifications": 6140,
+          "all_unordered_pairs": 1330,
+          "signature_gcds": 1320,
+          "signature_integer_divisions": 1320,
+          "nonempty_signatures": 204,
+          "matching_pairs_examined": 1,
+          "solutions_at_first_period": 1
+        },
+        "triple": {
+          "periods": 25,
+          "bins_built": 325,
+          "symbolic_coefficient_additions": 1975,
+          "degree_mod_classifications": 7675,
+          "incidences_indexed": 1677,
+          "initial_column_sizes_checked": 1000,
+          "peeling_queue_pops": 992,
+          "peeled_rows": 300,
+          "incidences_removed": 1658,
+          "remaining_target_rows": 3,
+          "anchor_peer_pairs": 9,
+          "required_column_sizes_checked": 18,
+          "third_row_visits": 18,
+          "support_containment_checks": 2,
+          "triples_passing_support": 1,
+          "cross_products": 1,
+          "three_term_dots": 2,
+          "solutions_at_first_period": 1
+        }
+      },
+      "post_discovery_trial_factors": [
+        "7",
+        "11"
+      ],
+      "equations": [
+        {
+          "residue": 7,
+          "constant": 729,
+          "sigma": {
+            "91": 3
+          }
+        },
+        {
+          "residue": 8,
+          "constant": 418,
+          "sigma": {
+            "77": 7,
+            "133": 1
+          }
+        },
+        {
+          "residue": 16,
+          "constant": 443,
+          "sigma": {
+            "91": 1,
+            "133": 3
+          }
+        }
+      ],
+      "residues": [
+        7,
+        8,
+        16
+      ],
+      "weights": [
+        1,
+        9,
+        -3
+      ],
+      "gain": 63,
+      "intercept": 8076,
+      "certificate": {
+        "canceled_without_query": [
+          41,
+          47,
+          83,
+          91,
+          133
+        ],
+        "verified_prime_cores": [
+          7,
+          11,
+          13,
+          19,
+          23,
+          29,
+          43,
+          61,
+          79,
+          97,
+          107,
+          157,
+          191,
+          233,
+          241,
+          257,
+          283,
+          307
+        ],
+        "work": {
+          "wheel_divmods": 132,
+          "indexed_degrees": 38,
+          "primality_sqrts": 18,
+          "primality_remainders": 147
+        }
+      },
+      "histogram_setup": {
+        "row_divisions": 153,
+        "ordered_product_residues_and_additions": 1204,
+        "occupied_bins": 25,
+        "coefficient_mass": 30306
+      },
+      "normalized_projection": {
+        "result": {
+          "sum_center": "28369/1575",
+          "sum_radius": "919511645093208229727801/9230609004057441000000000",
+          "even_interval": [
+            18,
+            18
+          ],
+          "uniform_reading_error": "919511645093208229727801/1904728842107091000000000",
+          "factors": [
+            "7",
+            "11"
+          ]
+        },
+        "work": {
+          "real_readings": 13,
+          "rounding_operations": 13,
+          "rational_horner_steps": 156,
+          "shifted_bin_weighted_additions": 75,
+          "cosine_weighted_additions": 325
+        }
+      },
+      "raw_complex": {
+        "result": {
+          "sum_center": "4721775899627/262500000000",
+          "sum_radius": "992335374902973123692111/6690826053236902500000000",
+          "even_interval": [
+            18,
+            18
+          ],
+          "uniform_reading_error": "76333490377151778745547/106203588146617500000000",
+          "factors": [
+            "7",
+            "11"
+          ]
+        },
+        "component_error": "255113325759995765403409/512811611336524500000000",
+        "phase_application_error": "15557157063934869744497/1025623222673049000000000",
+        "work": {
+          "raw_real_readings": 13,
+          "field_weighted_additions": 625,
+          "phase_weighted_additions": 78,
+          "raw_imaginary_readings": 12,
+          "rational_horner_steps": 612,
+          "complex_to_real_dots": 13
+        }
+      },
+      "exact_bins": [
+        1065,
+        1250,
+        1035
+      ],
+      "direct_exact_bin_work": [
+        {
+          "row_gcds": 16,
+          "modular_inverses": 13,
+          "diagonal_hits": 0,
+          "progression_groups": 9
+        },
+        {
+          "row_gcds": 16,
+          "modular_inverses": 13,
+          "diagonal_hits": 0,
+          "progression_groups": 10
+        },
+        {
+          "row_gcds": 16,
+          "modular_inverses": 13,
+          "diagonal_hits": 1,
+          "progression_groups": 9
+        }
+      ]
+    },
+    {
+      "n": "221",
+      "discovery_work": {
+        "setup": {
+          "wheel_divmods": 3082,
+          "primality_sqrts": 293,
+          "primality_remainders": 3763,
+          "degrees_prepared": 883
+        },
+        "single": {
+          "periods": 95,
+          "bins_built": 4560,
+          "symbolic_coefficient_additions": 30495,
+          "degree_mod_classifications": 83885,
+          "single_bins_considered": 4560,
+          "solutions_at_first_period": 2
+        },
+        "pair": {
+          "periods": 70,
+          "bins_built": 2485,
+          "symbolic_coefficient_additions": 22470,
+          "degree_mod_classifications": 61810,
+          "all_unordered_pairs": 57155,
+          "signature_gcds": 20617,
+          "signature_integer_divisions": 20617,
+          "nonempty_signatures": 2474,
+          "matching_pairs_examined": 1,
+          "solutions_at_first_period": 1
+        },
+        "triple": {
+          "periods": 56,
+          "bins_built": 1596,
+          "symbolic_coefficient_additions": 17976,
+          "degree_mod_classifications": 49448,
+          "incidences_indexed": 16263,
+          "initial_column_sizes_checked": 7952,
+          "peeling_queue_pops": 7945,
+          "peeled_rows": 1582,
+          "incidences_removed": 16247,
+          "remaining_target_rows": 1,
+          "anchor_peer_pairs": 3,
+          "required_column_sizes_checked": 4,
+          "third_row_visits": 7,
+          "support_containment_checks": 2,
+          "triples_passing_support": 2,
+          "cross_products": 2,
+          "three_term_dots": 6,
+          "solutions_at_first_period": 1
+        }
+      },
+      "post_discovery_trial_factors": [
+        "13",
+        "17"
+      ],
+      "equations": [
+        {
+          "residue": 32,
+          "constant": 7234,
+          "sigma": {
+            "25": 15,
+            "95": 15
+          }
+        },
+        {
+          "residue": 44,
+          "constant": 3515,
+          "sigma": {
+            "25": 7,
+            "55": 28,
+            "95": 7,
+            "221": 7
+          }
+        },
+        {
+          "residue": 48,
+          "constant": 7523,
+          "sigma": {
+            "55": 15
+          }
+        }
+      ],
+      "residues": [
+        32,
+        44,
+        48
+      ],
+      "weights": [
+        -7,
+        15,
+        -28
+      ],
+      "gain": 105,
+      "intercept": -185247,
+      "certificate": {
+        "canceled_without_query": [
+          25,
+          41,
+          53,
+          55,
+          67,
+          95,
+          109
+        ],
+        "verified_prime_cores": [
+          5,
+          11,
+          13,
+          17,
+          19,
+          23,
+          31,
+          37,
+          83,
+          97,
+          137,
+          151,
+          179,
+          193
+        ],
+        "work": {
+          "wheel_divmods": 276,
+          "indexed_degrees": 47,
+          "primality_sqrts": 14,
+          "primality_remainders": 84
+        }
+      },
+      "histogram_setup": {
+        "row_divisions": 441,
+        "ordered_product_residues_and_additions": 4376,
+        "occupied_bins": 56,
+        "coefficient_mass": 251173
+      },
+      "normalized_projection": {
+        "result": {
+          "sum_center": "88241/2940",
+          "sum_radius": "809530447702637687266181/3106454953288561875000000",
+          "even_interval": [
+            30,
+            30
+          ],
+          "uniform_reading_error": "809530447702637687266181/1479264263470743750000000",
+          "factors": [
+            "13",
+            "17"
+          ]
+        },
+        "work": {
+          "real_readings": 29,
+          "rounding_operations": 29,
+          "rational_horner_steps": 348,
+          "shifted_bin_weighted_additions": 168,
+          "cosine_weighted_additions": 1624
+        }
+      },
+      "raw_complex": {
+        "result": {
+          "sum_center": "88195102837117/2940000000000",
+          "sum_radius": "2556620596449491965978033/5352660842589522000000000",
+          "even_interval": [
+            30,
+            30
+          ],
+          "uniform_reading_error": "2556620596449491965978033/2548886115518820000000000",
+          "factors": [
+            "13",
+            "17"
+          ]
+        },
+        "component_error": "293640803222090230514761/473364564310638000000000",
+        "phase_application_error": "59508974783663753382187/473364564310638000000000",
+        "work": {
+          "raw_real_readings": 29,
+          "field_weighted_additions": 3136,
+          "phase_weighted_additions": 174,
+          "raw_imaginary_readings": 27,
+          "rational_horner_steps": 348,
+          "complex_to_real_dots": 29
+        }
+      },
+      "exact_bins": [
+        9499,
+        8352,
+        8603
+      ],
+      "direct_exact_bin_work": [
+        {
+          "row_gcds": 28,
+          "modular_inverses": 24,
+          "diagonal_hits": 2,
+          "progression_groups": 19
+        },
+        {
+          "row_gcds": 28,
+          "modular_inverses": 21,
+          "diagonal_hits": 2,
+          "progression_groups": 18
+        },
+        {
+          "row_gcds": 28,
+          "modular_inverses": 24,
+          "diagonal_hits": 0,
+          "progression_groups": 19
+        }
+      ]
+    },
+    {
+      "n": "323",
+      "discovery_work": {
+        "setup": {
+          "wheel_divmods": 4511,
+          "primality_sqrts": 429,
+          "primality_remainders": 6387,
+          "degrees_prepared": 1291
+        },
+        "single": {
+          "periods": 165,
+          "bins_built": 13695,
+          "symbolic_coefficient_additions": 84975,
+          "degree_mod_classifications": 213015,
+          "single_bins_considered": 13695,
+          "solutions_at_first_period": 1
+        },
+        "pair": {
+          "periods": 120,
+          "bins_built": 7260,
+          "symbolic_coefficient_additions": 61800,
+          "degree_mod_classifications": 154920,
+          "all_unordered_pairs": 287980,
+          "signature_gcds": 58244,
+          "signature_integer_divisions": 58244,
+          "nonempty_signatures": 7238,
+          "matching_pairs_examined": 1,
+          "solutions_at_first_period": 1
+        },
+        "triple": {
+          "periods": 105,
+          "bins_built": 5565,
+          "symbolic_coefficient_additions": 54075,
+          "degree_mod_classifications": 135555,
+          "incidences_indexed": 50659,
+          "initial_column_sizes_checked": 23205,
+          "peeling_queue_pops": 23155,
+          "peeled_rows": 5476,
+          "incidences_removed": 50524,
+          "remaining_target_rows": 2,
+          "anchor_peer_pairs": 29,
+          "required_column_sizes_checked": 67,
+          "third_row_visits": 65,
+          "support_containment_checks": 23,
+          "triples_passing_support": 2,
+          "cross_products": 2,
+          "three_term_dots": 4,
+          "solutions_at_first_period": 2
+        }
+      },
+      "post_discovery_trial_factors": [
+        "17",
+        "19"
+      ],
+      "equations": [
+        {
+          "residue": 6,
+          "constant": 6543,
+          "sigma": {
+            "247": 4
+          }
+        },
+        {
+          "residue": 24,
+          "constant": 5333,
+          "sigma": {
+            "253": 4,
+            "323": 4
+          }
+        },
+        {
+          "residue": 43,
+          "constant": 558,
+          "sigma": {
+            "247": 7,
+            "253": 1
+          }
+        }
+      ],
+      "residues": [
+        6,
+        24,
+        43
+      ],
+      "weights": [
+        7,
+        1,
+        -4
+      ],
+      "gain": 4,
+      "intercept": 50198,
+      "certificate": {
+        "canceled_without_query": [
+          179,
+          247,
+          253
+        ],
+        "verified_prime_cores": [
+          11,
+          13,
+          37,
+          43,
+          47,
+          53,
+          59,
+          61,
+          71,
+          107,
+          109,
+          113,
+          131,
+          211,
+          317,
+          389,
+          463,
+          599,
+          673,
+          883,
+          1093
+        ],
+        "work": {
+          "wheel_divmods": 152,
+          "indexed_degrees": 38,
+          "primality_sqrts": 21,
+          "primality_remainders": 255
+        }
+      },
+      "histogram_setup": {
+        "row_divisions": 645,
+        "ordered_product_residues_and_additions": 6878,
+        "occupied_bins": 105,
+        "coefficient_mass": 536931
+      },
+      "normalized_projection": {
+        "result": {
+          "sum_center": "2529/70",
+          "sum_radius": "2230173476605206045060671/1230747867207658800000000",
+          "even_interval": [
+            36,
+            36
+          ],
+          "uniform_reading_error": "2230173476605206045060671/3692243601622976400000000",
+          "factors": [
+            "17",
+            "19"
+          ]
+        },
+        "work": {
+          "real_readings": 53,
+          "rounding_operations": 53,
+          "rational_horner_steps": 636,
+          "shifted_bin_weighted_additions": 315,
+          "cosine_weighted_additions": 5565
+        }
+      },
+      "raw_complex": {
+        "result": {
+          "sum_center": "1891439841859/52500000000",
+          "sum_radius": "379165966253367648987193/94403189463660000000000",
+          "even_interval": [
+            34,
+            40
+          ],
+          "uniform_reading_error": "379165966253367648987193/283209568390980000000000",
+          "factors": null
+        },
+        "component_error": "517338426069891373794793/683748815115366000000000",
+        "phase_application_error": "183750630227141238187873/683748815115366000000000",
+        "work": {
+          "raw_real_readings": 53,
+          "field_weighted_additions": 11025,
+          "phase_weighted_additions": 318,
+          "raw_imaginary_readings": 52,
+          "rational_horner_steps": 2532,
+          "complex_to_real_dots": 53
+        }
+      },
+      "exact_bins": [
+        7663,
+        7925,
+        2806
+      ],
+      "direct_exact_bin_work": [
+        {
+          "row_gcds": 34,
+          "modular_inverses": 23,
+          "diagonal_hits": 0,
+          "progression_groups": 16
+        },
+        {
+          "row_gcds": 34,
+          "modular_inverses": 23,
+          "diagonal_hits": 0,
+          "progression_groups": 16
+        },
+        {
+          "row_gcds": 34,
+          "modular_inverses": 15,
+          "diagonal_hits": 0,
+          "progression_groups": 7
+        }
+      ]
+    }
+  ]
+}

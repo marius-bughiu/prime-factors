@@ -1546,3 +1546,11 @@ import PrimeFactors.SharedOffsetPrecision
 import PrimeFactors.CoupledProjectionPrecision
 import PrimeFactors.WheelCoreCollision
 import PrimeFactors.SimultaneousWheelCoreCollision
+import PrimeFactors.TripleDivisorBin
+import PrimeFactors.PeriodicColumnSpectrum
+import PrimeFactors.PeriodicSpectrumEnergy
+import PrimeFactors.PeriodicWheelObstruction
+import PrimeFactors.QuantitativeWheelResponse
+import PrimeFactors.VariableWheelCutoff
+import PrimeFactors.PrimePairWheelCollision
+import PrimeFactors.PrimePairWheelExample

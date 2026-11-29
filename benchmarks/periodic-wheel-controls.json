@@ -1,0 +1,143 @@
+{
+  "selection": "The 437 bin pair was selected retrospectively by comparing actual divisor sums. The same two bins are reused at 3713, which is congruent to 437 modulo both periods. Every reported bin is independently evaluated from all ordered proper divisor pairs through degree 4N.",
+  "signed_controls": [
+    {
+      "n": "437",
+      "cutoff": 1748,
+      "bins": [
+        {
+          "period": 13,
+          "residue": 6,
+          "weight": 1,
+          "actual_bin": 75318,
+          "target_weight": 7,
+          "other_composite_sigma_mass": 83496
+        },
+        {
+          "period": 12,
+          "residue": 7,
+          "weight": -1,
+          "actual_bin": 12088,
+          "target_weight": 0,
+          "other_composite_sigma_mass": 83496
+        }
+      ],
+      "target_weight": 7,
+      "observed_difference": 63230,
+      "known_difference": 59870,
+      "target_sigma": 480,
+      "other_nonzero_core_count": 109,
+      "positive_core_count": 45,
+      "negative_core_count": 64,
+      "positive_mass": 73448,
+      "negative_mass": -73448,
+      "net_other_composite_mass": 0
+    },
+    {
+      "n": "3713",
+      "cutoff": 14852,
+      "bins": [
+        {
+          "period": 13,
+          "residue": 6,
+          "weight": 1,
+          "actual_bin": 5394533,
+          "target_weight": 7,
+          "other_composite_sigma_mass": 8097488
+        },
+        {
+          "period": 12,
+          "residue": 7,
+          "weight": -1,
+          "actual_bin": 885376,
+          "target_weight": 0,
+          "other_composite_sigma_mass": 7079964
+        }
+      ],
+      "target_weight": 7,
+      "observed_difference": 4509157,
+      "known_difference": 3464753,
+      "target_sigma": 3840,
+      "other_nonzero_core_count": 1181,
+      "positive_core_count": 526,
+      "negative_core_count": 655,
+      "positive_mass": 7314980,
+      "negative_mass": -6297456,
+      "net_other_composite_mass": 1017524
+    }
+  ],
+  "variable_cutoff": {
+    "n": "41989",
+    "period": 5,
+    "progression_step": 930,
+    "nearest_core": 41509,
+    "top_fifth_progression_size": 9,
+    "cuts": [
+      {
+        "cutoff": 41508,
+        "target_column": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "identical_core_count": 1
+      },
+      {
+        "cutoff": 41509,
+        "target_column": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "identical_core_count": 0
+      },
+      {
+        "cutoff": 41988,
+        "target_column": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "identical_core_count": 0
+      },
+      {
+        "cutoff": 41989,
+        "target_column": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "identical_core_count": 9
+      },
+      {
+        "cutoff": 167956,
+        "target_column": [
+          0,
+          7,
+          4,
+          3,
+          1
+        ],
+        "identical_core_count": 9
+      }
+    ],
+    "prefix_before": 568467769,
+    "prefix_at": 568468179,
+    "prefix_difference": 410,
+    "changed_folded_rows": [
+      199
+    ],
+    "rows_per_prefix": [
+      203,
+      203
+    ]
+  }
+}

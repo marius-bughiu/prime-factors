@@ -1,5 +1,25 @@
 [
   {
+    "id": "triple-divisor-bins-145",
+    "description": "Independent certificate for a member of the complete small census where the three-bin period is shorter than both the single-bin and two-bin periods.",
+    "n": "145",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "29"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "prime-pair-grid-bands-4207078963",
+    "description": "Independent Fermat baseline for the selected 32-bit product whose public square-root bands contain twelve other semiprimes in the same residue.",
+    "n": "4207078963",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["64853", "64871"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "coupled-divisor-bins-221",
     "description": "Independent prime-factor certificate for the period-70 cancellation of the divisor sum of 407.",
     "n": "221",

@@ -1,5 +1,199 @@
 [
   {
+    "id": "three-divisor-bins-two-unknowns",
+    "category": "gains",
+    "title": "Three bins recover the prime sum at 221 in 29 readings",
+    "impact": "A third bin cancels a second independent unknown. At 221 this reduces direct real readings from 48 with one bin and 36 with two to 29. The rounded interval gives the sum 30 and the factors 13 and 17.",
+    "scope": "All 36 products of two distinct primes from 5 through 31 were searched. The first three-bin period was shorter than the best one- or two-bin period on eight, tied on seven and longer on 21.",
+    "detail": "Lean proves that all nonzero cancellations on the three chosen bins use the same weight ratios. Finding the grid assigned 49,448 degrees to bins. Computing the direct readings then visited 4,376 ordered products. Four ordinary remainder tests already split 221.",
+    "sources": [
+      {
+        "href": "PrimeFactors/TripleDivisorBin.lean",
+        "label": "Bin identities and unique cancellation weights"
+      },
+      {
+        "href": "benchmarks/triple-divisor-bins.json",
+        "label": "All 36 comparisons and measured costs"
+      },
+      {
+        "href": "discoveries/what-a-third-divisor-bin-can-cancel.md",
+        "label": "Worked example and census"
+      }
+    ]
+  },
+  {
+    "id": "three-divisor-bins-323-precision",
+    "category": "cases",
+    "title": "The shorter three-bin grid at 323 leaves four sums with rounded raw readings",
+    "impact": "The first three-bin grid uses 53 direct projections versus 61 for a pair. Directly rounded projections isolate 36. Rounding the 105 real field components first leaves the even sums 34, 36, 38 and 40 in the certified interval.",
+    "scope": "A 323 control with degree cutoff 1,292, period 105, integer rounding and certified rational cosine bounds.",
+    "detail": "The selected triple multiplies uniform projection error by 3. The two-bin choice at period 120 multiplies it by 19/84. The four candidates describe the precision of this raw-data replay.",
+    "sources": [
+      {
+        "href": "benchmarks/triple-divisor-bins.json",
+        "label": "Rounded raw and projected intervals"
+      },
+      {
+        "href": "benchmarks/coupled-divisor-bins.json",
+        "label": "Pair precision and readings"
+      },
+      {
+        "href": "discoveries/what-a-third-divisor-bin-can-cancel.md",
+        "label": "Why a shorter grid can lose precision"
+      }
+    ]
+  },
+  {
+    "id": "wheel-all-short-periods-survivors",
+    "category": "limits",
+    "title": "Every short period together still leaves composite terms",
+    "impact": "Any linear combination that keeps the target also keeps at least 2¹⁹²² distinct other composite divisor sums, even if it uses all periods through 2⁴⁰.",
+    "scope": "N ≥ 2²⁰⁴⁷ coprime to six, cutoff 4N and a separate unknown for each composite left after stripping twos and threes. Surviving terms can depend on the chosen weights.",
+    "detail": "Along a progression of composite cores, the scores repeat separately at each period. A run of zeros as long as the sum of the distinct periods would force the target score to vanish too.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PeriodicWheelObstruction.lean",
+        "label": "Zero blocks and full-size population"
+      },
+      {
+        "href": "discoveries/what-all-short-divisor-grids-can-distinguish.md",
+        "label": "Worked example and hypotheses"
+      }
+    ]
+  },
+  {
+    "id": "wheel-all-short-periods-magnitudes",
+    "category": "limits",
+    "title": "Many other composite terms retain at least a fixed fraction of the target weight",
+    "impact": "When the target has weight of magnitude one, at least 2¹⁸⁴⁰ other composite terms each have weight of magnitude at least 2⁻⁴¹.",
+    "scope": "Complex bin weights, every positive period through 2⁴⁰ allowed, N ≥ 2²⁰⁴⁷ coprime to six and cutoff 4N. Actual signed contributions can cancel when added.",
+    "detail": "A sum of period-m tables with m ≤ B has at most B² distinct Fourier frequencies. In every valid block of at least 2B⁴ progression entries, some squared score is at least the target’s squared score divided by 2B².",
+    "sources": [
+      {
+        "href": "PrimeFactors/PeriodicColumnSpectrum.lean",
+        "label": "Expansion into distinct frequencies"
+      },
+      {
+        "href": "PrimeFactors/PeriodicSpectrumEnergy.lean",
+        "label": "Finite-window energy bound"
+      },
+      {
+        "href": "PrimeFactors/QuantitativeWheelResponse.lean",
+        "label": "Full-size composite populations"
+      },
+      {
+        "href": "discoveries/what-all-short-divisor-grids-can-distinguish.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "variable-wheel-cutoff-endpoints",
+    "category": "formulas",
+    "title": "Four cutoff intervals say exactly when matching columns separate",
+    "impact": "For a composite core x sharing the target residue, changing the cutoff to D distinguishes their columns exactly when hx ≤ D < hN for some h from 1 through 4.",
+    "scope": "4N/5 < x ≤ N, cutoff D ≤ 4N, and any integer weighting of the grid bins. Distinguishability means that at least one weighting gives different scores.",
+    "detail": "For 289 and 355 at period 11, their second multiples first differ at cutoff 578. Cutoff 709 still separates them, while at 710 both second multiples are present and their columns agree.",
+    "sources": [
+      {
+        "href": "PrimeFactors/VariableWheelCutoff.lean",
+        "label": "Exact cutoff and nearest-member endpoints"
+      },
+      {
+        "href": "discoveries/what-all-short-divisor-grids-can-distinguish.md",
+        "label": "Worked example"
+      }
+    ]
+  },
+  {
+    "id": "adjacent-divisor-prefix-evaluation",
+    "category": "limits",
+    "title": "Two adjacent divisor sums reveal the factors if the prefixes can be evaluated",
+    "impact": "The exact prefix difference gives p + q. The repository’s folded evaluator visits at least 2¹⁰²³ − 1 rows at full size, and only the smaller prime’s row changes its endpoint.",
+    "scope": "Distinct primes p < q, N = pq ≥ 2²⁰⁴⁶ for the row bound. The precision statement concerns independent approximation of the larger prefix when N ≥ 2²⁰⁴⁷.",
+    "detail": "The larger unit-root prefix exceeds 2⁴⁰⁹¹. An independent relative-error guarantee for absolute error below one half must be tighter than 2⁻⁴⁰⁹². A direct evaluation of the difference can have different precision costs.",
+    "sources": [
+      {
+        "href": "PrimeFactors/VariableWheelCutoff.lean",
+        "label": "Prefix identity, magnitude and changed row"
+      },
+      {
+        "href": "PrimeFactors/DivisorFourierBlocks.lean",
+        "label": "Folded evaluator"
+      },
+      {
+        "href": "discoveries/what-all-short-divisor-grids-can-distinguish.md",
+        "label": "Evaluation costs"
+      }
+    ]
+  },
+  {
+    "id": "actual-signed-wheel-cancellation",
+    "category": "limits",
+    "title": "At 437, 109 other divisor terms survive and still sum to zero",
+    "impact": "The positive contributions total 73,448 and the negative ones total −73,448. The target keeps weight seven. Reusing the same bins at 3,713 leaves an off-target sum of 1,017,524.",
+    "scope": "The bins were selected retrospectively using actual divisor sums at 437. Both products have the same residues modulo 12 and 13. All degrees through four times each product were evaluated.",
+    "detail": "At 41,989 a separate cutoff control distinguishes all nine constructed matching columns. Adjacent prefix sums recover 410 after the direct evaluator visits 203 rows per prefix.",
+    "sources": [
+      {
+        "href": "discoveries/when-uncancelled-divisor-terms-sum-to-zero.md",
+        "label": "Derivation and selection limits"
+      },
+      {
+        "href": "benchmarks/periodic-wheel-controls.json",
+        "label": "Measured signed contributions and cutoffs"
+      },
+      {
+        "href": "experiments/periodic_wheel_controls.py",
+        "label": "Exact bounded replay"
+      },
+      {
+        "href": "PrimeFactors/VariableWheelCutoff.lean",
+        "label": "Checked cutoff and evaluation identities"
+      }
+    ]
+  },
+  {
+    "id": "prime-pair-wheel-twelve-grids",
+    "category": "limits",
+    "title": "Twelve grids share at least 2¹⁰⁵² products of other 1,024-bit primes",
+    "impact": "Every counted product has both primes different from either input factor and exactly the same divisor-sum weights as the target across all twelve grids.",
+    "scope": "Balanced 2,048-bit semiprimes, periods through 2⁴⁰, degree cutoff 4N. The prime population uses four endpoint estimates from a published theorem under Dirichlet GRH.",
+    "detail": "Two disjoint intervals below the public square root each retain at least 2⁵²⁶ primes after both target factors are excluded. Their products are distinct and between 4N/5 and N.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimePairWheelCollision.lean",
+        "label": "Prime population and simultaneous columns"
+      },
+      {
+        "href": "PrimeFactors/WideResiduePrimeSupply.lean",
+        "label": "Explicit analytic premises"
+      },
+      {
+        "href": "discoveries/when-other-prime-products-match-the-whole-grid.md",
+        "label": "Derivation and source"
+      }
+    ]
+  },
+  {
+    "id": "prime-pair-wheel-band-example",
+    "category": "cases",
+    "title": "Twelve other semiprimes share the complete grid pattern of 4,207,078,963",
+    "impact": "Four primes from one public square-root interval and three from another give twelve different products. They all match the target's coefficients in every residue modulo 13.",
+    "scope": "Selected 32-bit control, two intervals of width 512. Lean exhausts both prime lists and certifies both target factors without an analytic assumption.",
+    "detail": "The target factors are 64,853 and 64,871. None of the twelve products uses either prime. Ordinary Fermat search also splits this deliberately close pair in one step.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimePairWheelExample.lean",
+        "label": "Prime lists, products and grid equality"
+      },
+      {
+        "href": "discoveries/when-other-prime-products-match-the-whole-grid.md",
+        "label": "Worked example"
+      }
+    ]
+  },
+  {
     "id": "coupled-divisor-bin-readings",
     "category": "gains",
     "title": "Two bins cancel both unknown divisor sums at 323",
