@@ -249,6 +249,11 @@ theorem decoder_controls :
     decodeUsing 3612592637 (modulusAt 9 3612592637) 118 72 = some 120642 ∧
     decodeUsing 3380437747 (modulusAt 9 3380437747) 212 199 = some 116548 ∧
     decodeUsing 3981917279 (modulusAt 9 3981917279) 13 20 = some 126240 := by
+  have h0 : Nat.sqrt 2332810189 = 48299 := (Nat.eq_sqrt.mpr (by decide +kernel)).symm
+  have h1 : Nat.sqrt 3612592637 = 60104 := (Nat.eq_sqrt.mpr (by decide +kernel)).symm
+  have h2 : Nat.sqrt 3380437747 = 58141 := (Nat.eq_sqrt.mpr (by decide +kernel)).symm
+  have h3 : Nat.sqrt 3981917279 = 63102 := (Nat.eq_sqrt.mpr (by decide +kernel)).symm
+  simp only [decodeUsing,h0,h1,h2,h3]
   decide +kernel
 
 end PrimeFactors.AdaptivePrefixModulus
