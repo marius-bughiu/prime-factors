@@ -1640,3 +1640,6 @@ import PrimeFactors.PellDenominatorPopulation
 import PrimeFactors.WeightedDivisorResidueCode
 import PrimeFactors.SixteenResiduePairSignature
 import PrimeFactors.GroupedPeriodicDivisorReading
+import PrimeFactors.SmoothedClassNumberTail
+import PrimeFactors.ShorterJacobiPrefixCollision
+import PrimeFactors.QuadraticEulerPrefixPopulation

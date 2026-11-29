@@ -1,0 +1,6 @@
+[
+  {"n": "65", "odd_terms": 12, "class_interval_thousandths": [11960, 12055], "eighth_sum": 3},
+  {"n": "145", "odd_terms": 17, "class_interval_thousandths": [27908, 28105], "eighth_sum": 7},
+  {"n": "33673", "odd_terms": 257, "class_interval_thousandths": [374713, 377256], "eighth_sum": 94, "sixteenth_sum": 72},
+  {"n": "37001", "odd_terms": 270, "class_interval_thousandths": [450681, 453297], "eighth_sum": 113, "sixteenth_sum": 72}
+]

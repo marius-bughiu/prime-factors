@@ -33,6 +33,8 @@ CHECKS = (
     experiment('adjacent_prefix_levels', '--check', data=('benchmarks/adjacent-prefix-levels.json',)),
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),
     experiment('ramified_sum_residue', '--check', data=('benchmarks/ramified-sum-residue.json',)),
+    experiment('smoothed_class_number_intervals',
+               data=('benchmarks/smoothed-class-number-intervals.json',)),
     experiment('grouped_periodic_divisor_reading', '--check',
                data=('benchmarks/grouped-periodic-divisor-reading.json',)),
     experiment('grouped_reciprocal_prefix', '--check', data=('benchmarks/grouped-reciprocal-prefix.json',)),

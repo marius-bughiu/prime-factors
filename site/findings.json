@@ -1,5 +1,77 @@
 [
   {
+    "id": "smoothed-eighth-rounding",
+    "category": "formulas",
+    "title": "A weighted reading recovers the full signed first-eighth Jacobi sum",
+    "impact": "The certified cutoff uses at most 21.1365 times the square root of the product in shared odd Jacobi readings. Rounding the sum recovers the exact signed excess.",
+    "scope": "2,048-bit products of distinct primes equal to one modulo eight. The ordinary quadratic class-number formulas are explicit analytical inputs.",
+    "detail": "Both infinite tails together contribute less than 1.99. The proof includes finite-precision error. Four independent rational intervals recover 3, 7, 94 and 113.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SmoothedClassNumberTail.lean",
+        "label": "Tail and rounding proofs"
+      },
+      {
+        "href": "discoveries/rounding-a-smoothed-class-number-reading.md",
+        "label": "Formula and rational controls"
+      }
+    ]
+  },
+  {
+    "id": "shorter-dyadic-jacobi-collisions",
+    "category": "limits",
+    "title": "Shortening the first-eighth reading loses the square decision",
+    "impact": "At 33,673 and 37,001 the full first-sixteenth sum is 72, while the first-eighth sums are 94 and 113. The first product admits a square root of 2 and the second does not.",
+    "scope": "For every shorter power-of-two interval and every compatible product suffix, arbitrarily large prime products can share the parity and disagree on the decision.",
+    "detail": "The 2,048-bit realization allows suffixes through 485 bits under an explicit Dirichlet-GRH prime-count bound. The full signed equality is checked for the two chosen small examples.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ShorterJacobiPrefixCollision.lean",
+        "label": "General collisions and small witnesses"
+      },
+      {
+        "href": "discoveries/what-shorter-character-readings-can-miss.md",
+        "label": "Construction and limits"
+      }
+    ]
+  },
+  {
+    "id": "euler-factor-fixed-menu",
+    "category": "limits",
+    "title": "Even 995 exact local Euler factors can agree across all four prime endings",
+    "impact": "For each common prime ending, more than 2⁹⁹⁹ distinct 2,048-bit products give the same positive sign at every one of 995 chosen odd primes. Twisting by −4 or −8 preserves agreement across products.",
+    "scope": "All products equal one modulo 9,240 and both factors have 1,024 bits with ratio below 13/12. The count uses an explicit unconditional progression estimate.",
+    "detail": "With t sites the bound is more than 2^(1994−t) per ending. Two 29-bit examples illustrate the obstruction at 13, 17 and 19.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticEulerPrefixPopulation.lean",
+        "label": "Population and local readings"
+      },
+      {
+        "href": "discoveries/what-shorter-character-readings-can-miss.md",
+        "label": "Worked Euler factors and proof"
+      }
+    ]
+  },
+  {
+    "id": "euler-factor-adaptive-menu",
+    "category": "limits",
+    "title": "Choosing each next Euler factor from earlier answers still admits a common transcript",
+    "impact": "For up to 995 steps, all four common prime endings can give exactly the same sequence of twisted quadratic-character readings, even when earlier replies select each twist and prime.",
+    "scope": "Methods making choices from the shared product residue and the transcript. Other computations on the full product can supply additional information.",
+    "detail": "Follow the path on which every twisted reading equals the character of the twist alone. Applying the fixed-site count to that path supplies more than 2^(1994−t) distinct products per ending.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticEulerPrefixPopulation.lean",
+        "label": "Induction on the transcript"
+      },
+      {
+        "href": "discoveries/what-shorter-character-readings-can-miss.md",
+        "label": "Sampling model and hypotheses"
+      }
+    ]
+  },
+  {
     "id": "weighted-divisor-code-eight",
     "category": "formulas",
     "title": "One weighted divisor reading identifies both prime remainders modulo eight",

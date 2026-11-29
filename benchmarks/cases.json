@@ -1,5 +1,45 @@
 [
   {
+    "id": "jacobi-sixteenth-sum-33673",
+    "description": "Chosen product with signed sixteenth sum 72 and eighth sum 94.",
+    "n": "33673",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["151", "223"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
+    "id": "jacobi-sixteenth-sum-37001",
+    "description": "Chosen product with signed sixteenth sum 72 and eighth sum 113.",
+    "n": "37001",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["163", "227"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "identical-local-euler-yes",
+    "description": "Chosen 29-bit positive square control for identical local characters at 13, 17 and 19.",
+    "n": "278974081",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["16417", "16993"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "identical-local-euler-no",
+    "description": "Chosen 29-bit negative square control for identical local characters at 13, 17 and 19.",
+    "n": "481126801",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["21803", "22067"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "weighted-divisor-ending-1",
     "description": "Chosen 16-bit example with both prime remainders equal to 1 modulo eight. The weighted prefixes are evaluated independently from the product.",
     "n": "44969",
