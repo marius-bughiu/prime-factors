@@ -1,5 +1,35 @@
 [
   {
+    "id": "negative-two-norm-single-check-2419",
+    "description": "The last admissible odd coordinate gives the minus-two norm representation in one check on this selected product.",
+    "n": "2419",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["41", "59"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "negative-two-norm-miss-2867",
+    "description": "Matched 12-bit product in the same residue class for which the full minus-two norm scan fails.",
+    "n": "2867",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["47", "61"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "negative-two-norm-two-vertical-witnesses-9523",
+    "description": "A product with two representations by x squared plus twice y squared, both in the upper y range.",
+    "n": "9523",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["89", "107"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "isolated-shell-six-neighbors-110489",
     "description": "Radius-three positive control in the residue class 185 modulo 288. Both primes are 1 modulo 8.",
     "n": "110489",

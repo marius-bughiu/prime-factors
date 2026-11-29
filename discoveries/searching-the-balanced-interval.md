@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On the three- and seven-modulo-eight branches the fourth sum bit now has exact scans for two classical quadratic forms. All 1,148 eligible products in the small census agreed with the independent prime-label check. The number of candidate roots still grows as the square root of the input. [Full-size cost, positive and negative controls](reading-four-sum-bits-with-two-quadratic-forms.md)
+
 Six empty neighboring shells and one fixed remainder can coexist with either center reading even on 2,048-bit prime products. The two readings of the uniform seven-shell average differ by exactly two sevenths. [Unconditional geometry, finite-width prime estimate and census](when-the-neighbors-cannot-predict-the-circle-shell.md)
 
 Counting the disk in both columns and diagonals requires fewer roots than either original coordinate scan. Lean verifies the cheapest cutoff for this family, and the timed 48-bit example was about a quarter faster than the direct columns. [Exact count, optimal split and separate shell criterion](counting-the-circle-in-columns-and-diagonals.md)

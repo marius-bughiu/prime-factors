@@ -1,5 +1,95 @@
 [
   {
+    "id": "selected-two-forms-sum-bit",
+    "category": "formulas",
+    "title": "Two quadratic forms decide the fourth low sum bit from the product alone",
+    "impact": "For a product equal to three modulo eight, search for N = a² + 2b². At seven modulo eight a bounded negative norm, or its equivalent positive norm, answers the corresponding question. Each decision gives N + 1 or N + 9 modulo 16 for the prime sum.",
+    "scope": "Distinct odd primes in the two stated product classes. Three low bits are already fixed. Finding a norm point or excluding all of them costs work.",
+    "detail": "A short integer relation to a supplied modular root proves existence. Conversely, a squarefree norm representation certifies a root because its denominator is invertible.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ShortQuadraticRepresentatives.lean",
+        "label": "Short relations and the converse norm certificate"
+      },
+      {
+        "href": "discoveries/reading-four-sum-bits-with-two-quadratic-forms.md",
+        "label": "Both forms and complete work comparison"
+      }
+    ]
+  },
+  {
+    "id": "negative-two-ellipse-budget",
+    "category": "gains",
+    "title": "Using both coordinates cuts the minus-two scan from 25% to about 17.054% of the radius",
+    "impact": "At full width the two outer parts of the ellipse require between 17.053% and 17.055% of the integer square root in candidate checks.",
+    "scope": "Products equal to three modulo eight. Three setup roots and one corner equality are separate. A negative answer uses every scheduled check.",
+    "detail": "The cutoff is within four checks of any competing rectangular cutoff in the proved family.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeTwoChartBudget.lean",
+        "label": "Cost, competing cutoffs and sum readout"
+      },
+      {
+        "href": "discoveries/reading-four-sum-bits-with-two-quadratic-forms.md",
+        "label": "Both forms and complete work comparison"
+      }
+    ]
+  },
+  {
+    "id": "positive-two-two-form-budget",
+    "category": "gains",
+    "title": "The plus-two decision takes about 5.7884% of the radius in square checks",
+    "impact": "The complete single-coordinate scan takes about 14.645%. At 568,759 the two-form scan schedules 45 candidates and finds a witness on the fifth. At 830,903 it rejects all 52.",
+    "scope": "Squarefree inputs equal to seven modulo eight. Three setup roots determine the interval endpoints. The full-size search still grows as the square root of the input.",
+    "detail": "The two scans test even coordinates in one interval and two residues modulo eight in the other.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PositiveTwoNormScan.lean",
+        "label": "Executable scan, correctness and controls"
+      },
+      {
+        "href": "discoveries/reading-four-sum-bits-with-two-quadratic-forms.md",
+        "label": "Both forms and complete work comparison"
+      }
+    ]
+  },
+  {
+    "id": "matched-negative-two-forms",
+    "category": "cases",
+    "title": "Two products with identical low input bits need opposite answers about minus two",
+    "impact": "At 2,419, the equality 49² + 2 × 3² = 2,419 yields a witness on the first test. The original scan rejects all thirteen candidates for 2,867, and the shorter two-chart scan rejects ten.",
+    "scope": "Two selected products of six-bit primes, both equal to three modulo sixteen. Their prime sums are 100 and 108.",
+    "detail": "A second control, 9,523, has two representations in the same coordinate range.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeTwoNormDecision.lean",
+        "label": "Classical equivalence, original scan and matched controls"
+      },
+      {
+        "href": "discoveries/reading-four-sum-bits-with-two-quadratic-forms.md",
+        "label": "Both forms and complete work comparison"
+      }
+    ]
+  },
+  {
+    "id": "two-norm-cost-census",
+    "category": "cases",
+    "title": "All 1,148 covered small products gave the correct low four sum bits",
+    "impact": "For the 435 ten-bit-prime products in the plus-two branch, the two-coordinate scan used 13,619 candidate roots before stopping. The single-coordinate baseline used 31,768.",
+    "scope": "Exhaustive full-width products of distinct nine- or ten-bit primes in classes three and seven modulo eight. An additional 1,113 products fall outside these two branches.",
+    "detail": "Balanced trial division took 4,885 prime remainders on the same ten-bit plus-two inputs and recovered both factors. The receipt records setup separately.",
+    "sources": [
+      {
+        "href": "benchmarks/two-norm-sum-readings.json",
+        "label": "Independent controls, denominators and operation counts"
+      },
+      {
+        "href": "discoveries/reading-four-sum-bits-with-two-quadratic-forms.md",
+        "label": "Both forms and complete work comparison"
+      }
+    ]
+  },
+  {
     "id": "gaussian-prime-product-two-shell-points",
     "category": "formulas",
     "title": "Exactly two points enter the circle at a product of two split primes",

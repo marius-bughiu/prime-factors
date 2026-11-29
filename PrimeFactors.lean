@@ -1620,3 +1620,9 @@ import PrimeFactors.SquareDecisionWheelObstruction
 import PrimeFactors.FixedWidthSquareDecisionWheel
 import PrimeFactors.GaussianSemiprimeShell
 import PrimeFactors.IsolatedTwoSquareShells
+import PrimeFactors.ShortQuadraticRepresentatives
+import PrimeFactors.NegativeTwoNormDecision
+import PrimeFactors.PositiveTwoNormDecision
+import PrimeFactors.PositiveTwoChartBudget
+import PrimeFactors.PositiveTwoNormScan
+import PrimeFactors.NegativeTwoChartBudget

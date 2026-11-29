@@ -1,0 +1,495 @@
+{
+  "selection": "All sorted distinct 9- and 10-bit prime pairs giving a full-width product. Only 3 and 7 modulo 8 have scans here. The 12-bit and 20-bit matched controls were chosen independently of the aggregate comparison.",
+  "order": "Negative a: descend in the first mod-eight lane (1 or 3), then descend in its negative. Negative y: increase through positive odd values. The mod-three version uses y=3 mod6 for N=1 mod3 and a=0 mod3 for N=2 mod3; it uses both original a lanes for N=0 mod3. The negative two-chart variant checks N=3H\u00b2, H=isqrt(N//3), then descends in the two a lanes above H and ascends in odd y above H. Positive: ascend in even y first, then ascend in the smaller allowed u mod-eight class, then in its negative. The two upper endpoints share isqrt((36*N)//7), divided by three for y and two for u. The single-chart baseline uses the full even-y window.",
+  "costs": "The replay exhausts each complete schedule to check both chart families. Early cost is the first witness ordinal, or the complete count on a miss. All range setup roots are charged up front on every case. Each candidate charges one integer square root. Trial division uses the shared prime sieve, one isqrt and one ceiling division per case, two binary searches, one remainder per eligible prime until its first factor, and one final quotient to recover its cofactor. Modular-square checks use factor labels only for validation. Root and remainder counts are separate units.",
+  "shared_setup": {
+    "prime_sieve_limit": 1023,
+    "prime_sieve_flag_bytes": 1024,
+    "prime_sieve_mark_writes": 1449,
+    "validation_primes": 122,
+    "validation_modular_squares": 37219
+  },
+  "census": [
+    {
+      "prime_bits": 9,
+      "product_bits": 18,
+      "distinct_primes": 43,
+      "pairs_before_width_filter": 903,
+      "full_width_products": 543,
+      "outside_families": {
+        "one_mod8": 128,
+        "five_mod8": 138
+      },
+      "families": [
+        {
+          "product_mod8": 3,
+          "cases": 141,
+          "by_answer": [
+            {
+              "answer": false,
+              "cases": 79,
+              "roots": {
+                "negative_a": {
+                  "setup_roots": 79,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 8171,
+                  "early_candidate_roots": 8171
+                },
+                "negative_y": {
+                  "setup_roots": 79,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 11569,
+                  "early_candidate_roots": 11569
+                },
+                "negative_mod3": {
+                  "setup_roots": 79,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 3290,
+                  "early_candidate_roots": 3290
+                },
+                "negative_two_charts": {
+                  "setup_roots": 237,
+                  "center_equality_checks": 79,
+                  "scheduled_candidate_roots": 5574,
+                  "early_candidate_roots": 5574
+                }
+              },
+              "trial_scheduled_prime_remainders": 975,
+              "trial_early_prime_remainders": 482
+            },
+            {
+              "answer": true,
+              "cases": 62,
+              "roots": {
+                "negative_a": {
+                  "setup_roots": 62,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 6379,
+                  "early_candidate_roots": 1530
+                },
+                "negative_y": {
+                  "setup_roots": 62,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 9005,
+                  "early_candidate_roots": 4082
+                },
+                "negative_mod3": {
+                  "setup_roots": 62,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 2545,
+                  "early_candidate_roots": 894
+                },
+                "negative_two_charts": {
+                  "setup_roots": 186,
+                  "center_equality_checks": 62,
+                  "scheduled_candidate_roots": 4360,
+                  "early_candidate_roots": 1280
+                }
+              },
+              "trial_scheduled_prime_remainders": 794,
+              "trial_early_prime_remainders": 424,
+              "negative_chart_coverage": {
+                "high_a_only": 25,
+                "high_y_only": 10,
+                "both": 27,
+                "equal": 0
+              }
+            }
+          ]
+        },
+        {
+          "product_mod8": 7,
+          "cases": 136,
+          "by_answer": [
+            {
+              "answer": false,
+              "cases": 66,
+              "roots": {
+                "positive_two_charts": {
+                  "setup_roots": 198,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 1563,
+                  "early_candidate_roots": 1563
+                },
+                "positive_even_y": {
+                  "setup_roots": 132,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 3975,
+                  "early_candidate_roots": 3975
+                }
+              },
+              "trial_scheduled_prime_remainders": 823,
+              "trial_early_prime_remainders": 386
+            },
+            {
+              "answer": true,
+              "cases": 70,
+              "roots": {
+                "positive_two_charts": {
+                  "setup_roots": 210,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 1698,
+                  "early_candidate_roots": 475
+                },
+                "positive_even_y": {
+                  "setup_roots": 140,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 4259,
+                  "early_candidate_roots": 674
+                }
+              },
+              "trial_scheduled_prime_remainders": 865,
+              "trial_early_prime_remainders": 472,
+              "positive_chart_coverage": {
+                "even_y_only": 11,
+                "odd_u_only": 24,
+                "both": 35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prime_bits": 10,
+      "product_bits": 20,
+      "distinct_primes": 75,
+      "pairs_before_width_filter": 2775,
+      "full_width_products": 1718,
+      "outside_families": {
+        "one_mod8": 417,
+        "five_mod8": 430
+      },
+      "families": [
+        {
+          "product_mod8": 3,
+          "cases": 436,
+          "by_answer": [
+            {
+              "answer": false,
+              "cases": 240,
+              "roots": {
+                "negative_a": {
+                  "setup_roots": 240,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 49722,
+                  "early_candidate_roots": 49722
+                },
+                "negative_y": {
+                  "setup_roots": 240,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 70338,
+                  "early_candidate_roots": 70338
+                },
+                "negative_mod3": {
+                  "setup_roots": 240,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 19941,
+                  "early_candidate_roots": 19941
+                },
+                "negative_two_charts": {
+                  "setup_roots": 720,
+                  "center_equality_checks": 240,
+                  "scheduled_candidate_roots": 33904,
+                  "early_candidate_roots": 33904
+                }
+              },
+              "trial_scheduled_prime_remainders": 5440,
+              "trial_early_prime_remainders": 2875
+            },
+            {
+              "answer": true,
+              "cases": 196,
+              "roots": {
+                "negative_a": {
+                  "setup_roots": 196,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 40345,
+                  "early_candidate_roots": 9699
+                },
+                "negative_y": {
+                  "setup_roots": 196,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 57027,
+                  "early_candidate_roots": 24874
+                },
+                "negative_mod3": {
+                  "setup_roots": 196,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 16171,
+                  "early_candidate_roots": 5663
+                },
+                "negative_two_charts": {
+                  "setup_roots": 588,
+                  "center_equality_checks": 196,
+                  "scheduled_candidate_roots": 27533,
+                  "early_candidate_roots": 7728
+                }
+              },
+              "trial_scheduled_prime_remainders": 4577,
+              "trial_early_prime_remainders": 2071,
+              "negative_chart_coverage": {
+                "high_a_only": 64,
+                "high_y_only": 23,
+                "both": 109,
+                "equal": 0
+              }
+            }
+          ]
+        },
+        {
+          "product_mod8": 7,
+          "cases": 435,
+          "by_answer": [
+            {
+              "answer": false,
+              "cases": 234,
+              "roots": {
+                "positive_two_charts": {
+                  "setup_roots": 702,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 11102,
+                  "early_candidate_roots": 11102
+                },
+                "positive_even_y": {
+                  "setup_roots": 468,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 28108,
+                  "early_candidate_roots": 28108
+                }
+              },
+              "trial_scheduled_prime_remainders": 5511,
+              "trial_early_prime_remainders": 2716
+            },
+            {
+              "answer": true,
+              "cases": 201,
+              "roots": {
+                "positive_two_charts": {
+                  "setup_roots": 603,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 9689,
+                  "early_candidate_roots": 2517
+                },
+                "positive_even_y": {
+                  "setup_roots": 402,
+                  "center_equality_checks": 0,
+                  "scheduled_candidate_roots": 24447,
+                  "early_candidate_roots": 3660
+                }
+              },
+              "trial_scheduled_prime_remainders": 4530,
+              "trial_early_prime_remainders": 2169,
+              "positive_chart_coverage": {
+                "even_y_only": 29,
+                "odd_u_only": 59,
+                "both": 113
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "product": "2419",
+      "expected_prime_factors": [
+        "41",
+        "59"
+      ],
+      "radicand": -2,
+      "modular_square": true,
+      "factor_sum": 100,
+      "sum_mod16": 4,
+      "scans": {
+        "negative_a": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 13,
+          "early_candidate_roots": 1,
+          "first": {
+            "chart": "a",
+            "coordinate": 49,
+            "other": 3,
+            "ordinal": 1
+          },
+          "chart_hits": [
+            "a"
+          ]
+        },
+        "negative_y": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 17,
+          "early_candidate_roots": 2,
+          "first": {
+            "chart": "y",
+            "coordinate": 3,
+            "other": 49,
+            "ordinal": 2
+          },
+          "chart_hits": [
+            "y"
+          ]
+        },
+        "negative_mod3": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 6,
+          "early_candidate_roots": 1,
+          "first": {
+            "chart": "y",
+            "coordinate": 3,
+            "other": 49,
+            "ordinal": 1
+          },
+          "chart_hits": [
+            "y"
+          ]
+        },
+        "negative_two_charts": {
+          "setup_roots": 3,
+          "center_equality_checks": 1,
+          "scheduled_candidate_roots": 9,
+          "early_candidate_roots": 1,
+          "first": {
+            "chart": "a",
+            "coordinate": 49,
+            "other": 3,
+            "ordinal": 1
+          },
+          "chart_hits": [
+            "a"
+          ]
+        }
+      },
+      "trial_scheduled_prime_remainders": 3,
+      "trial_early_prime_remainders": 1
+    },
+    {
+      "product": "2867",
+      "expected_prime_factors": [
+        "47",
+        "61"
+      ],
+      "radicand": -2,
+      "modular_square": false,
+      "factor_sum": 108,
+      "sum_mod16": 12,
+      "scans": {
+        "negative_a": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 13,
+          "early_candidate_roots": 13,
+          "first": null,
+          "chart_hits": []
+        },
+        "negative_y": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 19,
+          "early_candidate_roots": 19,
+          "first": null,
+          "chart_hits": []
+        },
+        "negative_mod3": {
+          "setup_roots": 1,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 4,
+          "early_candidate_roots": 4,
+          "first": null,
+          "chart_hits": []
+        },
+        "negative_two_charts": {
+          "setup_roots": 3,
+          "center_equality_checks": 1,
+          "scheduled_candidate_roots": 10,
+          "early_candidate_roots": 10,
+          "first": null,
+          "chart_hits": []
+        }
+      },
+      "trial_scheduled_prime_remainders": 2,
+      "trial_early_prime_remainders": 1
+    },
+    {
+      "product": "568759",
+      "expected_prime_factors": [
+        "607",
+        "937"
+      ],
+      "radicand": 2,
+      "modular_square": true,
+      "factor_sum": 1544,
+      "sum_mod16": 8,
+      "scans": {
+        "positive_two_charts": {
+          "setup_roots": 3,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 45,
+          "early_candidate_roots": 5,
+          "first": {
+            "chart": "y",
+            "coordinate": 542,
+            "other": 137,
+            "ordinal": 5
+          },
+          "chart_hits": [
+            "u",
+            "y"
+          ]
+        },
+        "positive_even_y": {
+          "setup_roots": 2,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 111,
+          "early_candidate_roots": 5,
+          "first": {
+            "chart": "y",
+            "coordinate": 542,
+            "other": 137,
+            "ordinal": 5
+          },
+          "chart_hits": [
+            "y"
+          ]
+        }
+      },
+      "trial_scheduled_prime_remainders": 32,
+      "trial_early_prime_remainders": 10
+    },
+    {
+      "product": "830903",
+      "expected_prime_factors": [
+        "883",
+        "941"
+      ],
+      "radicand": 2,
+      "modular_square": false,
+      "factor_sum": 1824,
+      "sum_mod16": 0,
+      "scans": {
+        "positive_two_charts": {
+          "setup_roots": 3,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 52,
+          "early_candidate_roots": 52,
+          "first": null,
+          "chart_hits": []
+        },
+        "positive_even_y": {
+          "setup_roots": 2,
+          "center_equality_checks": 0,
+          "scheduled_candidate_roots": 133,
+          "early_candidate_roots": 133,
+          "first": null,
+          "chart_hits": []
+        }
+      },
+      "trial_scheduled_prime_remainders": 15,
+      "trial_early_prime_remainders": 12
+    }
+  ]
+}
