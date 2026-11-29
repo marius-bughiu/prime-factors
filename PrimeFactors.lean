@@ -1741,3 +1741,5 @@ import PrimeFactors.SeventhDyadicReading
 import PrimeFactors.SeventhDyadicPrimeFrequency
 import PrimeFactors.EleventhPrefixObstruction
 import PrimeFactors.ThreeDyadicPrefixMenus
+import PrimeFactors.NinthPrefixEightBits
+import PrimeFactors.ThirtySecondSumMenu

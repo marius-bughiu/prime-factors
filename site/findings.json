@@ -1,5 +1,45 @@
 [
   {
+    "id": "first-ninth-eight-sum-bits",
+    "category": "gains",
+    "title": "One earlier parity extends the one-ninth scan to all eight signed-sum bits",
+    "impact": "Adding the parity through 5N/128 determines the signed sum modulo 256. At width 512 the last of at most 13 readings remains 57N/512.",
+    "scope": "Distinct primes with N equal to 1 modulo 8. The grid width is W=64·2ᵏ for k≥1 and the public remainder covers both W and 256.",
+    "detail": "Products 305 and 817 have the same public remainder and agree on the previous width-128 menu. Their signed sums through 5N/128 are 3 and 6, separating prime-sum answers 66 and 194. The earlier obstruction proves that lowering the last numerator below floor(W/9)+1 can lose information.",
+    "sources": [
+      {
+        "href": "discoveries/eight-sum-bits-at-the-first-ninth.md",
+        "label": "Eight bits and exact grid endpoints"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixEightBits.lean",
+        "label": "Measured recovery and control"
+      },
+      {
+        "href": "tests/test_ninth_prefix_eight_bits.py",
+        "label": "Direct sums and all pairs through width 1024"
+      }
+    ]
+  },
+  {
+    "id": "coarse-four-low-byte-readings",
+    "category": "formulas",
+    "title": "Four fixed width-32 readings recover the entire signed-sum low byte",
+    "impact": "The parities through N/32, 2N/32, 3N/32 and 5N/32 determine the oriented sum modulo 256 for every eligible product.",
+    "scope": "Distinct odd primes with N equal to 1 modulo 8 and N modulo 256 supplied. The greatest endpoint is 5N/32, later than the finer-grid schedules.",
+    "detail": "A finite table identifies an oriented factor ending modulo 32. Its inverse gives the signed sum modulo 256 from the public product. Even every proper width-16 reading can agree for 2,561 and 16,897, whose signed sums are 210 and 82 modulo 256.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ThirtySecondSumMenu.lean",
+        "label": "Four-site decoder and width-16 obstruction"
+      },
+      {
+        "href": "discoveries/eight-sum-bits-at-the-first-ninth.md",
+        "label": "Representative formula and examples"
+      }
+    ]
+  },
+  {
     "id": "three-dyadic-five-bit-cutoff",
     "category": "gains",
     "title": "A width divisible by three lets five sum bits be read before one ninth",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "width-sixteen-control-16897",
+    "description": "Chosen product sharing all proper width-16 prefix parities and the public low byte with 2561, while its signed factor sum differs.",
+    "n": "16897",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["61", "277"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "three-grid-control-30257",
     "description": "Chosen prime product in the width-384 obstruction, with its first distinguishing parity at numerator 35.",
     "n": "30257",
