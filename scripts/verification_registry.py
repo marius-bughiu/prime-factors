@@ -33,6 +33,7 @@ CHECKS = (
     experiment('adjacent_prefix_levels', '--check', data=('benchmarks/adjacent-prefix-levels.json',)),
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),
     experiment('ramified_sum_residue', '--check', data=('benchmarks/ramified-sum-residue.json',)),
+    experiment('ninth_prefix_query_counts', '--check', data=('benchmarks/ninth-prefix-query-counts.json',)),
     experiment('joint_dyadic_sum_menus', '--check', data=('benchmarks/joint-dyadic-sum-menus.json',)),
     experiment('delayed_grid_separation', '--check', data=('benchmarks/delayed-grid-separation.json',)),
     experiment('positive_grid_affine_rank', '--check', data=('benchmarks/positive-grid-affine-rank.json',)),

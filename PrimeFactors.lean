@@ -1731,3 +1731,7 @@ import PrimeFactors.DyadicDifferenceSharpness
 import PrimeFactors.JointDyadicSumClasses
 import PrimeFactors.IncompleteDyadicPrecision
 import PrimeFactors.IncompleteDyadicSharpness
+import PrimeFactors.ShortPrefixFifthBit
+import PrimeFactors.NinthPrefixRefinement
+import PrimeFactors.NinthPrefixNormalization
+import PrimeFactors.NinthPrefixRecovery

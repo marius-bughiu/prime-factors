@@ -1,5 +1,25 @@
 [
   {
+    "id": "ninth-prefix-control-133897",
+    "description": "Chosen prime product from the pair first separated at numerator 29 on the width-256 prefix grid.",
+    "n": "133897",
+    "max_steps": 24,
+    "status": "complete",
+    "factors": ["257", "521"],
+    "remaining": [],
+    "fermat_steps": 24
+  },
+  {
+    "id": "ninth-prefix-control-3849",
+    "description": "Chosen prime product from the pair first separated at numerator 29 on the width-256 prefix grid.",
+    "n": "3849",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["3", "1283"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "unfinished-dyadic-control-1385",
     "description": "Chosen prime product for a finite-window sum guarantee or its next-bit ambiguity.",
     "n": "1385",

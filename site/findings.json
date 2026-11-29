@@ -1,5 +1,53 @@
 [
   {
+    "id": "first-ninth-sharp-endpoint",
+    "category": "gains",
+    "title": "Five signed-sum bits can be read just past one ninth of the product",
+    "impact": "At denominator 512, twelve parities suffice through 57N/512, saving about 10.94% of the direct scan through N/8.",
+    "scope": "Distinct odd primes with N equal to 1 modulo 8. A width W=64·2ᵏ uses the public remainder of N modulo W and at most 6+2k supplied Jacobi-prefix parities.",
+    "detail": "The last numerator is exactly floor(W/9)+1. Earlier probes distinguish the lifts of two residual patterns. At widths 64, 128 and 256 an independent exhaustive search finds minimum fixed menu sizes of 1, 7 and 8 at this endpoint. The direct scan still takes more than 2²⁰⁴³ positions for a 2,048-bit product.",
+    "sources": [
+      {
+        "href": "discoveries/how-close-to-one-ninth-the-fifth-sum-bit-can-be-read.md",
+        "label": "Endpoint, cost and examples"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixRecovery.lean",
+        "label": "Recovery from actual readings"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixRefinement.lean",
+        "label": "All-width sparse schedule"
+      },
+      {
+        "href": "benchmarks/ninth-prefix-query-counts.json",
+        "label": "Exact small menu sizes"
+      }
+    ]
+  },
+  {
+    "id": "first-ninth-obstruction",
+    "category": "limits",
+    "title": "Every finite dyadic menu below one ninth can miss the fifth sum bit",
+    "impact": "For 133,897 and 3,849, all 28 parities before the one-ninth boundary on a 256-point grid agree. The 29th distinguishes signed sums 10 and 26 modulo 32.",
+    "scope": "Fixed finite rational menus with denominators coprime to 3, including every dyadic menu. The distinct prime factors can exceed any prescribed bound and the products can share arbitrarily many low bits.",
+    "detail": "The residue pairs (1,9) and (3,3) have the same product. Dirichlet’s theorem supplies primes in these classes with compatible readings at every chosen denominator. Their different signed sums rule out any uniform decoder from those early parities and low product bits.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ShortPrefixFifthBit.lean",
+        "label": "Universal lower bound"
+      },
+      {
+        "href": "discoveries/how-close-to-one-ninth-the-fifth-sum-bit-can-be-read.md",
+        "label": "Why the collision persists"
+      },
+      {
+        "href": "tests/test_ninth_prefix_recovery.py",
+        "label": "Independent direct scans"
+      }
+    ]
+  },
+  {
     "id": "unfinished-dyadic-sum-window",
     "category": "formulas",
     "title": "A window with fewer than two differing prime digits still fixes a precise number of sum bits",

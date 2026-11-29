@@ -1,0 +1,42 @@
+[
+  {
+    "width": 64,
+    "last": 8,
+    "distinct_differences": 93,
+    "minimum_readings": 1,
+    "example_numerators": [
+      8
+    ]
+  },
+  {
+    "width": 128,
+    "last": 15,
+    "distinct_differences": 1081,
+    "minimum_readings": 7,
+    "example_numerators": [
+      1,
+      4,
+      8,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "width": 256,
+    "last": 29,
+    "distinct_differences": 8610,
+    "minimum_readings": 8,
+    "example_numerators": [
+      3,
+      4,
+      8,
+      16,
+      24,
+      26,
+      27,
+      29
+    ]
+  }
+]
