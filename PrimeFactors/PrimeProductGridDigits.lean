@@ -196,20 +196,24 @@ private theorem mask_row {N k : ℕ} (one : N%8=1) (ns : ¬IsSquare N) (prec : 3
     ring
 
 
-private theorem row_floor {p q : ℕ} (pp : p.Prime) (qp : q.Prime) (ne : p≠q)
-    (one : p*q%8=1) (r : ℕ) (b : Bool) :
-    let N:=p*q; let e:=bits 4 r; let U:=2^(e+3)
-    momentRow N (e+3) (grid (offset b) 16 r) (mask b) ≡
+private theorem row_floor_at {p q : ℕ} (pp : p.Prime) (qp : q.Prime) (ne : p≠q)
+    (one : p*q%8=1) (r k : ℕ) (prec : 3≤k) (b : Bool) :
+    let N:=p*q; let e:=bits 4 r; let U:=2^k
+    momentRow N k (grid (offset b) 16 r) (mask b) ≡
       (2:ℤ)^(e+2)*(floorSum (offset b) r U p q:ℤ) [ZMOD 2^(e+3)] := by
   let e:=bits 4 r
-  let U:=2^(e+3)
+  let U:=2^k
   let N:=p*q
   have odd : Odd N := Nat.odd_iff.mpr (by dsimp [N]; omega)
-  have size : U=4*2^(e+1) := by dsimp [U]; rw [show e+3=2+(e+1) by omega,pow_add]; rfl
-  have count : U/4=2^(e+1) := by rw [size,Nat.mul_div_cancel_left _ (by decide)]
+  have size : U=4*2^(k-2) := by
+    have hk : k=2+(k-2) := by omega
+    dsimp only [U]
+    conv_lhs => rw [hk,pow_add]
+    rfl
+  have count : U/4=2^(k-2) := by rw [size,Nat.mul_div_cancel_left _ (by decide)]
   dsimp only
-  change momentRow N (e+3) _ _ ≡ (2:ℤ)^(e+2)*(floorSum _ r U p q:ℤ) [ZMOD 2^(e+3)]
-  rw [momentRow,floorSum,count,show e+3-2=e+1 by omega]
+  change momentRow N k _ _ ≡ (2:ℤ)^(e+2)*(floorSum _ r U p q:ℤ) [ZMOD 2^(e+3)]
+  rw [momentRow,floorSum,count]
   push_cast
   rw [mul_sum,Int.modEq_iff_dvd,←sum_sub_distrib]
   apply dvd_sum
@@ -232,6 +236,25 @@ private theorem row_floor {p q : ℕ} (pp : p.Prime) (qp : q.Prime) (ne : p≠q)
   have result := Int.modEq_iff_dvd.mp (h.trans endcell)
   simpa only [s,f,g,N,i,U,Int.natCast_add,Int.natCast_mul] using result
 
+/-- Refining the dyadic row period preserves the leading information at the
+precision required by this degree. This allows one period to serve many degrees. -/
+theorem native_row_digit_at {p q : ℕ} (pp : p.Prime) (qp : q.Prime) (ne : p≠q)
+    (one : p*q%8=1) (ns : ¬IsSquare (p*q)) (r k : ℕ) (prec : bits 4 r+3≤k) (b : Bool) :
+    let a : ℕ := if b then 1 else 9
+    let e:=bits 4 r; let N:=p*q
+    let F:=values 4 N c4; let G:=values 8 N c8
+    shifted (grid a 16 r) (if b then F+G else F-G) 0 -
+      (2:ℚ)^(e+2)*(floorSum a r (2^k) p q:ℚ) ∈ multiples (e+3) := by
+  let e:=bits 4 r
+  have analytical := mask_row one ns (by omega : 3≤k) (grid (offset b) 16 r) b
+  have floorEq := row_floor_at pp qp ne one r k (by omega) b
+  dsimp only at floorEq
+  have fromFloor := of_dvd (Int.modEq_iff_dvd.mp floorEq.symm)
+  convert (multiples (e+3)).add_mem (lower prec analytical) fromFloor using 1
+  dsimp only [offset,signed,e]
+  push_cast
+  ring
+
 /-- At arbitrary degree the lowest surviving digit of each native signed
 Newton reading is determined by the corresponding floor-sum parity.
 The precision parameter here can exceed the 32-bit word model. -/
@@ -241,17 +264,7 @@ theorem native_row_digit {p q : ℕ} (pp : p.Prime) (qp : q.Prime) (ne : p≠q)
     let e:=bits 4 r; let k:=e+3; let N:=p*q
     let F:=values 4 N c4; let G:=values 8 N c8
     shifted (grid a 16 r) (if b then F+G else F-G) 0 -
-      (2:ℚ)^(e+2)*(floorSum a r (2^k) p q:ℚ) ∈ multiples k := by
-  let e:=bits 4 r
-  let k:=e+3
-  have analytical := mask_row one ns (by dsimp [k]; omega : 3≤k) (grid (offset b) 16 r) b
-  have floorEq := row_floor pp qp ne one r b
-  dsimp only at floorEq
-  have fromFloor := of_dvd (Int.modEq_iff_dvd.mp floorEq.symm)
-  convert (multiples k).add_mem analytical fromFloor using 1
-  dsimp only [offset,signed,k,e]
-  push_cast
-  ring
+      (2:ℚ)^(e+2)*(floorSum a r (2^k) p q:ℚ) ∈ multiples k := native_row_digit_at pp qp ne one ns r _ (le_refl _) b
 
 private noncomputable def digitWord (b : Bool) (w : Word) (r : Fin 7) : ℕ :=
   if b then (w.1 r).val else (w.2 r).val

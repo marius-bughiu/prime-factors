@@ -1,5 +1,45 @@
 [
   {
+    "id": "all-width-grid-control-1921",
+    "description": "Chosen small prime product for the all-width leading-parity comparison.",
+    "n": "1921",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "113"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "all-width-grid-control-3937",
+    "description": "Chosen small prime product for the all-width leading-parity comparison.",
+    "n": "3937",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["31", "127"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "all-width-grid-control-1529",
+    "description": "Chosen small prime product for the all-width leading-parity comparison.",
+    "n": "1529",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "139"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "all-width-grid-control-9593",
+    "description": "Chosen small prime product for the all-width leading-parity comparison.",
+    "n": "9593",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["53", "181"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "grid-sum-control-545",
     "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
     "n": "545",

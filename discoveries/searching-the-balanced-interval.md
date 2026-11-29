@@ -2,6 +2,8 @@
 
 Six signed low-26-bit quadratic readings at orders zero through −10 select two opposite possibilities for the prime sum modulo 512. The public product by itself permits fourteen modular sums. A seventh-degree measurement at sufficient precision separates the two equal-ending classes and gives two sum residues modulo 4096 in that branch. [Six-reading theorem](six-readings-for-the-low-bits-of-the-prime-sum.md) · [Extra diagonal digit](which-extra-reading-separates-equal-prime-endings.md)
 
+For every $L=8D$ with $D=2^d$, the first $D$ signed quadratic sums at $5D-d-2$ bits of precision determine the two prime residues modulo $L$, up to simultaneous negation and exchange, given $N\bmod L\equiv1\pmod8$. Each extra bit per prime doubles the required number of readings for this construction. [Actual measurements and growth in cost](what-signed-quadratic-readings-determine-at-any-width.md)
+
 For the seven possible opposite prime-sum pairs modulo 512, six raw prefix parities at fixed odd multiples of $N/64$ suffice. Four sites preselected from $N\bmod64$ suffice in every class, while three adaptive replies suffice if later queries can depend on earlier bits. The optimum largest cutoff differs across the public classes. [Finite minima, realization and scan costs](how-far-to-read-for-the-prime-sum-modulo-512.md)
 
 For one chosen Jacobi prefix, repeated moving averages plus explicit endpoint corrections yield a sufficient schedule of at most $4\lfloor\sqrt{Nr}\rfloor+1$ character positions for $r=\lceil\log_2(8N)\rceil$. This uses the signed primitive quadratic Gauss-sum formula. Nine directed-interval controls recover their exact signed sums. [Per-cutoff estimates and correction costs](smoothing-one-jacobi-prefix-at-a-time.md)

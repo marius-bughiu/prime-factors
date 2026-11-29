@@ -1701,3 +1701,8 @@ import PrimeFactors.SeventhGridDiagonalBit
 import PrimeFactors.SixReadingSumPopulation
 import PrimeFactors.BoxSmoothedJacobiPrefix
 import PrimeFactors.RawPrefixSumSampling
+import PrimeFactors.PlusGridParityKernel
+import PrimeFactors.PlusGridNewtonInversion
+import PrimeFactors.AllWidthGridScale
+import PrimeFactors.AllWidthNativeClassification
+import PrimeFactors.AllWidthObservedDigits

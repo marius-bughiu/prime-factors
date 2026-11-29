@@ -1,5 +1,49 @@
 [
   {
+    "id": "all-width-native-prime-endings",
+    "category": "gains",
+    "title": "Signed readings recover both prime endings at every power-of-two width",
+    "impact": "Eight readings give six low bits of each prime up to exchange and simultaneous sign. Sixteen give seven bits, and 32 give eight.",
+    "scope": "Distinct odd prime factors with public product equal to one modulo eight. The measurements must be supplied to the stated precision.",
+    "detail": "At 1,024 bits per prime this sufficient schedule uses 2¹⁰²¹ readings. The proof establishes what the readings reveal. Computing them cheaply remains open.",
+    "sources": [
+      {
+        "href": "discoveries/what-signed-quadratic-readings-determine-at-any-width.md",
+        "label": "Costs and prime examples"
+      },
+      {
+        "href": "PrimeFactors/AllWidthObservedDigits.lean",
+        "label": "Integer readings and all compatible candidates"
+      },
+      {
+        "href": "benchmarks/all-width-native-endings.json",
+        "label": "Bounded independent controls"
+      }
+    ]
+  },
+  {
+    "id": "all-width-leading-parity-diagonal",
+    "category": "limits",
+    "title": "The final projected bit can distinguish two equal-ending pairs",
+    "impact": "At width 128, the products 1,529 and 9,593 give the same first 15 projected bits. Their sixteenth bits differ.",
+    "scope": "One selected parity per degree. The complete order-zero readings on this example are already different.",
+    "detail": "At every dyadic width, two diagonal residue pairs agree in all the earlier projected bits. Their raw parity words differ at every site.",
+    "sources": [
+      {
+        "href": "discoveries/what-all-positive-grid-parities-determine.md",
+        "label": "All-width argument"
+      },
+      {
+        "href": "PrimeFactors/PlusGridNewtonInversion.lean",
+        "label": "Formal inversion and diagonal witness"
+      },
+      {
+        "href": "experiments/all_width_native_endings.py",
+        "label": "Independent readings"
+      }
+    ]
+  },
+  {
     "id": "raw-prefix-minima-for-prime-sums",
     "category": "gains",
     "title": "Three adaptive prefix parities identify the opposite prime-sum pair",

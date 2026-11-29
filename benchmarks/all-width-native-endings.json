@@ -1,0 +1,420 @@
+{
+  "census": [
+    {
+      "width": 8,
+      "public_panels": 1,
+      "ordered_residue_pairs": 4,
+      "distinct_full_classes": 2,
+      "distinct_classes_without_last_bit": 1,
+      "diagonal_orbit_mergers_without_last_bit": 1,
+      "diagonal_two_member_orbits": 2,
+      "off_diagonal_four_member_orbits": 0
+    },
+    {
+      "width": 16,
+      "public_panels": 2,
+      "ordered_residue_pairs": 16,
+      "distinct_full_classes": 6,
+      "distinct_classes_without_last_bit": 4,
+      "diagonal_orbit_mergers_without_last_bit": 2,
+      "diagonal_two_member_orbits": 4,
+      "off_diagonal_four_member_orbits": 2
+    },
+    {
+      "width": 32,
+      "public_panels": 4,
+      "ordered_residue_pairs": 64,
+      "distinct_full_classes": 20,
+      "distinct_classes_without_last_bit": 16,
+      "diagonal_orbit_mergers_without_last_bit": 4,
+      "diagonal_two_member_orbits": 8,
+      "off_diagonal_four_member_orbits": 12
+    },
+    {
+      "width": 64,
+      "public_panels": 8,
+      "ordered_residue_pairs": 256,
+      "distinct_full_classes": 72,
+      "distinct_classes_without_last_bit": 64,
+      "diagonal_orbit_mergers_without_last_bit": 8,
+      "diagonal_two_member_orbits": 16,
+      "off_diagonal_four_member_orbits": 56
+    },
+    {
+      "width": 128,
+      "public_panels": 16,
+      "ordered_residue_pairs": 1024,
+      "distinct_full_classes": 272,
+      "distinct_classes_without_last_bit": 256,
+      "diagonal_orbit_mergers_without_last_bit": 16,
+      "diagonal_two_member_orbits": 32,
+      "off_diagonal_four_member_orbits": 240
+    },
+    {
+      "width": 256,
+      "public_panels": 32,
+      "ordered_residue_pairs": 4096,
+      "distinct_full_classes": 1056,
+      "distinct_classes_without_last_bit": 1024,
+      "diagonal_orbit_mergers_without_last_bit": 32,
+      "diagonal_two_member_orbits": 64,
+      "off_diagonal_four_member_orbits": 992
+    }
+  ],
+  "native_controls": [
+    {
+      "n": 33,
+      "prime_factors": [
+        "3",
+        "11"
+      ],
+      "native_sum_at_zero": 12,
+      "tame_symbol_table_entries": 33,
+      "native_power_accumulation_multiplications": 7560,
+      "widths": [
+        {
+          "width": 8,
+          "sample_count": 1,
+          "precision_bits": 3,
+          "leading_word": 1,
+          "last_native_sum_mod_power_of_two": "4",
+          "direct_prefix_positions": 4
+        },
+        {
+          "width": 16,
+          "sample_count": 2,
+          "precision_bits": 7,
+          "leading_word": 3,
+          "last_native_sum_mod_power_of_two": "76",
+          "direct_prefix_positions": 14
+        },
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 11,
+          "last_native_sum_mod_power_of_two": "15820",
+          "direct_prefix_positions": 15
+        },
+        {
+          "width": 64,
+          "sample_count": 8,
+          "precision_bits": 35,
+          "leading_word": 59,
+          "last_native_sum_mod_power_of_two": "22906491596",
+          "direct_prefix_positions": 15
+        },
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 39995,
+          "last_native_sum_mod_power_of_two": "11005846123791273114828",
+          "direct_prefix_positions": 16
+        },
+        {
+          "width": 256,
+          "sample_count": 32,
+          "precision_bits": 153,
+          "leading_word": 1687198779,
+          "last_native_sum_mod_power_of_two": "10910679575109229609244968407949714368769691852",
+          "direct_prefix_positions": 16
+        }
+      ]
+    },
+    {
+      "n": 65,
+      "prime_factors": [
+        "5",
+        "13"
+      ],
+      "native_sum_at_zero": 12,
+      "tame_symbol_table_entries": 65,
+      "native_power_accumulation_multiplications": 18144,
+      "widths": [
+        {
+          "width": 8,
+          "sample_count": 1,
+          "precision_bits": 3,
+          "leading_word": 1,
+          "last_native_sum_mod_power_of_two": "4",
+          "direct_prefix_positions": 8
+        },
+        {
+          "width": 16,
+          "sample_count": 2,
+          "precision_bits": 7,
+          "leading_word": 3,
+          "last_native_sum_mod_power_of_two": "76",
+          "direct_prefix_positions": 28
+        },
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 15,
+          "last_native_sum_mod_power_of_two": "55116",
+          "direct_prefix_positions": 30
+        },
+        {
+          "width": 64,
+          "sample_count": 8,
+          "precision_bits": 35,
+          "leading_word": 191,
+          "last_native_sum_mod_power_of_two": "33194323532",
+          "direct_prefix_positions": 31
+        },
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 23743,
+          "last_native_sum_mod_power_of_two": "11523457661163296431180",
+          "direct_prefix_positions": 31
+        },
+        {
+          "width": 256,
+          "sample_count": 32,
+          "precision_bits": 153,
+          "leading_word": 3982253247,
+          "last_native_sum_mod_power_of_two": "4565522732611820736418883231761636579866081356",
+          "direct_prefix_positions": 32
+        }
+      ]
+    },
+    {
+      "n": 161,
+      "prime_factors": [
+        "7",
+        "23"
+      ],
+      "native_sum_at_zero": 24,
+      "tame_symbol_table_entries": 161,
+      "native_power_accumulation_multiplications": 49896,
+      "widths": [
+        {
+          "width": 8,
+          "sample_count": 1,
+          "precision_bits": 3,
+          "leading_word": 0,
+          "last_native_sum_mod_power_of_two": "0",
+          "direct_prefix_positions": 20
+        },
+        {
+          "width": 16,
+          "sample_count": 2,
+          "precision_bits": 7,
+          "leading_word": 2,
+          "last_native_sum_mod_power_of_two": "88",
+          "direct_prefix_positions": 70
+        },
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 14,
+          "last_native_sum_mod_power_of_two": "40280",
+          "direct_prefix_positions": 75
+        },
+        {
+          "width": 64,
+          "sample_count": 8,
+          "precision_bits": 35,
+          "leading_word": 158,
+          "last_native_sum_mod_power_of_two": "26304019544",
+          "direct_prefix_positions": 77
+        },
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 16542,
+          "last_native_sum_mod_power_of_two": "8414510095274288216664",
+          "direct_prefix_positions": 79
+        },
+        {
+          "width": 256,
+          "sample_count": 32,
+          "precision_bits": 153,
+          "leading_word": 3231137950,
+          "last_native_sum_mod_power_of_two": "3077217125170176182340019896777234915294312024",
+          "direct_prefix_positions": 79
+        }
+      ]
+    },
+    {
+      "n": 697,
+      "prime_factors": [
+        "17",
+        "41"
+      ],
+      "native_sum_at_zero": 56,
+      "tame_symbol_table_entries": 697,
+      "native_power_accumulation_multiplications": 241920,
+      "widths": [
+        {
+          "width": 8,
+          "sample_count": 1,
+          "precision_bits": 3,
+          "leading_word": 0,
+          "last_native_sum_mod_power_of_two": "0",
+          "direct_prefix_positions": 87
+        },
+        {
+          "width": 16,
+          "sample_count": 2,
+          "precision_bits": 7,
+          "leading_word": 0,
+          "last_native_sum_mod_power_of_two": "56",
+          "direct_prefix_positions": 304
+        },
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 4,
+          "last_native_sum_mod_power_of_two": "37176",
+          "direct_prefix_positions": 326
+        },
+        {
+          "width": 64,
+          "sample_count": 8,
+          "precision_bits": 35,
+          "leading_word": 100,
+          "last_native_sum_mod_power_of_two": "4751969592",
+          "direct_prefix_positions": 337
+        },
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 54884,
+          "last_native_sum_mod_power_of_two": "11723708360843559126328",
+          "direct_prefix_positions": 343
+        },
+        {
+          "width": 256,
+          "sample_count": 32,
+          "precision_bits": 153,
+          "leading_word": 359323236,
+          "last_native_sum_mod_power_of_two": "4404339935945700736620126798345671710207194424",
+          "direct_prefix_positions": 345
+        }
+      ]
+    },
+    {
+      "n": 1921,
+      "prime_factors": [
+        "17",
+        "113"
+      ],
+      "native_sum_at_zero": 80,
+      "tame_symbol_table_entries": 1921,
+      "native_power_accumulation_multiplications": 75264,
+      "widths": [
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 8,
+          "last_native_sum_mod_power_of_two": "1104",
+          "direct_prefix_positions": 900
+        }
+      ]
+    },
+    {
+      "n": 3937,
+      "prime_factors": [
+        "31",
+        "127"
+      ],
+      "native_sum_at_zero": 144,
+      "tame_symbol_table_entries": 3937,
+      "native_power_accumulation_multiplications": 158760,
+      "widths": [
+        {
+          "width": 32,
+          "sample_count": 4,
+          "precision_bits": 16,
+          "leading_word": 0,
+          "last_native_sum_mod_power_of_two": "61072",
+          "direct_prefix_positions": 1845
+        }
+      ]
+    },
+    {
+      "n": 1529,
+      "prime_factors": [
+        "11",
+        "139"
+      ],
+      "native_sum_at_zero": 84,
+      "tame_symbol_table_entries": 1529,
+      "native_power_accumulation_multiplications": 256680,
+      "widths": [
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 41039,
+          "last_native_sum_mod_power_of_two": "8131936123089589100564",
+          "direct_prefix_positions": 752
+        }
+      ]
+    },
+    {
+      "n": 9593,
+      "prime_factors": [
+        "53",
+        "181"
+      ],
+      "native_sum_at_zero": 164,
+      "tame_symbol_table_entries": 9593,
+      "native_power_accumulation_multiplications": 1740960,
+      "widths": [
+        {
+          "width": 128,
+          "sample_count": 16,
+          "precision_bits": 74,
+          "leading_word": 8271,
+          "last_native_sum_mod_power_of_two": "13443609606024437830884",
+          "direct_prefix_positions": 4721
+        }
+      ]
+    }
+  ],
+  "last_degree_pairs": [
+    {
+      "width": 32,
+      "n": [
+        3937,
+        1921
+      ],
+      "common_product_residue": 1,
+      "leading_words": [
+        0,
+        8
+      ],
+      "zero_order_native_sums": [
+        144,
+        80
+      ]
+    },
+    {
+      "width": 128,
+      "n": [
+        1529,
+        9593
+      ],
+      "common_product_residue": 121,
+      "leading_words": [
+        41039,
+        8271
+      ],
+      "zero_order_native_sums": [
+        84,
+        164
+      ]
+    }
+  ]
+}
