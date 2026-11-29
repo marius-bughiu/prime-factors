@@ -1,5 +1,8 @@
 # What the Riemann hypothesis gives a factor search
 
+The distribution of the gcd gain after a sum measurement is exact for uniform unit residues with a fixed product. Extending that distribution to actual primes of a given size requires a separate count. The reconstruction itself and the 5,530-input prime census are unconditional. [Local model, actual census and scope](../discoveries/using-one-factor-sum-residue-twice.md)
+
+
 The cube-root divisor-prefix evaluator and the closed sum for the last $2^{511}$ rows are unconditional. The calculation uses a rational approximation to a reciprocal slope and Euclidean floor sums. Li's analytic result for the unweighted divisor count uses different weights and a local smoothing correction. [Weighted prefix and comparisons](../discoveries/grouping-rows-of-the-exact-divisor-prefix.md) · [Li's preprint](https://arxiv.org/html/2609.29949v1)
 
 The positive error bound for the fixed residues 6 modulo 13 and 7 modulo 12 uses a finite sum of rational coefficients, an explicit tail bound and an elementary primorial inequality. It holds unconditionally for the actual divisor sums after removing all the recognized degrees. Extracting the factor sum from two exact modular prefixes likewise uses finite arithmetic. [True signed mass](../discoveries/does-the-cancellation-at-437-survive-at-full-size.md) · [Modular prefix arithmetic](../discoveries/reading-modular-divisor-prefixes.md)

@@ -1,0 +1,407 @@
+{
+  "population": {
+    "factor_bits": 11,
+    "product_bits": 22,
+    "primes_in_band": 137,
+    "products": 5530,
+    "observation_modulus": 15
+  },
+  "selection": "Every full-width product of two distinct primes of the stated width, coprime to the fixed modulus. Labels generate the census and verify recovered pairs only. Each control is the least product meeting its named condition.",
+  "search": "All stages use the same inclusive band. With U=2^bits\u22121 and a=max(2^(bits\u22121),ceil(N/U)), the endpoints are ceil(sqrt(4N)) and a+floor(N/a). The scans test ascending sums and include the confirming discriminant test and exact product check. A singleton has a determined sum before this confirmation.",
+  "stages": "Mod4 starts with S=N+1 mod4. Elementary also uses S=N+1 mod8 when N=3 mod4 and S=0 mod3 when N=2 mod3. Public oracle additionally admits only sums x+N/x mod m\u00b2 for units x modulo m\u00b2. Observed uses just the measured sum residue modulo m. Lifted uses the decoded residue modulo m*g. Each observed and lifted stage uses the public filter named in its suffix.",
+  "observation_work": "Both modular proper-divisor prefixes are computed independently from their cutoffs, with one quotient, multiplication and accumulation per x=2..floor(sqrt(D)), plus one square root, a closed correction and final halving per prefix. The scalar evaluator reduces each batch of up to 4096 rows and the final corrected sum modulo 2m. Accounting for the census, bounds, decoding, oracle and post-read verification is separate from these row counts. Odd trial starts at the public balanced lower factor bound and stops at the first divisor.",
+  "oracle_check": "For every input, conditioning the complete product-only support modulo m\u00b2 on the measured residue modulo m must give exactly the decoded progression over the full ring. This finite comparison uses no primality or true factor residue.",
+  "local_oracle_setup": {
+    "modulus_squared": 225,
+    "gcd_tests": 225,
+    "inversions": 120,
+    "product_residues": 120,
+    "ordered_unit_pairs": 14400
+  },
+  "complete_ring_checks": 5530,
+  "gain_histogram": {
+    "1": 2093,
+    "3": 2080,
+    "5": 695,
+    "15": 662
+  },
+  "totals": {
+    "public_mod4": {
+      "candidates": 120037,
+      "singleton_before_square": 189,
+      "ambiguous_before_square": 5341,
+      "square_tests_to_split": 42600,
+      "needed_multiple_square_tests": 3933,
+      "max_candidates": 44
+    },
+    "public_elementary": {
+      "candidates": 60137,
+      "singleton_before_square": 508,
+      "ambiguous_before_square": 5022,
+      "square_tests_to_split": 23046,
+      "needed_multiple_square_tests": 3084,
+      "max_candidates": 44
+    },
+    "public_oracle": {
+      "candidates": 11430,
+      "singleton_before_square": 2208,
+      "ambiguous_before_square": 3322,
+      "square_tests_to_split": 7335,
+      "needed_multiple_square_tests": 1276,
+      "max_candidates": 6
+    },
+    "observed_mod4": {
+      "candidates": 9689,
+      "singleton_before_square": 2471,
+      "ambiguous_before_square": 3059,
+      "square_tests_to_split": 6625,
+      "needed_multiple_square_tests": 916,
+      "max_candidates": 3
+    },
+    "lifted_mod4": {
+      "candidates": 7105,
+      "singleton_before_square": 4366,
+      "ambiguous_before_square": 1164,
+      "square_tests_to_split": 5943,
+      "needed_multiple_square_tests": 346,
+      "max_candidates": 3
+    },
+    "observed_elementary": {
+      "candidates": 8053,
+      "singleton_before_square": 3569,
+      "ambiguous_before_square": 1961,
+      "square_tests_to_split": 6167,
+      "needed_multiple_square_tests": 548,
+      "max_candidates": 3
+    },
+    "lifted_elementary": {
+      "candidates": 6498,
+      "singleton_before_square": 4778,
+      "ambiguous_before_square": 752,
+      "square_tests_to_split": 5778,
+      "needed_multiple_square_tests": 214,
+      "max_candidates": 3
+    }
+  },
+  "comparisons": {
+    "product_2_mod3": 2788,
+    "product_3_mod4": 2777,
+    "both_free_conditions": 1388,
+    "trial_used_fewer_remainders_than_prefix_quotients": 5530,
+    "lift_pruned_after_elementary": 1209,
+    "lift_new_singleton_after_elementary": 1209,
+    "lift_saved_square_tests_after_elementary": 334,
+    "reading_pruned_product_oracle": 3223,
+    "reading_new_singleton_over_product_oracle": 2570
+  },
+  "work": {
+    "prefix_evaluations": 11060,
+    "prefix_square_roots": 11060,
+    "row_quotients": 18224320,
+    "row_products": 18224320,
+    "modulus_reductions": 22120,
+    "oracle_band_membership_tests": 60137,
+    "oracle_support_entries_filtered_for_complete_ring_check": 117846,
+    "decoded_residues_enumerated_for_complete_ring_check": 44542,
+    "decoder_discriminant_gcds": 5530,
+    "balanced_odd_trial_remainders": 418824,
+    "decoder_modular_inversions": 3437
+  },
+  "controls": {
+    "lift_resolves": {
+      "n": "2097299",
+      "factors": [
+        "1063",
+        "1973"
+      ],
+      "band": [
+        2897,
+        3071
+      ],
+      "prefix_readings": [
+        1,
+        7
+      ],
+      "observed": 6,
+      "gain": 5,
+      "lifted": 36,
+      "stage_candidate_counts": {
+        "public_mod4": 43,
+        "public_elementary": 7,
+        "public_oracle": 4,
+        "observed_mod4": 3,
+        "lifted_mod4": 1,
+        "observed_elementary": 2,
+        "lifted_elementary": 1
+      },
+      "stage_square_tests_to_split": {
+        "public_mod4": 35,
+        "public_elementary": 6,
+        "public_oracle": 3,
+        "observed_mod4": 3,
+        "lifted_mod4": 1,
+        "observed_elementary": 2,
+        "lifted_elementary": 1
+      },
+      "measured_lift_survivors": [
+        3036
+      ],
+      "prefix_row_quotients": 2894,
+      "balanced_trial_remainders": 20
+    },
+    "no_gain_late_split": {
+      "n": "2098637",
+      "factors": [
+        "1181",
+        "1777"
+      ],
+      "band": [
+        2898,
+        3071
+      ],
+      "prefix_readings": [
+        4,
+        7
+      ],
+      "observed": 3,
+      "gain": 1,
+      "lifted": 3,
+      "stage_candidate_counts": {
+        "public_mod4": 44,
+        "public_elementary": 15,
+        "public_oracle": 6,
+        "observed_mod4": 3,
+        "lifted_mod4": 3,
+        "observed_elementary": 3,
+        "lifted_elementary": 3
+      },
+      "stage_square_tests_to_split": {
+        "public_mod4": 16,
+        "public_elementary": 6,
+        "public_oracle": 3,
+        "observed_mod4": 2,
+        "lifted_mod4": 2,
+        "observed_elementary": 2,
+        "lifted_elementary": 2
+      },
+      "measured_lift_survivors": [
+        2898,
+        2958,
+        3018
+      ],
+      "prefix_row_quotients": 2894,
+      "balanced_trial_remainders": 78
+    },
+    "product_oracle_resolves": {
+      "n": "2099719",
+      "factors": [
+        "1061",
+        "1979"
+      ],
+      "band": [
+        2899,
+        3072
+      ],
+      "prefix_readings": [
+        3,
+        13
+      ],
+      "observed": 10,
+      "gain": 3,
+      "lifted": 25,
+      "stage_candidate_counts": {
+        "public_mod4": 44,
+        "public_elementary": 22,
+        "public_oracle": 1,
+        "observed_mod4": 3,
+        "lifted_mod4": 1,
+        "observed_elementary": 2,
+        "lifted_elementary": 1
+      },
+      "stage_square_tests_to_split": {
+        "public_mod4": 36,
+        "public_elementary": 18,
+        "public_oracle": 1,
+        "observed_mod4": 3,
+        "lifted_mod4": 1,
+        "observed_elementary": 2,
+        "lifted_elementary": 1
+      },
+      "measured_lift_survivors": [
+        3040
+      ],
+      "prefix_row_quotients": 2896,
+      "balanced_trial_remainders": 18
+    }
+  },
+  "adaptive_ternary_controls": {
+    "factor_bits": 16,
+    "product_bits": 32,
+    "modulus_scale": 9,
+    "baseline_modulus": 2047,
+    "selection": "For sample indices starting at zero, draw the two SHAKE-256 primes with draw_prime, 16 bits, seed adaptive-ternary-sum-v1 and side labels p,q. Keep the first distinct full-width pair in each (N mod4,N mod3) class.",
+    "method": "Starting at twice the integer square root plus the measured offset, scan 12 or 24 candidates spaced by the adaptive modulus, as in decodeUsing. All candidates are checked here to verify uniqueness. Gate tests to first gives the stopping cost. The band is reported independently. The scalar evaluator computes both adaptive readings and both 11-bit baseline readings. The same scalar operation counts apply to each pair of readings. Grouped counts are an independent replay of the adaptive readings; integer operation costs differ.",
+    "rows": [
+      {
+        "sample": 5,
+        "product_mod4": 1,
+        "product_mod3": 1,
+        "n": "2332810189",
+        "factors": [
+          "43067",
+          "54167"
+        ],
+        "adaptive_readings": [
+          484,
+          374
+        ],
+        "modulus": 507,
+        "capacity_bits": 9,
+        "sum": 97234,
+        "band": [
+          96598,
+          102231
+        ],
+        "candidates": 12,
+        "candidates_after_dyadic": 3,
+        "candidates_after_ternary": 1,
+        "gate_tests_to_first": 2,
+        "baseline_readings": [
+          141,
+          1166
+        ],
+        "scalar_work_per_modulus": {
+          "prefix_evaluations": 2,
+          "prefix_square_roots": 2,
+          "row_quotients": 96596,
+          "row_products": 96596,
+          "modulus_reductions": 26
+        },
+        "grouped_updates": 85506,
+        "grouped_variable_quotients_and_divmods": 92534,
+        "grouped_small_fixed_quotients": 91074,
+        "balanced_trial_remainders": 3736
+      },
+      {
+        "sample": 0,
+        "product_mod4": 1,
+        "product_mod3": 2,
+        "n": "3612592637",
+        "factors": [
+          "55219",
+          "65423"
+        ],
+        "adaptive_readings": [
+          72,
+          118
+        ],
+        "modulus": 511,
+        "capacity_bits": 9,
+        "sum": 120642,
+        "band": [
+          120208,
+          125841
+        ],
+        "candidates": 12,
+        "candidates_after_dyadic": 3,
+        "candidates_after_ternary": 1,
+        "gate_tests_to_first": 1,
+        "baseline_readings": [
+          1690,
+          1559
+        ],
+        "scalar_work_per_modulus": {
+          "prefix_evaluations": 2,
+          "prefix_square_roots": 2,
+          "row_quotients": 120206,
+          "row_products": 120206,
+          "modulus_reductions": 32
+        },
+        "grouped_updates": 99344,
+        "grouped_variable_quotients_and_divmods": 113838,
+        "grouped_small_fixed_quotients": 110874,
+        "balanced_trial_remainders": 48
+      },
+      {
+        "sample": 1,
+        "product_mod4": 3,
+        "product_mod3": 1,
+        "n": "3380437747",
+        "factors": [
+          "54347",
+          "62201"
+        ],
+        "adaptive_readings": [
+          199,
+          212
+        ],
+        "modulus": 255,
+        "capacity_bits": 8,
+        "sum": 116548,
+        "band": [
+          116282,
+          121915
+        ],
+        "candidates": 24,
+        "candidates_after_dyadic": 3,
+        "candidates_after_ternary": 1,
+        "gate_tests_to_first": 2,
+        "baseline_readings": [
+          1437,
+          1306
+        ],
+        "scalar_work_per_modulus": {
+          "prefix_evaluations": 2,
+          "prefix_square_roots": 2,
+          "row_quotients": 116280,
+          "row_products": 116280,
+          "modulus_reductions": 32
+        },
+        "grouped_updates": 97034,
+        "grouped_variable_quotients_and_divmods": 110303,
+        "grouped_small_fixed_quotients": 107539,
+        "balanced_trial_remainders": 1383
+      },
+      {
+        "sample": 17,
+        "product_mod4": 3,
+        "product_mod3": 2,
+        "n": "3981917279",
+        "factors": [
+          "61631",
+          "64609"
+        ],
+        "adaptive_readings": [
+          20,
+          13
+        ],
+        "modulus": 253,
+        "capacity_bits": 8,
+        "sum": 126240,
+        "band": [
+          126204,
+          131837
+        ],
+        "candidates": 24,
+        "candidates_after_dyadic": 3,
+        "candidates_after_ternary": 1,
+        "gate_tests_to_first": 1,
+        "baseline_readings": [
+          1699,
+          1025
+        ],
+        "scalar_work_per_modulus": {
+          "prefix_evaluations": 2,
+          "prefix_square_roots": 2,
+          "row_quotients": 126202,
+          "row_products": 126202,
+          "modulus_reductions": 34
+        },
+        "grouped_updates": 102667,
+        "grouped_variable_quotients_and_divmods": 118411,
+        "grouped_small_fixed_quotients": 115015,
+        "balanced_trial_remainders": 436
+      }
+    ]
+  }
+}

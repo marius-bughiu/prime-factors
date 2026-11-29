@@ -1,0 +1,241 @@
+{
+  "selection": "Reuse both adjacent cutoffs of the published 32881 worked control and the original 40-bit holdout selected by the grouped-prefix-holdout-v1 seed. Each engine receives the cutoff and optional modulus. Counts combine both modular reads for each product.",
+  "method": "On each non-scalar block, one Euclidean floor-moment evaluation sums its lowest level. A compatible threshold adds (count*c + (q-p)*sum_x)/q on at most two progressions. The reduced step is q/gcd(p,q). The signed Bezout inverse and gcd come from one shared extended Euclidean traversal when thresholds exist. A unit denominator uses direct arithmetic. The convergent_thresholds variant retains the predecessor a/b and checks delta=p*b-a*q is +1 or -1. Then p*(delta*b)-q*(delta*a)=1, so the signed inverse delta*b requires no second Euclidean traversal. No individual correction coordinates are visited.",
+  "accounting": "Variable quotients include CF slope selection, endpoint divisions, moment recursion, the counted inverse divmods and correction quotients or remainders. The accumulator reduces once per scalar row or completed run/block. Square roots and small constant divisions are separate. Each determinant check uses two multiplications, subtraction and comparison with the two units. Progression coordinates count hits algebraically including multiplicity across distinct thresholds. The integer and scalar validation work is separate.",
+  "worked_block": {
+    "cutoff": 1200,
+    "slope": [
+      5,
+      3
+    ],
+    "interval": [
+      23,
+      30
+    ],
+    "base_level": 268,
+    "base_doubled_mass": 18706,
+    "thresholds": [
+      {
+        "level": 269,
+        "residue": 1,
+        "step": 3,
+        "lanes": [
+          {
+            "interval": [
+              23,
+              25
+            ],
+            "hits": 1,
+            "doubled_mass": 146
+          },
+          {
+            "interval": [
+              29,
+              30
+            ],
+            "hits": 0,
+            "doubled_mass": 0
+          }
+        ]
+      },
+      {
+        "level": 270,
+        "residue": 0,
+        "step": 3,
+        "lanes": [
+          {
+            "interval": [
+              23,
+              24
+            ],
+            "hits": 1,
+            "doubled_mass": 148
+          },
+          {
+            "interval": [
+              30,
+              30
+            ],
+            "hits": 1,
+            "doubled_mass": 140
+          }
+        ]
+      },
+      {
+        "level": 271,
+        "residue": 2,
+        "step": 3,
+        "lanes": [
+          {
+            "interval": [
+              23,
+              23
+            ],
+            "hits": 1,
+            "doubled_mass": 150
+          }
+        ]
+      }
+    ],
+    "doubled_mass": 19290
+  },
+  "convergent_example": {
+    "cutoff": 16777211,
+    "block_start": 3072,
+    "width": 12,
+    "slope": [
+      16,
+      9
+    ],
+    "predecessor": [
+      7,
+      4
+    ],
+    "determinant": 1,
+    "inverse": 4
+  },
+  "controls": [
+    {
+      "product": "32881",
+      "modulus": 7,
+      "scalar_block_limit": 1,
+      "ordinary_prefixes": [
+        "348605766",
+        "348606148"
+      ],
+      "modular_prefixes": [
+        5,
+        2
+      ],
+      "scalar_rows": 360,
+      "modular_work": {
+        "runs": {
+          "initial_scalar_rows": 62,
+          "short_block_scalar_rows": 66,
+          "accumulator_updates": 249,
+          "fused_states": 145,
+          "tested_thresholds": 30,
+          "level_square_roots": 56,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1073,
+          "small_fixed_quotients": 819,
+          "accumulator_modulus_reductions": 249,
+          "runs": 121
+        },
+        "thresholds": {
+          "initial_scalar_rows": 62,
+          "short_block_scalar_rows": 66,
+          "accumulator_updates": 220,
+          "fused_states": 120,
+          "tested_thresholds": 30,
+          "level_square_roots": 56,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1052,
+          "small_fixed_quotients": 710,
+          "accumulator_modulus_reductions": 220,
+          "threshold_blocks": 92,
+          "slope_setups": 30,
+          "determinant_checks": 0,
+          "inverse_divmods": 27,
+          "correction_quotients": 27,
+          "incompatible_thresholds": 0,
+          "exterior_intervals": 30,
+          "nonempty_progressions": 24,
+          "progression_coordinates": 26
+        },
+        "convergent_thresholds": {
+          "initial_scalar_rows": 62,
+          "short_block_scalar_rows": 66,
+          "accumulator_updates": 220,
+          "fused_states": 120,
+          "tested_thresholds": 30,
+          "level_square_roots": 56,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1025,
+          "small_fixed_quotients": 710,
+          "accumulator_modulus_reductions": 220,
+          "threshold_blocks": 92,
+          "slope_setups": 30,
+          "determinant_checks": 30,
+          "inverse_divmods": 0,
+          "correction_quotients": 27,
+          "incompatible_thresholds": 0,
+          "exterior_intervals": 30,
+          "nonempty_progressions": 24,
+          "progression_coordinates": 26
+        }
+      }
+    },
+    {
+      "product": "678499402121",
+      "modulus": 32767,
+      "scalar_block_limit": 16,
+      "ordinary_prefixes": [
+        "148451387432537164673632",
+        "148451387432537166328282"
+      ],
+      "modular_prefixes": [
+        14011,
+        30311
+      ],
+      "scalar_rows": 1647418,
+      "modular_work": {
+        "runs": {
+          "initial_scalar_rows": 17572,
+          "short_block_scalar_rows": 544856,
+          "accumulator_updates": 600081,
+          "fused_states": 120686,
+          "tested_thresholds": 11763,
+          "level_square_roots": 17589,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1130840,
+          "small_fixed_quotients": 999822,
+          "accumulator_modulus_reductions": 600081,
+          "runs": 37653
+        },
+        "thresholds": {
+          "initial_scalar_rows": 17572,
+          "short_block_scalar_rows": 544856,
+          "accumulator_updates": 588170,
+          "fused_states": 92521,
+          "tested_thresholds": 11763,
+          "level_square_roots": 17589,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1114679,
+          "small_fixed_quotients": 899794,
+          "accumulator_modulus_reductions": 588170,
+          "threshold_blocks": 25742,
+          "slope_setups": 11629,
+          "determinant_checks": 0,
+          "inverse_divmods": 41597,
+          "correction_quotients": 26737,
+          "incompatible_thresholds": 0,
+          "exterior_intervals": 11911,
+          "nonempty_progressions": 8289,
+          "progression_coordinates": 30324
+        },
+        "convergent_thresholds": {
+          "initial_scalar_rows": 17572,
+          "short_block_scalar_rows": 544856,
+          "accumulator_updates": 588170,
+          "fused_states": 92521,
+          "tested_thresholds": 11763,
+          "level_square_roots": 17589,
+          "degree_square_roots": 2,
+          "variable_quotients_and_divmods": 1073082,
+          "small_fixed_quotients": 899794,
+          "accumulator_modulus_reductions": 588170,
+          "threshold_blocks": 25742,
+          "slope_setups": 11629,
+          "determinant_checks": 11629,
+          "inverse_divmods": 0,
+          "correction_quotients": 26737,
+          "incompatible_thresholds": 0,
+          "exterior_intervals": 11911,
+          "nonempty_progressions": 8289,
+          "progression_coordinates": 30324
+        }
+      }
+    }
+  ]
+}

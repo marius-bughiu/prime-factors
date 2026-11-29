@@ -1,5 +1,129 @@
 [
   {
+    "id": "adaptive-prefix-1017-bit-readings",
+    "category": "formulas",
+    "title": "The product chooses two smaller readings that still determine both primes",
+    "impact": "At most 1,017 bits per exact divisor prefix suffice for any pair of distinct 1,024-bit primes. When the product is three modulo four, 1,016 suffice.",
+    "scope": "Up to 24 candidate sums checked by small congruences and one final quadratic reconstruction. The previous guaranteed readout used 1,019 bits.",
+    "detail": "An extra factor of three comes either from the product alone or by lifting the observed ternary residue modulo nine. Four synthetic 32-bit controls gave the correct factors. Shortening their readings saved no scalar row divisions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AdaptivePrefixModulus.lean",
+        "label": "Sharper band and verified decoder"
+      },
+      {
+        "href": "#adaptive-prefix-modulus-2332810189",
+        "label": "Independent product and primality certificate"
+      },
+      {
+        "href": "discoveries/choosing-the-prefix-modulus-from-the-product.md",
+        "label": "Readout choices and small controls"
+      }
+    ]
+  },
+  {
+    "id": "squarefree-factor-sum-gcd-lift",
+    "category": "formulas",
+    "title": "One observed sum residue can reveal a new digit at several primes",
+    "impact": "A residue s modulo m determines the sum modulo m × gcd(m, |s²−4N|). One extended gcd computes the lift.",
+    "scope": "Positive odd squarefree m coprime to the product. The initial sum residue must be obtained. A gain of one leaves the old modulus.",
+    "detail": "Every integer in the decoded class is attained by local representatives whose product matches N modulo m². This proves exactly how much that local product constraint determines.",
+    "sources": [
+      {
+        "href": "PrimeFactors/RamifiedSumResidue.lean",
+        "label": "Public decoder and its true-sum theorem"
+      },
+      {
+        "href": "PrimeFactors/ObservableLiftSupport.lean",
+        "label": "Exact attainable class even with branch switches"
+      },
+      {
+        "href": "discoveries/using-one-factor-sum-residue-twice.md",
+        "label": "Derivation, population model and actual census"
+      }
+    ]
+  },
+  {
+    "id": "lifted-sum-eleven-bit-census",
+    "category": "cases",
+    "title": "The gcd lift identifies the sum on 1,209 additional products",
+    "impact": "Across all 5,530 full-width products of two distinct eleven-bit primes, 4,778 sums were unique after lifting and 752 remained ambiguous.",
+    "scope": "Fixed modulus 15, actual adjacent readings and the free modulo-eight and modulo-three rules where applicable. A full local check modulo 225 independently verified every decoded class.",
+    "detail": "At 2,097,299 the new modulus is 75 and the unique sum is 3,036. Producing the readings on the census took 18,224,320 row divisions versus 418,824 balanced trial remainders.",
+    "sources": [
+      {
+        "href": "benchmarks/ramified-sum-residue.json",
+        "label": "Complete results and baselines"
+      },
+      {
+        "href": "#lifted-sum-residue-2097299",
+        "label": "Independent factor certificate"
+      },
+      {
+        "href": "discoveries/using-one-factor-sum-residue-twice.md",
+        "label": "Derivation, population model and actual census"
+      }
+    ]
+  },
+  {
+    "id": "sum-gcd-local-mean-and-minimum",
+    "category": "limits",
+    "title": "The average gcd gain and the guaranteed gain can differ sharply",
+    "impact": "Over uniform unit residues with fixed product, the mean gain is 3ʳ, where r counts the primes of m at which N is a square. The minimum is either one or three.",
+    "scope": "Exact finite local model. Prime pairs at a specified bit width have their own distribution.",
+    "detail": "At N=22,879 and m=105, 24 units yield gain 3 and 24 yield gain 15. The mean is 9 and the guaranteed gain is 3. Outside the modulus, a lone odd prime fixes a sum only in the ternary zero-sum case.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SumResidueGainPopulation.lean",
+        "label": "Counts, mean and attained minimum"
+      },
+      {
+        "href": "discoveries/using-one-factor-sum-residue-twice.md",
+        "label": "Derivation, population model and actual census"
+      }
+    ]
+  },
+  {
+    "id": "three-rational-tangent-windows",
+    "category": "gains",
+    "title": "Three separate formulas cover balanced rows far from the square root",
+    "impact": "Slopes 5/4, 6/4 and 7/4 each cover 2⁵¹⁰ consecutive row coordinates. The three disjoint intervals contain exactly 3 × 2⁵¹⁰ coordinates.",
+    "scope": "Every cutoff from 2²⁰⁴⁷ through 33 × 2²⁰⁴². Both the row coordinate and its terminal quotient have 1,024 bits. The counts precede divisibility testing.",
+    "detail": "A quadratic comparison locates the one possible change in each correction. Across all slopes between one and two with denominator at most 2¹²⁸, even allowing two changes covers fewer than 2⁷⁰⁶ coordinates on a full-size input.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReciprocalTangentWindows.lean",
+        "label": "Exact weighted sums and coverage bounds"
+      },
+      {
+        "href": "discoveries/weighted-rows-at-rational-tangents.md",
+        "label": "Coverage, progressions and timings"
+      }
+    ]
+  },
+  {
+    "id": "weighted-block-single-moment",
+    "category": "gains",
+    "title": "One moment calculation replaces multiple runs on a whole prefix block",
+    "impact": "At most three quadratic thresholds and six closed progression sums complete the exact block after its first Euclidean moment calculation.",
+    "scope": "The proved four-level schedule. The measured improvement is relative to the earlier grouped implementation. Optimized scalar summation still won the timing comparison.",
+    "detail": "In the 52-bit exact-prefix comparison, the determinant-based grouped engine took 5.13 seconds, the earlier grouped engine 6.12 seconds and the optimized scalar loop 3.52 seconds. Both inputs and machine-dependent timing commands are public.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReciprocalThresholdCorrection.lean",
+        "label": "Exact threshold corrections and worked blocks"
+      },
+      {
+        "href": "benchmarks/reciprocal-threshold-corrections.json",
+        "label": "Deterministic counts and inverse checks"
+      },
+      {
+        "href": "discoveries/weighted-rows-at-rational-tangents.md",
+        "label": "Coverage, progressions and timings"
+      }
+    ]
+  },
+  {
     "id": "weighted-prefix-cube-root-blocks",
     "category": "gains",
     "title": "Exact divisor prefixes can be grouped into cube-root-size work",

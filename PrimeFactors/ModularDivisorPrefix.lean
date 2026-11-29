@@ -26,7 +26,7 @@ theorem unit_root (D : ℕ) : (prefixValue D : ℂ) = gridPolynomial D 1 1 := by
   rw [DivisorFourierSupport.coeff_pairs (mem_Icc.mp hn).1]
   simp only [Int.toNat_natCast, Int.cast_natCast]
 
-private theorem jump {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) :
+theorem jump {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) :
     prefixValue (p*q) = prefixValue (p*q-1) + (p+q) := by
   have enough : 2 ≤ p*q := hp.two_le.trans (Nat.le_mul_of_pos_right _ hq.pos)
   have split := sum_Icc_succ_top (show 2 ≤ p*q-1+1 by omega) (fun n => (coeff n).toNat)
@@ -37,7 +37,7 @@ private theorem jump {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) :
 when the upper prefix has the smaller residue. -/
 def difference (m x y : ℕ) : ℕ := (x%m+m-y%m)%m
 
-private theorem difference_correct {m x y d : ℕ} (mp : 0<m) (rel : Nat.ModEq m x (y+d)) :
+theorem difference_correct {m x y d : ℕ} (mp : 0<m) (rel : Nat.ModEq m x (y+d)) :
     Nat.ModEq m d (difference m x y) := by
   let d' := x%m+m-y%m
   have fits : y%m ≤ x%m+m := (Nat.mod_lt _ mp).le.trans (Nat.le_add_left ..)

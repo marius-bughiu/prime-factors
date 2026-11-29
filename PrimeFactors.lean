@@ -1571,3 +1571,10 @@ import PrimeFactors.GroupedPrefixCertificate
 import PrimeFactors.ReciprocalTerminalRows
 import PrimeFactors.GroupedPrefixTrace
 import PrimeFactors.DivisorPrefixHullEdge
+import PrimeFactors.AdaptivePrefixModulus
+import PrimeFactors.RamifiedSumResidue
+import PrimeFactors.FactorSumLiftSupport
+import PrimeFactors.SumResidueGainPopulation
+import PrimeFactors.ReciprocalTangentWindows
+import PrimeFactors.ReciprocalThresholdCorrection
+import PrimeFactors.ObservableLiftSupport

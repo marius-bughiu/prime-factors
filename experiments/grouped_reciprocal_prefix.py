@@ -50,21 +50,24 @@ def ceil_cuberoot(d, work):
     return lo
 
 
-def runs(d, a, b, width, work):
-    """Partition a dyadic block into runs with constant floor(p*x + q*d/x).
-
-    The scheduler ensures 1 ≤ a ≤ b ≤ √d and width*ceil(cuberoot(d)) ≤ a.
-    Thus d/a² ≥ 1 and the first convergent already has p,q ≥ 1.
-    """
+def block_slope(d, a, width, work):
+    """Choose the last allowed convergent and retain its immediate predecessor."""
     den = a * a
+    p, q = 1, 0
     for u, v in convergents(d, den):
         work['cf_divmods'] += 1
         if v > width:
             break
+        parent_p, parent_q = p, q
         p, q = u, v
     # Explicit certificate for this choice of slope.
     if abs(p * den - q * d) * width > den or not 1 <= q <= width:
         raise ArithmeticError('Invalid rational approximation')
+    return p, q, parent_p, parent_q
+
+
+def level_bounds(d, a, b, p, q, work):
+    """Bound the integer levels on a scheduled block using convexity."""
     qd = q * d
     k0 = p * a + qd // a
     k1 = p * b + qd // b
@@ -78,19 +81,33 @@ def runs(d, a, b, width, work):
         work['level_square_roots'] += 1
     if not k0 - 1 <= low <= high <= k0 + 2:
         raise ArithmeticError('Level range exceeds certified span')
+    return low, high
+
+
+def strict_sublevel(d, a, b, p, q, c, work):
+    """Clip the integer solutions of p*x+q*d/x<c to [a,b]."""
+    disc = c * c - 4 * p * q * d
+    if disc <= 0:
+        return None
+    # Strict inequality includes neither endpoint when disc is a perfect square.
+    z = isqrt(disc - 1)
+    work['level_square_roots'] += 1
+    left = max(a, -((z - c) // (2 * p)))
+    right = min(b, (c + z) // (2 * p))
+    work['threshold_endpoint_quotients'] += 2
+    return (left, right) if left <= right else None
+
+
+def runs(d, a, b, width, work):
+    """Partition a dyadic block into runs with constant floor(p*x + q*d/x)."""
+    p, q, _, _ = block_slope(d, a, width, work)
+    low, high = level_bounds(d, a, b, p, q, work)
     changes = Counter()
     for c in range(low + 1, high + 1):
         work['tested_thresholds'] += 1
-        disc = c * c - 4 * p * qd
-        if disc <= 0:
-            continue
-        # The strict sublevel satisfies (2*p*x-c)**2 < disc, including ties exactly.
-        z = isqrt(disc - 1)
-        work['level_square_roots'] += 1
-        left = max(a, -((z - c) // (2 * p)))
-        right = min(b, (c + z) // (2 * p))
-        work['threshold_endpoint_quotients'] += 2
-        if left <= right:
+        inside = strict_sublevel(d, a, b, p, q, c, work)
+        if inside is not None:
+            left, right = inside
             changes[left] -= 1
             changes[right + 1] += 1
     last, level = a, high
@@ -149,12 +166,103 @@ def segment_mass(left, right, k, p, q, work, existing=False):
     return left * y + iy + (y2 + y - 3 * sx2 + sx) // 2
 
 
+def threshold_inverse(p, q, work):
+    """Return gcd, reduced period, and an inverse of p/g modulo q/g."""
+    work['slope_setups'] += 1
+    if q == 1:
+        return 1, 1, 0
+    # The final Bezout coefficient u satisfies u*(p/g) = 1 modulo q/g.
+    old_r, r = p, q
+    old_u, u = 1, 0
+    while r:
+        digit, rem = divmod(old_r, r)
+        old_r, r = r, rem
+        old_u, u = u, old_u - digit * u
+        work['inverse_divmods'] += 1
+    if old_r == 1:
+        return 1, q, old_u
+    work['correction_quotients'] += 1
+    return old_r, q // old_r, old_u
+
+
+def lane_mass(a, b, p, q, c, step, residue, work):
+    """Sum x+(c-p*x)/q on a compatible residue class in inclusive [a,b]."""
+    if a > b:
+        return 0
+    work['exterior_intervals'] += 1
+    if step == 1:
+        first, count = a, b - a + 1
+    else:
+        first = a + (residue - a) % step
+        work['correction_quotients'] += 1
+        if first > b:
+            return 0
+        count = (b - first) // step + 1
+        work['correction_quotients'] += 1
+    work['nonempty_progressions'] += 1
+    work['progression_coordinates'] += count
+    sx = count * first + step * (count * (count - 1) // 2)
+    numerator = count * c + (q - p) * sx
+    if q == 1:
+        return numerator
+    work['correction_quotients'] += 1
+    return numerator // q
+
+
+def threshold_block(d, a, b, p, q, low, high, work, existing=False, predecessor=None):
+    """Sum a labelled block via one floor moment and at most two progressions per level.
+
+    Levels use the orientation q>0. An equivalent signed presentation (-p,-q)
+    uses the same labels. The caller supplies the enclosing level bounds.
+    """
+    if q < 0:
+        p, q = -p, -q
+    if p <= 0 or q <= 0 or a < 1 or b < a or low > high:
+        raise ValueError('Expected positive slope and coordinates, nonempty interval and ordered levels')
+    work['threshold_blocks'] += 1
+    total = segment_mass(a, b, low, p, q, work, existing)
+    if low == high:
+        return total
+    if predecessor is None:
+        g, step, inv = threshold_inverse(p, q, work)
+    else:
+        parent_p, parent_q = predecessor
+        det = p * parent_q - parent_p * q
+        if abs(det) != 1:
+            raise ArithmeticError('The supplied convergents have nonunit determinant')
+        # p*(det*parent_q) - q*(det*parent_p) = det² = 1.
+        g, step, inv = 1, q, parent_q if det == 1 else -parent_q
+        work['slope_setups'] += 1
+        work['determinant_checks'] += 1
+    for c in range(low + 1, high + 1):
+        work['tested_thresholds'] += 1
+        reduced = c
+        if g > 1:
+            reduced, remainder = divmod(c, g)
+            work['correction_quotients'] += 1
+            if remainder:
+                work['incompatible_thresholds'] += 1
+                continue
+        residue = reduced * inv
+        inside = strict_sublevel(d, a, b, p, q, c, work)
+        if inside is None:
+            total += lane_mass(a, b, p, q, c, step, residue, work)
+        else:
+            left, right = inside
+            total += lane_mass(a, left - 1, p, q, c, step, residue, work)
+            total += lane_mass(right + 1, b, p, q, c, step, residue, work)
+    return total
+
+
 def direct_row(d, x):
     y = d // x
     return x * y + (y * (y + 1) - 3 * x * x + x) // 2
 
 
-def grouped(d, modulus=None, existing=False, scalar_block=16):
+def grouped(d, modulus=None, existing=False, scalar_block=16, engine='runs'):
+    """Evaluate a prefix using scalar short blocks and a selected grouped block engine."""
+    if engine not in ('runs', 'thresholds', 'convergent_thresholds'):
+        raise ValueError('Expected runs, thresholds or convergent_thresholds')
     if d < 0 or scalar_block < 1 or (modulus is not None and modulus <= 0):
         raise ValueError('Expected nonnegative cutoff, positive block limit and positive modulus')
     work = Counter()
@@ -196,23 +304,33 @@ def grouped(d, modulus=None, existing=False, scalar_block=16):
                         total %= modulus
                 work['short_block_scalar_rows'] += b - a + 1
                 continue
+            if engine != 'runs':
+                p, q, parent_p, parent_q = block_slope(d, a, width, work)
+                predecessor = (parent_p, parent_q) if engine == 'convergent_thresholds' else None
+                low, high = level_bounds(d, a, b, p, q, work)
+                total += threshold_block(d, a, b, p, q, low, high, work, existing, predecessor)
+                if modulus:
+                    total %= modulus
+                continue
             for left, right, k, p, q in runs(d, a, b, width, work):
                 work['runs'] += 1
                 total += segment_mass(left, right, k, p, q, work, existing)
                 if modulus:
                     total %= modulus
         width *= 2
-    work['accumulator_updates'] = work['initial_scalar_rows'] + work['short_block_scalar_rows'] + work['runs']
+    moments = work['runs'] + work['threshold_blocks']
+    work['accumulator_updates'] = work['initial_scalar_rows'] + work['short_block_scalar_rows'] + moments
     # Distinguish quotients with data-dependent denominators from halvings
     # and polynomial power sums with small, fixed denominators.
     work['variable_quotients_and_divmods'] = sum(work[key] for key in (
         'initial_scalar_rows', 'short_block_scalar_rows', 'cf_divmods',
         'level_endpoint_quotients', 'threshold_endpoint_quotients',
-        'moment_divmods', 'moment_height_quotients', 'short_shell_count_quotients'))
+        'moment_divmods', 'moment_height_quotients', 'short_shell_count_quotients',
+        'inverse_divmods', 'correction_quotients'))
     if not existing:
         work['small_fixed_quotients'] = (
             1 + work['cube_root_tests'] + work['initial_scalar_rows'] + work['short_block_scalar_rows']
-            + 3 * work['runs'] + 2 * work['fused_states'] + work['moment_transposes']
+            + 3 * moments + 2 * work['fused_states'] + work['moment_transposes'] + work['nonempty_progressions']
         )
     if modulus:
         work['accumulator_modulus_reductions'] = work['accumulator_updates']

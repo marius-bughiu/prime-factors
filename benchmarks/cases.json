@@ -1,5 +1,25 @@
 [
   {
+    "id": "lifted-sum-residue-2097299",
+    "description": "Independent certificate for a census product whose observed sum modulo 15 leaves two candidates before the modulo-75 lift.",
+    "n": "2097299",
+    "max_steps": 70,
+    "status": "complete",
+    "factors": ["1063", "1973"],
+    "remaining": [],
+    "fermat_steps": 70
+  },
+  {
+    "id": "adaptive-prefix-modulus-2332810189",
+    "description": "Independent certificate for a hash-selected two-prime product using the nine-bit adaptive prefix reading.",
+    "n": "2332810189",
+    "max_steps": 318,
+    "status": "complete",
+    "factors": ["43067", "54167"],
+    "remaining": [],
+    "fermat_steps": 318
+  },
+  {
     "id": "grouped-prefix-holdout-678499402121",
     "description": "Independent bounded Fermat certificate for the hash-selected 40-bit product used to check the grouped divisor-prefix readings.",
     "n": "678499402121",
