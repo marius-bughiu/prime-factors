@@ -33,6 +33,7 @@ CHECKS = (
     experiment('adjacent_prefix_levels', '--check', data=('benchmarks/adjacent-prefix-levels.json',)),
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),
     experiment('ramified_sum_residue', '--check', data=('benchmarks/ramified-sum-residue.json',)),
+    experiment('negative_eight_tame_pair', '--check', data=('benchmarks/negative-eight-tame-pair.json',)),
     experiment('half_indicator_sampling', '--check', data=('benchmarks/half-indicator-sampling.json',)),
     experiment('quadratic_lseries_precision', data=('benchmarks/quadratic-lseries-precision.json',)),
     experiment('half_indicator_kernel', data=('benchmarks/half-indicator-kernel.json',)),

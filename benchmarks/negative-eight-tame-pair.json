@@ -1,0 +1,78 @@
+{
+  "max_product": 1457,
+  "products": 70,
+  "valuations": {
+    "11,12": 1,
+    "6,6": 54,
+    "7,7": 13,
+    "8,8": 2
+  },
+  "first_unequal": 1457,
+  "controls": [
+    {
+      "n": 33,
+      "primes": [
+        3,
+        11
+      ],
+      "class_numbers": [
+        4,
+        8
+      ],
+      "gaps": [
+        "5595126468736704",
+        "2025654230869749312"
+      ],
+      "valuations": [
+        6,
+        6
+      ],
+      "difference_valuation": 7,
+      "sum_valuation": 8
+    },
+    {
+      "n": 217,
+      "primes": [
+        7,
+        31
+      ],
+      "class_numbers": [
+        8,
+        24
+      ],
+      "gaps": [
+        "50156483686155449777408",
+        "18160450518960936341857536"
+      ],
+      "valuations": [
+        8,
+        8
+      ],
+      "difference_valuation": 11,
+      "sum_valuation": 9
+    },
+    {
+      "n": 1457,
+      "primes": [
+        31,
+        47
+      ],
+      "class_numbers": [
+        24,
+        24
+      ],
+      "gaps": [
+        "536870637188546759663575578624",
+        "194348382821019044255978679422976"
+      ],
+      "valuations": [
+        11,
+        12
+      ],
+      "difference_valuation": 11,
+      "sum_valuation": 11
+    }
+  ],
+  "shared_quarter_jacobi_calls": 26284,
+  "odd_moment_terms": 315828
+}

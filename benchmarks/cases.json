@@ -1,5 +1,25 @@
 [
   {
+    "id": "negative-eight-gaps-217",
+    "description": "Chosen small product for comparing two negative-integer quadratic values with their ordinary class numbers.",
+    "n": "217",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "negative-eight-gaps-1457",
+    "description": "Chosen small product for comparing two negative-integer quadratic values with their ordinary class numbers.",
+    "n": "1457",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["31", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "rounded-real-regulator-265",
     "description": "Chosen product for the rounded real-quadratic regulator observation.",
     "n": "265",

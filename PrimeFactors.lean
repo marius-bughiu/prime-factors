@@ -1655,3 +1655,9 @@ import PrimeFactors.HalfIndicatorSampling
 import PrimeFactors.RegulatorTraceReading
 import PrimeFactors.NegativeEightMoments
 import PrimeFactors.ReflectedQuadraticLValues
+import PrimeFactors.NegativeEightClassResidue
+import PrimeFactors.NegativeEightSquareReading
+import PrimeFactors.NegativeEightTamePair
+import PrimeFactors.NegativeEightFloorParity
+import PrimeFactors.NegativeEightQuarterPeriod
+import PrimeFactors.ReflectedIntegerPrecision

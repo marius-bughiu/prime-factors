@@ -1,5 +1,99 @@
 [
   {
+    "id": "finite-bernoulli-pair-mod-eight",
+    "category": "formulas",
+    "title": "Three low bits decide whether 2 has a square root",
+    "impact": "For a product of two distinct odd primes equal to one modulo eight, the sum of the two Bernoulli readings has remainder zero exactly when 2 is a square modulo the product. Otherwise its remainder is four.",
+    "scope": "A finite theorem requiring no analytic or class-number input. It gives different answers on 161 and 209.",
+    "detail": "The proof shows the sum is congruent to four times the first-eighth Jacobi sum for every nonsquare denominator greater than one in this residue class.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeEightSquareReading.lean",
+        "label": "Finite equivalence and controls"
+      },
+      {
+        "href": "discoveries/what-two-bernoulli-moments-reveal-modulo-eight.md",
+        "label": "Meaning of the remainder"
+      }
+    ]
+  },
+  {
+    "id": "negative-eight-quarter-periods",
+    "category": "gains",
+    "title": "One quarter of each period gives both exact integers",
+    "impact": "All 140 small integer values agreed with complete Bernoulli periods. The shorter calculation used 26,284 shared Jacobi evaluations on 70 products.",
+    "scope": "An exact identity for every N greater than one and equal to one modulo eight. The bounded census extends through 1,457.",
+    "detail": "The two quarter sums share the same (N−1)/2 odd symbol arguments. Their work remains linear in the product. Near 2,048 bits this is at least 2²⁰⁴⁶ positions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeEightQuarterPeriod.lean",
+        "label": "Polynomial identities and integrality"
+      },
+      {
+        "href": "discoveries/quarter-periods-at-minus-eight.md",
+        "label": "Cost and complete-period comparison"
+      }
+    ]
+  },
+  {
+    "id": "sharp-dyadic-negative-eight-gaps",
+    "category": "formulas",
+    "title": "Six low bits agree with each class number and eight agree in the sum",
+    "impact": "Each value at minus eight agrees with its imaginary class number modulo 64. Adding the two gives agreement modulo 256. The product 33 reaches both bounds.",
+    "scope": "Finite theorem for nonsquare N equal to one modulo eight. For fundamental discriminants the ordinary L-value and field interpretations use the classical formulas.",
+    "detail": "A complete-period proof accounts for cancellation on the two different characters. The small examples were chosen to attain the bounds.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeEightTamePair.lean",
+        "label": "Native-period congruences"
+      },
+      {
+        "href": "discoveries/where-the-two-negative-eighth-values-first-differ.md",
+        "label": "Bounds, proof and sharpness"
+      }
+    ]
+  },
+  {
+    "id": "unequal-valuations-negative-eight",
+    "category": "limits",
+    "title": "The two differences can first change at different bits",
+    "impact": "At 1,457 the two differences from the class numbers contain exactly eleven and twelve factors of two. This is the first unequal pair among the 70 eligible products through 1,457.",
+    "scope": "A census of all products of distinct odd primes equal to one modulo eight through that bound. Reduced quadratic forms independently confirm all 140 class numbers.",
+    "detail": "The seventh-bit floor calculation is proved separately. The note distinguishes further arithmetic deductions and finite checks.",
+    "sources": [
+      {
+        "href": "benchmarks/negative-eight-tame-pair.json",
+        "label": "Exact valuations and complete census"
+      },
+      {
+        "href": "PrimeFactors/NegativeEightFloorParity.lean",
+        "label": "Finite dyadic floor identity"
+      },
+      {
+        "href": "discoveries/where-the-two-negative-eighth-values-first-differ.md",
+        "label": "Interpretation"
+      }
+    ]
+  },
+  {
+    "id": "reflected-integer-rounding-cost",
+    "category": "limits",
+    "title": "Rounding the reflected value can require over 17,400 bits of precision",
+    "impact": "For full-size products, absolute errors 2⁻¹⁷⁴¹⁹ and 2⁻¹⁷⁴²⁷ at nine suffice for the two integer readings. The direct absolute-tail certificate needs more than 2²¹⁷⁵ terms even on the smaller branch.",
+    "scope": "Distinct odd primes with product equal to one modulo eight. Exact conductor scaling, or a separately budgeted scale error, and the stated primitive-character inputs.",
+    "detail": "This is a precision bound for rounding an unrestricted integer. The term lower bound applies to the specified series-tail certificate. At 33 the least cutoffs are 79 and 164.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReflectedIntegerPrecision.lean",
+        "label": "Integer lattice, error budget and term count"
+      },
+      {
+        "href": "discoveries/rounding-the-reflected-integer-at-minus-eight.md",
+        "label": "Accuracy and limits of the direct certificate"
+      }
+    ]
+  },
+  {
     "id": "minimum-half-indicator-samples",
     "category": "gains",
     "title": "Five chosen readings replace 32 at modulus 256",
