@@ -1,0 +1,191 @@
+{
+  "widths": [
+    {
+      "width": 64,
+      "ordered_residue_pairs": 256,
+      "by_last_numerator": [
+        0,
+        12,
+        60,
+        56,
+        54,
+        54,
+        14,
+        0,
+        6
+      ],
+      "mean_cutoff_fraction": "459/8192"
+    },
+    {
+      "width": 128,
+      "ordered_residue_pairs": 1024,
+      "by_last_numerator": [
+        0,
+        0,
+        168,
+        148,
+        238,
+        158,
+        82,
+        100,
+        52,
+        28,
+        30,
+        0,
+        14,
+        0,
+        0,
+        6
+      ],
+      "mean_cutoff_fraction": "1235/32768"
+    },
+    {
+      "width": 256,
+      "ordered_residue_pairs": 4096,
+      "by_last_numerator": [
+        0,
+        0,
+        72,
+        408,
+        980,
+        570,
+        530,
+        470,
+        286,
+        238,
+        100,
+        104,
+        38,
+        118,
+        42,
+        26,
+        46,
+        0,
+        26,
+        0,
+        22,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "mean_cutoff_fraction": "411/16384"
+    },
+    {
+      "width": 512,
+      "ordered_residue_pairs": 16384,
+      "by_last_numerator": [
+        0,
+        0,
+        112,
+        472,
+        1952,
+        2338,
+        2320,
+        2418,
+        1778,
+        1374,
+        570,
+        884,
+        362,
+        408,
+        226,
+        224,
+        170,
+        164,
+        92,
+        128,
+        16,
+        98,
+        0,
+        52,
+        0,
+        60,
+        8,
+        42,
+        8,
+        18,
+        0,
+        6,
+        16,
+        0,
+        0,
+        26,
+        0,
+        0,
+        0,
+        0,
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "mean_cutoff_fraction": "16303/1048576"
+    }
+  ],
+  "direct_controls": [
+    {
+      "n": "697",
+      "factors": [
+        "17",
+        "41"
+      ],
+      "width": 128,
+      "last_numerator": 8,
+      "positions": 43,
+      "signed_sum": 26
+    },
+    {
+      "n": "1073",
+      "factors": [
+        "29",
+        "37"
+      ],
+      "width": 128,
+      "last_numerator": 5,
+      "positions": 41,
+      "signed_sum": 2
+    },
+    {
+      "n": "133897",
+      "factors": [
+        "257",
+        "521"
+      ],
+      "width": 128,
+      "last_numerator": 15,
+      "positions": 15691,
+      "signed_sum": 10
+    },
+    {
+      "n": "3849",
+      "factors": [
+        "3",
+        "1283"
+      ],
+      "width": 128,
+      "last_numerator": 15,
+      "positions": 451,
+      "signed_sum": 26
+    }
+  ]
+}

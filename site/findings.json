@@ -1,5 +1,71 @@
 [
   {
+    "id": "ninth-prefix-early-stopping",
+    "category": "gains",
+    "title": "A five-bit scan stops when the observed parities leave one answer",
+    "impact": "For 1,073 the answer is determined after 41 direct Jacobi terms. Across the 1,024 eligible ordered endings at width 128, the mean cutoff is 3.7689% of N and six pairs require the last reading.",
+    "scope": "Distinct primes with N equal to 1 modulo 8. The decoder starts with N modulo 128 and observes the prefix parities in increasing order.",
+    "detail": "The kernel checks the decision tree and all 16 stopping counts. An independent exhaustive replay also gives mean endpoints of 5.6030%, 2.5085% and 1.5548% at widths 64, 256 and 512, respectively, under uniform weights on eligible endings.",
+    "sources": [
+      {
+        "href": "discoveries/stopping-when-the-five-bit-prime-sum-is-known.md",
+        "label": "Stopping rule and examples"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixStopping.lean",
+        "label": "Actual decoder and stopping histogram"
+      },
+      {
+        "href": "benchmarks/ninth-prefix-stopping.json",
+        "label": "Four bounded histograms"
+      }
+    ]
+  },
+  {
+    "id": "ninth-stopping-prime-population",
+    "category": "cases",
+    "title": "The width-128 scan averages about 3.77% of each product in a specified prime population",
+    "impact": "For actual eligible 2,048-bit prime products in the two separated intervals, the mean endpoint fraction lies strictly between 3.7661% and 3.7717%.",
+    "scope": "Each distinct product with 10X<p≤13X and 13X<q≤16X, X=2¹⁰²⁰ and N equal to 1 modulo 8, counts once. Lean takes the published progression bounds at these endpoints as premises.",
+    "detail": "Each stopping numerator has a certified value for all 1,024 eligible residue pairs. Weighting its deviation from the uniform mean by the published prime-count intervals controls the mean of J/128. Even the earliest possible endpoint in this population entails at least 2²⁰⁴¹ direct positions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NinthStoppingPrimeFrequency.lean",
+        "label": "Weighted actual stopping fractions"
+      },
+      {
+        "href": "discoveries/stopping-when-the-five-bit-prime-sum-is-known.md",
+        "label": "Population and cost interpretation"
+      },
+      {
+        "href": "discoveries/how-often-six-prefixes-determine-the-signed-sum.md",
+        "label": "External prime-count premises"
+      }
+    ]
+  },
+  {
+    "id": "randomized-first-ninth-barrier",
+    "category": "limits",
+    "title": "Randomized early queries face a quantitative one-ninth barrier on a common pair of inputs",
+    "impact": "To succeed on both hard products with probability at least three quarters, the procedure must leave its early observation model on at least half of its seed weight.",
+    "scope": "Finite weighted random seeds and finite adaptive decisions, with any fixed public low product precision. Early endpoints are below one ninth with denominators coprime to 3. Prime factors can exceed any prescribed bound.",
+    "detail": "The two actual prime products can realize the identical all-even path on every seed while their signed sums are 10 and 26 modulo 32. For total seed weight M and continued weight K, the two success weights add to at most M+K, even giving full credit for every later decision.",
+    "sources": [
+      {
+        "href": "discoveries/when-randomized-prefix-scans-must-continue.md",
+        "label": "Counting argument and probability interpretation"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixAdaptiveLimit.lean",
+        "label": "Adaptive prime pair and error bound"
+      },
+      {
+        "href": "PrimeFactors/ShortPrefixFifthBit.lean",
+        "label": "Prime realizations"
+      }
+    ]
+  },
+  {
     "id": "first-ninth-eight-sum-bits",
     "category": "gains",
     "title": "One earlier parity extends the one-ninth scan to all eight signed-sum bits",

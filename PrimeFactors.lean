@@ -1743,3 +1743,6 @@ import PrimeFactors.EleventhPrefixObstruction
 import PrimeFactors.ThreeDyadicPrefixMenus
 import PrimeFactors.NinthPrefixEightBits
 import PrimeFactors.ThirtySecondSumMenu
+import PrimeFactors.NinthPrefixStopping
+import PrimeFactors.NinthStoppingPrimeFrequency
+import PrimeFactors.NinthPrefixAdaptiveLimit

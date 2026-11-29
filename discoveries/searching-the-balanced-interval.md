@@ -2,6 +2,8 @@
 
 Six signed low-26-bit quadratic readings at orders zero through −10 select two opposite possibilities for the prime sum modulo 512. The public product by itself permits fourteen modular sums. A seventh-degree measurement at sufficient precision separates the two equal-ending classes and gives two sum residues modulo 4096 in that branch. [Six-reading theorem](six-readings-for-the-low-bits-of-the-prime-sum.md) · [Extra diagonal digit](which-extra-reading-separates-equal-prime-endings.md)
 
+An adaptive width-128 scan stops as soon as the signed sum modulo 32 is unique. Its mean endpoint is 3.7661%–3.7717% of each product in the specified 2,048-bit prime population. Some inputs still need the fifteenth numerator. A separate hard-pair theorem quantifies the cost of insisting on high worst-case success with randomized short menus. [Early stopping and population](stopping-when-the-five-bit-prime-sum-is-known.md) · [Adaptive lower bound](when-randomized-prefix-scans-must-continue.md)
+
 On dyadic grids of width at least 128, adding the prefix at $5N/128$ to the seven-bit menu recovers the signed sum modulo 256 at the same one-ninth cutoff. Four fixed readings on the width-32 grid give the same eight bits with a later endpoint of $5N/32$. [Eight-bit recovery and exact grid cutoffs](eight-sum-bits-at-the-first-ninth.md)
 
 For the five-bit sum, widths divisible by three can beat the power-of-two cutoff. At width 384, seven readings through $35N/384$ suffice. At width 96, four through $3N/32$ suffice. A new prime-pair obstruction persists below $N/11$ for every fixed $3·2^k$ grid. [How the denominator changes the bound](crossing-one-ninth-with-a-factor-of-three-in-the-grid.md)
