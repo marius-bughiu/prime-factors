@@ -1,0 +1,115 @@
+{
+  "observable": "Two independent residues of exact unit-root divisor prefixes modulo m. The checked integer readings are obtained by modular computation; bounded real samples do not supply them. A folded row performs one division by its coordinate, two modular products and one accumulator update. Modulus reduction counts exclude parity and halving, the final CRT calculation, and the independent verification.",
+  "selection": "All full-width products of two distinct eight-bit primes, sorted by product, use m=7. The second worked example is the first subtraction wrap with at least two even sums compatible with m alone. The 323 control uses m=15.",
+  "census": {
+    "products": 148,
+    "recovered": 148,
+    "modulus": 7,
+    "subtraction_wraps": 62,
+    "multiple_even_lifts_mod_m": 148,
+    "wraps_with_multiple_even_lifts": 62,
+    "total_modular_prefix_work": {
+      "rows": 60120,
+      "row_quotients": 60120,
+      "modular_products": 120240,
+      "accumulator_updates": 60120,
+      "modulus_reductions": 480960
+    },
+    "maxima": {
+      "largest_reduced_accumulator_bits": 3,
+      "largest_unreduced_update_bits": 5,
+      "largest_modular_product_bits": 6,
+      "largest_full_prefix_bits_in_oracle": 31
+    },
+    "total_balanced_trial_remainders": 1442
+  },
+  "controls": [
+    {
+      "n": "323",
+      "modulus": 15,
+      "band": [
+        34,
+        39
+      ],
+      "prefix_residues": [
+        12,
+        3
+      ],
+      "subtraction_wrap": true,
+      "sum_residue": 6,
+      "s_mod_four": 0,
+      "candidates_mod_m": 1,
+      "even_candidates_mod_m": 1,
+      "lifted_sum": 36,
+      "factors": [
+        "17",
+        "19"
+      ],
+      "rows_per_prefix": [
+        16,
+        16
+      ],
+      "modular_prefix_work": {
+        "rows": 32,
+        "row_quotients": 32,
+        "modular_products": 64,
+        "accumulator_updates": 32,
+        "modulus_reductions": 256,
+        "largest_reduced_accumulator_bits": 4,
+        "largest_unreduced_update_bits": 6,
+        "largest_modular_product_bits": 8
+      },
+      "balanced_trial_remainders": 1,
+      "ordinary_prefixes": [
+        33087,
+        33123
+      ]
+    },
+    {
+      "n": "32881",
+      "modulus": 7,
+      "band": [
+        362,
+        389
+      ],
+      "prefix_residues": [
+        5,
+        2
+      ],
+      "subtraction_wrap": true,
+      "sum_residue": 4,
+      "s_mod_four": 2,
+      "candidates_mod_m": 4,
+      "even_candidates_mod_m": 2,
+      "lifted_sum": 382,
+      "factors": [
+        "131",
+        "251"
+      ],
+      "rows_per_prefix": [
+        180,
+        180
+      ],
+      "modular_prefix_work": {
+        "rows": 360,
+        "row_quotients": 360,
+        "modular_products": 720,
+        "accumulator_updates": 360,
+        "modulus_reductions": 2880,
+        "largest_reduced_accumulator_bits": 3,
+        "largest_unreduced_update_bits": 5,
+        "largest_modular_product_bits": 6
+      },
+      "balanced_trial_remainders": 2,
+      "ordinary_prefixes": [
+        348605766,
+        348606148
+      ]
+    }
+  ],
+  "independent_oracle_work": {
+    "maximum_degree": 60491,
+    "prefix_additions": 60490,
+    "divisor_sieve_additions": 675369
+  }
+}

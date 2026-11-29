@@ -25,6 +25,8 @@ def experiment(name, *args, data=RESEARCH, lean=False, proof=None):
 # fixture and reference result, also when one is added, renamed or removed.
 CHECKS = (
     Check('unit-tests', ('python3', '-m', 'unittest', 'discover', '-s', 'tests'), lean=True),
+    experiment('divisor_bin_bias', '--check', data=('benchmarks/divisor-bin-bias.json',)),
+    experiment('modular_divisor_prefix', '--check', data=('benchmarks/modular-divisor-prefix.json',)),
     experiment('triple_divisor_bins', '--check', data=('benchmarks/triple-divisor-bins.json',)),
     experiment('periodic_wheel_controls', '--check', data=('benchmarks/periodic-wheel-controls.json',)),
     experiment('coupled_divisor_bins', '--check', data=('benchmarks/coupled-divisor-bins.json',)),

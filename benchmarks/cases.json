@@ -1,5 +1,15 @@
 [
   {
+    "id": "fixed-bin-same-residues-87953",
+    "description": "Independent certificate for the nine-bit target with the smallest residual in the group congruent to 437 modulo 156.",
+    "n": "87953",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["281", "313"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "triple-divisor-bins-145",
     "description": "Independent certificate for a member of the complete small census where the three-bin period is shorter than both the single-bin and two-bin periods.",
     "n": "145",

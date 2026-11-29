@@ -1,0 +1,453 @@
+{
+  "selection": "The opposite unit bins +4N and \u22124N modulo 13 use weights +1 and \u22121. The nested rule uses +3 at 4N modulo 13 and \u22128 at \u2212N modulo 26. Both rules were fixed before measuring any outcomes. The 13:6 minus 12:7 control was selected retrospectively at 437 and then applied unchanged.",
+  "units": "The original off-target mass is a signed weighted sum of sigma(h)*sigma(u) over composite u other than N. The centered off-target mass replaces sigma(u) by sigma(u)\u2212u\u22121. Dividing that error by the target gain gives the signed error in the prime-sum estimate. Relative error divides its absolute value by p+q. Unique nearest-even counts are retrospective comparisons with the true sum, using exact, unrounded bin readings and no estimated error bound.",
+  "work": {
+    "maximum_degree": 1024108,
+    "sieve_additions": 14331119,
+    "wheel_decompositions": 1024107,
+    "target_inputs": 932,
+    "nonzero_degrees": 752503,
+    "paired_histogram_additions": 4515018
+  },
+  "cohorts": {
+    "small": {
+      "total_inputs": 28,
+      "nonzero_gain_by_rule": {
+        "opposite_13": {
+          "count": 28,
+          "original_other_zero": 0,
+          "original_other_negative": 21,
+          "closest_original_other": {
+            "n": "35",
+            "gain": 7,
+            "signed_sigma_mass": -51
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 1,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 14,
+          "relative_sum_error": {
+            "minimum": "5/126",
+            "median": "2279/2352",
+            "maximum": "571/140"
+          }
+        },
+        "periods_13_26": {
+          "count": 28,
+          "original_other_zero": 0,
+          "original_other_negative": 26,
+          "closest_original_other": {
+            "n": "95",
+            "gain": 21,
+            "signed_sigma_mass": -887
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 0,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 10,
+          "relative_sum_error": {
+            "minimum": "149/630",
+            "median": "1979/780",
+            "maximum": "4675/483"
+          }
+        },
+        "historical_13_12": {
+          "count": 14,
+          "original_other_zero": 1,
+          "original_other_negative": 9,
+          "closest_original_other": {
+            "n": "437",
+            "gain": 7,
+            "signed_sigma_mass": 0
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 0,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 1,
+          "relative_sum_error": {
+            "minimum": "43/84",
+            "median": "5197/1176",
+            "maximum": "973/13"
+          }
+        }
+      }
+    },
+    "nine_bit": {
+      "total_inputs": 903,
+      "nonzero_gain_by_rule": {
+        "opposite_13": {
+          "count": 903,
+          "original_other_zero": 0,
+          "original_other_negative": 447,
+          "closest_original_other": {
+            "n": "123103",
+            "gain": 7,
+            "signed_sigma_mass": -198
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 0,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 15,
+          "relative_sum_error": {
+            "minimum": "76/945",
+            "median": "116731/3017",
+            "maximum": "506167/2240"
+          }
+        },
+        "periods_13_26": {
+          "count": 903,
+          "original_other_zero": 0,
+          "original_other_negative": 903,
+          "closest_original_other": {
+            "n": "67591",
+            "gain": 21,
+            "signed_sigma_mass": -375443930
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 0,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 0,
+          "relative_sum_error": {
+            "minimum": "2774659/11550",
+            "median": "485998/931",
+            "maximum": "18048841/20286"
+          }
+        },
+        "historical_13_12": {
+          "count": 429,
+          "original_other_zero": 0,
+          "original_other_negative": 0,
+          "closest_original_other": {
+            "n": "67591",
+            "gain": -1,
+            "signed_sigma_mass": 668994592
+          },
+          "centered_other_zero": 0,
+          "unique_nearest_even_correct": 0,
+          "nearest_even_tie_at_true_sum": 0,
+          "absolute_error_below_true_sum": 0,
+          "relative_sum_error": {
+            "minimum": "98289739/3780",
+            "median": "147428045/604",
+            "maximum": "1224364255/1012"
+          }
+        }
+      }
+    }
+  },
+  "historical_nine_bit_subgroups": {
+    "gain_seven": {
+      "count": 54,
+      "original_other_zero": 0,
+      "original_other_negative": 0,
+      "closest_original_other": {
+        "n": "72899",
+        "gain": 7,
+        "signed_sigma_mass": 782235805
+      },
+      "centered_other_zero": 0,
+      "unique_nearest_even_correct": 0,
+      "nearest_even_tie_at_true_sum": 0,
+      "absolute_error_below_true_sum": 0,
+      "relative_sum_error": {
+        "minimum": "98289739/3780",
+        "median": "71900808415/1042629",
+        "maximum": "542124351/3437"
+      }
+    },
+    "same_residues_as_437": {
+      "count": 20,
+      "original_other_zero": 0,
+      "original_other_negative": 0,
+      "closest_original_other": {
+        "n": "87953",
+        "gain": 7,
+        "signed_sigma_mass": 1161764342
+      },
+      "centered_other_zero": 0,
+      "unique_nearest_even_correct": 0,
+      "nearest_even_tie_at_true_sum": 0,
+      "absolute_error_below_true_sum": 0,
+      "relative_sum_error": {
+        "minimum": "23877778/693",
+        "median": "25579548947/354879",
+        "maximum": "1067835371/6846"
+      }
+    }
+  },
+  "controls": [
+    {
+      "n": "77",
+      "expected_factors": [
+        "7",
+        "11"
+      ],
+      "true_sum": 18,
+      "observations": [
+        {
+          "rule": "opposite_13",
+          "bins": [
+            [
+              13,
+              9,
+              1
+            ],
+            [
+              13,
+              4,
+              -1
+            ]
+          ],
+          "gain": 7,
+          "signed_composite_sigma_mass": 417,
+          "signed_full_sigma_mass": 300,
+          "signed_reference_mass": 179,
+          "reference_work": {
+            "smooth_parts": 58,
+            "arithmetic_progressions": 232
+          },
+          "original_off_target_sigma_mass": -255,
+          "signed_centered_mass": 121,
+          "centered_off_target_mass": -5,
+          "sum_estimate": "121/7"
+        },
+        {
+          "rule": "periods_13_26",
+          "bins": [
+            [
+              13,
+              9,
+              3
+            ],
+            [
+              26,
+              1,
+              -8
+            ]
+          ],
+          "gain": 21,
+          "signed_composite_sigma_mass": -1629,
+          "signed_full_sigma_mass": 1613,
+          "signed_reference_mass": 1768,
+          "reference_work": {
+            "smooth_parts": 58,
+            "arithmetic_progressions": 128
+          },
+          "original_off_target_sigma_mass": -3645,
+          "signed_centered_mass": -155,
+          "centered_off_target_mass": -533,
+          "sum_estimate": "-155/21"
+        },
+        {
+          "rule": "historical_13_12",
+          "bins": [
+            [
+              13,
+              6,
+              1
+            ],
+            [
+              12,
+              7,
+              -1
+            ]
+          ],
+          "gain": 0,
+          "signed_composite_sigma_mass": -420,
+          "signed_full_sigma_mass": 1586,
+          "signed_reference_mass": 1644,
+          "reference_work": {
+            "smooth_parts": 58,
+            "arithmetic_progressions": 117
+          },
+          "original_off_target_sigma_mass": -420,
+          "signed_centered_mass": -58,
+          "centered_off_target_mass": -58,
+          "sum_estimate": null
+        }
+      ]
+    },
+    {
+      "n": "437",
+      "expected_factors": [
+        "19",
+        "23"
+      ],
+      "true_sum": 42,
+      "observations": [
+        {
+          "rule": "opposite_13",
+          "bins": [
+            [
+              13,
+              6,
+              1
+            ],
+            [
+              13,
+              7,
+              -1
+            ]
+          ],
+          "gain": 7,
+          "signed_composite_sigma_mass": 4469,
+          "signed_full_sigma_mass": 2224,
+          "signed_reference_mass": 2273,
+          "reference_work": {
+            "smooth_parts": 92,
+            "arithmetic_progressions": 368
+          },
+          "original_off_target_sigma_mass": 1109,
+          "signed_centered_mass": -49,
+          "centered_off_target_mass": -343,
+          "sum_estimate": "-7"
+        },
+        {
+          "rule": "periods_13_26",
+          "bins": [
+            [
+              13,
+              6,
+              3
+            ],
+            [
+              26,
+              5,
+              -8
+            ]
+          ],
+          "gain": 21,
+          "signed_composite_sigma_mass": -31528,
+          "signed_full_sigma_mass": -1096,
+          "signed_reference_mass": 3754,
+          "reference_work": {
+            "smooth_parts": 92,
+            "arithmetic_progressions": 198
+          },
+          "original_off_target_sigma_mass": -41608,
+          "signed_centered_mass": -4850,
+          "centered_off_target_mass": -5732,
+          "sum_estimate": "-4850/21"
+        },
+        {
+          "rule": "historical_13_12",
+          "bins": [
+            [
+              13,
+              6,
+              1
+            ],
+            [
+              12,
+              7,
+              -1
+            ]
+          ],
+          "gain": 7,
+          "signed_composite_sigma_mass": 3360,
+          "signed_full_sigma_mass": 53572,
+          "signed_reference_mass": 52034,
+          "reference_work": {
+            "smooth_parts": 92,
+            "arithmetic_progressions": 185
+          },
+          "original_off_target_sigma_mass": 0,
+          "signed_centered_mass": 1538,
+          "centered_off_target_mass": 1244,
+          "sum_estimate": "1538/7"
+        }
+      ]
+    },
+    {
+      "n": "3713",
+      "expected_factors": [
+        "47",
+        "79"
+      ],
+      "true_sum": 126,
+      "observations": [
+        {
+          "rule": "opposite_13",
+          "bins": [
+            [
+              13,
+              6,
+              1
+            ],
+            [
+              13,
+              7,
+              -1
+            ]
+          ],
+          "gain": 7,
+          "signed_composite_sigma_mass": -51869,
+          "signed_full_sigma_mass": 17233,
+          "signed_reference_mass": 19610,
+          "reference_work": {
+            "smooth_parts": 144,
+            "arithmetic_progressions": 576
+          },
+          "original_off_target_sigma_mass": -78749,
+          "signed_centered_mass": -2377,
+          "centered_off_target_mass": -3259,
+          "sum_estimate": "-2377/7"
+        },
+        {
+          "rule": "periods_13_26",
+          "bins": [
+            [
+              13,
+              6,
+              3
+            ],
+            [
+              26,
+              5,
+              -8
+            ]
+          ],
+          "gain": 21,
+          "signed_composite_sigma_mass": -1638256,
+          "signed_full_sigma_mass": 5597,
+          "signed_reference_mass": 86213,
+          "reference_work": {
+            "smooth_parts": 144,
+            "arithmetic_progressions": 306
+          },
+          "original_off_target_sigma_mass": -1718896,
+          "signed_centered_mass": -80616,
+          "centered_off_target_mass": -83262,
+          "sum_estimate": "-26872/7"
+        },
+        {
+          "rule": "historical_13_12",
+          "bins": [
+            [
+              13,
+              6,
+              1
+            ],
+            [
+              12,
+              7,
+              -1
+            ]
+          ],
+          "gain": 7,
+          "signed_composite_sigma_mass": 1044404,
+          "signed_full_sigma_mass": 3803307,
+          "signed_reference_mass": 3580643,
+          "reference_work": {
+            "smooth_parts": 144,
+            "arithmetic_progressions": 289
+          },
+          "original_off_target_sigma_mass": 1017524,
+          "signed_centered_mass": 222664,
+          "centered_off_target_mass": 221782,
+          "sum_estimate": "222664/7"
+        }
+      ]
+    }
+  ]
+}

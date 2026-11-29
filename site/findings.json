@@ -1,5 +1,145 @@
 [
   {
+    "id": "exact-divisor-bin-reference",
+    "category": "gains",
+    "title": "A full-size reference bin can be evaluated without visiting every degree",
+    "impact": "The closed formula sums at most 16,810,000 arithmetic progressions per bin at a 2,048-bit input. Lean proves the result equals the reference obtained by scanning all degrees through 4N.",
+    "scope": "The reference assigns u+1 to each residual u above one and one to residual one. This part requires no primality test. The actual divisor-sum reading is still needed.",
+    "detail": "Removing factors of two and three gives at most (1+⌊log₂ D⌋)² exponent pairs. Inclusion–exclusion uses up to four progression sums for each. The count measures progressions, whose operations can involve large integers.",
+    "sources": [
+      {
+        "href": "PrimeFactors/UnitBinReference.lean",
+        "label": "Exact reference identity and work bound"
+      },
+      {
+        "href": "experiments/divisor_bin_bias.py",
+        "label": "Implemented progression formula"
+      },
+      {
+        "href": "discoveries/cancelling-the-leading-divisor-bin-error.md",
+        "label": "What the reference buys"
+      }
+    ]
+  },
+  {
+    "id": "modular-prefix-factor-recovery",
+    "category": "gains",
+    "title": "Two 1,019-bit prefix residues determine the factors",
+    "impact": "For a product of two distinct 1,024-bit primes, the two exact adjacent divisor-prefix residues modulo 2¹⁰¹⁹ − 1 determine the entire prime factorization.",
+    "scope": "The decoder receives the product and both exact residues. These readings can be computed with modular arithmetic. Independently rounded real-prefix readings require a separate accuracy guarantee.",
+    "detail": "The product determines the sum modulo four. Together with the prefix difference and the public interval above twice the integer square root, this selects one integer sum. The current upper-prefix evaluator visits at least 2¹⁰²³ − 1 rows.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ModularDivisorPrefix.lean",
+        "label": "Interval, explicit decoder and wrapped example"
+      },
+      {
+        "href": "PrimeFactors/VariableWheelCutoff.lean",
+        "label": "Prefix precision and row count"
+      },
+      {
+        "href": "discoveries/reading-modular-divisor-prefixes.md",
+        "label": "How the residues recover the sum"
+      }
+    ]
+  },
+  {
+    "id": "fixed-bin-437-full-size-error",
+    "category": "limits",
+    "title": "The bins that cancel at 437 have a provably huge error at 2,048 bits",
+    "impact": "After removing all recognized terms and target multiples, the actual signed divisor mass is greater than (4N)²/512 on every eligible full-size input. At 437 the residual is exactly zero.",
+    "scope": "One fixed pair of residues, +6 modulo 13 and −7 modulo 12, with cutoff 4N. Distinct prime factors above three. The proof is unconditional.",
+    "detail": "For inputs with the same residues as 437 the target weight remains seven. Setting the off-target sum to zero then misses the prime sum by more than 2⁴⁰⁸⁶. The proof accounts for sign cancellation using actual divisor sums.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ActualWheelExample.lean",
+        "label": "Lean calculation of both sums at 437"
+      },
+      {
+        "href": "PrimeFactors/ActualWheelNuisance.lean",
+        "label": "Actual error after all removals"
+      },
+      {
+        "href": "PrimeFactors/DivisorMassProgression.lean",
+        "label": "Explicit progression mass gap"
+      },
+      {
+        "href": "PrimeFactors/WheelKnownDivisorMass.lean",
+        "label": "Bound on known terms"
+      },
+      {
+        "href": "discoveries/does-the-cancellation-at-437-survive-at-full-size.md",
+        "label": "Small example and full-size proof"
+      }
+    ]
+  },
+  {
+    "id": "modular-prefix-eight-bit-census",
+    "category": "cases",
+    "title": "Three-bit prefix accumulators recover 148 small products",
+    "impact": "Exact residues modulo seven recover all 148 full-width products of two distinct eight-bit primes. The larger prefix residue wrapped below the smaller one in 62 cases.",
+    "scope": "An exhaustive 16-bit product census with known common factor width. The reduced scalar accumulator used at most three bits. Intermediate modular products used up to six bits.",
+    "detail": "Evenness and the prefix difference alone left multiple possible sums for every product. Using the product modulo four resolved them. The two prefixes took 60,120 row divisions across the census, compared with 1,442 balanced trial remainders.",
+    "sources": [
+      {
+        "href": "experiments/modular_divisor_prefix.py",
+        "label": "Exact modular row evaluator"
+      },
+      {
+        "href": "benchmarks/modular-divisor-prefix.json",
+        "label": "All counts and worked cases"
+      },
+      {
+        "href": "tests/test_modular_divisor_prefix.py",
+        "label": "Independent row and lift tests"
+      },
+      {
+        "href": "discoveries/reading-modular-divisor-prefixes.md",
+        "label": "Precision, workspace and evaluation cost"
+      }
+    ]
+  },
+  {
+    "id": "unit-bin-leading-bias-classification",
+    "category": "formulas",
+    "title": "Which two residue bins can cancel the leading divisor-sum error?",
+    "impact": "For residues coprime to their periods, rational weights cancel the centered quadratic coefficient exactly when the periods have identical prime divisors above three and the weights match the prescribed ratio.",
+    "scope": "Lean checks the algebraic classification for the stated coefficient and any irrational z. The accompanying derivation of the large-cutoff coefficient uses ordinary divisor sums and ζ(2).",
+    "detail": "Periods 13 and 26 qualify with weights +3 and −8, retaining the prime sum with coefficient 21. Periods 13 and 12 admit no nonzero rational weighting that removes this centered leading term.",
+    "sources": [
+      {
+        "href": "PrimeFactors/UnitBinBias.lean",
+        "label": "Finite classification and target gains"
+      },
+      {
+        "href": "discoveries/cancelling-the-leading-divisor-bin-error.md",
+        "label": "Coefficient derivation and worked example"
+      }
+    ]
+  },
+  {
+    "id": "unit-bin-centered-error-census",
+    "category": "limits",
+    "title": "Canceling the leading error gave no correct rounding on 903 nine-bit prime pairs",
+    "impact": "At 77 a fixed pair of opposite residues gives 121/7, which rounds to the correct even sum 18. Across all 903 larger products the median absolute error was 38.69 times the true sum, even with exact bin measurements.",
+    "scope": "A fixed modulo-13 rule and a separate periods-13-and-26 rule were evaluated on complete small prime-pair populations. The finite experiment supplies no general factoring runtime bound.",
+    "detail": "Both rules retained the target on every larger pair. The public reference uses at most four progression sums per 2,3-smooth multiplier. Computing the actual bin values in the census took a shared divisor sieve with 14,331,119 additions.",
+    "sources": [
+      {
+        "href": "benchmarks/divisor-bin-bias.json",
+        "label": "Exact masses, units and group outcomes"
+      },
+      {
+        "href": "experiments/divisor_bin_bias.py",
+        "label": "Reference and fixed-rule replay"
+      },
+      {
+        "href": "discoveries/cancelling-the-leading-divisor-bin-error.md",
+        "label": "Worked comparison and costs"
+      }
+    ]
+  },
+  {
     "id": "three-divisor-bins-two-unknowns",
     "category": "gains",
     "title": "Three bins recover the prime sum at 221 in 29 readings",
