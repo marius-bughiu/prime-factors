@@ -16,27 +16,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import benchmark_state
-from scripts.verification_registry import CHECKS, RESEARCH, Check, experiment
+from scripts.verification_registry import CHECKS, RESEARCH, REVIEWED_GENERATORS, Check, experiment
 
 PINS = ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'scripts/fetch-cache.sh',
         'scripts/benchmark_state.py')
 OMIT = {'.git', '.lake', 'build', '__pycache__', '.venv', 'venv', '.DS_Store'}
 SCHEMA = 1
-
-# This exact --check driver kernel-checks two generated sources and compares their
-# hashes with the fixture. On a successful run we inspected both sources using
-# benchmark_state.project_imports. The Python digest below covers local_imports
-# of the driver, using the same (relative path, SHA-256) entries as a normal key.
-# Re-review both source headers and the driver closure before changing these pins.
-NEGATIVE_MENU = experiment('negative_menu_control', '--check',
-                           data=('research/negative-menu-control.json',), lean=True)
-NEGATIVE_DRIVER = '4d1e329b011c9445dcbda69a1579921ce1abb5f4ffa2e6d01b81fd833a2fbd3b'
-NEGATIVE_PROOFS = {
-    'Factor': '2a5ce0c5118c5cb90874a42b9b960e99dc0324a5c47e76583c8dd13d37532201',
-    'Obstruction': '81284398d3aa0304dd95b7ef50ce48522a9df2d9e4f33307c7b398b53854d7c7',
-}
-NEGATIVE_ROOTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/PartialOrder.lean',
-                  'PrimeFactors/NegativeTargetObstruction.lean')
 
 
 def digest(data):
@@ -153,14 +138,13 @@ class Inputs:
                     or path.is_absolute() or '..' in path.parts):
                 return broad
             todo = [path]
-        elif check == NEGATIVE_MENU and python and digest(canonical(self.entries(python))) == NEGATIVE_DRIVER:
-            try:
-                receipt = json.loads((self.root/check.data[0]).read_bytes())
-            except (OSError, ValueError, UnicodeError):
+        elif python and check in REVIEWED_GENERATORS:
+            recipe = REVIEWED_GENERATORS[check]
+            fixtures = dict(self.entries(self.root/name for name in check.data))
+            if (fixtures != recipe['fixtures'] or
+                    digest(canonical(self.entries(python))) != recipe['driver_sha256']):
                 return broad
-            if not isinstance(receipt, dict) or receipt.get('lean_source_sha256') != NEGATIVE_PROOFS:
-                return broad
-            todo = [Path(name) for name in NEGATIVE_ROOTS]
+            todo = [Path(name) for name in recipe['roots']]
         else:
             return broad
         files = set()
@@ -204,7 +188,8 @@ class Inputs:
                 files.update(self.lean_sources(check, sources))
         # A command's expanded specification includes every setting it takes from the
         # registry. Registering a separate receipt does not change this specification.
-        specification = (check.name, check.command, check.data, check.lean, check.outputs)
+        specification = (check.name, check.command, check.data, check.lean, check.outputs,
+                         REVIEWED_GENERATORS.get(check))
         return digest(canonical([SCHEMA, specification, environment, self.entries(files)]))
 
 

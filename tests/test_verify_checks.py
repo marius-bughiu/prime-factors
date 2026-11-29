@@ -151,33 +151,105 @@ class VerifyChecksTests(unittest.TestCase):
         self.put('PrimeFactors/New.lean', '#check Bool')
         self.assertNotEqual(self.key(extra), key)
 
-    def test_generator_uses_only_reviewed_recipe_and_proof_hashes(self):
-        check = verify_checks.NEGATIVE_MENU
-        entry = self.put('experiments/negative_menu_control.py', 'from experiments import driver\n')
-        self.put(check.data[0], json.dumps({'lean_source_sha256': verify_checks.NEGATIVE_PROOFS}))
-        for name in verify_checks.NEGATIVE_ROOTS:
-            self.put(name, 'import PrimeFactors.Theorem\n')
+    def reviewed_recipe(self, name):
+        check = next(c for c in CHECKS if c.name == name)
+        recipe = verify_checks.REVIEWED_GENERATORS[check]
+        for fixture in check.data:
+            self.put(fixture, json.dumps({'proof_sha256': 'a' * 64}))
+        entry = self.put(f'experiments/{name}.py', 'from experiments import driver\n')
+        for root in recipe['roots']:
+            self.put(root, 'import PrimeFactors.Theorem\n')
         sources = verify_checks.local_imports(self.root, entry)
-        driver = verify_checks.digest(verify_checks.canonical(Inputs(self.root).entries(sources)))
-        with patch.object(verify_checks, 'NEGATIVE_DRIVER', driver):
-            original = self.key(check)
-            self.put('PrimeFactors/Other.lean', '#check Int')
-            self.assertEqual(self.key(check), original)
-            self.put('PrimeFactors/Theorem.lean', '#check UInt8')
-            self.assertNotEqual(self.key(check), original)
-            variant = experiment(check.name, '--check', '--extra', data=check.data, lean=True)
-            changed = self.key(variant)
-            self.put('PrimeFactors/Other.lean', '#check Unit')
-            self.assertNotEqual(self.key(variant), changed)
-            self.put(check.data[0], '{"lean_source_sha256": {}}')
-            unreviewed = self.key(check)
-            self.put('PrimeFactors/Other.lean', '#check Int')
-            self.assertNotEqual(self.key(check), unreviewed)
-            self.put(check.data[0], json.dumps({'lean_source_sha256': verify_checks.NEGATIVE_PROOFS}))
-            self.put('experiments/shared.py', 'constant=21')
-            unreviewed = self.key(check)
-            self.put('PrimeFactors/Other.lean', '#check Bool')
-            self.assertNotEqual(self.key(check), unreviewed)
+        inputs = Inputs(self.root)
+        driver = verify_checks.digest(verify_checks.canonical(inputs.entries(sources)))
+        fixtures = dict(inputs.entries(self.root/fixture for fixture in check.data))
+        pinned = patch.dict(verify_checks.REVIEWED_GENERATORS, {
+            check: {**recipe, 'driver_sha256': driver, 'fixtures': fixtures},
+        })
+        pinned.start()
+        self.addCleanup(pinned.stop)
+        return check
+
+    def test_reviewed_generator_closures_reuse_and_track_opaque_and_transitive_imports(self):
+        for name in ('negative_menu_control', 'three_target_limits'):
+            with self.subTest(name=name):
+                check = self.reviewed_recipe(name)
+                execute = Mock()
+                def once():
+                    return run(check, Inputs(self.root), 'runtime', self.cache, execute)
+
+                self.assertEqual(once(), 'ran')
+                self.put('PrimeFactors/Other.lean', f'-- unrelated to {name}')
+                self.put('PrimeFactors.lean', 'import PrimeFactors.Other')
+                self.put('build/ThreeTargetLimitSigned.lean', '-- disposable output from a previous run')
+                self.assertEqual(once(), 'reused')
+                self.put('PrimeFactors/Theorem.lean', 'example : 0=0 := rfl\n')
+                self.assertEqual(once(), 'ran')
+                for root in verify_checks.REVIEWED_GENERATORS[check]['roots']:
+                    self.put(root, 'import PrimeFactors.Theorem\n#check Nat\n')
+                    self.assertEqual(once(), 'ran')
+                self.put('PrimeFactors/Theorem.lean', 'run_cmd do IO.println "external input"')
+                self.assertEqual([once(), once()], ['ran', 'ran'])
+                self.put('PrimeFactors/Theorem.lean', '#check Nat\n')
+
+    def test_changed_review_metadata_invalidates_only_the_affected_receipt(self):
+        first = self.reviewed_recipe('negative_menu_control')
+        second = self.reviewed_recipe('three_target_limits')
+        execute = Mock()
+        def once(check):
+            return run(check, Inputs(self.root), 'runtime', self.cache, execute)
+        self.assertEqual(once(first), 'ran')
+        self.assertEqual(once(second), 'ran')
+        recipe = verify_checks.REVIEWED_GENERATORS[second]
+        # Reordering the approved roots leaves the expanded set of files identical.
+        revised = {**recipe, 'roots': recipe['roots'][::-1]}
+        with patch.dict(verify_checks.REVIEWED_GENERATORS, {second: revised}):
+            self.assertEqual(once(first), 'reused')
+            self.assertEqual(once(second), 'ran')
+            self.assertEqual(once(second), 'reused')
+        with patch.dict(verify_checks.REVIEWED_GENERATORS, {experiment('new_review'): revised}):
+            self.assertEqual(once(first), 'reused')
+
+    def test_unreviewed_commands_drivers_and_fixture_bytes_fall_back_to_the_library(self):
+        for name in ('negative_menu_control', 'three_target_limits'):
+            with self.subTest(name=name):
+                check = self.reviewed_recipe(name)
+                other = self.put('PrimeFactors/Other.lean', '')
+
+                def assert_broad(variant):
+                    key = self.key(variant)
+                    other.write_text(other.read_text() + '-- unrelated change\n')
+                    self.assertNotEqual(self.key(variant), key)
+
+                assert_broad(experiment(name, '--different', data=check.data, lean=True))
+                for fixture in check.data:
+                    path = self.root/fixture
+                    contents = path.read_bytes()
+                    for changed in (contents + b' ', b'{}', b'{', b'\xff'):
+                        path.write_bytes(changed)
+                        assert_broad(check)
+                    path.unlink()
+                    assert_broad(check)
+                    path.write_bytes(contents)
+                receipt = self.root/check.data[0]
+                original = receipt.read_bytes()
+                data = json.loads(original)
+                data['proof_sha256'] = '0' * 64
+                receipt.write_text(json.dumps(data))
+                assert_broad(check)
+                receipt.write_bytes(original)
+                imported = self.root/verify_checks.REVIEWED_GENERATORS[check]['roots'][0]
+                source = imported.read_text()
+                imported.unlink()
+                assert_broad(check)
+                imported.write_text(source)
+                shared = self.root/'experiments/shared.py'
+                source = shared.read_text()
+                shared.write_text('constant = 11\n')
+                assert_broad(check)
+                shared.write_text("import importlib\nimportlib.import_module('plugin')\n")
+                assert_broad(check)
+                shared.write_text(source)
 
     def test_success_only_restore_repair_and_no_cache(self):
         check = Check('fixture', ('tool', 'check'), ('research/input.json',), outputs=('a.lean',))

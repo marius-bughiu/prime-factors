@@ -170,3 +170,31 @@ CHECKS = (
     experiment('quotient_strip_localization', data=('benchmarks/quotient-strip-localization.json',)),
     experiment('jacobi_four_width', data=('benchmarks/jacobi-four-width.json',)),
 )
+
+
+# Each exact command kernel-checks generated sources and compares them with the
+# source hashes in its receipt. Pin the raw inputs and the transitive Python
+# driver digest measured by verify_checks. Take the union of project imports
+# from those same verified sources before recording or updating these roots.
+# Keep the reviewed Check independent of the live CHECKS entry so a changed
+# command, input specification or output contract needs a new review.
+REVIEWED_GENERATORS = {
+    experiment('negative_menu_control', '--check', data=('research/negative-menu-control.json',), lean=True): {
+        'driver_sha256': '4d1e329b011c9445dcbda69a1579921ce1abb5f4ffa2e6d01b81fd833a2fbd3b',
+        'fixtures': {
+            'research/negative-menu-control.json': '3d59264245494edc74b188c5bf451df87307db8c04f849bea96ba06248f33e41',
+        },
+        'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/PartialOrder.lean',
+                  'PrimeFactors/NegativeTargetObstruction.lean'),
+    },
+    experiment('three_target_limits', lean=True, data=(
+            'research/three-target-limits.json', 'research/certified-control.json')): {
+        'driver_sha256': '4a1cb1bab3e907a145f9cfb99f0471806afb646a8a34aa1cc6c77e86fb36e398',
+        'fixtures': {
+            'research/three-target-limits.json': 'f6e75fd1e0d63bbca77e5173071e0ef867de517f2485cdbad36c54c4d2ccdf37',
+            'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925',
+        },
+        'roots': ('PrimeFactors/ThreeRootTargets.lean', 'PrimeFactors/Certificate.lean',
+                  'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
+    },
+}
