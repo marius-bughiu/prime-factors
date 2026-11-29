@@ -1,0 +1,11 @@
+# How small average error can hide a missing sum bit
+
+On a power-of-two grid of width $W=64\cdot2^k$, observe the public product modulo $W$ and every Jacobi-prefix parity strictly before one ninth. Predict whether the oriented prime sum modulo 32 lies in the upper half of its range. Among the $C=(W/2)(W/8)$ equally weighted eligible ordered factor endings, the **smallest possible mean squared prediction error is $4/(3C)$**. At width 128 it is exactly $1/768$. It tends to zero although two different answers still occur with identical observations at every width. [Exact minimum](../PrimeFactors/NinthPrefixPredictionError.lean) · [Six exceptional endings](the-six-residue-pairs-that-need-the-first-ninth.md)
+
+Only one observation is ambiguous. The public remainder is 9 and all the parities are even. Four ordered endings then have signed sum 10, so their target bit is 0. Two have sum 26, so their bit is 1. The predictor has to assign the same real score $x$ to all six. Their combined squared error is
+
+$$4x^2+2(1-x)^2=6(x-1/3)^2+4/3.$$
+
+Choosing $x=1/3$ gives equality, and every unambiguous observation can receive its true bit. Among these six endings alone the optimal mean squared error is $2/9$. If a decision must output a bit, choosing 0 on this observation misses exactly two of the six cases. The independent counts confirm both losses at widths 64, 128, 256 and 512. [Proof and attaining predictor](../PrimeFactors/NinthPrefixPredictionError.lean) · [Exact rational replay](../tests/test_ninth_prefix_prediction_error.py)
+
+The Riemann-hypothesis repository's *EnergyEstimate* bounds sums of squared amplitudes over a family of classes. Reading its treatment of second moments suggested asking what an aggregate squared-error estimate can establish about an individual observation in this finite model. The calculation here uses the exact residue counts and elementary arithmetic. Its weights are uniform residue-pair weights. [Upstream second-moment theorem](https://github.com/leanprover-community/riemann-hypothesis/blob/4ec62d087b09beb83e6ca15f4441809e34248b43/src/New/Spanning/MainTerm/EnergyEstimate.lean) · [Our residue populations](../PrimeFactors/NinthPrefixExceptionalStates.lean)

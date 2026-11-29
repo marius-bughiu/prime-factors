@@ -1748,3 +1748,6 @@ import PrimeFactors.NinthStoppingPrimeFrequency
 import PrimeFactors.NinthPrefixAdaptiveLimit
 import PrimeFactors.AdaptiveByteReadings
 import PrimeFactors.ThreeDyadicSignedByte
+import PrimeFactors.NinthPrefixExceptionalStates
+import PrimeFactors.NinthPrefixPredictionError
+import PrimeFactors.DirectPrefixMidpointCost

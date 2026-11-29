@@ -1,5 +1,67 @@
 [
   {
+    "id": "direct-prefix-work-vs-midpoint",
+    "category": "limits",
+    "title": "Even the earliest width-128 scan uses more positions than the complete midpoint search",
+    "impact": "Every eligible balanced 2,048-bit input needs at least 2¹⁰²¹ direct Jacobi positions per midpoint test in the full consecutive search on that same input.",
+    "scope": "N is 2,048 bits, equals 1 modulo 8, and both primes are 1,024 bits. Counts compare term-by-term prefix summation with square tests from the ceiling square root to the true midpoint.",
+    "detail": "All decision trees require at least the second numerator. This costs at least 2²⁰⁴¹ direct positions, while the entire balanced midpoint interval needs at most 2¹⁰²⁰ square tests. For the 20-bit control 532,937 the counts are 12,490 and 41. The two counts describe different arithmetic operations.",
+    "sources": [
+      {
+        "href": "discoveries/the-cost-of-a-direct-prefix-compared-with-a-balanced-midpoint-search.md",
+        "label": "Per-input comparison"
+      },
+      {
+        "href": "PrimeFactors/DirectPrefixMidpointCost.lean",
+        "label": "Full-width inequality"
+      },
+      {
+        "href": "tests/test_ninth_prefix_stopping.py",
+        "label": "Independent control"
+      }
+    ]
+  },
+  {
+    "id": "six-exceptional-endings-all-widths",
+    "category": "formulas",
+    "title": "Exactly six ordered endings ever need the last first-ninth reading",
+    "impact": "At every width W=64·2ᵏ, only six ordered pairs retain rival answers after every earlier reading. Their exact share among eligible uniform endings is 96/W².",
+    "scope": "N equal to 1 modulo 8 and public N modulo W, using every dyadic-grid parity before one ninth. Conditional on the public remainder 9, their uniform share is 12/W.",
+    "detail": "The sole ambiguous observation has remainder 9 and entirely even readings. Four ordered endings give signed sum 10 modulo 32, while two give 26. The first numerator above one ninth separates the groups.",
+    "sources": [
+      {
+        "href": "discoveries/the-six-residue-pairs-that-need-the-first-ninth.md",
+        "label": "Classification and denominators"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixExceptionalStates.lean",
+        "label": "All widths and exact counts"
+      }
+    ]
+  },
+  {
+    "id": "first-ninth-optimal-mean-square",
+    "category": "limits",
+    "title": "An arbitrarily small mean squared error still leaves a genuinely ambiguous sum bit",
+    "impact": "At width 128, the least mean squared error of any early predictor is exactly 1/768. On the common ambiguous observation alone it remains 2/9.",
+    "scope": "Uniformly weighted ordered residue pairs with product 1 modulo 8, public product modulo W=64·2ᵏ, and all grid parities below one ninth. The prediction target is the fifth signed-sum bit.",
+    "detail": "All error may be concentrated on six indistinguishable endings. Their least total squared error is 4/3 at a prediction of 1/3. The theorem exhibits a predictor attaining the lower bound at every width.",
+    "sources": [
+      {
+        "href": "discoveries/how-small-average-error-can-hide-a-missing-sum-bit.md",
+        "label": "Squared error and upstream inspiration"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixPredictionError.lean",
+        "label": "Exact minimum and attaining predictor"
+      },
+      {
+        "href": "tests/test_ninth_prefix_prediction_error.py",
+        "label": "Independent rational replay"
+      }
+    ]
+  },
+  {
     "id": "two-adaptive-signed-byte-readings",
     "category": "gains",
     "title": "Two adaptive yes/no readings select the correct signed prime-sum byte",

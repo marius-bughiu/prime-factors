@@ -1,6 +1,7 @@
 import unittest
 from collections import Counter
 from itertools import product
+from math import isqrt
 
 from experiments.ninth_prefix_stopping import direct, study_width
 
@@ -33,3 +34,12 @@ class NinthPrefixStoppingTests(unittest.TestCase):
             self.assertEqual(result['positions'], last*p*q//128)
             total = p+q
             self.assertEqual(result['signed_sum'], (total if total%8 == 2 else -total)%32)
+
+    def test_comparison_counts_include_the_successful_midpoint(self):
+        p, q = 523, 1019
+        n = p*q
+        self.assertEqual(direct(p, q)['positions'], 12490)
+        first = isqrt(n-1)+1
+        success = (p+q)//2
+        self.assertEqual(success-first+1, 41)
+        self.assertEqual(success**2-n, ((q-p)//2)**2)
