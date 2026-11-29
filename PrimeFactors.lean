@@ -1578,3 +1578,15 @@ import PrimeFactors.SumResidueGainPopulation
 import PrimeFactors.ReciprocalTangentWindows
 import PrimeFactors.ReciprocalThresholdCorrection
 import PrimeFactors.ObservableLiftSupport
+import PrimeFactors.DivisorPrefixModFour
+import PrimeFactors.AdjacentPrefixLevels
+import PrimeFactors.SumResiduePrimePairs
+import PrimeFactors.PrimePairCollisionSpectrum
+import PrimeFactors.PrimePairTwistBound
+import PrimeFactors.PrimePairRelativeFrequency
+import PrimeFactors.PrimePairClassroom
+import PrimeFactors.PrimeResidueExceptionalSet
+import PrimeFactors.PrimeResidueConditionalFrequency
+import PrimeFactors.PrimeGapMenuLimit
+import PrimeFactors.PrimeGapBandPopulation
+import PrimeFactors.PrimePairSieveFrequency

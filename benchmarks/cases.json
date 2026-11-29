@@ -1,5 +1,25 @@
 [
   {
+    "id": "equal-remainder-product-44503",
+    "description": "Independent prime-factor certificate for the only equal-remainder pair among the ten classroom products congruent to four modulo seven.",
+    "n": "44503",
+    "max_steps": 2,
+    "status": "complete",
+    "factors": ["191", "233"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "unequal-remainder-product-44377",
+    "description": "Independent certificate for the nearby classroom product with the same public remainder and different factor residues.",
+    "n": "44377",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["199", "223"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "lifted-sum-residue-2097299",
     "description": "Independent certificate for a census product whose observed sum modulo 15 leaves two candidates before the modulo-75 lift.",
     "n": "2097299",

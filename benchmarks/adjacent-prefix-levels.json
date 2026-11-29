@@ -1,0 +1,113 @@
+{
+  "maximum": 4096,
+  "geometric_prefix_cutoffs": 4097,
+  "geometric_setup": {
+    "signed_ordered_disk_points": 12853,
+    "occupied_pair_norms": 1198,
+    "four_shell_convolution_products": 780834
+  },
+  "divisor_sieve_additions": 34720,
+  "semiprimes": 1124,
+  "counts": {
+    "prime_squares": 18,
+    "distinct_even": 308,
+    "public_mod8": 400,
+    "wedge_flat": 257,
+    "same_width_distinct_odd_root_scans": 33,
+    "wedge_grows": 141
+  },
+  "same_width_full_scan_work": {
+    "cube_root_tests": 125,
+    "cf_divmods": 609,
+    "blocks": 233,
+    "level_base_quotients": 233,
+    "level_square_roots": 932,
+    "rounded_quotients": 1864,
+    "in_block_exactness_checks": 255,
+    "partner_remainders": 33
+  },
+  "same_width_odd_trials_to_first_factor": 155,
+  "controls": [
+    {
+      "n": 437,
+      "factors": [
+        "19",
+        "23"
+      ],
+      "strict_representations": [],
+      "wedge_counts": [
+        154,
+        154
+      ],
+      "proper_readings": [
+        60881,
+        60923
+      ],
+      "four_ball_mod64": [
+        16,
+        16
+      ],
+      "wedge_rows_for_two_readings": 28,
+      "boundary_rows_to_first_or_end": 14,
+      "width_aware_odd_trials_to_hit": 2,
+      "returned_coordinates": [
+        19
+      ],
+      "full_root_scan_work": {
+        "cube_root_tests": 3,
+        "cf_divmods": 8,
+        "blocks": 3,
+        "level_base_quotients": 3,
+        "level_square_roots": 12,
+        "rounded_quotients": 24,
+        "in_block_exactness_checks": 4,
+        "partner_remainders": 1
+      }
+    },
+    {
+      "n": 493,
+      "factors": [
+        "17",
+        "29"
+      ],
+      "strict_representations": [
+        [
+          3,
+          22
+        ],
+        [
+          13,
+          18
+        ]
+      ],
+      "wedge_counts": [
+        175,
+        177
+      ],
+      "proper_readings": [
+        77630,
+        77676
+      ],
+      "four_ball_mod64": [
+        56,
+        24
+      ],
+      "wedge_rows_for_two_readings": 30,
+      "boundary_rows_to_first_or_end": 3,
+      "width_aware_odd_trials_to_hit": 1,
+      "returned_coordinates": [
+        17
+      ],
+      "full_root_scan_work": {
+        "cube_root_tests": 3,
+        "cf_divmods": 11,
+        "blocks": 4,
+        "level_base_quotients": 4,
+        "level_square_roots": 16,
+        "rounded_quotients": 32,
+        "in_block_exactness_checks": 5,
+        "partner_remainders": 1
+      }
+    }
+  ]
+}

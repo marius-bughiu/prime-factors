@@ -1,5 +1,187 @@
 [
   {
+    "id": "prime-gap-band-unconditional-9555",
+    "category": "gains",
+    "title": "More than one in 9,555 full-size products has a large prime dividing the factor gap",
+    "impact": "For each qualifying product one prime in the stated band makes the first midpoint of the correct square-root class the true factor midpoint.",
+    "scope": "All 2,048-bit products of two distinct 1,024-bit primes, counted once each. Both the prime supply and finite population bound are kernel-checked without an external analytic premise.",
+    "detail": "The wider band contains more than 2⁵⁰³ primes. Every fixed subset of up to 2⁸⁰ covers fewer than one in 2⁴¹⁶ products. Identifying the useful prime remains the cost.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGapBandPopulation.lean",
+        "label": "Two band counts, uniqueness and short-list upper bound"
+      },
+      {
+        "href": "discoveries/how-often-a-large-prime-divides-the-factor-gap.md",
+        "label": "Population, search scope and prior work"
+      }
+    ]
+  },
+  {
+    "id": "product-conditioned-prime-frequency",
+    "category": "limits",
+    "title": "For almost every square remainder the conditional hit rate is about twice the overall rate",
+    "impact": "At the fixed 511-bit prime M, the share in each good square class is within a relative 2⁻¹¹⁷ of 2/(M−1). Nonsquares give zero hits.",
+    "scope": "Conditional on Lee’s Dirichlet-GRH estimate for the upper prime interval. Fewer than one in 2²³⁰ square residue classes is exceptional, counted uniformly over square classes.",
+    "detail": "The two roots give the exact same-remainder numerator. A second estimate counts all pairs in each observed product class, including exceptional classes, to relative error below 2⁻⁴⁷¹.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeResidueConditionalFrequency.lean",
+        "label": "Conditional fraction for each good class"
+      },
+      {
+        "href": "PrimeFactors/PrimeResidueExceptionalSet.lean",
+        "label": "Denominator and exceptional class bounds"
+      },
+      {
+        "href": "discoveries/how-often-prime-factors-share-a-remainder.md",
+        "label": "Meaning of the sampling rules"
+      }
+    ]
+  },
+  {
+    "id": "full-size-prime-sieve-cap",
+    "category": "limits",
+    "title": "Classical prime counts put the fixed-modulus hit rate below 4.1 times the uniform estimate",
+    "impact": "With the stated Brun–Titchmarsh and Dusart bounds, fewer than 4.1/(M−1) of the actual prime pairs share a remainder modulo the 511-bit prime M.",
+    "scope": "Both published inequalities are unconditional. Lean takes them as explicit premises and verifies their specialization, the sample endpoints and the distinct-pair estimate.",
+    "detail": "With only the Brun–Titchmarsh premise, the project's elementary prime supply gives 11/(M−1). The much tighter 471-bit relative estimate uses the separate Dirichlet-GRH input.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimePairSieveFrequency.lean",
+        "label": "Sieve input, interval and population calculation"
+      },
+      {
+        "href": "discoveries/how-often-prime-factors-share-a-remainder.md",
+        "label": "Sources and comparison"
+      }
+    ]
+  },
+  {
+    "id": "partial-sum-gain-finite-menus",
+    "category": "limits",
+    "title": "Even a partial gain near the modulus size is rare across a trillion choices",
+    "impact": "In the upper prime sample, fewer than one in 2³⁹⁶ pairs can gain a multiplier of 2⁴⁸⁰ from a list of up to 2⁴⁰ squarefree moduli at most 2⁵¹¹.",
+    "scope": "The list is fixed in advance. The choice inside it may depend on the whole product and can take the most favorable member for every pair.",
+    "detail": "Every qualifying gain divides the modulus and the actual gap. The cofactor of the gain has at most 2³¹ possible values, letting one bound every proper-divisor gain in the list.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGapMenuLimit.lean",
+        "label": "Large-divisor candidates and complete list bounds"
+      },
+      {
+        "href": "discoveries/how-often-a-large-prime-divides-the-factor-gap.md",
+        "label": "Full and partial gains, with denominators"
+      }
+    ]
+  },
+  {
+    "id": "actual-prime-equal-remainders",
+    "category": "limits",
+    "title": "How often actual prime factors have the same remainder",
+    "impact": "For one fixed 511-bit prime, the share of products with matching factor remainders lies between 2⁻⁵¹¹ and 2⁻⁴⁹⁷. There are still more than 2¹⁵¹⁰ qualifying products.",
+    "scope": "Uniform unordered pairs of distinct primes from the stated upper interval of 1,024-bit primes. Every product has 2,048 bits. The bounds use an unconditional prime count.",
+    "detail": "Modulo 15 more than one in nine products in the same sample qualifies. With a known odd prime modulus, two public square roots provide possible sum residues on a hit.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SumResiduePrimePairs.lean",
+        "label": "Prime supply, explicit modulus and genuine hits"
+      },
+      {
+        "href": "discoveries/how-often-prime-factors-share-a-remainder.md",
+        "label": "Sample and interpretation"
+      }
+    ]
+  },
+  {
+    "id": "prime-pair-twist-precision",
+    "category": "limits",
+    "title": "A Dirichlet estimate pins down the frequency of a rare lift",
+    "impact": "The true share at the 511-bit prime M is within one part in 2⁴⁷¹ of 1/(M−1), relative to that prediction.",
+    "scope": "The Lean theorem assumes Lee’s published GRH-dependent inequality for weighted prime sums and checks all remaining steps. The result averages over products in the specified prime interval.",
+    "detail": "Summation by parts bounds each nonprincipal character sum by 2⁵²⁰. An exact sum of squares counts ordered collisions, and removing the diagonal gives the stated distinct-pair precision.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimePairRelativeFrequency.lean",
+        "label": "Full-size relative frequency"
+      },
+      {
+        "href": "PrimeFactors/PrimePairTwistBound.lean",
+        "label": "Analytic hypothesis and its numerical specialization"
+      },
+      {
+        "href": "PrimeFactors/PrimePairCollisionSpectrum.lean",
+        "label": "Exact finite identity and variance"
+      }
+    ]
+  },
+  {
+    "id": "prime-pair-same-square-different-outcomes",
+    "category": "cases",
+    "title": "Ten products share the same public remainder, one qualifies",
+    "impact": "Among all 66 products in the eight-bit-prime sample, ten leave four modulo seven. Only 44,503 has equal factor remainders among those ten.",
+    "scope": "All twelve primes in the proportional upper interval were included. The two nearby examples were chosen to illustrate different outcomes with an identical public remainder.",
+    "detail": "44,503 = 191 × 233 has matching remainders. At 44,377 = 199 × 223 the remainders differ. A square product class alone leaves both outcomes possible.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimePairClassroom.lean",
+        "label": "Exhaustive Lean census"
+      },
+      {
+        "href": "#equal-remainder-product-44503",
+        "label": "Qualifying product certificate"
+      },
+      {
+        "href": "#unequal-remainder-product-44377",
+        "label": "Other product certificate"
+      }
+    ]
+  },
+  {
+    "id": "adjacent-prefix-two-square-bit",
+    "category": "formulas",
+    "title": "A circle decides one bit of the factor sum",
+    "impact": "When an odd product of two distinct primes is one modulo four, a new lattice point in the strict wedge decides which of two sums modulo eight is possible.",
+    "scope": "The existence test follows unconditionally from the two-square theorem. Converting exact disk and four-ball counts into full prefix residues uses the stated Jacobi identities.",
+    "detail": "Through 4,096, the wedge grew by two on 141 such products and stayed flat on 257. At 493 the two new points are (3,22) and (13,18). Checking the circle directly still requires a search.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DivisorPrefixModFour.lean",
+        "label": "Wedge growth, prefix bits and hypotheses"
+      },
+      {
+        "href": "benchmarks/adjacent-prefix-levels.json",
+        "label": "Independent sieve and geometric counts"
+      },
+      {
+        "href": "discoveries/what-survives-the-adjacent-divisor-prefix.md",
+        "label": "The two examples and work required"
+      }
+    ]
+  },
+  {
+    "id": "adjacent-prefix-four-quadratic-levels",
+    "category": "gains",
+    "title": "Four quadratic levels capture every changing divisor row in a block",
+    "impact": "For an active full-size block, at most eight rounded coordinates contain all changes in the adjacent divisor-prefix sums. Testing exact equality removes false candidates.",
+    "scope": "The entire 1,024-bit factor range spans 2⁶⁸³ blocks. The cube-root scale and quadratic interval method have precedent in Hiary’s algorithm.",
+    "detail": "Across 33 small products the complete scans used 932 level square roots and 255 candidate checks. Only 33 candidates passed. Width-aware trial division reached the factors in 155 remainders.",
+    "sources": [
+      {
+        "href": "PrimeFactors/AdjacentPrefixLevels.lean",
+        "label": "Exact block mass and one-shell coverage"
+      },
+      {
+        "href": "benchmarks/adjacent-prefix-levels.json",
+        "label": "Complete small scans and trial baselines"
+      },
+      {
+        "href": "discoveries/what-survives-the-adjacent-divisor-prefix.md",
+        "label": "Relation to prior work"
+      }
+    ]
+  },
+  {
     "id": "adaptive-prefix-1017-bit-readings",
     "category": "formulas",
     "title": "The product chooses two smaller readings that still determine both primes",

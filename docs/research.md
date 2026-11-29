@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+The actual frequency of equal factor remainders at a fixed 511-bit prime differs from the uniform prediction by less than one part in $2^{471}$ under Ethan Simpson Lee's Dirichlet-GRH estimate. Lean assumes the explicit estimate and checks the nonprincipal character sums, all constants and the passage to distinct prime pairs. An elementary bound on the frequency uses the project's unconditional prime count. [Population, scope and proof links](../discoveries/how-often-prime-factors-share-a-remainder.md) · [Lee's Table 5 and Corollary 4.4](https://arxiv.org/pdf/2301.13457v2#page=16)
+
 The distribution of the gcd gain after a sum measurement is exact for uniform unit residues with a fixed product. Extending that distribution to actual primes of a given size requires a separate count. The reconstruction itself and the 5,530-input prime census are unconditional. [Local model, actual census and scope](../discoveries/using-one-factor-sum-residue-twice.md)
 
 The cube-root divisor-prefix evaluator and the closed sum for the last $2^{511}$ rows are unconditional. The calculation uses a rational approximation to a reciprocal slope and Euclidean floor sums. Li's analytic result for the unweighted divisor count uses different weights and a local smoothing correction. [Weighted prefix and comparisons](../discoveries/grouping-rows-of-the-exact-divisor-prefix.md) · [Li's preprint](https://arxiv.org/html/2609.29949v1)
