@@ -1726,3 +1726,5 @@ import PrimeFactors.DyadicPrefixSignedSum
 import PrimeFactors.DyadicPrefixSumCeiling
 import PrimeFactors.TripledDyadicPrefix
 import PrimeFactors.TripledDyadicPrefixCeiling
+import PrimeFactors.DyadicDifferencePrecision
+import PrimeFactors.DyadicDifferenceSharpness

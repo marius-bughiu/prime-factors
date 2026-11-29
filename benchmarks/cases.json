@@ -1,5 +1,35 @@
 [
   {
+    "id": "dyadic-precision-control-2561",
+    "description": "Chosen prime product for the precision law at the first two unequal digits.",
+    "n": "2561",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "197"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "dyadic-precision-control-314921",
+    "description": "Chosen prime product for the precision law at the first two unequal digits.",
+    "n": "314921",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["41", "7681"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "dyadic-precision-control-92201",
+    "description": "Chosen prime product for the precision law at the first two unequal digits.",
+    "n": "92201",
+    "max_steps": 102,
+    "status": "complete",
+    "factors": ["137", "673"],
+    "remaining": [],
+    "fermat_steps": 102
+  },
+  {
     "id": "tripled-dyadic-control-481",
     "description": "Chosen prime product for a three-prefix separation or joint-prefix ambiguity.",
     "n": "481",

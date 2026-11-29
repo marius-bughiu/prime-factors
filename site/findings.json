@@ -1,5 +1,45 @@
 [
   {
+    "id": "first-two-xor-digits-sum-precision",
+    "category": "formulas",
+    "title": "The first two unequal prime digits give a formula for the number of known sum bits",
+    "impact": "If the first mismatches occur at positions a and b, their sum a+b is the guaranteed precision. For 2,561=13×197 the first mismatches are at 3 and 6, giving 210 modulo 512.",
+    "scope": "Distinct prime factors, N equal to 1 modulo 8 and at least two identified unequal positions. The required parities are through N/2ʲ for j from 3 to b.",
+    "detail": "The squared difference of the primes agrees with (2ᵃ+2ᵇ)² modulo 2^(a+b+2). The designated sign selects one sum residue. The direct scan still reaches N/8.",
+    "sources": [
+      {
+        "href": "discoveries/precision-from-the-first-two-unequal-prime-digits.md",
+        "label": "Nine-bit example and acquisition cost"
+      },
+      {
+        "href": "PrimeFactors/DyadicDifferencePrecision.lean",
+        "label": "Difference square and root characterization"
+      }
+    ]
+  },
+  {
+    "id": "every-first-two-precision-bound-sharp",
+    "category": "limits",
+    "title": "Every two-position precision guarantee can miss the next sum bit",
+    "impact": "Products 314,921 and 92,201 give the same reciprocal parities through N/256 and the same remainder modulo 512. The signed sums are 42 and 298 modulo 512.",
+    "scope": "For every pair 3≤a<b and any prescribed finite low-product and reciprocal-prefix precision, there are genuine prime examples that agree on all those observations.",
+    "detail": "Both factor XORs agree with 2ᵃ+2ᵇ throughout the specified precision. The two signed sums differ by exactly 2^(a+b) modulo twice that modulus.",
+    "sources": [
+      {
+        "href": "discoveries/where-the-first-two-unequal-digits-stop-helping.md",
+        "label": "Construction and prime controls"
+      },
+      {
+        "href": "PrimeFactors/DyadicDifferenceSharpness.lean",
+        "label": "Sharpness at arbitrary depth"
+      },
+      {
+        "href": "tests/test_dyadic_difference_sharpness.py",
+        "label": "Direct character scans"
+      }
+    ]
+  },
+  {
     "id": "third-prefix-eighth-sum-bit",
     "category": "gains",
     "title": "A third prefix recovers the eighth signed-sum bit for half the eligible product classes",
