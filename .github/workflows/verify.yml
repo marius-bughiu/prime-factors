@@ -63,6 +63,12 @@ jobs:
         run: echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
       - name: Fetch the pinned dependencies and relevant compiled Mathlib modules
         run: sh scripts/fetch-cache.sh
+      - name: Fetch remaining Mathlib imports from checked-in Lean files
+        shell: bash
+        run: |
+          roots="$RUNNER_TEMP/mathlib-cache-roots"
+          lake env lean --run .github/mathlib_cache_roots.lean > "$roots"
+          xargs -0 -r lake env lean --run .lake/packages/mathlib/Cache/Main.lean get < "$roots"
       - name: Check library and audit project axioms
         run: |
           python3 scripts/ci_lean_build.py
