@@ -2,6 +2,8 @@
 
 The prime-sum recovery modulo 512 uses six signed finite Bernoulli readings, a complete finite classification of the odd factor residues modulo 64, and the product identity for the two distances from a reference residue. Its Fourier or theta acquisition cost is separate. The bound on populations having matching complete sequences assumes the published Bennett–Martin–O’Bryant–Rechnitzer estimate as in the earlier count. [Recovery hypotheses and precision](../discoveries/six-readings-for-the-low-bits-of-the-prime-sum.md) · [Population proof](../PrimeFactors/PrimeGridActualPopulation.lean)
 
+At width 128, interval counts for actual 1,024-bit primes put the frequency of the extra projected-bit event between 6.227% and 6.273% in each eligible public product class. Lean assumes the published BMOR endpoint estimates. The sample is uniform over prime pairs from the indicated disjoint intervals. [Population, endpoints and moments](../discoveries/how-often-the-last-grid-reading-is-needed-at-128.md)
+
 The rational-prefix sign obstruction uses Dirichlet's prime-progression theorem to realize both signs above every bound. Its explicit 2,048-bit instance assumes the Bennett–Martin–O’Bryant–Rechnitzer progression estimate at modulus 7,680 and $x\ge8\times10^9$. [Prime intervals, premise and counting convention](../discoveries/why-rational-prefix-parities-miss-the-sum-sign.md)
 
 The all-width reconstruction uses finite polynomial combinations and dyadic divisibility of the signed Bernoulli sums. The stated precision refers to integer residues modulo powers of two. An archimedean approximation would need its own certified conversion to such data. [Hypotheses, ambiguity and cost](../discoveries/what-signed-quadratic-readings-determine-at-any-width.md)

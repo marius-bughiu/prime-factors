@@ -1,5 +1,67 @@
 [
   {
+    "id": "positive-grid-affine-basis",
+    "category": "formulas",
+    "title": "Every question about a grid state has a unique weighted-parity formula",
+    "impact": "The D nonzero words at each public product remainder form a binary basis. Together with the zero word they realize exactly D+1 states.",
+    "scope": "Odd modular factor pairs with product one modulo eight and L=8D, where D is a power of two. The raw observations are supplied.",
+    "detail": "Folding reflected coordinates and comparing paired lifts rule out every nonzero binary weighting that would be constant across the panel.",
+    "sources": [
+      {
+        "href": "discoveries/why-the-grid-parity-words-form-an-affine-basis.md",
+        "label": "Induction and small example"
+      },
+      {
+        "href": "PrimeFactors/PlusGridAffineCoordinates.lean",
+        "label": "Full-rank theorem"
+      },
+      {
+        "href": "PrimeFactors/PlusGridAffineSpan.lean",
+        "label": "Reflection proof"
+      }
+    ]
+  },
+  {
+    "id": "eight-parity-checks-for-129-states",
+    "category": "gains",
+    "title": "Eight label bits distinguish 129 states at modulus 1,024",
+    "impact": "The label length is the minimum possible. The eight measured masks used 124–128 raw positions in each of the 128 public panels.",
+    "scope": "Static encoding of a supplied grid word. The number of raw sites depends on the assigned labels and their ordering.",
+    "detail": "The replay checks every eligible panel through width 1,024, spanning 22,100 admissible words. Each mask still needs its weighted raw parity.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-parity-checks-label-a-supplied-grid-word.md",
+        "label": "Mask construction and counts"
+      },
+      {
+        "href": "PrimeFactors/PlusGridStateInterpolation.lean",
+        "label": "State coverage and minimum"
+      },
+      {
+        "href": "benchmarks/positive-grid-affine-rank.json",
+        "label": "Bounded independent replay"
+      }
+    ]
+  },
+  {
+    "id": "equal-ending-prime-frequency-at-128",
+    "category": "cases",
+    "title": "About one in sixteen sampled prime products needs the last projected bit",
+    "impact": "The proportion lies between 6.227% and 6.273% in every eligible product remainder modulo 128. In those cases either remaining state accounts for 49.9%–50.1%.",
+    "scope": "Two disjoint, specified 1,024-bit prime intervals with uniform prime-pair sampling. Every product has 2,048 bits. Published progression inequalities are explicit hypotheses in Lean.",
+    "detail": "The four equal-ending residue rows and 60 unequal rows are weighted by actual prime counts within the stated error bounds.",
+    "sources": [
+      {
+        "href": "discoveries/how-often-the-last-grid-reading-is-needed-at-128.md",
+        "label": "Sampling and analytic premises"
+      },
+      {
+        "href": "PrimeFactors/LastGridPrimeFrequency.lean",
+        "label": "Checked population bounds"
+      }
+    ]
+  },
+  {
     "id": "off-diagonal-grid-truncation",
     "category": "gains",
     "title": "A shorter list of signed readings separates every unequal-ending pair",

@@ -1709,3 +1709,9 @@ import PrimeFactors.AllWidthObservedDigits
 import PrimeFactors.PlusGridOrbitCapacity
 import PrimeFactors.ShortPositiveGrid
 import PrimeFactors.FiniteRationalPrefixAmbiguity
+import PrimeFactors.PlusGridAffineLifts
+import PrimeFactors.PlusGridAffineSpan
+import PrimeFactors.PlusGridAffineCoordinates
+import PrimeFactors.AffineWordInterpolation
+import PrimeFactors.PlusGridStateInterpolation
+import PrimeFactors.LastGridPrimeFrequency
