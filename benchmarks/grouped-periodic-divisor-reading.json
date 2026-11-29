@@ -1,0 +1,171 @@
+{
+  "sieve": {
+    "last_cutoff": 2048,
+    "cutoffs": 2049,
+    "grouped_runs": 12308
+  },
+  "worked_run": {
+    "cutoff": "1099511627759",
+    "left": 330304,
+    "right": 330335,
+    "slope": [
+      131,
+      13
+    ],
+    "level": 86544053,
+    "contributions": {
+      "0": [
+        13314662,
+        13314507
+      ],
+      "1": [
+        13314621,
+        13314535
+      ],
+      "2": [
+        13314581,
+        13314531
+      ],
+      "3": [
+        13314541,
+        13314526
+      ],
+      "4": [
+        13314500,
+        13314523
+      ],
+      "5": [
+        13314460,
+        13314518
+      ],
+      "6": [
+        13314420,
+        13314515
+      ],
+      "7": [
+        13314380,
+        13314510
+      ]
+    }
+  },
+  "adjacent": [
+    {
+      "n": "44969",
+      "prefixes": [
+        "373010",
+        "373010"
+      ],
+      "residues": [
+        1,
+        1
+      ],
+      "code": 0,
+      "classes": [
+        1,
+        1
+      ]
+    },
+    {
+      "n": "47897",
+      "prefixes": [
+        "399938",
+        "399940"
+      ],
+      "residues": [
+        0,
+        2
+      ],
+      "code": 2,
+      "classes": [
+        3,
+        3
+      ]
+    },
+    {
+      "n": "45113",
+      "prefixes": [
+        "374302",
+        "374306"
+      ],
+      "residues": [
+        5,
+        2
+      ],
+      "code": 4,
+      "classes": [
+        5,
+        5
+      ]
+    },
+    {
+      "n": "38009",
+      "prefixes": [
+        "309712",
+        "309720"
+      ],
+      "residues": [
+        4,
+        5
+      ],
+      "code": 1,
+      "classes": [
+        7,
+        7
+      ]
+    },
+    {
+      "n": "437",
+      "prefixes": [
+        "1855",
+        "1862"
+      ],
+      "residues": [
+        0,
+        0
+      ],
+      "code": 5,
+      "classes": [
+        3,
+        7
+      ]
+    },
+    {
+      "n": "493",
+      "prefixes": [
+        "2130",
+        "2134"
+      ],
+      "residues": [
+        2,
+        6
+      ],
+      "code": 2,
+      "classes": [
+        1,
+        5
+      ]
+    }
+  ],
+  "larger": {
+    "cutoff": "4294967279",
+    "prefix": "78718629262",
+    "scalar_width": 16,
+    "direct_rows": 65535,
+    "work": {
+      "cube_root_tests": 11,
+      "scalar_rows": 52031,
+      "grouped_blocks": 422,
+      "cf_divmods": 1911,
+      "level_endpoint_quotients": 844,
+      "level_square_roots": 377,
+      "runs": 672,
+      "grouped_rows": 13504,
+      "tested_thresholds": 238,
+      "threshold_endpoint_quotients": 476,
+      "floor_total_calls": 4032,
+      "floor_euclidean_states": 9634,
+      "variable_divisions_and_divmods": 84164,
+      "integer_square_roots": 378
+    }
+  }
+}

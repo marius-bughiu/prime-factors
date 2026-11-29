@@ -1,5 +1,95 @@
 [
   {
+    "id": "weighted-divisor-code-eight",
+    "category": "formulas",
+    "title": "One weighted divisor reading identifies both prime remainders modulo eight",
+    "impact": "Weight the four odd classes by 0, 1, 2 and 4. The sum of the two prime weights modulo seven selects their unordered pair of classes when the product class is known.",
+    "scope": "Distinct odd primes. Four chosen 16-bit products exercise all four equal-remainder cases.",
+    "detail": "Subtract the known product weight from the difference of two adjacent divisor prefixes.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedDivisorResidueCode.lean",
+        "label": "Lean decoder"
+      },
+      {
+        "href": "discoveries/one-weighted-reading-for-the-prime-classes.md",
+        "label": "Four worked examples"
+      }
+    ]
+  },
+  {
+    "id": "smallest-weighted-divisor-code-eight",
+    "category": "limits",
+    "title": "Seven values are necessary for a fixed modulo-eight weight table",
+    "impact": "With six or fewer possible sums, every fixed table confuses two pairs. Choosing weights from the product class lowers the minimum to five for a table covering all classes.",
+    "scope": "A single additive measurement taken modulo an integer. Matching constructions attain both bounds.",
+    "detail": "Equal remainders require four distinct doubled weights. A second collision excludes five fixed labels.",
+    "sources": [
+      {
+        "href": "PrimeFactors/WeightedDivisorResidueCode.lean",
+        "label": "Proofs of minimality"
+      },
+      {
+        "href": "discoveries/one-weighted-reading-for-the-prime-classes.md",
+        "label": "Why five works with product-dependent weights"
+      }
+    ]
+  },
+  {
+    "id": "dyadic-weight-code-capacity",
+    "category": "formulas",
+    "title": "The minimum number of additive labels is known at every higher binary precision",
+    "impact": "Modulo 16, weights chosen from the product class need seven labels for square products and four otherwise. Modulo 1,024 the minima are 258 and 256.",
+    "scope": "Unordered pairs of odd residues. At every modulus 2^e with e at least five the exact minimum is 2^(e−2) plus two if the product equals one modulo eight.",
+    "detail": "Every pair needs a label and each fixed point needs one obtainable by doubling a weight. Together these conditions suffice.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SixteenResiduePairSignature.lean",
+        "label": "General capacity theorem"
+      },
+      {
+        "href": "discoveries/how-many-values-one-additive-reading-needs.md",
+        "label": "Explanation and constructions"
+      }
+    ]
+  },
+  {
+    "id": "grouped-eight-divisor-prefix",
+    "category": "gains",
+    "title": "A cube-root-scale calculation gives the exact weighted divisor prefix",
+    "impact": "Grouping neighboring rows evaluates the period-eight prefix in O(D^(1/3) log² D) arithmetic operations. An independent divisor sieve agreed at all 2,049 cutoffs from zero through 2,048.",
+    "scope": "The cutoff D is the only input. At 2,048 bits the initial row count alone exceeds 2⁶⁸².",
+    "detail": "On each certified run six Euclidean floor sums give the contribution. Two adjacent prefixes provide the factor-class reading.",
+    "sources": [
+      {
+        "href": "PrimeFactors/GroupedPeriodicDivisorReading.lean",
+        "label": "Run and prefix equalities"
+      },
+      {
+        "href": "discoveries/grouping-eight-periodic-divisor-readings.md",
+        "label": "Derivation and cost"
+      }
+    ]
+  },
+  {
+    "id": "grouped-eight-crossover",
+    "category": "gains",
+    "title": "At a 54-bit cutoff the grouped reading used 26% fewer divisions",
+    "impact": "At 2⁵⁴−17 the grouped calculation used 99,828,102 variable divisions or divmods. Direct counting used 134,217,727. Median CPU time across three runs fell from 11.414 to 11.106 seconds.",
+    "scope": "One arm64 machine, Python 3.9.6 and a short-block width of 128 selected after smaller trials. The samples overlap and direct counting won one comparison.",
+    "detail": "At the reported 40-, 48- and 52-bit cutoffs the grouped calculation was slower.",
+    "sources": [
+      {
+        "href": "experiments/grouped_periodic_divisor_reading.py",
+        "label": "Timing and replay"
+      },
+      {
+        "href": "discoveries/grouping-eight-periodic-divisor-readings.md",
+        "label": "Measurements and operation definitions"
+      }
+    ]
+  },
+  {
     "id": "narrow-eight-square-reading",
     "category": "formulas",
     "title": "Divisibility of one narrow class number by eight decides the square question for 2",

@@ -1,5 +1,45 @@
 [
   {
+    "id": "weighted-divisor-ending-1",
+    "description": "Chosen 16-bit example with both prime remainders equal to 1 modulo eight. The weighted prefixes are evaluated independently from the product.",
+    "n": "44969",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["193", "233"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "weighted-divisor-ending-3",
+    "description": "Chosen 16-bit example with both prime remainders equal to 3 modulo eight. The weighted prefixes are evaluated independently from the product.",
+    "n": "47897",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["211", "227"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "weighted-divisor-ending-5",
+    "description": "Chosen 16-bit example with both prime remainders equal to 5 modulo eight. The weighted prefixes are evaluated independently from the product.",
+    "n": "45113",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["197", "229"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "weighted-divisor-ending-7",
+    "description": "Chosen 16-bit example with both prime remainders equal to 7 modulo eight. The weighted prefixes are evaluated independently from the product.",
+    "n": "38009",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["191", "199"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "real-quadratic-norm-sign-985",
     "description": "The ordinary class groups match 697 in both real fields. A negative Pell solution gives the opposite narrow-class reading.",
     "n": "985",

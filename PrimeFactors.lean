@@ -1637,3 +1637,6 @@ import PrimeFactors.JacobiEighthParity
 import PrimeFactors.RealQuadraticClassFour
 import PrimeFactors.FundamentalPellReading
 import PrimeFactors.PellDenominatorPopulation
+import PrimeFactors.WeightedDivisorResidueCode
+import PrimeFactors.SixteenResiduePairSignature
+import PrimeFactors.GroupedPeriodicDivisorReading
