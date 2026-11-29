@@ -177,8 +177,8 @@ CHECKS = (
 )
 
 
-# Each exact command kernel-checks generated sources and compares them with the
-# source hashes in its receipt. Pin the raw inputs and the transitive Python
+# Each reviewed command kernel-checks its generated sources. The first two also
+# compare them with source hashes in the receipt. Pin the raw inputs and the transitive Python
 # driver digest measured by verify_checks. Take the union of project imports
 # from those same verified sources before recording or updating these roots.
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
@@ -201,5 +201,47 @@ REVIEWED_GENERATORS = {
         },
         'roots': ('PrimeFactors/ThreeRootTargets.lean', 'PrimeFactors/Certificate.lean',
                   'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
+    },
+    # The seven commands compare their computed rows with the fixture before
+    # checking explicit factorizations rendered by scripts.factor. A complete
+    # review replay recorded the ordered list of SHA-256 hashes of the exact
+    # sources passed to Lean. Hash its canonical JSON, retaining duplicates.
+    **{
+        experiment(name, data=(fixture,), lean=True): {
+            'driver_sha256': driver,
+            'fixtures': {fixture: fixture_hash},
+            'source_list_sha256': source_list_hash,
+            'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/Pratt.lean'),
+        }
+        for name, fixture, driver, fixture_hash, source_list_hash in (
+            ('circle_mark_rational_grid', 'benchmarks/circle-mark-rational-grid.json',
+             '29595c8d7ef7878b133455c0b9e46d2098a523ee579fdd4c1ad911afcabbcadd',
+             'd9f1feaedba76bfdc7a65fe3303ff4efe3414ee441710aed34f8775862cbfe38',
+             'e458916395d60c9ff9ca0729e37f1ffd29ac11fc6b7bccf6bdd543419d8d1cde'),
+            ('circle_mark_prefix_skip', 'benchmarks/circle-mark-prefix-skip.json',
+             'a073d9ef8e5ce7c05bb8efcd731b858497f6edf8f5dd06f6f60b6a6e9830a161',
+             '60a358c4bc3159c10b0e3f75babafbcba1b348c88f1d6603ac59b96314121008',
+             '6e240b4c1adfd0032dd8e63b72ee3a0151db1a1ebf3f6329145b3b1221c58478'),
+            ('circle_mark_dyadic_lanes', 'benchmarks/circle-mark-dyadic-lanes.json',
+             'ea7f5a66877efab5420f96292b2d3a00f53d65755921f5578933c695a30d0bcc',
+             '4ac95f2b9736765499eb12162a138726788f215a45cce19b38e22feffeab7062',
+             'fa88b71f18d7da88be7fc68967ef0a844ec6fb1ddb667e8e0134d7752e03473d'),
+            ('circle_mark_reduced', 'benchmarks/circle-mark-reduced.json',
+             '4317f839659f77e8058640ab3f96401a0b99d60e58659a3d5c3994f80e604274',
+             'f09a7a6c20fcd112a6c88ef78bbed0b3cc3dc223d60e110f3fcd49f96faba418',
+             '2b4b6f28e1bd0bfd868dbcfe4d757e5984d7a15f02d8e5dae794b73d11cd9a08'),
+            ('circle_mark_spacing', 'benchmarks/circle-mark-spacing.json',
+             'f6fdd9deb7b0deac30342f7b60a67ce8d7b8ae5d9921eb76f89b17efe9b3874f',
+             '97cb86cd97f0bd7f54341a8268027baa37599402ae80d847e7f2c56f867bf52e',
+             'd2b421ac501b0c0768293fa432b64e7d7c7392290fd778fd395b5fb614cbfebb'),
+            ('circle_projection_counts', 'benchmarks/circle-projection-counts.json',
+             'b2442d82103aeaffdfcfee16e5d4273306e03a4dd0528c36c7c54ab0be3f704d',
+             'a886af93bb56a109bb19129f0e39b632c8f26468704efd983dfa7038bf37bdb4',
+             '500a01b4b9493d7a0d20e2962420544504c256301120fe1ec79cbcb8a6bd5e42'),
+            ('dyadic_center_compression', 'benchmarks/dyadic-center-compression.json',
+             'd836ad8fc2c176b6604159bf8fc936db269ee5931f8154bd1acc83ee0833cb0e',
+             '1a8ad65a46577dd1a5c351f2fa883e5126dde713d4deaa390b18199e5c2e9f7f',
+             '3ac9ef6bcf712e00ef009a17ed707b7e9a4a90d3eca91c8ce72f6c510c8126a8'),
+        )
     },
 }

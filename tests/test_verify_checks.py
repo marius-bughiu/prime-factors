@@ -171,7 +171,8 @@ class VerifyChecksTests(unittest.TestCase):
         return check
 
     def test_reviewed_generator_closures_reuse_and_track_opaque_and_transitive_imports(self):
-        for name in ('negative_menu_control', 'three_target_limits'):
+        for reviewed in verify_checks.REVIEWED_GENERATORS:
+            name = reviewed.name
             with self.subTest(name=name):
                 check = self.reviewed_recipe(name)
                 execute = Mock()
@@ -211,7 +212,8 @@ class VerifyChecksTests(unittest.TestCase):
             self.assertEqual(once(first), 'reused')
 
     def test_unreviewed_commands_drivers_and_fixture_bytes_fall_back_to_the_library(self):
-        for name in ('negative_menu_control', 'three_target_limits'):
+        for reviewed in verify_checks.REVIEWED_GENERATORS:
+            name = reviewed.name
             with self.subTest(name=name):
                 check = self.reviewed_recipe(name)
                 other = self.put('PrimeFactors/Other.lean', '')
