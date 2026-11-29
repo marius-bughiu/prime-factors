@@ -1,5 +1,27 @@
 [
   {
+    "id": "explicit-proth-midpoint-byte-obstruction",
+    "category": "limits",
+    "title": "A certified 2,048-bit example retains more than 2¹⁰¹⁰ midpoints after a free clue",
+    "impact": "Lean certified both 1,024-bit primes and the lower bound on surviving candidates for their product. This gives a concrete instance of the separated-interval result.",
+    "scope": "Deliberately chosen factors 42127 × 2¹⁰⁰⁸ + 1 and 61875 × 2¹⁰⁰⁸ + 1. The plain midpoint scan gets the actual midpoint modulo 128 for free in the bound.",
+    "detail": "The primality witnesses are 3 and 7. A separate bounded benchmark receives just the product and exhausts its single midpoint test. Its unresolved cofactor is recorded in full.",
+    "sources": [
+      {
+        "label": "Worked example and source of the factors",
+        "href": "discoveries/how-many-midpoints-survive-a-free-sum-byte.md"
+      },
+      {
+        "label": "Prime certificates and exact bit range",
+        "href": "PrimeFactors/SeparatedProthExample.lean"
+      },
+      {
+        "label": "One-step benchmark",
+        "href": "#separated-proth-midpoint-one-step-2048"
+      }
+    ]
+  },
+  {
     "id": "fourfold-midpoint-byte-and-separated-floor",
     "category": "limits",
     "title": "A free signed sum byte cuts eight possible midpoints to two per block of 128",
