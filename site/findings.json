@@ -1,5 +1,77 @@
 [
   {
+    "id": "narrow-eight-square-reading",
+    "category": "formulas",
+    "title": "Divisibility of one narrow class number by eight decides the square question for 2",
+    "impact": "The narrow class number of the real quadratic field with radicand 2N is divisible by eight exactly when 2 has a square root modulo N. Its remainder modulo eight also agrees with the sum of the two imaginary class numbers.",
+    "scope": "Products of distinct odd primes equal to one modulo eight. Lean takes the stated genus and Rédei matrix description as a premise. The narrow number is represented by its ordinary value times the unit-sign correction.",
+    "detail": "Adding the ordinary class-number parity from the real field of radicand N identifies the common factor remainder modulo eight.",
+    "sources": [
+      {
+        "href": "PrimeFactors/RealQuadraticClassFour.lean",
+        "label": "Narrow class-number theorem and three-discriminant relation"
+      },
+      {
+        "href": "discoveries/when-the-real-class-number-needs-a-unit-sign.md",
+        "label": "Exact hypotheses and certified real-field values"
+      }
+    ]
+  },
+  {
+    "id": "ordinary-real-groups-collide",
+    "category": "limits",
+    "title": "Two identical ordinary real class groups leave 697 and 985 tied",
+    "impact": "Both products leave nine modulo sixteen. Their real groups are C₆ and C₂ × C₂ in both cases. Their second narrow class numbers are eight and four, giving opposite answers for 2.",
+    "scope": "Chosen products 17 × 41 and 5 × 197. PARI certified both fields at eleven small products. The ordinary group structures alone omit the unit norm sign.",
+    "detail": "The field of radicand 2N admits a negative unit at 985. At 697 a positive unit rules out every negative unit.",
+    "sources": [
+      {
+        "href": "discoveries/when-the-real-class-number-needs-a-unit-sign.md",
+        "label": "Eleven checked products and full group controls"
+      },
+      {
+        "href": "PrimeFactors/FundamentalPellReading.lean",
+        "label": "Both norm-sign certificates"
+      }
+    ]
+  },
+  {
+    "id": "fundamental-pell-coordinate-sign",
+    "category": "formulas",
+    "title": "One residue of the least positive Pell solution decides the unit sign",
+    "impact": "For D equal to one or two modulo four, negative Pell has a solution exactly when the first coordinate of the least positive norm-one solution is minus one modulo 2D. A positive solution outside both signs rules out negative Pell.",
+    "scope": "D greater than one, in the order ℤ[√D]. Finding the relevant coordinate or its residue is an additional computation.",
+    "detail": "At D = 1,394 the first coordinate 12,545 is outside both signs. At D = 1,970 the identity 577² + 1 = 1,970 × 13² provides the opposite certificate.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FundamentalPellReading.lean",
+        "label": "Descent, power residues and checked controls"
+      },
+      {
+        "href": "discoveries/reading-the-unit-sign-from-a-pell-coordinate.md",
+        "label": "Worked example and cost"
+      }
+    ]
+  },
+  {
+    "id": "small-pell-denominator-population",
+    "category": "limits",
+    "title": "Fewer than one in 2⁹⁷⁶ balanced products has an explicit Pell denominator this small",
+    "impact": "Across both choices D = N and D = 2N, fewer than one in 2⁹⁷⁶ eligible inputs admits a norm-one solution with positive denominator at most 2¹⁰²⁴. Raising the cutoff to 2¹⁹⁰⁰ still gives fewer than one in 2¹⁰⁹.",
+    "scope": "Distinct 1,024-bit primes with a 2,048-bit product. The bounds are unconditional and apply to every solution, including a fundamental unit.",
+    "detail": "For each denominator the numerator is a square root of one modulo its square. Summing the resulting bounds and comparing with the full prime-product population gives the fractions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PellDenominatorPopulation.lean",
+        "label": "Absolute counts and full-population inequalities"
+      },
+      {
+        "href": "discoveries/how-often-a-pell-unit-has-a-small-denominator.md",
+        "label": "What the bound says about explicit units"
+      }
+    ]
+  },
+  {
     "id": "two-quadratic-class-numbers-sum-bits",
     "category": "formulas",
     "title": "Two quadratic class numbers determine six or seven sum bits",

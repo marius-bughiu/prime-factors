@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The narrow class number of the real field with radicand $2N$ decides the square question for 2 under the published genus inputs. For a supplied fundamental positive Pell unit its first coordinate modulo $4N$ gives the correction from the ordinary class number. Fewer than one in $2^{976}$ balanced full-width products admits any norm-one unit with positive denominator at most $2^{1024}$ in either order studied. [Narrow class number](when-the-real-class-number-needs-a-unit-sign.md) · [Pell witnesses](reading-the-unit-sign-from-a-pell-coordinate.md) · [Denominator population](how-often-a-pell-unit-has-a-small-denominator.md)
+
 When the product equals one modulo eight, an ordinary real quadratic class-number parity and an imaginary quadratic class number modulo eight identify both prime endings. Two imaginary quartic ranks give an alternative reading. At 553 and 697 even both full imaginary quadratic class numbers agree while the prime sums differ modulo 32. [Two quadratic fields and matched controls](which-quadratic-class-number-reads-the-second-bit.md) · [Rank comparison](reading-the-second-square-from-two-class-groups.md)
 
 The Jacobi sum through the first eighth gives the square answer for 2 by its parity alone. The sum of the two imaginary quadratic class numbers equals four times that character sum, from Dirichlet’s full-period formula. A direct scan reaches a factor at its first zero. [Finite transform and 99 checked products](what-the-first-eighth-of-a-character-sum-reads.md)

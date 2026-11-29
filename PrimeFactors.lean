@@ -1634,3 +1634,6 @@ import PrimeFactors.BiquadraticSecondSquare
 import PrimeFactors.QuadraticClassEight
 import PrimeFactors.EighthClassNumberTransform
 import PrimeFactors.JacobiEighthParity
+import PrimeFactors.RealQuadraticClassFour
+import PrimeFactors.FundamentalPellReading
+import PrimeFactors.PellDenominatorPopulation

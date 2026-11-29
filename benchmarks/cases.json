@@ -1,5 +1,15 @@
 [
   {
+    "id": "real-quadratic-norm-sign-985",
+    "description": "The ordinary class groups match 697 in both real fields. A negative Pell solution gives the opposite narrow-class reading.",
+    "n": "985",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "197"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "quadratic-class-number-collision-553",
     "description": "Chosen prime product sharing both full imaginary class numbers with 697, with opposite answers about minus one.",
     "n": "553",
