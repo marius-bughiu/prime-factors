@@ -1,0 +1,127 @@
+[
+  {
+    "width": 96,
+    "public_product_modulus": 96,
+    "product_remainders": 8,
+    "unordered_factor_residue_pairs": 144,
+    "attained_panel_prefix_words": 63,
+    "first_sufficient_numerator": 9,
+    "sufficient_numerators": [
+      2,
+      3,
+      6,
+      9
+    ],
+    "prime_controls": [
+      {
+        "n": "1649",
+        "factors": [
+          "17",
+          "97"
+        ],
+        "product_remainder": 17,
+        "signed_sum": 18,
+        "raw_word": 0,
+        "last_signed_reading": 6,
+        "positions": 154
+      },
+      {
+        "n": "209",
+        "factors": [
+          "11",
+          "19"
+        ],
+        "product_remainder": 17,
+        "signed_sum": 2,
+        "raw_word": 256,
+        "last_signed_reading": 3,
+        "positions": 19
+      }
+    ],
+    "minimum_readings_at_this_cutoff": 4
+  },
+  {
+    "width": 192,
+    "public_product_modulus": 192,
+    "product_remainders": 16,
+    "unordered_factor_residue_pairs": 544,
+    "attained_panel_prefix_words": 254,
+    "first_sufficient_numerator": 18,
+    "sufficient_numerators": [
+      4,
+      6,
+      12,
+      18
+    ],
+    "prime_controls": [
+      {
+        "n": "15089",
+        "factors": [
+          "79",
+          "191"
+        ],
+        "product_remainder": 113,
+        "signed_sum": 18,
+        "raw_word": 0,
+        "last_signed_reading": 20,
+        "positions": 1414
+      },
+      {
+        "n": "3377",
+        "factors": [
+          "11",
+          "307"
+        ],
+        "product_remainder": 113,
+        "signed_sum": 2,
+        "raw_word": 131072,
+        "last_signed_reading": 13,
+        "positions": 316
+      }
+    ],
+    "minimum_readings_at_this_cutoff": 4
+  },
+  {
+    "width": 384,
+    "public_product_modulus": 384,
+    "product_remainders": 32,
+    "unordered_factor_residue_pairs": 2112,
+    "attained_panel_prefix_words": 1023,
+    "first_sufficient_numerator": 35,
+    "sufficient_numerators": [
+      4,
+      8,
+      15,
+      17,
+      20,
+      24,
+      35
+    ],
+    "prime_controls": [
+      {
+        "n": "30257",
+        "factors": [
+          "79",
+          "383"
+        ],
+        "product_remainder": 305,
+        "signed_sum": 18,
+        "raw_word": 0,
+        "last_signed_reading": 30,
+        "positions": 2757
+      },
+      {
+        "n": "3377",
+        "factors": [
+          "11",
+          "307"
+        ],
+        "product_remainder": 305,
+        "signed_sum": 2,
+        "raw_word": 17179869184,
+        "last_signed_reading": 13,
+        "positions": 307
+      }
+    ]
+  }
+]
