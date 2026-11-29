@@ -2,6 +2,8 @@
 
 Six signed low-26-bit quadratic readings at orders zero through −10 select two opposite possibilities for the prime sum modulo 512. The public product by itself permits fourteen modular sums. A seventh-degree measurement at sufficient precision separates the two equal-ending classes and gives two sum residues modulo 4096 in that branch. [Six-reading theorem](six-readings-for-the-low-bits-of-the-prime-sum.md) · [Extra diagonal digit](which-extra-reading-separates-equal-prime-endings.md)
 
+The same one-ninth schedule also recovers the signed sum modulo 64 and modulo 128. The latter needs the public product modulo both 128 and the grid width. Products 697 and 3,961 show why at width 64, even when every reading on that grid is available. [Two more sum bits from the same scan](seven-sum-bits-at-the-first-ninth.md)
+
 For the oriented sum modulo 32, one ninth is the sharp cutoff for finite dyadic Jacobi-prefix parities. At width $W=64·2^k$, at most $6+2k$ readings recover the residue, with the last at $(\lfloor W/9\rfloor+1)/W$. Products 133,897 and 3,849 illustrate why earlier observations can agree. [First-ninth bound and optimal small menus](how-close-to-one-ninth-the-fifth-sum-bit-can-be-read.md)
 
 An observed window of $h\ge3$ factor digits with no mismatches guarantees $2h-2$ bits of the oriented sum. With just one mismatch at $a$, the guarantee is $\max(2a+1,a+h-1)$ bits. Genuine prime pairs show both exponents are sharp even with arbitrary additional low product precision. [Incomplete-window information](the-sum-before-a-second-unequal-digit.md) · [Sharpness witnesses](which-bit-an-unfinished-digit-window-can-miss.md)

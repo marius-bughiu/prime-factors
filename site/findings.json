@@ -1,5 +1,27 @@
 [
   {
+    "id": "first-ninth-seven-sum-bits",
+    "category": "gains",
+    "title": "The same one-ninth scan determines seven signed-sum bits",
+    "impact": "The scan ending at 57N/512 already determines the signed sum modulo 128. The five-bit schedule needs no additional readings to obtain the sixth and seventh bits.",
+    "scope": "Products of distinct primes with N equal to 1 modulo 8. The public product remainder is known modulo both 128 and the chosen width W=64·2ᵏ.",
+    "detail": "The signed sum modulo 32 and the public product modulo 64 determine the sum modulo 64. The parity through N/16, already in the menu, supplies the extra information for modulo 128. At width 64, products 697 and 3,961 agree at every proper grid reading but their seven-bit sums differ, demonstrating the need for the additional product bit there.",
+    "sources": [
+      {
+        "href": "discoveries/seven-sum-bits-at-the-first-ninth.md",
+        "label": "Proof and role of the public bits"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixSevenBits.lean",
+        "label": "Six- and seven-bit theorems"
+      },
+      {
+        "href": "tests/test_ninth_prefix_recovery.py",
+        "label": "All pairs at four widths and direct checks"
+      }
+    ]
+  },
+  {
     "id": "first-ninth-sharp-endpoint",
     "category": "gains",
     "title": "Five signed-sum bits can be read just past one ninth of the product",

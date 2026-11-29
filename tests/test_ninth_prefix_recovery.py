@@ -50,3 +50,29 @@ class NinthPrefixRecoveryTests(unittest.TestCase):
         self.assertEqual(words[0] ^ words[1], 1 << 29)
         self.assertEqual((257+521)%32, 10)
         self.assertEqual((-(3+1283))%32, 26)
+
+    def test_same_menus_determine_six_and_seven_bits(self):
+        for k in range(4):
+            width, numerators = sites(k)
+            for modulus in (64, 128):
+                public = max(width, modulus)
+                answers = {}
+                for p in range(1, public, 2):
+                    for q in range(p, public, 8):
+                        n = p*q
+                        bits = tuple((j*n//width + j*p//width + j*q//width)%2 for j in numerators)
+                        total = p+q if (p+q)%8 == 2 else -p-q
+                        observed = (n%public, bits)
+                        self.assertEqual(answers.setdefault(observed, total%modulus), total%modulus)
+
+    def test_width_64_requires_extra_product_bit_for_the_seventh_sum_bit(self):
+        observations = []
+        for n in (697, 3961):
+            partial = [0]
+            for i in range(1, n):
+                partial.append(partial[-1] + jacobi(i, n))
+            observations.append(tuple(partial[j*n//64]%2 for j in range(1, 64)))
+        self.assertEqual(*observations)
+        self.assertEqual(697%64, 3961%64)
+        self.assertNotEqual(697%128, 3961%128)
+        self.assertEqual(((17+41)%128, (17+233)%128), (58, 122))

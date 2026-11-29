@@ -1,5 +1,15 @@
 [
   {
+    "id": "ninth-seven-control-3961",
+    "description": "Chosen product sharing every proper width-64 parity with 697, with a different public seventh bit and a different oriented sum modulo 128.",
+    "n": "3961",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "233"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "ninth-prefix-control-133897",
     "description": "Chosen prime product from the pair first separated at numerator 29 on the width-256 prefix grid.",
     "n": "133897",

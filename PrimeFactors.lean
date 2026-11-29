@@ -1735,3 +1735,4 @@ import PrimeFactors.ShortPrefixFifthBit
 import PrimeFactors.NinthPrefixRefinement
 import PrimeFactors.NinthPrefixNormalization
 import PrimeFactors.NinthPrefixRecovery
+import PrimeFactors.NinthPrefixSevenBits
