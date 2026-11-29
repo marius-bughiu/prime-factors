@@ -1,5 +1,5 @@
 // Exhaustive fixed-denominator parity census. Uses ordinary residue pairs only.
-// Build with c++ -std=c++20 -O2 experiments/eighth_endpoint_census.cpp -o build/eighth-endpoints
+// Build with c++ -std=c++20 -O2 discoveries/support/eighth_endpoint_census.cpp -o build/eighth-endpoints
 #include <algorithm>
 #include <bit>
 #include <charconv>

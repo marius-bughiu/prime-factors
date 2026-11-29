@@ -30,7 +30,7 @@ Build the optional C++20 program from the repository root. It accepts powers of 
 
 ```sh
 mkdir -p build
-c++ -std=c++20 -O2 experiments/eighth_endpoint_census.cpp -o build/eighth-endpoints
+c++ -std=c++20 -O2 discoveries/support/eighth_endpoint_census.cpp -o build/eighth-endpoints
 build/eighth-endpoints 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072
 ```
 
@@ -48,4 +48,4 @@ build/eighth-endpoints 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072
 | 65,536 | 8,192 | 67,117,056 | 67,108,864 | 8,193 |
 | 131,072 | 16,384 | 268,451,840 | 268,435,456 | 16,385 |
 
-The program compares $D^2$ adjacent pairs of sorted signatures across $D$ product remainders. It precomputes $(L/4)(D+1)$ individual floor bits and reuses their packed columns for all states. At the largest width that is 536,903,680 bits before packing alignment. Each residue product is below $2^{34}$ and uses a 64-bit integer. The final word masks unused positions before comparison. Running `build/eighth-endpoints 64` exercises the failure path: at public remainder 49 the distinct states $(5,61)$ and $(21,45)$ agree through 9. This smaller counterexample explains the $L\ge128$ in the conjecture. [Opt-in census source](../experiments/eighth_endpoint_census.cpp)
+The program compares $D^2$ adjacent pairs of sorted signatures across $D$ product remainders. It precomputes $(L/4)(D+1)$ individual floor bits and reuses their packed columns for all states. At the largest width that is 536,903,680 bits before packing alignment. Each residue product is below $2^{34}$ and uses a 64-bit integer. The final word masks unused positions before comparison. Running `build/eighth-endpoints 64` exercises the failure path: at public remainder 49 the distinct states $(5,61)$ and $(21,45)$ agree through 9. This smaller counterexample explains the $L\ge128$ in the conjecture. [Opt-in census source](support/eighth_endpoint_census.cpp)

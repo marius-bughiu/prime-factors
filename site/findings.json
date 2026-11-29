@@ -308,7 +308,7 @@
         "label": "Recursive reconstruction"
       },
       {
-        "href": "experiments/eighth_endpoint_census.cpp",
+        "href": "discoveries/support/eighth_endpoint_census.cpp",
         "label": "Opt-in exhaustive census"
       }
     ]
