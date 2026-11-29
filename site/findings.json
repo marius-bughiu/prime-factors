@@ -1,5 +1,45 @@
 [
   {
+    "id": "unfinished-dyadic-sum-window",
+    "category": "formulas",
+    "title": "A window with fewer than two differing prime digits still fixes a precise number of sum bits",
+    "impact": "For 1,385=5×277, four observed low digit positions give six guaranteed signed-sum bits, and the next observed position raises the precision to nine bits.",
+    "scope": "N congruent to 1 modulo 8. A window of h≥3 binary digits uses the public low digits and the measured reciprocal parities at indices 3 through h−1.",
+    "detail": "An entirely matching window gives 2h−2 sum bits. A single mismatch at a gives the larger of 2a+1 and a+h−1. Only modular arithmetic is needed after the readings are supplied.",
+    "sources": [
+      {
+        "href": "discoveries/the-sum-before-a-second-unequal-digit.md",
+        "label": "Finite windows and example"
+      },
+      {
+        "href": "PrimeFactors/IncompleteDyadicPrecision.lean",
+        "label": "Square congruences and signed roots"
+      }
+    ]
+  },
+  {
+    "id": "unfinished-dyadic-window-precision-sharp",
+    "category": "limits",
+    "title": "An additional product remainder cannot guarantee the next bit after either kind of unfinished window",
+    "impact": "Products 2,993 and 25,009 have the same remainder modulo 512, five matching factor digits and prime sums 114 and 370. A second pair shows the same ninth-bit ambiguity with one mismatch.",
+    "scope": "Any finite number of low product bits, with exactly the specified window of reciprocal dyadic parities. The primes can exceed any prescribed lower bound.",
+    "detail": "The two residue pairs (1,uv) and (u,v) share their entire prototype product. Choosing u and v exposes the first possible sum discrepancy while preserving the low XOR window.",
+    "sources": [
+      {
+        "href": "discoveries/which-bit-an-unfinished-digit-window-can-miss.md",
+        "label": "Construction and examples"
+      },
+      {
+        "href": "PrimeFactors/IncompleteDyadicSharpness.lean",
+        "label": "Sharp finite-window precision"
+      },
+      {
+        "href": "tests/test_incomplete_dyadic_precision.py",
+        "label": "Direct prefix scans"
+      }
+    ]
+  },
+  {
     "id": "six-joint-prefixes-eighth-bit",
     "category": "gains",
     "title": "Six supplied parities resolve the signed sum modulo 256 on 30 of 32 product remainders",

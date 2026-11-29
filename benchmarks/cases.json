@@ -1,5 +1,35 @@
 [
   {
+    "id": "unfinished-dyadic-control-1385",
+    "description": "Chosen prime product for a finite-window sum guarantee or its next-bit ambiguity.",
+    "n": "1385",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "277"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "unfinished-dyadic-control-25009",
+    "description": "Chosen prime product for a finite-window sum guarantee or its next-bit ambiguity.",
+    "n": "25009",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["89", "281"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "unfinished-dyadic-control-17473",
+    "description": "Chosen prime product for a finite-window sum guarantee or its next-bit ambiguity.",
+    "n": "17473",
+    "max_steps": 5,
+    "status": "complete",
+    "factors": ["101", "173"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "six-dyadic-control-1329",
     "description": "Chosen genuine prime product realizing one answer to an ambiguous six-reading observation.",
     "n": "1329",
