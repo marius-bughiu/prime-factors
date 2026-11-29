@@ -1630,3 +1630,7 @@ import PrimeFactors.QuadraticNormChartWheel
 import PrimeFactors.SelectedSquareClassRank
 import PrimeFactors.BiquadraticRankTwists
 import PrimeFactors.BiquadraticTwistPopulation
+import PrimeFactors.BiquadraticSecondSquare
+import PrimeFactors.QuadraticClassEight
+import PrimeFactors.EighthClassNumberTransform
+import PrimeFactors.JacobiEighthParity

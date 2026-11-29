@@ -1,5 +1,9 @@
 # Searching the balanced interval
 
+When the product equals one modulo eight, an ordinary real quadratic class-number parity and an imaginary quadratic class number modulo eight identify both prime endings. Two imaginary quartic ranks give an alternative reading. At 553 and 697 even both full imaginary quadratic class numbers agree while the prime sums differ modulo 32. [Two quadratic fields and matched controls](which-quadratic-class-number-reads-the-second-bit.md) · [Rank comparison](reading-the-second-square-from-two-class-groups.md)
+
+The Jacobi sum through the first eighth gives the square answer for 2 by its parity alone. The sum of the two imaginary quadratic class numbers equals four times that character sum, from Dirichlet’s full-period formula. A direct scan reaches a factor at its first zero. [Finite transform and 99 checked products](what-the-first-eighth-of-a-character-sum-reads.md)
+
 A class-group rank decides the selected square question and hence the prime sum modulo 16, assuming the published genus formula. On one branch every coprime odd squarefree twist of this field has the same rank formula, while each answer to the next question occurs on more than $2^{1998}$ distinct full-size products per eligible residue class modulo 9,240. [Class group, small controls and population](reading-a-factor-sum-bit-from-a-class-group.md)
 
 Sieving the two quadratic forms gives explicit local counts and improved cutoffs for the remaining square checks. On every 2,048-bit product in the seven-modulo-eight branch, any coprime odd squarefree wheel up to $2^{128}$ leaves at least $2^{953}$ even-coordinate candidates. [Finite-wheel counts and examples](what-survives-local-tests-on-the-two-norm-charts.md)

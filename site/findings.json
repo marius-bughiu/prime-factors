@@ -1,5 +1,117 @@
 [
   {
+    "id": "two-quadratic-class-numbers-sum-bits",
+    "category": "formulas",
+    "title": "Two quadratic class numbers determine six or seven sum bits",
+    "impact": "The parity of the ordinary real class number selects one imaginary quadratic field. Divisibility of its class number by eight then identifies the common remainder of both primes modulo eight.",
+    "scope": "Distinct odd primes with product one modulo eight. The deductions assume the stated principal-genus and real genus formulas. The input only gives the fields.",
+    "detail": "The two imaginary discriminants are −4N and −8N. An ordinary real class number is needed if the first square answer is unknown.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticClassEight.lean",
+        "label": "Actual fields, hypotheses and case split"
+      },
+      {
+        "href": "discoveries/which-quadratic-class-number-reads-the-second-bit.md",
+        "label": "Four possible readings and examples"
+      }
+    ]
+  },
+  {
+    "id": "two-imaginary-quartic-ranks",
+    "category": "formulas",
+    "title": "Equal ranks in two quartic fields decide whether 2 is a square",
+    "impact": "For the common prime endings 1, 3, 5 and 7 modulo eight, the two ranks are (3,3), (1,2), (2,1) and (1,1). Equality picks exactly the positive answers.",
+    "scope": "Products equal to one modulo eight. The ranks refer to ordinary class groups after adjoining i or the square root of −2. Lean takes the specialized genus formulas as premises.",
+    "detail": "PARI certified 80 quartic fields over 40 small products in the comparison of the two bases ±2. The complete table also gives a real-field alternative.",
+    "sources": [
+      {
+        "href": "PrimeFactors/BiquadraticSecondSquare.lean",
+        "label": "Rank and parity deductions"
+      },
+      {
+        "href": "discoveries/reading-the-second-square-from-two-class-groups.md",
+        "label": "Field data, hypotheses and costs"
+      }
+    ]
+  },
+  {
+    "id": "four-even-parities-matched-1201",
+    "category": "limits",
+    "title": "Four even class numbers leave opposite square answers at the same eleven-bit ending",
+    "impact": "31,921 and 25,777 both leave 1,201 modulo 2,048. All four tested ordinary class numbers are even, yet their prime sums are 18 and 2 modulo 32 and only the first product admits a square root of 2.",
+    "scope": "Two deliberately matched 15-bit products. The general parity tie between prime endings one and five uses the stated genus formulas.",
+    "detail": "Both prime factors have eight bits in each example. Using a 2-rank distinguishes groups whose orders have the same parity.",
+    "sources": [
+      {
+        "href": "PrimeFactors/BiquadraticSecondSquare.lean",
+        "label": "Four simultaneous parities"
+      },
+      {
+        "href": "discoveries/reading-the-second-square-from-two-class-groups.md",
+        "label": "Full certified groups for the controls"
+      }
+    ]
+  },
+  {
+    "id": "eighth-jacobi-parity",
+    "category": "formulas",
+    "title": "The parity of one Jacobi sum decides the square question for 2",
+    "impact": "Add the Jacobi symbols through the first eighth of the product. An even sum means 2 is a square modulo the product. The sum is three for 33 and six for 161.",
+    "scope": "Every product of two distinct odd primes equal to one modulo eight. The proof uses arithmetic and quadratic reciprocity. The literal sum takes at least 2²⁰⁴⁴ terms at full size.",
+    "detail": "All 99 eligible pairs of primes through 127 passed. Direct summation took 37,759 evaluations. The first zero in each scan would give a factor after 3,283 total positions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/JacobiEighthParity.lean",
+        "label": "Parity criterion and full-size term count"
+      },
+      {
+        "href": "discoveries/what-the-first-eighth-of-a-character-sum-reads.md",
+        "label": "Census and explanation"
+      }
+    ]
+  },
+  {
+    "id": "two-period-class-number-excess",
+    "category": "formulas",
+    "title": "The two imaginary class numbers sum to four times the first-eighth excess",
+    "impact": "The full-period formulas at discriminants −4N and −8N collapse to one short character sum. At N = 505 the class numbers 8 and 28 sum to four times nine.",
+    "scope": "Squarefree N greater than one and equal to one modulo eight. Lean proves the character-sum transformation, then takes the classical full-period formulas as inputs for class numbers.",
+    "detail": "Combining the moments leaves two residue classes of equal weight. On a distinct semiprime, divisibility of the combined class number by eight decides whether 2 is a square.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EighthClassNumberTransform.lean",
+        "label": "Finite moment identity and external inputs"
+      },
+      {
+        "href": "PrimeFactors/JacobiEighthParity.lean",
+        "label": "The consequence for actual class numbers"
+      },
+      {
+        "href": "discoveries/what-the-first-eighth-of-a-character-sum-reads.md",
+        "label": "Worked values and derivation"
+      }
+    ]
+  },
+  {
+    "id": "two-complete-imaginary-orders-collide",
+    "category": "limits",
+    "title": "Two complete imaginary class numbers agree at 553 and 697",
+    "impact": "Both products leave nine modulo sixteen, both imaginary class numbers are (8,48), and both first-eighth sums are 14. Only 697 admits a square root of −1.",
+    "scope": "Two chosen products, 7 × 79 and 17 × 41. The full ordered pair of imaginary class numbers determines the +2 answer here.",
+    "detail": "Lean enumerates all reduced primitive forms for these two discriminants at five products. Independent PARI computations for the actual fields agree.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticClassEight.lean",
+        "label": "Kernel-checked form counts and factorizations"
+      },
+      {
+        "href": "discoveries/which-quadratic-class-number-reads-the-second-bit.md",
+        "label": "Five certified field triples"
+      }
+    ]
+  },
+  {
     "id": "class-group-selected-sum-bit",
     "category": "formulas",
     "title": "A class-group rank gives the prime sum modulo 16",

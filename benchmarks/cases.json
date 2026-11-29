@@ -1,5 +1,35 @@
 [
   {
+    "id": "quadratic-class-number-collision-553",
+    "description": "Chosen prime product sharing both full imaginary class numbers with 697, with opposite answers about minus one.",
+    "n": "553",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "79"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "four-even-class-numbers-31921",
+    "description": "Both primes end in one modulo eight. Its product has the same eleven low bits as the control ending in five.",
+    "n": "31921",
+    "max_steps": 7,
+    "status": "complete",
+    "factors": ["137", "233"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
+    "id": "four-even-class-numbers-25777",
+    "description": "Four ordinary class numbers are even, as on 31921. The primes end in five modulo eight.",
+    "n": "25777",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["149", "173"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "biquadratic-twist-control-33",
     "description": "Class-group rank one and a negative answer for the second square, at the same residue modulo 128 as 161.",
     "n": "33",
