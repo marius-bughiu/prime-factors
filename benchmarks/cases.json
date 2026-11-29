@@ -1,5 +1,45 @@
 [
   {
+    "id": "isolated-shell-six-neighbors-110489",
+    "description": "Radius-three positive control in the residue class 185 modulo 288. Both primes are 1 modulo 8.",
+    "n": "110489",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["313", "353"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "isolated-shell-six-neighbors-128633",
+    "description": "Radius-three empty center in the same product class and with primes of the same bit width.",
+    "n": "128633",
+    "max_steps": 5,
+    "status": "complete",
+    "factors": ["307", "419"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
+    "id": "isolated-shell-four-neighbors-775921",
+    "description": "Chosen 20-bit product with two strict center points and four empty neighboring shells.",
+    "n": "775921",
+    "max_steps": 9,
+    "status": "complete",
+    "factors": ["769", "1009"],
+    "remaining": [],
+    "fermat_steps": 9
+  },
+  {
+    "id": "isolated-shell-four-neighbors-567769",
+    "description": "Chosen matched product in the same residue class with an empty center and four empty neighbors.",
+    "n": "567769",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["643", "883"],
+    "remaining": [],
+    "fermat_steps": 10
+  },
+  {
     "id": "directional-disk-cutoff-23",
     "description": "Prime cutoff with an empty two-square shell where the discrete support in direction (3,1) falls one short of the rounded geometric bound.",
     "n": "23",

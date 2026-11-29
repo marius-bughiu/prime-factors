@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Six empty neighboring shells and one fixed remainder can coexist with either center reading even on 2,048-bit prime products. The two readings of the uniform seven-shell average differ by exactly two sevenths. [Unconditional geometry, finite-width prime estimate and census](when-the-neighbors-cannot-predict-the-circle-shell.md)
+
 Counting the disk in both columns and diagonals requires fewer roots than either original coordinate scan. Lean verifies the cheapest cutoff for this family, and the timed 48-bit example was about a quarter faster than the direct columns. [Exact count, optimal split and separate shell criterion](counting-the-circle-in-columns-and-diagonals.md)
 
 Scanning the shorter side of the circle uses under 41.429% of the individual square roots in the original scan at full size. The final $2^{511}$ original rows admit a separate exact formula. An unconditional count shows how rarely this band contains an exact representation of an eligible product. [Proofs and timed comparisons](counting-the-circle-with-fewer-square-roots.md)

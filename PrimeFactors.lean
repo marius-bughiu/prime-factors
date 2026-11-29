@@ -1616,3 +1616,7 @@ import PrimeFactors.WedgeChartDiagonal
 import PrimeFactors.WedgeChartBudget
 import PrimeFactors.WedgeTwoCharts
 import PrimeFactors.DiskDirectionalSupport
+import PrimeFactors.SquareDecisionWheelObstruction
+import PrimeFactors.FixedWidthSquareDecisionWheel
+import PrimeFactors.GaussianSemiprimeShell
+import PrimeFactors.IsolatedTwoSquareShells

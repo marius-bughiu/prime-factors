@@ -27,6 +27,7 @@ CHECKS = (
     Check('unit-tests', ('python3', '-m', 'unittest', 'discover', '-s', 'tests'), lean=True),
     experiment('grouped_circle_count', '--check', data=('benchmarks/grouped-circle-count.json',)),
     experiment('two_chart_circle', '--check', data=('benchmarks/two-chart-circle.json',)),
+    experiment('isolated_shell_readings', '--check', data=('benchmarks/isolated-shell-readings.json',)),
     experiment('wedge_parity_support', '--check', data=('benchmarks/wedge-parity-support.json',)),
     experiment('adjacent_prefix_levels', '--check', data=('benchmarks/adjacent-prefix-levels.json',)),
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),

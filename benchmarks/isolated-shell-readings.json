@@ -1,0 +1,237 @@
+{
+  "selection": "All sorted pairs of distinct primes of each fixed width with a full-width product. Each progression is counted separately. Matched controls use the two chosen products in IsolatedTwoSquareShells.control_products.",
+  "measurement": "A shared coordinate sieve measures the center jump at 0<a<b and all neighboring representations at 0\u2264a\u2264b, including axes and the diagonal. Each neighbor site is counted once per window. The independent answer oracle tests squares modulo each labeled prime and combines answers by CRT. Factor labels validate the answers and sum modulo 16.",
+  "cost": {
+    "cutoff": 1048581,
+    "cells_per_table": 1048582,
+    "table_payload_bytes": 5242910,
+    "row_bound_square_roots": 726,
+    "coordinate_pair_writes": 412647,
+    "prime_sieve_limit": 1023,
+    "prime_sieve_flag_bytes": 1024,
+    "prime_sieve_mark_writes": 1449,
+    "local_prime_tables": 118,
+    "local_modular_squares": 37113
+  },
+  "census": [
+    {
+      "prime_bits": 9,
+      "product_bits": 18,
+      "primes": 43,
+      "pairs_before_width_filter": 903,
+      "full_width_products": 543,
+      "products_one_mod8": 128,
+      "product_class_tests": 1629,
+      "progressions": [
+        {
+          "residue": 185,
+          "modulus": 288,
+          "radius": 3,
+          "integer_centers": 455,
+          "integer_neighbor_sites": 2730,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 7,
+          "product_neighbor_sites": 42,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 3,
+          "center_jump_two": 4,
+          "factor_sum_mod8": {
+            "2": 4,
+            "6": 3
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 1,
+            "yes_no": 3,
+            "no_yes": 2,
+            "no_no": 1
+          }
+        },
+        {
+          "residue": 3289,
+          "modulus": 3528,
+          "radius": 2,
+          "integer_centers": 37,
+          "integer_neighbor_sites": 148,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 1,
+          "product_neighbor_sites": 4,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 1,
+          "center_jump_two": 0,
+          "factor_sum_mod8": {
+            "2": 0,
+            "6": 1
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 0,
+            "yes_no": 0,
+            "no_yes": 0,
+            "no_no": 1
+          }
+        },
+        {
+          "residue": 13241,
+          "modulus": 14112,
+          "radius": 6,
+          "integer_centers": 9,
+          "integer_neighbor_sites": 108,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 0,
+          "product_neighbor_sites": 0,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 0,
+          "center_jump_two": 0,
+          "factor_sum_mod8": {
+            "2": 0,
+            "6": 0
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 0,
+            "yes_no": 0,
+            "no_yes": 0,
+            "no_no": 0
+          }
+        }
+      ]
+    },
+    {
+      "prime_bits": 10,
+      "product_bits": 20,
+      "primes": 75,
+      "pairs_before_width_filter": 2775,
+      "full_width_products": 1718,
+      "products_one_mod8": 417,
+      "product_class_tests": 5154,
+      "progressions": [
+        {
+          "residue": 185,
+          "modulus": 288,
+          "radius": 3,
+          "integer_centers": 1821,
+          "integer_neighbor_sites": 10926,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 18,
+          "product_neighbor_sites": 108,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 6,
+          "center_jump_two": 12,
+          "factor_sum_mod8": {
+            "2": 12,
+            "6": 6
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 5,
+            "yes_no": 7,
+            "no_yes": 4,
+            "no_no": 2
+          }
+        },
+        {
+          "residue": 3289,
+          "modulus": 3528,
+          "radius": 2,
+          "integer_centers": 149,
+          "integer_neighbor_sites": 596,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 4,
+          "product_neighbor_sites": 16,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 2,
+          "center_jump_two": 2,
+          "factor_sum_mod8": {
+            "2": 2,
+            "6": 2
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 1,
+            "yes_no": 1,
+            "no_yes": 0,
+            "no_no": 2
+          }
+        },
+        {
+          "residue": 13241,
+          "modulus": 14112,
+          "radius": 6,
+          "integer_centers": 37,
+          "integer_neighbor_sites": 444,
+          "integer_nonempty_neighbor_shells": 0,
+          "prime_products": 0,
+          "product_neighbor_sites": 0,
+          "product_nonempty_neighbor_shells": 0,
+          "product_neighbor_representations": 0,
+          "center_jump_zero": 0,
+          "center_jump_two": 0,
+          "factor_sum_mod8": {
+            "2": 0,
+            "6": 0
+          },
+          "minus_one_and_plus_two": {
+            "yes_yes": 0,
+            "yes_no": 0,
+            "no_yes": 0,
+            "no_no": 0
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "product": "775921",
+      "expected_prime_factors": [
+        "769",
+        "1009"
+      ],
+      "factor_sum": 1778,
+      "sum_mod8": 2,
+      "sum_mod16": 2,
+      "minus_one_square": true,
+      "plus_two_square": true,
+      "strict_coordinates": [
+        [
+          39,
+          880
+        ],
+        [
+          520,
+          711
+        ]
+      ],
+      "nonnegative_shell_counts": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "direct_center_square_roots": 623
+    },
+    {
+      "product": "567769",
+      "expected_prime_factors": [
+        "643",
+        "883"
+      ],
+      "factor_sum": 1526,
+      "sum_mod8": 6,
+      "sum_mod16": 6,
+      "minus_one_square": false,
+      "plus_two_square": false,
+      "strict_coordinates": [],
+      "nonnegative_shell_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct_center_square_roots": 533
+    }
+  ]
+}

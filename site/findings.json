@@ -1,5 +1,95 @@
 [
   {
+    "id": "gaussian-prime-product-two-shell-points",
+    "category": "formulas",
+    "title": "Exactly two points enter the circle at a product of two split primes",
+    "impact": "Gaussian multiplication gives both points and proves that all other signed or reordered representations repeat them.",
+    "scope": "Two distinct primes congruent to one modulo four. The proof of the exact count uses Gaussian prime factorization and needs no assumption about Jacobi’s counting formula.",
+    "detail": "A sign- and order-invariant expression distinguishes the two products even when their coordinates are sorted.",
+    "sources": [
+      {
+        "href": "PrimeFactors/GaussianSemiprimeShell.lean",
+        "label": "Proof of exact shell size"
+      },
+      {
+        "href": "discoveries/when-the-neighbors-cannot-predict-the-circle-shell.md",
+        "label": "Conditions, examples and source estimates"
+      }
+    ]
+  },
+  {
+    "id": "isolated-shell-window",
+    "category": "limits",
+    "title": "Even six exact neighboring circles can hide the center’s factor-sum bit",
+    "impact": "At every center equal to 185 modulo 288, all six neighbors at distances one through three have empty shells. The center can have two points or none.",
+    "scope": "Both outcomes occur at actual 2,048-bit products with 1,024-bit factors using the published prime-count estimate as an explicit premise.",
+    "detail": "At 110,489 and 128,633 the six neighbors agree. The prime sums are 666 and 726, giving opposite answers modulo eight.",
+    "sources": [
+      {
+        "href": "PrimeFactors/IsolatedTwoSquareShells.lean",
+        "label": "Congruence obstruction, both center values and full-size transfer"
+      },
+      {
+        "href": "discoveries/when-the-neighbors-cannot-predict-the-circle-shell.md",
+        "label": "Conditions, examples and source estimates"
+      }
+    ]
+  },
+  {
+    "id": "isolated-shell-average-precision",
+    "category": "limits",
+    "title": "An average of seven shells needs absolute error below one seventh to distinguish the centers",
+    "impact": "The exact readings are zero and two sevenths on the isolated seven-shell window. Both allow a reported one seventh when the error is one seventh.",
+    "scope": "The bound is specific to the uniform average. For any nonnegative center weight the sharp overlap threshold is that weight, with signed neighbor weights allowed.",
+    "detail": "Leaving out the center makes the two weighted readings identical even with exact arithmetic.",
+    "sources": [
+      {
+        "href": "PrimeFactors/IsolatedTwoSquareShells.lean",
+        "label": "Weighted identity and sharp tolerance"
+      },
+      {
+        "href": "discoveries/when-the-neighbors-cannot-predict-the-circle-shell.md",
+        "label": "Conditions, examples and source estimates"
+      }
+    ]
+  },
+  {
+    "id": "fixed-wheel-square-decision-count",
+    "category": "limits",
+    "title": "Every unit residue modulo 9,240 still permits more than 2¹⁹⁹⁸ products per square-answer pattern",
+    "impact": "The products have 2,048 bits and both primes have 1,024 bits. Their ratio lies strictly between 14/13 and 5/4.",
+    "scope": "Each compatible answer pattern is counted separately. The finite-width count assumes the published Bennett–Martin–O’Bryant–Rechnitzer progression bound as a Lean premise.",
+    "detail": "A separate unconditional theorem gives failures of any fixed residue-only rule at arbitrarily large equal prime widths.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedWidthSquareDecisionWheel.lean",
+        "label": "Population and fixed widths"
+      },
+      {
+        "href": "discoveries/when-the-neighbors-cannot-predict-the-circle-shell.md",
+        "label": "Conditions, examples and source estimates"
+      }
+    ]
+  },
+  {
+    "id": "isolated-shell-prime-census",
+    "category": "cases",
+    "title": "In one residue class the neighbors are empty for all 25 prime pairs while the center changes",
+    "impact": "The center has two points on 4 of 7 nine-bit pairs and 12 of 18 ten-bit pairs. Every other center is empty.",
+    "scope": "All sorted pairs at the two tested prime widths with full-width products equal to 185 modulo 288. The other two tested classes retain their own denominators.",
+    "detail": "Across all three classes the coordinate sieve checked 170 neighbors of eligible products and found no representations.",
+    "sources": [
+      {
+        "href": "benchmarks/isolated-shell-readings.json",
+        "label": "Complete small census and cost"
+      },
+      {
+        "href": "discoveries/when-the-neighbors-cannot-predict-the-circle-shell.md",
+        "label": "Conditions, examples and source estimates"
+      }
+    ]
+  },
+  {
     "id": "circle-two-chart-partition",
     "category": "formulas",
     "title": "Columns and diagonals count the whole circle sector with a closed polygon in the middle",
