@@ -1715,3 +1715,6 @@ import PrimeFactors.PlusGridAffineCoordinates
 import PrimeFactors.AffineWordInterpolation
 import PrimeFactors.PlusGridStateInterpolation
 import PrimeFactors.LastGridPrimeFrequency
+import PrimeFactors.DelayedGridSeparation
+import PrimeFactors.EighthPrefixPrimeSums
+import PrimeFactors.QuarterEndpointRecovery

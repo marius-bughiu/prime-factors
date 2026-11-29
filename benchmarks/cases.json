@@ -1,5 +1,45 @@
 [
   {
+    "id": "delayed-grid-control-3713",
+    "description": "Chosen small prime product for delayed grid or common-product sum comparisons.",
+    "n": "3713",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["47", "79"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "delayed-grid-control-86657",
+    "description": "Chosen small prime product for delayed grid or common-product sum comparisons.",
+    "n": "86657",
+    "max_steps": 27,
+    "status": "complete",
+    "factors": ["193", "449"],
+    "remaining": [],
+    "fermat_steps": 27
+  },
+  {
+    "id": "delayed-grid-control-47617",
+    "description": "Chosen small prime product for delayed grid or common-product sum comparisons.",
+    "n": "47617",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "2801"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "delayed-grid-control-145921",
+    "description": "Chosen small prime product for delayed grid or common-product sum comparisons.",
+    "n": "145921",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["337", "433"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
     "id": "rational-prefix-sign-control-124439041",
     "description": "Chosen product for testing the sign ambiguity of fixed rational Jacobi prefixes.",
     "n": "124439041",

@@ -1,5 +1,71 @@
 [
   {
+    "id": "eighth-grid-misses-aligned-prime-sums",
+    "category": "limits",
+    "title": "The first eighth of the grid can miss a sum bit even when its sign is known",
+    "impact": "At denominator 128, the first 16 parities agree for products 47,617 and 145,921. Both products are 2,561 modulo 4,096, yet their sums differ by 2,048.",
+    "scope": "Every numerator up to the stated endpoint at one denominator, with the public product remainder and common sum sign supplied. Distinct products can be arbitrarily large.",
+    "detail": "At general width L=8D with positive D divisible by 16, the difference is half of L²/4. The first different observation comes at numerator D+1.",
+    "sources": [
+      {
+        "href": "discoveries/which-prime-sum-bit-the-first-eighth-can-miss.md",
+        "label": "Example and construction"
+      },
+      {
+        "href": "PrimeFactors/EighthPrefixPrimeSums.lean",
+        "label": "Prime realization and exact sum gap"
+      },
+      {
+        "href": "tests/test_delayed_grid_separation.py",
+        "label": "Independent signed scans"
+      }
+    ]
+  },
+  {
+    "id": "positive-grid-late-separation",
+    "category": "limits",
+    "title": "Restricting the allowed numerators can delay the first different bit",
+    "impact": "At width 128 the positive grid can need numerator 49, the negative grid 51, and an odd-only menu 33. Allowing every numerator can still require 17.",
+    "scope": "Worst-case lower bounds from specific residue pairs, each compared at the same public product remainder. Larger-width sufficiency of these cutoffs is an open conjecture.",
+    "detail": "Exact floor formulas prove the four families of lower bounds. Choosing the next numerator adaptively still leaves the displayed pairs identical below their thresholds.",
+    "sources": [
+      {
+        "href": "discoveries/how-late-the-grid-first-separates-two-endings.md",
+        "label": "Numerator menus and costs"
+      },
+      {
+        "href": "PrimeFactors/DelayedGridSeparation.lean",
+        "label": "General threshold proofs"
+      },
+      {
+        "href": "benchmarks/delayed-grid-separation.json",
+        "label": "Bounded panel census"
+      }
+    ]
+  },
+  {
+    "id": "first-quarter-grid-endpoint-recovery",
+    "category": "gains",
+    "title": "A fixed set of first-quarter prefix parities recovers the whole positive grid",
+    "impact": "At dyadic width L≥32, the schedule uses L/8 endpoints through numerator L/4−1. It reconstructs observations that originally reached nearly half the period.",
+    "scope": "Exact endpoint parity queries for distinct odd prime factors with eligible public product. Each parity still requires its own acquisition method.",
+    "detail": "A separate exhaustive census through modulus 131,072 tests a shorter initial interval. The proven schedule uses reflection and does not assume that conjecture.",
+    "sources": [
+      {
+        "href": "discoveries/recovering-the-grid-from-the-first-quarter.md",
+        "label": "Schedule, census and distinction"
+      },
+      {
+        "href": "PrimeFactors/QuarterEndpointRecovery.lean",
+        "label": "Recursive reconstruction"
+      },
+      {
+        "href": "experiments/eighth_endpoint_census.cpp",
+        "label": "Opt-in exhaustive census"
+      }
+    ]
+  },
+  {
     "id": "positive-grid-affine-basis",
     "category": "formulas",
     "title": "Every question about a grid state has a unique weighted-parity formula",

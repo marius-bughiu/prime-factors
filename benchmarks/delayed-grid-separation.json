@@ -1,0 +1,660 @@
+{
+  "census": [
+    {
+      "width": 8,
+      "public_panels": 1,
+      "states_per_panel": 2,
+      "modeled_raw_cells": 6,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 1,
+          "earliest_panel_max": 1,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 3,
+          "earliest_panel_max": 3,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 1,
+          "earliest_panel_max": 1,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 1,
+          "earliest_panel_max": 1,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 16,
+      "public_panels": 2,
+      "states_per_panel": 3,
+      "modeled_raw_cells": 42,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 7,
+          "earliest_panel_max": 7,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 5,
+          "earliest_panel_max": 5,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 3,
+          "earliest_panel_max": 5,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 2,
+          "earliest_panel_max": 2,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 32,
+      "public_panels": 4,
+      "states_per_panel": 5,
+      "modeled_raw_cells": 300,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 9,
+          "earliest_panel_max": 15,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              9,
+              25
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 11,
+          "earliest_panel_max": 13,
+          "example_public_panel": 9,
+          "earlier_collision": [
+            [
+              17,
+              25
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 5,
+          "earliest_panel_max": 9,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              9,
+              25
+            ],
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 3,
+          "earliest_panel_max": 5,
+          "example_public_panel": 17,
+          "earlier_collision": [
+            [
+              5,
+              29
+            ],
+            [
+              13,
+              21
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 64,
+      "public_panels": 8,
+      "states_per_panel": 9,
+      "modeled_raw_cells": 2232,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 17,
+          "earliest_panel_max": 31,
+          "example_public_panel": 33,
+          "earlier_collision": [
+            [
+              5,
+              45
+            ],
+            [
+              9,
+              25
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 19,
+          "earliest_panel_max": 29,
+          "example_public_panel": 25,
+          "earlier_collision": [
+            [
+              13,
+              61
+            ],
+            [
+              41,
+              49
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 7,
+          "earliest_panel_max": 17,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              17,
+              49
+            ],
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 5,
+          "earliest_panel_max": 10,
+          "example_public_panel": 49,
+          "earlier_collision": [
+            [
+              5,
+              61
+            ],
+            [
+              21,
+              45
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 128,
+      "public_panels": 16,
+      "states_per_panel": 17,
+      "modeled_raw_cells": 17136,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 23,
+          "earliest_panel_max": 49,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              49,
+              81
+            ],
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 19,
+          "earliest_panel_max": 51,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              17,
+              113
+            ],
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 11,
+          "earliest_panel_max": 33,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              33,
+              97
+            ],
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 6,
+          "earliest_panel_max": 17,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              17,
+              113
+            ],
+            [
+              49,
+              81
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 256,
+      "public_panels": 32,
+      "states_per_panel": 33,
+      "modeled_raw_cells": 134112,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 31,
+          "earliest_panel_max": 97,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              97,
+              161
+            ],
+            [
+              129,
+              129
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 35,
+          "earliest_panel_max": 99,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              33,
+              225
+            ],
+            [
+              129,
+              129
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 15,
+          "earliest_panel_max": 65,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              65,
+              193
+            ],
+            [
+              129,
+              129
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 8,
+          "earliest_panel_max": 33,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              33,
+              225
+            ],
+            [
+              97,
+              161
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 512,
+      "public_panels": 64,
+      "states_per_panel": 65,
+      "modeled_raw_cells": 1060800,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 41,
+          "earliest_panel_max": 193,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              193,
+              321
+            ],
+            [
+              257,
+              257
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 37,
+          "earliest_panel_max": 195,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              65,
+              449
+            ],
+            [
+              257,
+              257
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 23,
+          "earliest_panel_max": 129,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              129,
+              385
+            ],
+            [
+              257,
+              257
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 13,
+          "earliest_panel_max": 65,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              65,
+              449
+            ],
+            [
+              193,
+              321
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "width": 1024,
+      "public_panels": 128,
+      "states_per_panel": 129,
+      "modeled_raw_cells": 8437632,
+      "menus": {
+        "positive": {
+          "earliest_panel_min": 47,
+          "earliest_panel_max": 385,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              385,
+              641
+            ],
+            [
+              513,
+              513
+            ]
+          ]
+        },
+        "negative": {
+          "earliest_panel_min": 51,
+          "earliest_panel_max": 387,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              129,
+              897
+            ],
+            [
+              513,
+              513
+            ]
+          ]
+        },
+        "odd": {
+          "earliest_panel_min": 27,
+          "earliest_panel_max": 257,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              257,
+              769
+            ],
+            [
+              513,
+              513
+            ]
+          ]
+        },
+        "all": {
+          "earliest_panel_min": 18,
+          "earliest_panel_max": 129,
+          "example_public_panel": 1,
+          "earlier_collision": [
+            [
+              129,
+              897
+            ],
+            [
+              385,
+              641
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "measured_width": 128,
+  "products": [
+    {
+      "slope": 1,
+      "n": 1921,
+      "prime_factors": [
+        "17",
+        "113"
+      ],
+      "public_remainder": 1,
+      "raw_word_hex": "0x8081c1c3e3e7f7f",
+      "max_shared_direct_positions": 945
+    },
+    {
+      "slope": 2,
+      "n": 6913,
+      "prime_factors": [
+        "31",
+        "223"
+      ],
+      "public_remainder": 1,
+      "raw_word_hex": "0x2222222277777777",
+      "max_shared_direct_positions": 3402
+    },
+    {
+      "slope": 3,
+      "n": 3713,
+      "prime_factors": [
+        "47",
+        "79"
+      ],
+      "public_remainder": 1,
+      "raw_word_hex": "0x80849496b6b7f7f",
+      "max_shared_direct_positions": 1827
+    },
+    {
+      "slope": 4,
+      "n": 86657,
+      "prime_factors": [
+        "193",
+        "449"
+      ],
+      "public_remainder": 1,
+      "raw_word_hex": "0x5555555555555555",
+      "max_shared_direct_positions": 42651
+    }
+  ],
+  "measured_first_differences": [
+    {
+      "slopes": [
+        3,
+        4
+      ],
+      "menu": "positive",
+      "first_site": 49,
+      "disagreeing_sites": 4
+    },
+    {
+      "slopes": [
+        3,
+        4
+      ],
+      "menu": "negative",
+      "first_site": 19,
+      "disagreeing_sites": 12
+    },
+    {
+      "slopes": [
+        3,
+        4
+      ],
+      "menu": "odd",
+      "first_site": 19,
+      "disagreeing_sites": 16
+    },
+    {
+      "slopes": [
+        1,
+        4
+      ],
+      "menu": "negative",
+      "first_site": 51,
+      "disagreeing_sites": 4
+    },
+    {
+      "slopes": [
+        2,
+        4
+      ],
+      "menu": "odd",
+      "first_site": 33,
+      "disagreeing_sites": 16
+    },
+    {
+      "slopes": [
+        1,
+        3
+      ],
+      "menu": "all",
+      "first_site": 17,
+      "disagreeing_sites": 16
+    },
+    {
+      "slopes": [
+        3,
+        4
+      ],
+      "menu": "all",
+      "first_site": 2,
+      "disagreeing_sites": 32
+    }
+  ]
+}
