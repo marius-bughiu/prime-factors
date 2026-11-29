@@ -1,5 +1,81 @@
 [
   {
+    "id": "seven-pairs-all-negative-orders",
+    "category": "gains",
+    "title": "Seven pairs predict every remaining low-32-bit reading",
+    "impact": "The readings at 0, −2, −4, −6, −8, −10 and −12 suffice for both quadratic series at every nonpositive integer. A 235-bit encoding stores everything required.",
+    "scope": "Nonsquare denominators equal to one modulo eight. All negative odd finite readings vanish. Identifying the finite values with ordinary L-values uses the classical formula.",
+    "detail": "The shorter representation uses two signed combinations. A carry correction preserves the top bit when converting them back. Computing the initial readings from N still has a cost.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticMomentGridRecurrence.lean",
+        "label": "Native recurrence, odd orders and 235-bit encoding"
+      },
+      {
+        "href": "PrimeFactors/PairedGridEncoding.lean",
+        "label": "Word count and correction"
+      },
+      {
+        "href": "discoveries/replaying-seven-pairs-of-quadratic-moments.md",
+        "label": "Worked seeds and independent checks"
+      }
+    ]
+  },
+  {
+    "id": "even-moment-235-population",
+    "category": "limits",
+    "title": "A complete 32-bit reading history can leave over 2¹⁷⁵⁹ full-size products",
+    "impact": "Within each prescribed common prime class modulo eight, more than 2¹⁷⁵⁹ balanced 2,048-bit products can give identical values at all measured orders. Their prime sums take more than 2⁷³⁹ distinct values.",
+    "scope": "Distinct 1,024-bit primes with ratio below 13/12. Lean assumes the published unconditional prime-count bound at modulus 9,240.",
+    "detail": "The shared observations can differ between prime classes. The count describes these readings alone. A method using the whole product can distinguish inputs in other ways.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EvenMomentTranscriptPopulation.lean",
+        "label": "Product and factor-sum counts"
+      },
+      {
+        "href": "discoveries/how-many-products-share-every-even-order-reading.md",
+        "label": "Families, assumptions and observation model"
+      }
+    ]
+  },
+  {
+    "id": "seven-pair-replay-high-bit",
+    "category": "cases",
+    "title": "A lost carry changes the answer by 2³¹",
+    "impact": "Starting from one 235-bit word per product, the recurrence reproduced all 104 held-out component readings for 33 and 161 through order 64. Wrapping the signed sums before division lost the top bit.",
+    "scope": "Two selected small semiprimes. The prediction uses only the stored word after setup. Exact Bernoulli evaluations provide independent comparison values.",
+    "detail": "At 161 the incorrect and correct answers on one branch are 1,985,848,944 and 4,133,332,592. The replay tests both packing and recurrence arithmetic.",
+    "sources": [
+      {
+        "href": "benchmarks/degree-seven-moment-replay.json",
+        "label": "Two packed words and exact comparisons"
+      },
+      {
+        "href": "discoveries/replaying-seven-pairs-of-quadratic-moments.md",
+        "label": "Precision and division by two"
+      }
+    ]
+  },
+  {
+    "id": "odd-square-grid-degree",
+    "category": "limits",
+    "title": "An order-six rule fails for unrestricted symmetric character weights",
+    "impact": "Degree seven suffices for either signed 32-bit polynomial recurrence. Every monic polynomial of degree at most six fails for a permissible antisymmetric integer weight.",
+    "scope": "A model allowing arbitrary integer weights with the required reflection symmetry. Its lower bound does not assert that an actual Jacobi weight attains the obstruction.",
+    "detail": "The two sign combinations use the two possible residue classes of odd squares modulo 16. The bounds follow from a factorial divisor on each grid.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EvenMomentFactorialBounds.lean",
+        "label": "Factorial divisibility and degree-six obstruction"
+      },
+      {
+        "href": "discoveries/how-many-even-moment-readings-determine-the-rest.md",
+        "label": "Sample counts and the weight model"
+      }
+    ]
+  },
+  {
     "id": "all-even-orders-bits",
     "category": "formulas",
     "title": "The spacing between two even orders predicts which low bits repeat",

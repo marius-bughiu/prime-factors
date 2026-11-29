@@ -1,0 +1,120 @@
+{
+  "modulus": 4294967296,
+  "seed_pairs_per_product": 7,
+  "uncompressed_seed_bits_per_product": 448,
+  "packed_seed_bits_per_product": 235,
+  "last_index": 32,
+  "checked_signed_precision_bits": 34,
+  "checked_holdout_components": 104,
+  "diagonal_coefficients": [
+    186374348685,
+    -48859167279,
+    4367419049,
+    -187577299,
+    4349975,
+    -55741,
+    371
+  ],
+  "cross_coefficients": [
+    -172335578940,
+    32748635976,
+    -2179923172,
+    68649840,
+    -1110340,
+    8904,
+    -28
+  ],
+  "cases": [
+    {
+      "n": 33,
+      "packed_seed_hex": "7773f2b0e9fd3d7180001dffffffffe5e4c7785630384ffffab40000003",
+      "checkpoints": [
+        {
+          "index": 7,
+          "residues": [
+            1431563156,
+            91960
+          ]
+        },
+        {
+          "index": 16,
+          "residues": [
+            1008265988,
+            919152904
+          ]
+        },
+        {
+          "index": 32,
+          "residues": [
+            2856277508,
+            10015240
+          ]
+        }
+      ]
+    },
+    {
+      "n": 161,
+      "packed_seed_hex": "23ec2babcb38d08c8005a6a0000000a48594a55276355ffef45c0000006",
+      "checkpoints": [
+        {
+          "index": 7,
+          "residues": [
+            4133332592,
+            695850472
+          ]
+        },
+        {
+          "index": 16,
+          "residues": [
+            2510807568,
+            337271304
+          ]
+        },
+        {
+          "index": 32,
+          "residues": [
+            3061236752,
+            3612455944
+          ]
+        }
+      ],
+      "seed_carry_control": {
+        "index": 1,
+        "A_mod_2_to_31": 2147209590,
+        "A0_mod_2_to_31": 1073467766,
+        "B_mod_2_to_31": 185186,
+        "Bstar_mod_2_to_31": 1073927010,
+        "uncorrected": [
+          2147305904,
+          2146565160
+        ],
+        "correct": [
+          4294789552,
+          4294048808
+        ]
+      },
+      "wrapped_half_control": {
+        "signed_residues_32": [
+          534215768,
+          3437482120
+        ],
+        "naive_halves": [
+          1985848944,
+          2843334120
+        ],
+        "canonical_next": [
+          4133332592,
+          695850472
+        ],
+        "perturbed_last_seed": [
+          3283362512,
+          1313323976
+        ],
+        "perturbed_next": [
+          1985848944,
+          2843334120
+        ]
+      }
+    }
+  ]
+}
