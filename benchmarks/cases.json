@@ -1,5 +1,15 @@
 [
   {
+    "id": "selected-dyadic-grid-26441",
+    "description": "Chosen prime product whose width-64 residue is 9 and width-128 residue is 73, allowing the public width selector to exit at its second grid.",
+    "n": "26441",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["137", "193"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "short-byte-control-2305",
     "description": "Chosen prime product with public byte one showing a distinct attainable answer to the two-reading decoder.",
     "n": "2305",

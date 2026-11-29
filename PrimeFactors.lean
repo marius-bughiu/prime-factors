@@ -1751,3 +1751,6 @@ import PrimeFactors.ThreeDyadicSignedByte
 import PrimeFactors.NinthPrefixExceptionalStates
 import PrimeFactors.NinthPrefixPredictionError
 import PrimeFactors.DirectPrefixMidpointCost
+import PrimeFactors.ProductDependentNinthPrefix
+import PrimeFactors.ProductDependentPrefixByte
+import PrimeFactors.AdaptiveByteFrequency

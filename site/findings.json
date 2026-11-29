@@ -1,5 +1,71 @@
 [
   {
+    "id": "product-dependent-short-dyadic-grid",
+    "category": "gains",
+    "title": "A product-dependent dyadic grid avoids the one-ninth exception",
+    "impact": "For every eligible product of distinct primes, the sparse five-bit readings can stop at 3N/32. For 26,441 the new endpoint takes 2,478 positions versus 3,305 at the base grid's last point.",
+    "scope": "The public input chooses the first width W=64·2ᵏ for which N modulo W differs from 9. The earlier one-ninth lower bound fixes a finite menu across inputs of unrestricted size.",
+    "detail": "Only six ending pairs cause the last-point ambiguity, and every one has product remainder 9. The first width avoiding it always exists because N differs from 9. At 2,048 bits at most 4,089 early parities suffice even if the width is fixed in advance for that bounded domain.",
+    "sources": [
+      {
+        "href": "discoveries/choosing-a-grid-from-the-public-product.md",
+        "label": "Selection, bounds and example"
+      },
+      {
+        "href": "PrimeFactors/ProductDependentNinthPrefix.lean",
+        "label": "Public selector and sparse recovery"
+      },
+      {
+        "href": "PrimeFactors/NinthPrefixExceptionalStates.lean",
+        "label": "Exceptional residue classification"
+      }
+    ]
+  },
+  {
+    "id": "product-dependent-short-dyadic-byte",
+    "category": "gains",
+    "title": "The signed-sum byte is also determined by 3/32 on the selected dyadic grid",
+    "impact": "Start the public width selection at 128 and include the parity through 5N/128. All eight bits are recovered without lengthening the five-bit scan.",
+    "scope": "Distinct primes with N equal to 1 modulo 8. For W=64·2ᵈ with d≥1, use the public remainder modulo both W and 256 and at most 6+2d readings.",
+    "detail": "The product-selected width rules out the one remaining five-bit ambiguity. The first-sixteenth parity already lies in the menu, and the extra 5N/128 parity supplies the final bit. Direct summation still takes more than 2²⁰⁴³ positions on a 2,048-bit input.",
+    "sources": [
+      {
+        "href": "discoveries/reading-the-low-byte-on-a-product-dependent-grid.md",
+        "label": "Width selection for eight bits"
+      },
+      {
+        "href": "PrimeFactors/ProductDependentPrefixByte.lean",
+        "label": "Endpoint, cost and measured result"
+      },
+      {
+        "href": "tests/test_product_dependent_prefix_byte.py",
+        "label": "Direct checks at widths 128 and 512"
+      }
+    ]
+  },
+  {
+    "id": "adaptive-byte-equal-weights",
+    "category": "formulas",
+    "title": "Four signed-sum bytes keep equal weights even after fixing additional public product digits",
+    "impact": "On each eligible h-bit product suffix, h≥8, every possible signed byte occupies exactly 2ʰ⁻³ of the 2ʰ⁻¹ ordered odd factor endings. A suffix-only guess has success at most one quarter in this model.",
+    "scope": "Uniform odd first-factor residue modulo 2ʰ, with its partner determined by the fixed product suffix. This is a residue population. A bounded sample of actual primes can have different weights.",
+    "detail": "Each two-answer transcript of the adaptive decoder has equal weight and selects one signed byte. At eight bits the count is 32 per byte. Among distinct primes below 64 with product 1 modulo 256, only 29 and 53 occur, giving byte 82.",
+    "sources": [
+      {
+        "href": "discoveries/four-equally-likely-signed-sum-bytes.md",
+        "label": "Weights and sampling distinction"
+      },
+      {
+        "href": "PrimeFactors/AdaptiveByteFrequency.lean",
+        "label": "Exact fibers and guess bound"
+      },
+      {
+        "href": "PrimeFactors/AdaptiveByteReadings.lean",
+        "label": "Two-answer decoder"
+      }
+    ]
+  },
+  {
     "id": "direct-prefix-work-vs-midpoint",
     "category": "limits",
     "title": "Even the earliest width-128 scan uses more positions than the complete midpoint search",
