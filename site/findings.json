@@ -1,5 +1,63 @@
 [
   {
+    "id": "dyadic-jacobi-sampling-cutoff",
+    "category": "gains",
+    "title": "Doubling reduces the fraction of the Jacobi period requiring direct samples",
+    "impact": "At 1,769, direct samples through 309 supply the whole first quarter through 442. At 2,048 bits a ten-stage cutoff occupies about 17.5092% of the period.",
+    "scope": "Denominators equal to one modulo eight. The recurrence saves direct symbol calls while retaining linear table work. Thresholds come from known doubling-map orbits.",
+    "detail": "Nonunits at exact rational boundaries contribute zero. Under only evenness, periodicity, doubling invariance and zero total, an explicit family makes one fifth sharp.",
+    "sources": [
+      {
+        "href": "discoveries/how-far-doubling-shortens-a-jacobi-scan.md",
+        "label": "Sample count, orbit fractions and costs"
+      },
+      {
+        "href": "PrimeFactors/DyadicJacobiPrefixDescent.lean",
+        "label": "Genuine-character descent"
+      },
+      {
+        "href": "PrimeFactors/FifthJacobiPrefixScan.lean",
+        "label": "Abstract sharpness"
+      }
+    ]
+  },
+  {
+    "id": "unrestricted-grid-exact-235",
+    "category": "limits",
+    "title": "Two freely weighted grids have exactly 2^235 possible reading sequences at 32 bits",
+    "impact": "Seven freely weighted nodes on each progression realize all 235 bits allowed by the abstract grid bounds.",
+    "scope": "Finite signed integer measures chosen independently on the two grids. How a true product restricts their common Jacobi weights is a separate arithmetic question.",
+    "detail": "Signed differences isolate all seven Newton coordinates. Every finitely supported measure on either full progression agrees at the first seven powers with one supported on the seven selected nodes.",
+    "sources": [
+      {
+        "href": "discoveries/why-the-two-free-grids-need-235-bits.md",
+        "label": "Independent coordinates and exact count"
+      },
+      {
+        "href": "PrimeFactors/TwoGridMeasurePopulation.lean",
+        "label": "Attainability, count and finite support"
+      }
+    ]
+  },
+  {
+    "id": "all-prefix-jacobi-fourier-support",
+    "category": "limits",
+    "title": "Rounding every Jacobi prefix with one Fourier series takes more than N/5 frequencies",
+    "impact": "For N=697 the stronger bound requires at least 147 frequencies. It applies even if the frequencies and their complex coefficients are chosen for that product.",
+    "scope": "Uniform absolute error below one half on every prefix of a product of distinct odd primes. The N/5 form assumes each prime is at least 20.",
+    "detail": "The argument compares energy in two neighboring symbols with the energy a single frequency can capture. An approximation adapted to one cutoff has a separate cost.",
+    "sources": [
+      {
+        "href": "discoveries/why-a-short-fourier-series-cannot-round-every-jacobi-prefix.md",
+        "label": "Ordinary prefix sums and exact bound"
+      },
+      {
+        "href": "PrimeFactors/JacobiPrefixFourierBudget.lean",
+        "label": "Correlation, Parseval and rounding"
+      }
+    ]
+  },
+  {
     "id": "prime-class-even-moment-slope",
     "category": "gains",
     "title": "Two readings distinguish two pairs of possible prime endings",

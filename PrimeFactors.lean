@@ -1685,3 +1685,7 @@ import PrimeFactors.QuarterJacobiPrefixGrid
 import PrimeFactors.SmoothedEvenMomentTail
 import PrimeFactors.BernoulliEighthMomentBridge
 import PrimeFactors.EvenMomentSlope
+import PrimeFactors.TwoGridMeasurePopulation
+import PrimeFactors.FifthJacobiPrefixScan
+import PrimeFactors.DyadicJacobiPrefixDescent
+import PrimeFactors.JacobiPrefixFourierBudget
