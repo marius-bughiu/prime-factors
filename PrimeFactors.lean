@@ -1679,3 +1679,7 @@ import PrimeFactors.PairedGridEncoding
 import PrimeFactors.QuadraticMomentExtrapolation
 import PrimeFactors.QuadraticMomentGridRecurrence
 import PrimeFactors.EvenMomentTranscriptPopulation
+import PrimeFactors.JacobiProgressionWeights
+import PrimeFactors.OrderedDyadicMomentReadings
+import PrimeFactors.QuarterJacobiPrefixGrid
+import PrimeFactors.SmoothedEvenMomentTail

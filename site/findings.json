@@ -1,5 +1,49 @@
 [
   {
+    "id": "quarter-scan-even-bernoulli-moments",
+    "category": "gains",
+    "title": "One quarter of the Jacobi period supplies both readings at every even order",
+    "impact": "At product 1,769 and modulus 512 the scan uses 442 symbol calls. The direct evaluator visits 226,432 progression terms and makes 884 symbol calls.",
+    "scope": "Finite readings for nonsquare products equal to one modulo eight, including imprimitive examples. The quarter scan still takes at least 2^2045 symbol positions for a 2,048-bit product.",
+    "detail": "An endpoint identity reconstructs all the missing prefixes by subtraction. A streaming evaluation can keep one live prefix and accumulate a fixed set of orders.",
+    "sources": [
+      {
+        "href": "discoveries/reading-even-moments-with-one-ordered-jacobi-scan.md",
+        "label": "Derivation and measured work"
+      },
+      {
+        "href": "PrimeFactors/QuarterJacobiPrefixGrid.lean",
+        "label": "Exact endpoint identity and decoder"
+      },
+      {
+        "href": "benchmarks/ordered-jacobi-moment-rows.json",
+        "label": "Six bounded examples"
+      }
+    ]
+  },
+  {
+    "id": "theta-seven-exact-moment-cutoff",
+    "category": "gains",
+    "title": "A Gaussian cutoff recovers fourteen exact readings at square-root scale",
+    "impact": "At conductors d up to 2^2051, retaining odd indices through about 55√d suffices for rounding all seven orders at both conductors under the stated precision bounds.",
+    "scope": "Assumes the primitive odd theta identity, root number +1 and integral targets. At 2,048 bits the larger conductor still needs more than 2^1029 positions in this schedule.",
+    "detail": "Lean bounds the omitted tail, normalized term errors and accumulation. On three small products all 42 independently computed intervals contained the correct integer.",
+    "sources": [
+      {
+        "href": "discoveries/rounding-seven-readings-with-the-odd-theta-series.md",
+        "label": "Assumptions, cutoff and measured examples"
+      },
+      {
+        "href": "PrimeFactors/SmoothedEvenMomentTail.lean",
+        "label": "Truncation and rounding proof"
+      },
+      {
+        "href": "benchmarks/smoothed-even-moment-intervals.json",
+        "label": "Directed-interval controls"
+      }
+    ]
+  },
+  {
     "id": "seven-pairs-all-negative-orders",
     "category": "gains",
     "title": "Seven pairs predict every remaining low-32-bit reading",

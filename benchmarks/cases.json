@@ -1,5 +1,29 @@
 [
   {
+    "id": "ordered-jacobi-quarter-1769",
+    "description": "Chosen small product for comparing one streamed quarter-period scan with independent full-period readings.",
+    "n": "1769",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "61"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "ordered-jacobi-quarter-153",
+    "description": "Chosen imprimitive denominator for checking quarter-period readings with a repeated prime factor.",
+    "n": "153",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": [
+      "3",
+      "3",
+      "17"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "even-moment-excess-3017",
     "description": "Chosen small product for unequal extra divisibility at two consecutive steps of size two.",
     "n": "3017",

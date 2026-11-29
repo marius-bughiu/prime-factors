@@ -1,0 +1,409 @@
+{
+  "orders": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "cases": [
+    {
+      "n": 33,
+      "modulus": 8,
+      "residues": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 16,
+        "progression_terms": 66,
+        "rows": 2
+      },
+      "ordered": {
+        "jacobi_calls": 12,
+        "prefix_terms": 12,
+        "intervals": 2,
+        "nonempty_intervals": 2
+      },
+      "quarter": {
+        "jacobi_calls": 8,
+        "prefix_terms": 8,
+        "intervals": 2,
+        "nonempty_intervals": 2,
+        "inferred_prefixes": 1,
+        "stored_prefixes": 4
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 8,
+        "prefix_terms": 8,
+        "intervals": 2,
+        "nonempty_intervals": 2,
+        "coefficient_terms": 3,
+        "parent_steps": 1,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 1,
+        "with_nonzero_symbol": 1
+      }
+    },
+    {
+      "n": 33,
+      "modulus": 256,
+      "residues": [
+        [
+          4,
+          8
+        ],
+        [
+          116,
+          216
+        ],
+        [
+          100,
+          40
+        ],
+        [
+          212,
+          248
+        ],
+        [
+          196,
+          72
+        ],
+        [
+          52,
+          24
+        ],
+        [
+          36,
+          104
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 16,
+        "progression_terms": 2112,
+        "rows": 64
+      },
+      "ordered": {
+        "jacobi_calls": 16,
+        "prefix_terms": 16,
+        "intervals": 64,
+        "nonempty_intervals": 16
+      },
+      "quarter": {
+        "jacobi_calls": 8,
+        "prefix_terms": 8,
+        "intervals": 64,
+        "nonempty_intervals": 8,
+        "inferred_prefixes": 63,
+        "stored_prefixes": 128
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 8,
+        "prefix_terms": 8,
+        "intervals": 64,
+        "nonempty_intervals": 8,
+        "coefficient_terms": 127,
+        "parent_steps": 120,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 31,
+        "with_nonzero_symbol": 20
+      }
+    },
+    {
+      "n": 161,
+      "modulus": 64,
+      "residues": [
+        [
+          16,
+          8
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          16,
+          8
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 80,
+        "progression_terms": 2576,
+        "rows": 16
+      },
+      "ordered": {
+        "jacobi_calls": 77,
+        "prefix_terms": 77,
+        "intervals": 16,
+        "nonempty_intervals": 16
+      },
+      "quarter": {
+        "jacobi_calls": 40,
+        "prefix_terms": 40,
+        "intervals": 16,
+        "nonempty_intervals": 16,
+        "inferred_prefixes": 15,
+        "stored_prefixes": 32
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 40,
+        "prefix_terms": 40,
+        "intervals": 16,
+        "nonempty_intervals": 16,
+        "coefficient_terms": 31,
+        "parent_steps": 26,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 7,
+        "with_nonzero_symbol": 6
+      }
+    },
+    {
+      "n": 697,
+      "modulus": 256,
+      "residues": [
+        [
+          8,
+          48
+        ],
+        [
+          104,
+          208
+        ],
+        [
+          200,
+          112
+        ],
+        [
+          40,
+          16
+        ],
+        [
+          136,
+          176
+        ],
+        [
+          232,
+          80
+        ],
+        [
+          72,
+          240
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 348,
+        "progression_terms": 44608,
+        "rows": 64
+      },
+      "ordered": {
+        "jacobi_calls": 345,
+        "prefix_terms": 345,
+        "intervals": 64,
+        "nonempty_intervals": 64
+      },
+      "quarter": {
+        "jacobi_calls": 174,
+        "prefix_terms": 174,
+        "intervals": 64,
+        "nonempty_intervals": 64,
+        "inferred_prefixes": 63,
+        "stored_prefixes": 128
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 174,
+        "prefix_terms": 174,
+        "intervals": 64,
+        "nonempty_intervals": 64,
+        "coefficient_terms": 127,
+        "parent_steps": 120,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 31,
+        "with_nonzero_symbol": 29
+      }
+    },
+    {
+      "n": 1769,
+      "modulus": 512,
+      "residues": [
+        [
+          64,
+          28
+        ],
+        [
+          368,
+          492
+        ],
+        [
+          288,
+          316
+        ],
+        [
+          336,
+          12
+        ],
+        [
+          0,
+          92
+        ],
+        [
+          304,
+          44
+        ],
+        [
+          224,
+          380
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 884,
+        "progression_terms": 226432,
+        "rows": 128
+      },
+      "ordered": {
+        "jacobi_calls": 881,
+        "prefix_terms": 881,
+        "intervals": 128,
+        "nonempty_intervals": 128
+      },
+      "quarter": {
+        "jacobi_calls": 442,
+        "prefix_terms": 442,
+        "intervals": 128,
+        "nonempty_intervals": 128,
+        "inferred_prefixes": 127,
+        "stored_prefixes": 256
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 442,
+        "prefix_terms": 442,
+        "intervals": 128,
+        "nonempty_intervals": 128,
+        "coefficient_terms": 255,
+        "parent_steps": 247,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 65,
+        "with_nonzero_symbol": 60
+      }
+    },
+    {
+      "n": 153,
+      "modulus": 64,
+      "residues": [
+        [
+          0,
+          8
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "direct": {
+        "jacobi_calls": 76,
+        "progression_terms": 2448,
+        "rows": 16
+      },
+      "ordered": {
+        "jacobi_calls": 74,
+        "prefix_terms": 74,
+        "intervals": 16,
+        "nonempty_intervals": 16
+      },
+      "quarter": {
+        "jacobi_calls": 38,
+        "prefix_terms": 38,
+        "intervals": 16,
+        "nonempty_intervals": 16,
+        "inferred_prefixes": 15,
+        "stored_prefixes": 32
+      },
+      "streaming_quarter": {
+        "jacobi_calls": 38,
+        "prefix_terms": 38,
+        "intervals": 16,
+        "nonempty_intervals": 16,
+        "coefficient_terms": 31,
+        "parent_steps": 26,
+        "stored_prefixes": 1
+      },
+      "rounding_control": {
+        "paired_ceiling_carries": 7,
+        "with_nonzero_symbol": 6
+      }
+    }
+  ]
+}
