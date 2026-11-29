@@ -1689,3 +1689,13 @@ import PrimeFactors.TwoGridMeasurePopulation
 import PrimeFactors.FifthJacobiPrefixScan
 import PrimeFactors.DyadicJacobiPrefixDescent
 import PrimeFactors.JacobiPrefixFourierBudget
+import PrimeFactors.HigherGridParityDefinitions
+import PrimeFactors.DyadicParityLaneCollapse
+import PrimeFactors.HigherGridParityResidues
+import PrimeFactors.PrimeProductGridDigits
+import PrimeFactors.PrimeGridWordPacking
+import PrimeFactors.PrimeGridSignatureClasses
+import PrimeFactors.SixReadingsPrimeSum
+import PrimeFactors.PrimeGridActualPopulation
+import PrimeFactors.SeventhGridDiagonalBit
+import PrimeFactors.SixReadingSumPopulation

@@ -33,6 +33,7 @@ CHECKS = (
     experiment('adjacent_prefix_levels', '--check', data=('benchmarks/adjacent-prefix-levels.json',)),
     experiment('reciprocal_threshold_corrections', '--check', data=('benchmarks/reciprocal-threshold-corrections.json',)),
     experiment('ramified_sum_residue', '--check', data=('benchmarks/ramified-sum-residue.json',)),
+    experiment('prime_grid_signature', '--check', data=('benchmarks/prime-grid-signature.json',)),
     experiment('even_moment_prime_slope', '--check', data=('benchmarks/even-moment-prime-slope.json',)),
     experiment('ordered_jacobi_moment_rows', '--check', data=('benchmarks/ordered-jacobi-moment-rows.json',)),
     experiment('smoothed_even_moment_intervals', '--check', data=('benchmarks/smoothed-even-moment-intervals.json',)),

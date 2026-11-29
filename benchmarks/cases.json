@@ -1,5 +1,65 @@
 [
   {
+    "id": "grid-sum-control-545",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "545",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "109"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "grid-sum-control-905",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "905",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "181"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "grid-sum-control-1417",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "1417",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "109"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "grid-sum-control-201",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "201",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["3", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "grid-sum-control-6913",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "6913",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["31", "223"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "grid-sum-control-24257",
+    "description": "Chosen small product for the quadratic grid readings and prime-sum residue controls.",
+    "n": "24257",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["127", "191"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
     "id": "even-slope-class-2993",
     "description": "Chosen control with common prime remainder one whose two branches have unequal excess divisibility.",
     "n": "2993",

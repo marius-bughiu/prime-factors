@@ -1,5 +1,85 @@
 [
   {
+    "id": "six-signed-readings-prime-sum-mod512",
+    "category": "gains",
+    "title": "Six readings narrow fourteen possible factor sums modulo 512 to two",
+    "impact": "Orders 0 through −10 at 26-bit precision select a pair of opposite sum residues. With the common prime remainder modulo four supplied, exactly one survives.",
+    "scope": "Distinct odd primes whose product is one modulo eight. The fourteen candidates count admissible modular pairs. Computing the six signed readings remains expensive.",
+    "detail": "At 905 and 1,417 the public remainder is 393 and all primes are 5 modulo eight. The measurements distinguish the true sums 186 and 122.",
+    "sources": [
+      {
+        "href": "discoveries/six-readings-for-the-low-bits-of-the-prime-sum.md",
+        "label": "Examples, measurements and formula"
+      },
+      {
+        "href": "PrimeFactors/SixReadingsPrimeSum.lean",
+        "label": "Native recovery theorem"
+      },
+      {
+        "href": "PrimeFactors/SixReadingSumPopulation.lean",
+        "label": "Exact modular candidate count"
+      }
+    ]
+  },
+  {
+    "id": "actual-quadratic-grid-224-bits",
+    "category": "limits",
+    "title": "Actual prime products need at most 224 bits per known product ending",
+    "impact": "At a fixed public remainder modulo 64, fourteen binary coordinates of the earlier encoding can take only eight patterns. The other coordinates need 221 bits.",
+    "scope": "Complete low-32-bit readings for the two series at nonpositive orders for products of distinct primes with N equal to one modulo eight. This is an upper bound on storage.",
+    "detail": "Each leading grid digit collapses to at most four short terms once the low factor residues are supplied. There are 54 patterns over all admissible product residues.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGridSignatureClasses.lean",
+        "label": "Pattern count and word capacity"
+      },
+      {
+        "href": "discoveries/which-newton-digits-remember-the-prime-endings.md",
+        "label": "Leading digits of the true readings"
+      },
+      {
+        "href": "discoveries/how-two-residue-lanes-cancel-in-a-grid-digit.md",
+        "label": "Floor-sum cancellation"
+      }
+    ]
+  },
+  {
+    "id": "shared-actual-grid-226-population",
+    "category": "limits",
+    "title": "One full 32-bit transcript can occur on more than 2^1768 balanced products",
+    "impact": "Within each of four fixed common prime classes, more than 2^748 different true factor sums can give the same pair of 32-bit readings at every even order.",
+    "scope": "An existence count on balanced 2,048-bit products of 1,024-bit primes, using the stated published prime-count estimate.",
+    "detail": "At most 32 low-bit patterns are possible within the specified class even when the product ending varies. This reduces the number of bits charged in the population argument from 235 to 226.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PrimeGridActualPopulation.lean",
+        "label": "Population and factor-sum counts"
+      },
+      {
+        "href": "discoveries/six-readings-for-the-low-bits-of-the-prime-sum.md",
+        "label": "Derivation and scope"
+      }
+    ]
+  },
+  {
+    "id": "seventh-grid-35-bit-diagonal",
+    "category": "gains",
+    "title": "One extra binary measurement separates the equal prime endings",
+    "impact": "At higher precision, one degree-seven bit splits the four possible equal endings modulo 64 into two pairs. In that case the prime sum has two opposite candidates modulo 4096.",
+    "scope": "An additional signed reading at 35-bit precision for distinct primes with matching endings. The 32-bit analysis uses a separate set of observations.",
+    "detail": "At 24,257 and 6,913 the public products are both one modulo 64. The extra digit takes different values, in agreement with independent full-period Bernoulli sums.",
+    "sources": [
+      {
+        "href": "discoveries/which-extra-reading-separates-equal-prime-endings.md",
+        "label": "Exact values and equal-ending table"
+      },
+      {
+        "href": "PrimeFactors/SeventhGridDiagonalBit.lean",
+        "label": "Nine classes and sum lift"
+      }
+    ]
+  },
+  {
     "id": "dyadic-jacobi-sampling-cutoff",
     "category": "gains",
     "title": "Doubling reduces the fraction of the Jacobi period requiring direct samples",
