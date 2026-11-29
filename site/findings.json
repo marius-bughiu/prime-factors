@@ -1,5 +1,49 @@
 [
   {
+    "id": "fourfold-midpoint-byte-and-separated-floor",
+    "category": "limits",
+    "title": "A free signed sum byte cuts eight possible midpoints to two per block of 128",
+    "impact": "For 623,493,121 the public product byte leaves 33 of 526 midpoints. The correct signed sum byte leaves nine. Even getting the midpoint modulo 128 for free leaves more than 2¹⁰¹⁰ candidates in a separated 2,048-bit family.",
+    "scope": "Counts for the plain ascending midpoint scan using only the stated residue. The 2,048-bit bound assumes 10X < p ≤ 11X and 15X < q < 16X for X = 2¹⁰²⁰. The eight-to-two block count assumes N equals 1 modulo 8.",
+    "detail": "The four possible signed bytes each give two distinct midpoint residues. On the separated family, a scan that retains every midpoint with the correct k low bits and visits at most 2ᵇ candidates requires k + b ≥ 1,018.",
+    "sources": [
+      {
+        "label": "Example, candidate counts and scope",
+        "href": "discoveries/how-many-midpoints-survive-a-free-sum-byte.md"
+      },
+      {
+        "label": "Exact counts on every 128-midpoint block",
+        "href": "PrimeFactors/SignedByteMidpointBlocks.lean"
+      },
+      {
+        "label": "Separated-family lower bound",
+        "href": "PrimeFactors/SeparatedMidpointByteCost.lean"
+      },
+      {
+        "label": "Existing 30-bit prime certificate",
+        "href": "proofs/dyadic-sum-regular-30.lean"
+      }
+    ]
+  },
+  {
+    "id": "exact-uniform-dyadic-refinement-average",
+    "category": "formulas",
+    "title": "A five-bit decoder averages fewer than 5.0625 supplied readings on uniform residues",
+    "impact": "With K allowed doublings, the mean number of refinements is exactly (1 − 4⁻ᴷ)/32. At each cap precisely six ordered residue pairs remain ambiguous.",
+    "scope": "Uniform ordered factor residues at width 64 × 2ᴷ with product 1 modulo 8. This counts supplied parity values, with direct measurement cost accounted for separately.",
+    "detail": "Resolving the six remaining rows with one reading beyond one ninth gives an exact average of 81/16 − 5/(128 × 4ᴷ) readings and determines every row. At depth two there are 120 refinements across 4,096 eligible pairs.",
+    "sources": [
+      {
+        "label": "Mean counts with and without the final reading",
+        "href": "discoveries/mean-readings-before-a-dyadic-refinement-cap.md"
+      },
+      {
+        "label": "Lift counts and exact arithmetic",
+        "href": "PrimeFactors/NinthUniformRefinements.lean"
+      }
+    ]
+  },
+  {
     "id": "sparse-residue-decoder-24-lifts",
     "category": "gains",
     "title": "An ambiguous five-bit reading needs at most 24 new residue checks",

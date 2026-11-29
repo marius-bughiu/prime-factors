@@ -1756,3 +1756,6 @@ import PrimeFactors.ProductDependentPrefixByte
 import PrimeFactors.AdaptiveByteFrequency
 import PrimeFactors.NinthPrefixResidueDecoder
 import PrimeFactors.NinthPredictionPrimeFrequency
+import PrimeFactors.NinthUniformRefinements
+import PrimeFactors.SeparatedMidpointByteCost
+import PrimeFactors.SignedByteMidpointBlocks
