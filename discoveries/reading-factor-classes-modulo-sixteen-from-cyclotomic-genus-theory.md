@@ -1,0 +1,28 @@
+# Reading factor classes modulo sixteen from cyclotomic genus theory
+
+Suppose $N=pq\equiv1\pmod{16}$ for distinct odd primes. Both primes have the same residue modulo 8. When that residue is 1, the two possibilities are $p,q\equiv1\pmod{16}$ and $p,q\equiv9\pmod{16}$. An ordinary ideal class group distinguishes them by one comparison. A second field gives the corresponding comparison between 7 and 15. The required fields can be specified using $N$ alone. [Lean rank and sum theorems](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+Let $\zeta=e^{2\pi i/16}$. In the table, the measured rank is the number of independent order-two ideal classes in the ordinary class group of $K(\sqrt N)$. The rank intervals follow from the ambiguous class-number formula. Lean takes its arithmetic specialization, the norm–extension property of ideal classes, the unit-index bound and the parity of the base class number as explicit inputs. [Chevalley’s formula, Theorem 1](https://arxiv.org/pdf/1309.1071#page=1) · [Lean input and bounds](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+| Common factor class mod 8 | Base field $K$ | Condition on the measured rank | Common factor class mod 16 |
+| --- | --- | --- | --- |
+| 1 | $\mathbb Q(\zeta)$ | At least 8 | 1 |
+| 1 | $\mathbb Q(\zeta)$ | Below 8 | 9 |
+| 7 | $\mathbb Q(\zeta-\zeta^{-1})$ | At least 4 | 7 |
+| 7 | $\mathbb Q(\zeta-\zeta^{-1})$ | Below 4 | 15 |
+
+The base fields have degrees 8 and 4, ordinary class number one, and no real embeddings. Their extensions by $\sqrt N$ have degrees 16 and 8 over $\mathbb Q$. The quartic generator satisfies $X^4+4X^2+2=0$. The substitutions $\zeta\mapsto\zeta^r$ fixing it have precisely $r\equiv1,7\pmod{16}$, which explains why the quartic field recognizes 7. [Full base field record](https://www.lmfdb.org/NumberField/8.0.16777216.1) · [Quartic base field record](https://www.lmfdb.org/NumberField/4.0.2048.2) · [Checked stabilizers](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+## Where the gap in rank comes from
+
+Write $d=[K:\mathbb Q]$. In the cyclotomic Galois group of the base, $p$ and $q$ have inverse Frobenius elements. Their common order $f$ gives $d/f$ primes of $K$ above each. All these primes ramify when $\sqrt N$ is adjoined because $p$ and $q$ occur to the first power in $N$. There is no other odd ramification. The congruence $N\equiv1\pmod8$ makes $N$ a square over $\mathbb Q_2$, so the extension splits locally at every place over 2. The base has only complex infinite places. Thus the total number of ramified places is $t=2d/f$. For other cyclotomic subfields, using inverse Frobenius classes still requires separately checking the places over 2. [Lean dyadic square](../PrimeFactors/BiquadraticSecondSquare.lean) · [Cyclotomic residue orders](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+For example, $39=3\cdot13$ acts trivially in the quartic quotient because $39\equiv7\pmod{16}$. Here $-39\equiv1\pmod8$, so $\mathbb Q_2(\sqrt{39})=\mathbb Q_2(i)$. The local cyclic quartic base has $\mathbb Q_2(\sqrt2)$ as its unique quadratic subfield. Adjoining $i$ gives the full, totally ramified 2-adic cyclotomic extension of degree eight. This example explains the separate dyadic hypothesis. [Quartic local field record](https://www.lmfdb.org/NumberField/4.0.2048.2) · [Full local field record](https://www.lmfdb.org/NumberField/8.0.16777216.1)
+
+Let $2^e$ be the index in the base units of those units that are norms of nonzero elements of $K(\sqrt N)$. Every squared base unit is such a norm. Dirichlet’s unit theorem gives $e\le d/2$ in a totally imaginary degree-$d$ base. For odd base class number, Chevalley’s formula gives the ordinary 2-rank $r=t-1-e$. Lean proves the group-theoretic step: all order-two classes are fixed by conjugation, and squares of fixed classes lie in the odd-order image of the base class group. When $f=1$ the rank is between $2d-1-d/2$ and $2d-1$. When $f\ge2$ it is at most $d-1$. The two ranges are 11–15 versus at most 7 for the full field and 5–7 versus at most 3 for the quartic field. [Ambiguous classes and the norm index](https://arxiv.org/pdf/1309.1071#page=1) · [Odd-order transfer and threshold proofs](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+## What this gives about the sum
+
+The earlier two class-group readings supply the common factor class mod 8. For class 3 the product condition already fixes the unordered mod-16 pair as $\{3,11\}$, and class 5 gives $\{5,13\}$. On these two branches the sum is fixed modulo 128. On the common 1 and 7 branches, let $a\in\{1,7,9,15\}$ be the common mod-16 residue selected by the table. Then $p+q\equiv a^{-1}(a^2+N)\pmod m$, with $m=512$ if $N\equiv a^2+16a\pmod{32}$ and $m=256$ otherwise. This gives eight or nine sum bits on these branches, up from six for the common mod-8 residue alone. [Earlier rank readings](../PrimeFactors/BiquadraticSecondSquare.lean) · [Earlier sum precision](../PrimeFactors/EightResidueSumPrecision.lean) · [Combined product reading](../PrimeFactors/CyclotomicGenusResidues.lean)
+
+For example, $4369=17\cdot257$ and $10001=73\cdot137$ agree modulo 512. Their prime sums are 274 and 210. Both pairs have common class 1 modulo 8. The first pair has common class 1 modulo 16 and falls in the high-rank range for the full base. The second has common class 9 and falls in the low range. These rank predictions use the displayed factors and the genus formula. Using the reading on an unknown product still requires obtaining the indicated class-group invariants independently. The proof supplies no running-time bound for that computation. [Lean deduction](../PrimeFactors/CyclotomicGenusResidues.lean)

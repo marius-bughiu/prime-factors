@@ -1,5 +1,131 @@
 [
   {
+    "id": "higher-cyclotomic-genus-reading",
+    "category": "formulas",
+    "title": "A class-group rank selects between two endings modulo 16",
+    "impact": "On the common 1-modulo-eight branch, a rank of at least eight selects ending 1 over 9. On the common 7 branch, a rank of at least four selects 7 over 15. This fixes eight or nine low bits of the prime sum.",
+    "scope": "Products of distinct odd primes equal to one modulo 16. The proof assumes the stated genus and norm facts for the cyclotomic extensions.",
+    "detail": "The other two branches have a known unordered pair modulo 16 and seven sum bits. The cost of computing the required ranks from the product remains open.",
+    "sources": [
+      {
+        "href": "PrimeFactors/CyclotomicGenusResidues.lean",
+        "label": "Rank thresholds and sum theorem"
+      },
+      {
+        "href": "discoveries/reading-factor-classes-modulo-sixteen-from-cyclotomic-genus-theory.md",
+        "label": "Fields, assumptions and examples"
+      }
+    ]
+  },
+  {
+    "id": "jacobi-prefix-one-bit-lift",
+    "category": "formulas",
+    "title": "A known common prime remainder can always be lifted by one bit",
+    "impact": "For 57 and 473, knowing both primes are 3 modulo eight leaves two equal-ending possibilities. The first-sixteenth sums of 2 and 3 select common prime endings 3 and 11 modulo 16.",
+    "scope": "Distinct odd primes. Their common remainder modulo a power of two is supplied. The product may already select the unordered lift.",
+    "detail": "For every binary precision from two bits onward, at most one prescribed prefix parity suffices. A literal first-sixteenth scan at 2,048 bits has at least 2²⁰⁴³ positions.",
+    "sources": [
+      {
+        "href": "PrimeFactors/JacobiResidueLift.lean",
+        "label": "Constructive decoder and cost"
+      },
+      {
+        "href": "discoveries/lifting-prime-residues-with-a-jacobi-prefix.md",
+        "label": "Clue, examples and precision"
+      }
+    ]
+  },
+  {
+    "id": "odd-prefix-separation-rescue",
+    "category": "limits",
+    "title": "The exceptions to choosing a second odd numerator have an exact description",
+    "impact": "On the inputs 323 and 451, moving the cutoff from one sixteenth to three sixteenths separates two possible lifts. At 119 and 1,271 every proper odd numerator leaves the same parity.",
+    "scope": "Distinct known lower prime residues. In a failed first reading, complementary lower residues are exactly the pairs for which every odd numerator fails.",
+    "detail": "For the other pairs, a bisection with modular powers selects a separating numerator in O(k²) modular multiplications at k-bit lower precision. Evaluating the chosen prefix is additional work.",
+    "sources": [
+      {
+        "href": "PrimeFactors/JacobiResidueLift.lean",
+        "label": "Separation and obstruction proofs"
+      },
+      {
+        "href": "discoveries/lifting-prime-residues-with-a-jacobi-prefix.md",
+        "label": "Two contrasting pairs of products"
+      }
+    ]
+  },
+  {
+    "id": "arbitrary-positive-pell-witness",
+    "category": "formulas",
+    "title": "Any supplied positive Pell solution decides the negative-norm question",
+    "impact": "A nontrivial solution of x²−Dy²=1 suffices. Repeated exact square roots of (x+1)/2 remove even powers until the remaining first coordinate decides whether norm −1 occurs.",
+    "scope": "Nonsquare D greater than one and equal to one or two modulo four. A full integer solution is supplied.",
+    "detail": "At most ⌊log₂(⌊log₂ x⌋)⌋ exact square roots are needed. An independent census checks 224 positive units on 14 radicands.",
+    "sources": [
+      {
+        "href": "PrimeFactors/PellUnitOddPart.lean",
+        "label": "Exact descent and stopping bound"
+      },
+      {
+        "href": "discoveries/removing-square-powers-from-a-pell-unit.md",
+        "label": "Controls and census"
+      }
+    ]
+  },
+  {
+    "id": "fixed-weight-minimum-sixteen",
+    "category": "limits",
+    "title": "Exactly 13 values are needed for fixed additive weights modulo 16",
+    "impact": "The fixed table 0, 0, 1, 2, 1, 3, 8, 10 works modulo 13. Lean proves every smaller cyclic modulus confuses two different pairs with the same product class.",
+    "scope": "One weight for each odd residue chosen in advance. All 36 unordered pairs can be realized by distinct primes.",
+    "detail": "An invertible directional difference normalizes the first two weights. The finite proof checks every remaining possibility under the proven symmetries.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FixedSixteenWeightMinimum.lean",
+        "label": "General difference criterion and minimum proof"
+      },
+      {
+        "href": "discoveries/thirteen-is-the-minimum-for-a-fixed-modulo-sixteen-reading.md",
+        "label": "Normalization and exhaustive counts"
+      }
+    ]
+  },
+  {
+    "id": "euler-splitting-prefix-class-number",
+    "category": "limits",
+    "title": "Even an all-split prime prefix allows arbitrarily large class numbers",
+    "impact": "For any fixed prime bound and any proposed class-number bound there are products of two distinct large primes for which every listed prime splits and the imaginary quadratic class number exceeds the bound.",
+    "scope": "The discriminant size can grow. The reduced-form count is unconditional. Identifying it with the ordinary class number uses Gauss’s correspondence as an explicit premise.",
+    "detail": "The construction gives at least 2k−1 distinct reduced forms through k chosen leading coefficients.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EulerReadingsClassNumber.lean",
+        "label": "Prime construction and count"
+      },
+      {
+        "href": "discoveries/what-a-fixed-euler-prefix-says-about-class-number.md",
+        "label": "Exact hypotheses"
+      }
+    ]
+  },
+  {
+    "id": "equal-euler-data-unequal-class-numbers",
+    "category": "limits",
+    "title": "Two 14-bit fields agree at all primes through 23 and have different class numbers",
+    "impact": "The discriminants −9,167 and −11,663 give class numbers 54 and 58 from their reduced forms. Their first differing prime is 29.",
+    "scope": "Two specifically chosen 14-bit semiprimes with seven-bit factors. The examples use the ordinary reduced-form correspondence.",
+    "detail": "Even after scaling a common estimate by the square root of the discriminant magnitude, its relative error must exceed 1/41 on at least one field.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EulerReadingsClassNumber.lean",
+        "label": "Counts and scaled-error proof"
+      },
+      {
+        "href": "discoveries/what-a-fixed-euler-prefix-says-about-class-number.md",
+        "label": "Field data and comparison"
+      }
+    ]
+  },
+  {
     "id": "smoothed-eighth-rounding",
     "category": "formulas",
     "title": "A weighted reading recovers the full signed first-eighth Jacobi sum",

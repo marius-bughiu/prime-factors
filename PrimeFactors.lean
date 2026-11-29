@@ -1643,3 +1643,8 @@ import PrimeFactors.GroupedPeriodicDivisorReading
 import PrimeFactors.SmoothedClassNumberTail
 import PrimeFactors.ShorterJacobiPrefixCollision
 import PrimeFactors.QuadraticEulerPrefixPopulation
+import PrimeFactors.CyclotomicGenusResidues
+import PrimeFactors.JacobiResidueLift
+import PrimeFactors.PellUnitOddPart
+import PrimeFactors.FixedSixteenWeightMinimum
+import PrimeFactors.EulerReadingsClassNumber

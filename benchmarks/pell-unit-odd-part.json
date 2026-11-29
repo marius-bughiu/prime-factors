@@ -1,0 +1,10 @@
+{
+  "radicands": {
+    "negative insoluble": 7,
+    "negative solvable": 7,
+    "radicands 1 mod 4": 6,
+    "radicands 2 mod 4": 8,
+    "squares excluded": 2
+  },
+  "square_roots": {"0": 112, "1": 56, "2": 28, "3": 14, "4": 14}
+}
