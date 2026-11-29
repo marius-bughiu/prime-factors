@@ -216,6 +216,28 @@ REVIEWED_GENERATORS = {
         'roots': ('PrimeFactors/ThreeRootTargets.lean', 'PrimeFactors/Certificate.lean',
                   'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
     },
+    # Each command checks two generated proofs with the same fixed import.
+    # The source-list digest covers their individual SHA-256 hashes in check order.
+    experiment('many_character_receipt', '--verify', lean=True, data=(
+            'research/many-character-windows.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '9bda35e3ba4be3c1dec5d7730d51d8aa3a9236e206df00f6c496714cf6dafdd5',
+        'fixtures': {
+            'research/many-character-windows.json': 'db66aae0d5722e813526cf3b98051cd3dccb70e9af1b8817dc019f403c1f80b5',
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+        },
+        'source_list_sha256': 'a046c30a581a22aac0360f6e9fd5fad7d6e907385cbf9e68c483a50b8e121743',
+        'roots': ('PrimeFactors/CharacterWindowRate.lean',),
+    },
+    experiment('split_prime_receipt', lean=True, data=(
+            'research/split-prime-panel.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': 'a79af37869a74058432f6eb66dfb0dbcf6e7f7dbd8aed19a92613876496fa26b',
+        'fixtures': {
+            'research/split-prime-panel.json': 'd7f655e485a83e74ff2663656142d48bdb7efcd5b48271b658a8dd86fc9ad810',
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+        },
+        'source_list_sha256': 'f6ccfebc9a3d885648da8c1cff467d1cc7b59b906df73d6659cb5a62d56427ac',
+        'roots': ('PrimeFactors/SplitPrimeBudget.lean',),
+    },
     # The seven commands compare their computed rows with the fixture before
     # checking explicit factorizations rendered by scripts.factor. A complete
     # review replay recorded the ordered list of SHA-256 hashes of the exact
