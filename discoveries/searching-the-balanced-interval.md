@@ -1,5 +1,9 @@
 # Searching the balanced interval
 
+A class-group rank decides the selected square question and hence the prime sum modulo 16, assuming the published genus formula. On one branch every coprime odd squarefree twist of this field has the same rank formula, while each answer to the next question occurs on more than $2^{1998}$ distinct full-size products per eligible residue class modulo 9,240. [Class group, small controls and population](reading-a-factor-sum-bit-from-a-class-group.md)
+
+Sieving the two quadratic forms gives explicit local counts and improved cutoffs for the remaining square checks. On every 2,048-bit product in the seven-modulo-eight branch, any coprime odd squarefree wheel up to $2^{128}$ leaves at least $2^{953}$ even-coordinate candidates. [Finite-wheel counts and examples](what-survives-local-tests-on-the-two-norm-charts.md)
+
 On the three- and seven-modulo-eight branches the fourth sum bit now has exact scans for two classical quadratic forms. All 1,148 eligible products in the small census agreed with the independent prime-label check. The number of candidate roots still grows as the square root of the input. [Full-size cost, positive and negative controls](reading-four-sum-bits-with-two-quadratic-forms.md)
 
 Six empty neighboring shells and one fixed remainder can coexist with either center reading even on 2,048-bit prime products. The two readings of the uniform seven-shell average differ by exactly two sevenths. [Unconditional geometry, finite-width prime estimate and census](when-the-neighbors-cannot-predict-the-circle-shell.md)

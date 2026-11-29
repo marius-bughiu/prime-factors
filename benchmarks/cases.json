@@ -1,5 +1,25 @@
 [
   {
+    "id": "biquadratic-twist-control-33",
+    "description": "Class-group rank one and a negative answer for the second square, at the same residue modulo 128 as 161.",
+    "n": "33",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["3", "11"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "biquadratic-twist-control-161",
+    "description": "Class-group rank one and a positive answer for the second square, at the same residue modulo 128 as 33.",
+    "n": "161",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "23"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "negative-two-norm-single-check-2419",
     "description": "The last admissible odd coordinate gives the minus-two norm representation in one check on this selected product.",
     "n": "2419",

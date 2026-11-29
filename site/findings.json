@@ -1,5 +1,113 @@
 [
   {
+    "id": "class-group-selected-sum-bit",
+    "category": "formulas",
+    "title": "A class-group rank gives the prime sum modulo 16",
+    "impact": "The product specifies a number field and a square question. The answer is yes exactly when its class group has at least two independent elements of order two. Either answer determines four low sum bits.",
+    "scope": "Products of two distinct odd primes. Lean assumes the published genus formula. Computing the class group still costs work.",
+    "detail": "For products equal to one modulo eight, ranks three and two also separate primes ending in one and five. Rank one leaves two possible endings.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SelectedSquareClassRank.lean",
+        "label": "Rank threshold and prime-sum theorem"
+      },
+      {
+        "href": "discoveries/reading-a-factor-sum-bit-from-a-class-group.md",
+        "label": "Field construction, examples and cost"
+      }
+    ]
+  },
+  {
+    "id": "equal-quartic-class-number-eight",
+    "category": "cases",
+    "title": "Groups of the same size distinguish 65 from 161",
+    "impact": "Both fields have class number eight. For 65 the group is C₂ × C₄, while for 161 it is C₈. Only 65 admits a square root of −1.",
+    "scope": "Two chosen small products. PARI certified the full class group from each field polynomial. Independent modular root checks and LMFDB records agree.",
+    "detail": "The nine recorded field computations cover all four odd product residues modulo eight.",
+    "sources": [
+      {
+        "href": "discoveries/reading-a-factor-sum-bit-from-a-class-group.md",
+        "label": "Certified computations, instructions and database records"
+      },
+      {
+        "href": "PrimeFactors/SelectedSquareClassRank.lean",
+        "label": "Derivation from the genus formula"
+      }
+    ]
+  },
+  {
+    "id": "common-gaussian-twists-population",
+    "category": "limits",
+    "title": "Every coprime squarefree twist misses the same second bit on two large populations",
+    "impact": "Each eligible class modulo 9,240 contains more than 2¹⁹⁹⁸ distinct 2,048-bit products per answer to the +2 question. Every pair of products in these populations has equal twisted ranks for all common admissible multipliers.",
+    "scope": "Products equal to one modulo eight with a negative answer for −1. Each multiplier is odd and squarefree. The count assumes the published prime estimate and the rank statement assumes the genus formula.",
+    "detail": "The 1,024-bit prime factors have ratios between 14/13 and 5/4. At small size, 33 and 161 already exhibit the same ambiguity at the same remainder modulo 128.",
+    "sources": [
+      {
+        "href": "PrimeFactors/BiquadraticTwistPopulation.lean",
+        "label": "Fixed-width populations and their shared rank formula"
+      },
+      {
+        "href": "PrimeFactors/BiquadraticRankTwists.lean",
+        "label": "Twist identity and the two small products"
+      }
+    ]
+  },
+  {
+    "id": "two-chart-quadratic-wheel-counts",
+    "category": "formulas",
+    "title": "The two quadratic charts have different exact sieve counts",
+    "impact": "For an odd prime ℓ coprime to N, each count has numerator ℓ + 1 − χ(2), plus χ(2N) for the even chart or χ(N) for the odd chart, divided by two. Counts multiply for a squarefree wheel.",
+    "scope": "Counts distinct modular coordinates across a whole period and includes a zero radicand. χ is the Legendre symbol at ℓ.",
+    "detail": "At wheel 1,155 the original ranges leave seven candidates on 568,759 and six on 830,903. Their exact solution counts are two and zero.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticNormChartWheel.lean",
+        "label": "Prime counts, CRT and finite controls"
+      },
+      {
+        "href": "discoveries/what-survives-local-tests-on-the-two-norm-charts.md",
+        "label": "Formulas, ranges and examples"
+      }
+    ]
+  },
+  {
+    "id": "two-chart-mod-three-cutoff",
+    "category": "gains",
+    "title": "A modulo-three filter changes where to switch quadratic charts",
+    "impact": "Choosing the cutoff after the filter reduces the leading cost to 4.7892% or 4.4975% of the radius, according to the product modulo three. The original unfiltered schedule uses about 5.7884%.",
+    "scope": "Leading square checks in an exhaustive continuous count for squarefree products equal to seven modulo eight and coprime to three. Integer rounding, setup and early termination affect a finite run.",
+    "detail": "The minimizing boundary moves to y² = 25N/41 or 25N/46, respectively.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticNormChartWheel.lean",
+        "label": "Weighted minimum and the two cutoffs"
+      },
+      {
+        "href": "discoveries/what-survives-local-tests-on-the-two-norm-charts.md",
+        "label": "Density table and work model"
+      }
+    ]
+  },
+  {
+    "id": "even-norm-wheel-full-size-floor",
+    "category": "limits",
+    "title": "At least 2⁹⁵³ candidates survive one chart after a 128-bit sieve",
+    "impact": "On every eligible 2,048-bit product the even-coordinate chart retains at least 2⁹⁵³ distinct candidates after sieving. When +2 has no modular square root, all of them are false positives.",
+    "scope": "Any coprime odd squarefree wheel up to 2¹²⁸, including one picked after seeing the product. This bound applies to this coordinate test.",
+    "detail": "Each complete wheel period retains at least the square root of the wheel modulus in coordinates. The full-size interval contains enough complete periods for the stated integer bound.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticNormChartWheel.lean",
+        "label": "Wheel lower bound and full-width false positives"
+      },
+      {
+        "href": "discoveries/what-survives-local-tests-on-the-two-norm-charts.md",
+        "label": "Derivation and a false positive at 830,903"
+      }
+    ]
+  },
+  {
     "id": "selected-two-forms-sum-bit",
     "category": "formulas",
     "title": "Two quadratic forms decide the fourth low sum bit from the product alone",

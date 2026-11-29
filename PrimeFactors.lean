@@ -1626,3 +1626,7 @@ import PrimeFactors.PositiveTwoNormDecision
 import PrimeFactors.PositiveTwoChartBudget
 import PrimeFactors.PositiveTwoNormScan
 import PrimeFactors.NegativeTwoChartBudget
+import PrimeFactors.QuadraticNormChartWheel
+import PrimeFactors.SelectedSquareClassRank
+import PrimeFactors.BiquadraticRankTwists
+import PrimeFactors.BiquadraticTwistPopulation
