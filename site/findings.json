@@ -1,5 +1,131 @@
 [
   {
+    "id": "minimum-half-indicator-samples",
+    "category": "gains",
+    "title": "Five chosen readings replace 32 at modulus 256",
+    "impact": "After seeing the product residue, five binary entries suffice in the worst case to recover everything that all 32 entries would distinguish.",
+    "scope": "Exhaustive comparison of all 8,256 unordered pairs of odd residues modulo 256. One common choice for all products requires exactly nine entries.",
+    "detail": "Choosing positions presumes the product is known. The finite enumeration certifies the minima. Computing a chosen reading is a separate cost.",
+    "sources": [
+      {
+        "href": "discoveries/how-many-half-indicator-readings-suffice.md",
+        "label": "Sampling problem and six moduli"
+      },
+      {
+        "href": "benchmarks/half-indicator-sampling.json",
+        "label": "Exhaustive minima and witnesses"
+      }
+    ]
+  },
+  {
+    "id": "weighted-half-indicator-sampling",
+    "category": "formulas",
+    "title": "Eleven supplied bits can be reported as one eight-bit integer",
+    "impact": "One weighted sum between 0 and 242 distinguishes all 2,112 joint classes when paired with the product residue modulo 256.",
+    "scope": "All unordered odd pairs modulo 256. The sum uses eleven nonzero weights among the 32 available coordinates.",
+    "detail": "A greedy choice bounds the sum of weights at general widths. Equal weights already collide for product residue one modulo 64.",
+    "sources": [
+      {
+        "href": "PrimeFactors/HalfIndicatorSampling.lean",
+        "label": "Weight construction and derivative bounds"
+      },
+      {
+        "href": "discoveries/how-many-half-indicator-readings-suffice.md",
+        "label": "Explicit weights and input cost"
+      }
+    ]
+  },
+  {
+    "id": "exact-regulator-trace-test",
+    "category": "formulas",
+    "title": "An exact class-number–regulator product decides divisibility",
+    "impact": "For a supplied value h log ε, one of two hyperbolic traces is an integer exactly when the chosen positive integer divides h.",
+    "scope": "Ordinary real quadratic class numbers with a generating fundamental unit. The field order and a certified interval enter the rounded version.",
+    "detail": "A field-discriminant test still works when the interval width is smaller than the regulator. The number of candidate integer traces depends on its location and width.",
+    "sources": [
+      {
+        "href": "PrimeFactors/RegulatorTraceReading.lean",
+        "label": "Exact criterion and interval proof"
+      },
+      {
+        "href": "discoveries/reading-the-ordinary-class-number-from-the-regulator-product.md",
+        "label": "Inputs and evaluation costs"
+      }
+    ]
+  },
+  {
+    "id": "rounded-regulator-trace-controls",
+    "category": "cases",
+    "title": "Two real quadratic fields both give 15.3 after rounding",
+    "impact": "At products 57 and 265, h log ε rounds to 15.3. Four divides the class number at 265 and fails to divide it at 57.",
+    "scope": "Two chosen products, both nine modulo 16. Exact rational bounds certify the rounding and the respective class numbers two and four.",
+    "detail": "The replay checks fundamental units and bounds the real character series. Both discriminants are known and differ.",
+    "sources": [
+      {
+        "href": "benchmarks/regulator-trace-controls.json",
+        "label": "Certified intervals and class numbers"
+      },
+      {
+        "href": "discoveries/reading-the-ordinary-class-number-from-the-regulator-product.md",
+        "label": "Worked fields and formulas"
+      }
+    ]
+  },
+  {
+    "id": "large-integer-regulator-trace",
+    "category": "limits",
+    "title": "Writing out the full-size trace can take more than 2¹⁰¹⁸ bits",
+    "impact": "On a successful test for divisibility by four, the explicit integer trace requires more than 2¹⁰¹⁸ binary digits at the stated input size.",
+    "scope": "Squarefree odd 2,048-bit N, real field of discriminant 8N. Conditional on the real class-number formula and an explicit Dirichlet-GRH bound.",
+    "detail": "The bound measures the ordinary binary expansion. Compressed representations and other divisibility tests are outside its scope.",
+    "sources": [
+      {
+        "href": "PrimeFactors/RegulatorTraceReading.lean",
+        "label": "Full-size trace bound"
+      },
+      {
+        "href": "discoveries/reading-the-ordinary-class-number-from-the-regulator-product.md",
+        "label": "Analytic inputs and cost model"
+      }
+    ]
+  },
+  {
+    "id": "negative-eight-quadratic-reflection",
+    "category": "formulas",
+    "title": "A known scale converts the reading at minus eight to the reading at nine",
+    "impact": "Multiplying each quadratic L-value at minus eight by 2π⁹/(315 d^(17/2)) gives its value at nine. The normalized family comparison has absolute radius 2⁻⁹⁸.",
+    "scope": "Conductors d equal to 4N and 8N for the stated primitive quadratic characters. The reference for each branch uses N equal to one.",
+    "detail": "The functional equation and the sign of the quadratic Gauss sum enter the reflection. The comparison applies to normalized observations.",
+    "sources": [
+      {
+        "href": "PrimeFactors/ReflectedQuadraticLValues.lean",
+        "label": "Gamma ratio and functional equation"
+      },
+      {
+        "href": "discoveries/what-reflection-preserves-at-minus-eight.md",
+        "label": "Conductor scale and precision"
+      }
+    ]
+  },
+  {
+    "id": "reflection-normalization-control",
+    "category": "cases",
+    "title": "A ninefold difference becomes less than one part in 39 million",
+    "impact": "The raw readings for 209 exceed those for 161 by a factor greater than nine on both branches. After the known scaling, both ratios lie between one and 1 + 1/39,000,000.",
+    "scope": "Two chosen small products on opposite square-of-two branches. The displayed comparisons use exact rational inputs.",
+    "detail": "PARI evaluates the four negative-integer values. Lean checks the two ratio bounds using integer arithmetic.",
+    "sources": [
+      {
+        "href": "experiments/reflected_quadratic_values.gp",
+        "label": "Exact PARI calculation"
+      },
+      {
+        "href": "discoveries/what-reflection-preserves-at-minus-eight.md",
+        "label": "Raw values and normalized ratios"
+      }
+    ]
+  },
+  {
     "id": "known-size-lvalue-rounding",
     "category": "formulas",
     "title": "The known product fixes the precision needed at s = 1",

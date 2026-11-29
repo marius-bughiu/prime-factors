@@ -1,0 +1,347 @@
+[
+  {
+    "modulus": 8,
+    "independent_raw_coordinates": 1,
+    "uniform": {
+      "minimum": 0,
+      "exponents": [],
+      "information_lower_bound": 0,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 0,
+      "exponents": [],
+      "information_lower_bound": 0,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 0,
+      "exponents": [],
+      "information_lower_bound": 0,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "inequalities": 0,
+    "integer_weights": [
+      0
+    ],
+    "total_weight": 0,
+    "weighted_raw_coordinates": 0,
+    "joint_classes": 4,
+    "original_unordered_pairs": 10
+  },
+  {
+    "modulus": 16,
+    "independent_raw_coordinates": 2,
+    "uniform": {
+      "minimum": 1,
+      "exponents": [
+        0
+      ],
+      "information_lower_bound": 1,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 1,
+      "exponents": [
+        0
+      ],
+      "information_lower_bound": 1,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 0,
+      "exponents": [],
+      "information_lower_bound": 0,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "inequalities": 1,
+    "integer_weights": [
+      0,
+      1
+    ],
+    "total_weight": 1,
+    "weighted_raw_coordinates": 1,
+    "joint_classes": 12,
+    "original_unordered_pairs": 36
+  },
+  {
+    "modulus": 32,
+    "independent_raw_coordinates": 4,
+    "uniform": {
+      "minimum": 3,
+      "exponents": [
+        0,
+        1,
+        2
+      ],
+      "information_lower_bound": 2,
+      "samples_tested_by_size": [
+        2,
+        1
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 2,
+      "exponents": [
+        0,
+        1
+      ],
+      "information_lower_bound": 2,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 1,
+      "exponents": [
+        0
+      ],
+      "information_lower_bound": 1,
+      "samples_tested_by_size": [
+        1
+      ]
+    },
+    "inequalities": 8,
+    "integer_weights": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "total_weight": 3,
+    "weighted_raw_coordinates": 3,
+    "joint_classes": 40,
+    "original_unordered_pairs": 136
+  },
+  {
+    "modulus": 64,
+    "independent_raw_coordinates": 8,
+    "uniform": {
+      "minimum": 4,
+      "exponents": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "information_lower_bound": 3,
+      "samples_tested_by_size": [
+        8,
+        5
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 3,
+      "exponents": [
+        0,
+        1,
+        5
+      ],
+      "information_lower_bound": 3,
+      "samples_tested_by_size": [
+        4
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 2,
+      "exponents": [
+        1,
+        3
+      ],
+      "information_lower_bound": 2,
+      "samples_tested_by_size": [
+        9
+      ]
+    },
+    "inequalities": 64,
+    "integer_weights": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      3,
+      5
+    ],
+    "total_weight": 12,
+    "weighted_raw_coordinates": 5,
+    "joint_classes": 144,
+    "original_unordered_pairs": 528
+  },
+  {
+    "modulus": 128,
+    "independent_raw_coordinates": 16,
+    "uniform": {
+      "minimum": 6,
+      "exponents": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        11
+      ],
+      "information_lower_bound": 4,
+      "samples_tested_by_size": [
+        127,
+        317,
+        291
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 4,
+      "exponents": [
+        0,
+        1,
+        5,
+        12
+      ],
+      "information_lower_bound": 4,
+      "samples_tested_by_size": [
+        43
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 3,
+      "exponents": [
+        1,
+        5,
+        9
+      ],
+      "information_lower_bound": 3,
+      "samples_tested_by_size": [
+        145
+      ]
+    },
+    "inequalities": 512,
+    "integer_weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      3,
+      3,
+      2,
+      7,
+      11,
+      17,
+      29
+    ],
+    "total_weight": 74,
+    "weighted_raw_coordinates": 9,
+    "joint_classes": 544,
+    "original_unordered_pairs": 2080
+  },
+  {
+    "modulus": 256,
+    "independent_raw_coordinates": 32,
+    "uniform": {
+      "minimum": 9,
+      "exponents": [
+        0,
+        1,
+        3,
+        8,
+        13,
+        16,
+        21,
+        25,
+        27
+      ],
+      "information_lower_bound": 5,
+      "samples_tested_by_size": [
+        6736,
+        30880,
+        116970,
+        373090,
+        956
+      ]
+    },
+    "adapted_even_exponent": {
+      "minimum": 5,
+      "exponents": [
+        0,
+        1,
+        3,
+        29,
+        30
+      ],
+      "information_lower_bound": 5,
+      "samples_tested_by_size": [
+        782
+      ]
+    },
+    "adapted_odd_exponent": {
+      "minimum": 5,
+      "exponents": [
+        0,
+        1,
+        2,
+        3,
+        21
+      ],
+      "information_lower_bound": 4,
+      "samples_tested_by_size": [
+        35960,
+        18
+      ]
+    },
+    "inequalities": 4096,
+    "integer_weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      12,
+      22,
+      33,
+      53,
+      106
+    ],
+    "total_weight": 242,
+    "weighted_raw_coordinates": 11,
+    "joint_classes": 2112,
+    "original_unordered_pairs": 8256
+  }
+]

@@ -1,5 +1,25 @@
 [
   {
+    "id": "rounded-real-regulator-265",
+    "description": "Chosen product for the rounded real-quadratic regulator observation.",
+    "n": "265",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "53"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "reflected-quadratic-209",
+    "description": "Chosen product for comparing raw and normalized quadratic values.",
+    "n": "209",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "19"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "known-magnitude-lvalues-44502761",
     "description": "Chosen 26-bit product for shared approximate L-values which give different correct answers after using the known product magnitude.",
     "n": "44502761",

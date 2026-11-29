@@ -1,0 +1,49 @@
+{
+  "scope": "Two selected squarefree semiprimes, ordinary maximal-order class numbers",
+  "controls": [
+    {
+      "N": "57",
+      "D": "456",
+      "N_mod_16": 9,
+      "unit_x": 1025,
+      "unit_y": 96,
+      "unit_norm": 1,
+      "tested_unit_coefficients": 96,
+      "character_period_terms": 456,
+      "maximum_partial_sum": 8,
+      "class_number_bounds": [
+        "1.972",
+        "2.022"
+      ],
+      "ordinary_class_number": 2,
+      "hR_bounds": [
+        "15.251189668",
+        "15.251189670"
+      ],
+      "hR_nearest_tenth": "15.3",
+      "four_divides": false
+    },
+    {
+      "N": "265",
+      "D": "2120",
+      "N_mod_16": 9,
+      "unit_x": 23,
+      "unit_y": 1,
+      "unit_norm": -1,
+      "tested_unit_coefficients": 1,
+      "character_period_terms": 2120,
+      "maximum_partial_sum": 28,
+      "class_number_bounds": [
+        "3.915",
+        "4.075"
+      ],
+      "ordinary_class_number": 4,
+      "hR_bounds": [
+        "15.316454605",
+        "15.316454607"
+      ],
+      "hR_nearest_tenth": "15.3",
+      "four_divides": true
+    }
+  ]
+}

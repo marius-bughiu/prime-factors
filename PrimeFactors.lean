@@ -1651,3 +1651,7 @@ import PrimeFactors.EulerReadingsClassNumber
 import PrimeFactors.HalfIndicatorKernel
 import PrimeFactors.QuadraticLSeriesPrecision
 import PrimeFactors.KnownMagnitudeLValues
+import PrimeFactors.HalfIndicatorSampling
+import PrimeFactors.RegulatorTraceReading
+import PrimeFactors.NegativeEightMoments
+import PrimeFactors.ReflectedQuadraticLValues
