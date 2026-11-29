@@ -1,5 +1,99 @@
 [
   {
+    "id": "all-odd-one-square-sum",
+    "category": "formulas",
+    "title": "One square decision determines four low sum bits for every odd semiprime",
+    "impact": "The product chooses −1, −2 or 2. Knowing whether that number has a modular square root determines the prime sum modulo 16. Products equal to five modulo eight yield the sum modulo 32.",
+    "scope": "Distinct odd primes. The square decision is an input. The Jacobi symbol of the selected number is always +1 and gives neither answer on its own.",
+    "detail": "A positive decision is equivalent to 16 dividing the totient. Both answers occur for each odd product residue modulo 16, even with primes at most 31.",
+    "sources": [
+      {
+        "href": "PrimeFactors/SingleSquareSumModSixteen.lean",
+        "label": "All cases, sharpness and totient criterion"
+      },
+      {
+        "href": "discoveries/what-one-square-decision-tells-us-about-the-prime-sum.md",
+        "label": "Decision table and cost"
+      }
+    ]
+  },
+  {
+    "id": "dyadic-square-one-bit-controls",
+    "category": "cases",
+    "title": "A one-bit change in the product flips whether two has a square root",
+    "impact": "The 20-bit products 568,759 and 830,903 share their last 18 bits. Their prime sums leave eight and zero modulo 16. A second pair gives a reversal for minus two.",
+    "scope": "Two deliberately chosen pairs of products of ten-bit primes. The positive square-root certificates take a multiplication to verify. The negative answers use the certified prime factors.",
+    "detail": "For the first input, 49,580² = 4,322 × 568,759 + 2. The square decision and the two primes’ primality and product are independently checked.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DyadicSquareDecisionControls.lean",
+        "label": "Both one-bit comparisons"
+      },
+      {
+        "href": "#positive-two-square-568759",
+        "label": "Positive control"
+      },
+      {
+        "href": "#positive-two-nonsquare-830903",
+        "label": "Negative control"
+      }
+    ]
+  },
+  {
+    "id": "mod-eight-square-decisions-readout",
+    "category": "gains",
+    "title": "One or two supplied square decisions fix between four and seven low sum bits",
+    "impact": "For a product equal to one modulo eight, two answers identify the common factor residue. In every other odd product class one answer identifies the unordered pair of residues.",
+    "scope": "The sum is then a small modular calculation using the product. Computing a decision on an unfamiliar large product remains an open cost here.",
+    "detail": "At 1,649 the decisions give 50 modulo 64. At 65 they give 18 modulo 128. Explicit pairs of modular factors show exactly where another bit can differ.",
+    "sources": [
+      {
+        "href": "PrimeFactors/DyadicSquareDecisionReadout.lean",
+        "label": "From square decisions to an exact sum remainder"
+      },
+      {
+        "href": "PrimeFactors/EightResidueSumPrecision.lean",
+        "label": "Optimal precision and higher-depth witnesses"
+      }
+    ]
+  },
+  {
+    "id": "dyadic-square-six-bit-image",
+    "category": "formulas",
+    "title": "In the six-bit branch only 44 of 256 higher suffixes survive",
+    "impact": "After the six low sum bits match, divide the proposed discriminant by 256 and test whether it is a square at the extra precision. This gives the exact set of attainable higher sum bits.",
+    "scope": "Local modular factors with the selected residue modulo eight. All extensions occur in the four-, five- and seven-bit branches. A modular solution can have composite coordinates.",
+    "detail": "At 17 × 97, proposed sums 114 and 178 share six bits. Only 114 passes at eight bits. The direct discriminant test uses only the proposed sum and product after the branch is known.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EightResidueSumImage.lean",
+        "label": "Root-free criterion and exact suffix counts"
+      },
+      {
+        "href": "discoveries/what-one-square-decision-tells-us-about-the-prime-sum.md",
+        "label": "Comparison with the complete lift classes"
+      }
+    ]
+  },
+  {
+    "id": "conditional-four-dyadic-sums",
+    "category": "limits",
+    "title": "Four low sums share each fixed 160-bit product suffix ending in 001",
+    "impact": "Each admissible sum modulo 32 accounts for one quarter of the actual full-size prime products in the suffix class, with absolute error at most 2⁻¹⁴⁸ under the stated prime-count estimates.",
+    "scope": "All 2,048-bit products of distinct 1,024-bit primes with that suffix. For each fixed suffix, a decoder given that suffix and one freely chosen advice bit succeeds on at most one half plus 2⁻¹⁴⁷.",
+    "detail": "The advice may depend on the factors themselves. The limit concerns a decoder that can see the suffix and the advice. The finite residue count is exact without GRH.",
+    "sources": [
+      {
+        "href": "PrimeFactors/FourDyadicSumBranches.lean",
+        "label": "Equal modular populations and one-bit advice limit"
+      },
+      {
+        "href": "discoveries/what-one-square-decision-tells-us-about-the-prime-sum.md",
+        "label": "Analytic premise and observations"
+      }
+    ]
+  },
+  {
     "id": "first-omitted-circle-points",
     "category": "formulas",
     "title": "The first missing circle points occur exactly at 65 and 1,105",

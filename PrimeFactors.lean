@@ -1600,3 +1600,9 @@ import PrimeFactors.PrimePowerPrefixInverse
 import PrimeFactors.WedgePrimePowerReadout
 import PrimeFactors.WedgeInverseQueryCost
 import PrimeFactors.WedgeFirstOmissions
+import PrimeFactors.SingleSquareSumModSixteen
+import PrimeFactors.EightResidueSumPrecision
+import PrimeFactors.EightResidueSumImage
+import PrimeFactors.FourDyadicSumBranches
+import PrimeFactors.DyadicSquareDecisionControls
+import PrimeFactors.DyadicSquareDecisionReadout

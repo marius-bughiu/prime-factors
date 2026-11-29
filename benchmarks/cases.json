@@ -1,5 +1,45 @@
 [
   {
+    "id": "positive-two-square-568759",
+    "description": "A square root of two selects 8 modulo 16 for the factor sum of this chosen 20-bit product.",
+    "n": "568759",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["607", "937"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
+    "id": "positive-two-nonsquare-830903",
+    "description": "After a one-bit change in the product, two has no modular square root and the factor sum is zero modulo 16.",
+    "n": "830903",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["883", "941"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "negative-two-square-534419",
+    "description": "A square root of minus two selects 4 modulo 16 for the factor sum of this chosen 20-bit product.",
+    "n": "534419",
+    "max_steps": 31,
+    "status": "complete",
+    "factors": ["547", "977"],
+    "remaining": [],
+    "fermat_steps": 31
+  },
+  {
+    "id": "negative-two-nonsquare-665491",
+    "description": "A one-bit change switches the minus-two decision and the factor sum residue to twelve.",
+    "n": "665491",
+    "max_steps": 15,
+    "status": "complete",
+    "factors": ["677", "983"],
+    "remaining": [],
+    "fermat_steps": 15
+  },
+  {
     "id": "three-split-primes-1105",
     "description": "Independent prime-factor certificate for the first circle cutoff at which the single-prime and two-prime terms together miss four lattice points.",
     "n": "1105",
