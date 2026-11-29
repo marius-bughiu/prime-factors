@@ -1683,3 +1683,5 @@ import PrimeFactors.JacobiProgressionWeights
 import PrimeFactors.OrderedDyadicMomentReadings
 import PrimeFactors.QuarterJacobiPrefixGrid
 import PrimeFactors.SmoothedEvenMomentTail
+import PrimeFactors.BernoulliEighthMomentBridge
+import PrimeFactors.EvenMomentSlope

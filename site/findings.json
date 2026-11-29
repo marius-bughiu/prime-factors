@@ -1,5 +1,49 @@
 [
   {
+    "id": "prime-class-even-moment-slope",
+    "category": "gains",
+    "title": "Two readings distinguish two pairs of possible prime endings",
+    "impact": "The change from order zero to −2 in either quadratic series is 16 modulo 32 for common prime residues 3 or 5 modulo eight, and zero for 1 or 7.",
+    "scope": "Products of two distinct odd primes equal to one modulo eight. The test determines whether two is a square modulo the product. Acquiring the two readings remains expensive.",
+    "detail": "The same class bit determines the first possible changing binary digit at every starting order and spacing. Twelve small prime products supplied 12,672 independent branch comparisons.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EvenMomentSlope.lean",
+        "label": "Uniform slope and prime-class digit"
+      },
+      {
+        "href": "PrimeFactors/BernoulliEighthMomentBridge.lean",
+        "label": "Exact finite identification"
+      },
+      {
+        "href": "discoveries/which-factor-class-controls-the-changing-digit.md",
+        "label": "Interpretation and examples"
+      }
+    ]
+  },
+  {
+    "id": "normalized-order-permutation",
+    "category": "limits",
+    "title": "One fixed product can produce every normalized residue as the order varies",
+    "impact": "For common prime classes 3 and 5, each branch at one fixed product visits every residue modulo any power of two after subtracting the order-zero value and dividing by 16.",
+    "scope": "A statement about varying the order for the same input. At 33 one branch begins 0, 7, 6, 13 modulo 16, which already rules out a linear permutation.",
+    "detail": "A measured first difference of 32 modulo 64 gives a corresponding permutation after division by 32. At 3,281 two adjacent steps have different extra divisibility.",
+    "sources": [
+      {
+        "href": "PrimeFactors/EvenMomentSlope.lean",
+        "label": "Exact differences and permutations"
+      },
+      {
+        "href": "discoveries/which-factor-class-controls-the-changing-digit.md",
+        "label": "What varying the order reveals"
+      },
+      {
+        "href": "benchmarks/even-moment-prime-slope.json",
+        "label": "Actual values and permutation checks"
+      }
+    ]
+  },
+  {
     "id": "quarter-scan-even-bernoulli-moments",
     "category": "gains",
     "title": "One quarter of the Jacobi period supplies both readings at every even order",
