@@ -64,7 +64,7 @@ class Inputs:
 
 def flat_experiment(name):
     parts = Path(name).parts
-    return len(parts) == 2 and parts[0] == 'experiments' and parts[1].endswith('.py')
+    return len(parts) == 2 and parts[0] == 'experiments' and parts[1].endswith(('.py', '.gp'))
 
 
 # File opens and directory enumeration have Python audit events. Metadata probes, native
@@ -156,7 +156,7 @@ def python_references(path, name, content_hash):
 
 
 def python_inputs(root, files, roots=('scripts/benchmark.py', 'scripts/factor.py')):
-    """Only flat experiment modules can be omitted from the shared code key."""
+    """Find Python modules reachable from the benchmark runner and reviewed child entry points."""
     pending = list(roots)
     seen = set()
     guard = None
@@ -224,6 +224,8 @@ def input_hashes(root, runtime, ignored=()):
     for name in reachable & other.keys():
         shared[name] = other.pop(name)
     for name in list(shared):
+        # Standalone GP scripts are observed on read. Launching GP as a subprocess
+        # already makes the row uncacheable, as for any unreviewed child program.
         if flat_experiment(name) and name not in reachable:
             other[name] = shared.pop(name)
     return Inputs(root, digest(encoded([FORMAT, runtime, shared])), fixtures, lean, other,

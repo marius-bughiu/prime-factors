@@ -148,9 +148,37 @@ class RowCacheTests(unittest.TestCase):
         # An unknown process cannot provide observable inputs to the parent.
         self.assertEqual(self.run_panel()[1], 2)
 
+    def test_pari_scripts_invalidate_readers_and_opaque_rows(self):
+        self.prepare_classifier()
+        self.inputs = lambda _shared: self.classifier_inputs()
+        script = 'experiments/control.gp'
+        self.write(script, 'print(1)')
+        self.cases.append(('extra.json', 'gp-reader', case('pari-source-reader')))
+        measure = self.measure
+
+        def read_script(fixture, method, directory):
+            if method == 'gp-reader':
+                (self.root / script).read_text()
+            return measure(fixture, method, directory)
+
+        self.measure = read_script
+        self.run_panel()
+        opaque = state.Observed()
+        opaque.opaque = True
+        broad = state.dependencies(self.classifier_inputs(), 'probe', {}, state.Observed(), opaque)
+        self.write('experiments/separate.gp', 'print(2)')
+        self.assertEqual(self.run_panel()[1], 3)
+        self.assertFalse(state.compatible(self.classifier_inputs(), broad))
+        self.write(script, 'print(3)')
+        self.assertEqual(self.run_panel()[1], 2)
+        self.assertEqual(self.executed, ['pari-source-reader'])
+        with state.observe(self.root, child := state.Observed()):
+            state._audit('subprocess.Popen', ('gp', ['gp', '-q', script], str(self.root), None))
+        self.assertIsNone(state.dependencies(self.classifier_inputs(), 'gp-child', {}, state.Observed(), child))
+
     def test_failed_reads_and_directory_observations(self):
         self.prepare_classifier()
-        absent = ('benchmarks/optional.json', 'experiments/optional.py')
+        absent = ('benchmarks/optional.json', 'experiments/optional.py', 'experiments/optional.gp')
         for name in absent:
             with self.subTest(name=name):
                 with state.observe(self.root, local := state.Observed()):
