@@ -1,5 +1,25 @@
 [
   {
+    "id": "even-moment-excess-3017",
+    "description": "Chosen small product for unequal extra divisibility at two consecutive steps of size two.",
+    "n": "3017",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "431"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "even-moment-excess-3281",
+    "description": "Chosen small product for unequal extra divisibility at two consecutive steps of size two.",
+    "n": "3281",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "193"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "negative-eight-gaps-217",
     "description": "Chosen small product for comparing two negative-integer quadratic values with their ordinary class numbers.",
     "n": "217",

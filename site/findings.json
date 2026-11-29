@@ -1,5 +1,81 @@
 [
   {
+    "id": "all-even-orders-bits",
+    "category": "formulas",
+    "title": "The spacing between two even orders predicts which low bits repeat",
+    "impact": "If the order difference contains exactly s factors of two, the two quadratic readings each agree in their bottom s+3 bits. The two sums agree in their bottom s+5 bits.",
+    "scope": "A finite theorem for every nonsquare N equal to one modulo eight. The field interpretation for squarefree N uses the classical negative-integer L-value formula.",
+    "detail": "The proof carries generalized Bernoulli polynomials at every order back to the original periods 4N and 8N. The elementary progression evaluator still scales with the product.",
+    "sources": [
+      {
+        "href": "PrimeFactors/QuadraticEvenMomentCongruences.lean",
+        "label": "Congruences at native periods"
+      },
+      {
+        "href": "PrimeFactors/PeriodicEulerDerivative.lean",
+        "label": "Formal Bernoulli identification"
+      },
+      {
+        "href": "discoveries/which-bits-repeat-across-even-orders.md",
+        "label": "Spacing, examples and costs"
+      }
+    ]
+  },
+  {
+    "id": "negative-two-sharp-low-bits",
+    "category": "formulas",
+    "title": "The two readings at minus two already decide the square question",
+    "impact": "Each reading agrees with its class number modulo 16. The sum agrees modulo 64. Its residue modulo eight decides whether 2 has a square root modulo N.",
+    "scope": "Distinct odd primes with product N equal to one modulo eight. The finite square criterion needs no analytic premise.",
+    "detail": "At 33 the two values are −3,212 and −18,472. The individual and summed comparisons fail at the next power of two.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeTwoClassResidues.lean",
+        "label": "Finite reductions, square criterion and sharpness"
+      },
+      {
+        "href": "discoveries/which-class-number-bits-survive-at-minus-two.md",
+        "label": "Two worked products"
+      }
+    ]
+  },
+  {
+    "id": "negative-eight-seventh-bit",
+    "category": "formulas",
+    "title": "The seventh bit of either difference identifies the square-of-two branch",
+    "impact": "After subtracting the corresponding class number, either value at minus eight is 64 modulo 128 for common prime endings three and five modulo eight. It is zero modulo 128 for endings one and seven.",
+    "scope": "Products of distinct odd primes equal to one modulo eight. The finite proof accounts for both primes and their common multiples by inclusion–exclusion.",
+    "detail": "The floor identity and its link back to the full period are checked in Lean. Obtaining the difference from a large product remains expensive.",
+    "sources": [
+      {
+        "href": "PrimeFactors/NegativeEightSeventhBit.lean",
+        "label": "Native-period bit and inclusion–exclusion"
+      },
+      {
+        "href": "discoveries/where-the-two-negative-eighth-values-first-differ.md",
+        "label": "Interpretation and tested examples"
+      }
+    ]
+  },
+  {
+    "id": "variable-excess-even-order-congruences",
+    "category": "limits",
+    "title": "The same spacing can give different extra bits on the same product",
+    "impact": "At 3,017, two steps of size two give eleven and twelve factors of two in the summed change. At 3,281, one field gives twelve and eleven on those steps.",
+    "scope": "Two chosen counterexamples comparing orders zero to two and two to four. Exact normalized Bernoulli values were computed independently of the predicted divisibility.",
+    "detail": "The guaranteed bits depend on the step. Additional agreement can vary with the starting point even when both the product and the step are fixed.",
+    "sources": [
+      {
+        "href": "benchmarks/even-moment-pair-bounds.json",
+        "label": "Exact bounded comparisons"
+      },
+      {
+        "href": "discoveries/which-bits-repeat-across-even-orders.md",
+        "label": "Order-two to order-six example and counterexamples"
+      }
+    ]
+  },
+  {
     "id": "finite-bernoulli-pair-mod-eight",
     "category": "formulas",
     "title": "Three low bits decide whether 2 has a square root",

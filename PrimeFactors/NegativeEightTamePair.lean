@@ -15,18 +15,18 @@ open private PrimeFactors.EighthClassNumberTransform.blocks PrimeFactors.EighthC
 
 private noncomputable abbrev J (n a : ℕ) := jacobiSym (a:ℤ) n
 
-/-- The untwisted integer first moment along one progression of step 512. -/
-noncomputable def weight (n j : ℕ) : ℤ := ∑ t∈range n,(t:ℤ)*J n (j+512*t)
+/-- The untwisted integer first moment along one arithmetic progression. -/
+noncomputable def weightAt (U n j : ℕ) : ℤ := ∑ t∈range n,(t:ℤ)*J n (j+U*t)
 
-private theorem progression_zero {n : ℕ} (odd : Odd n) (ns : ¬IsSquare n) (j : ℕ) :
-    ∑ t∈range n,J n (j+512*t)=0 := by
-  let f (t : ℕ) := (j+512*t)%n
-  have cop : n.Coprime 512 := by
-    change n.Coprime (2^9)
-    exact (Nat.coprime_two_right.mpr odd).pow_right _
+/-- First moment at the common step used for the degree-eight proof. -/
+noncomputable abbrev weight (n j : ℕ) := weightAt 512 n j
+
+theorem progression_zero_of_coprime {n U : ℕ} (cop : n.Coprime U) (odd : Odd n) (ns : ¬IsSquare n) (j : ℕ) :
+    ∑ t∈range n,J n (j+U*t)=0 := by
+  let f (t : ℕ) := (j+U*t)%n
   have inj : Set.InjOn f (range n) := by
     intro x hx y hy eq
-    have same : j+512*x≡j+512*y [MOD n] := eq
+    have same : j+U*x≡j+U*y [MOD n] := eq
     exact (Nat.ModEq.cancel_left_of_coprime cop (same.add_left_cancel' j)).eq_of_lt_of_lt
       (mem_range.mp hx) (mem_range.mp hy)
   have cover : (range n).image f=range n := by
@@ -41,26 +41,36 @@ private theorem progression_zero {n : ℕ} (odd : Odd n) (ns : ¬IsSquare n) (j 
   intro t _
   exact (jacobiSym.mod_left' (Int.natCast_modEq_iff.mpr (Nat.mod_modEq _ _))).symm
 
-private theorem weight_neg {n j : ℕ} (one : n%8=1) (ns : ¬IsSquare n) (le : j≤512) :
-    weight n (512-j) = -weight n j := by
+theorem weightAt_neg {n U j : ℕ} (cop : n.Coprime U) (one : n%8=1) (ns : ¬IsSquare n) (le : j≤U) :
+    weightAt U n (U-j) = -weightAt U n j := by
   have odd : Odd n := Nat.odd_iff.mpr (by omega)
   have sym (t : ℕ) (small : t<n) :
-      J n (512-j+512*(n-1-t))=J n (j+512*t) := by
-    have eq : ((512-j+512*(n-1-t):ℕ):ℤ) = 512*(n:ℤ)-((j:ℤ)+512*t) := by omega
-    have modeq : (512*(n:ℤ)-((j:ℤ)+512*t))≡-((j:ℤ)+512*t) [ZMOD (n:ℤ)] := by
-      rw [Int.modEq_iff_dvd]; exact ⟨-512,by ring⟩
+      J n (U-j+U*(n-1-t))=J n (j+U*t) := by
+    have eq : ((U-j+U*(n-1-t):ℕ):ℤ) = U*(n:ℤ)-((j:ℤ)+U*t) := by
+      push_cast [Nat.cast_sub le,Nat.cast_sub (by omega : t≤n-1),Nat.cast_sub (by omega : 1≤n)]
+      ring
+    have modeq : (U*(n:ℤ)-((j:ℤ)+U*t))≡-((j:ℤ)+U*t) [ZMOD (n:ℤ)] := by
+      rw [Int.modEq_iff_dvd]; exact ⟨-U,by ring⟩
     unfold J
     rw [eq,jacobiSym.mod_left' modeq,jacobiSym.neg _ odd]
     simp [ZMod.χ₄_nat_one_mod_four (by omega : n%4=1)]
-  unfold weight
+  unfold weightAt
   conv_lhs => rw [←sum_range_reflect _ n]
   calc
-    _ = ∑ t∈range n,(((n:ℤ)-1)*J n (j+512*t)-(t:ℤ)*J n (j+512*t)) := by
+    _ = ∑ t∈range n,(((n:ℤ)-1)*J n (j+U*t)-(t:ℤ)*J n (j+U*t)) := by
       apply sum_congr rfl
       intro t ht
       rw [sym t (mem_range.mp ht),show ((n-1-t:ℕ):ℤ)=n-1-t by have := mem_range.mp ht; omega]
       ring
-    _ = _ := by rw [sum_sub_distrib,←mul_sum,progression_zero odd ns]; ring
+    _ = _ := by rw [sum_sub_distrib,←mul_sum,progression_zero_of_coprime cop odd ns]; ring
+
+private theorem progression_zero {n : ℕ} (odd : Odd n) (ns : ¬IsSquare n) (j : ℕ) :
+    ∑ t∈range n,J n (j+512*t)=0 :=
+  progression_zero_of_coprime ((Nat.coprime_two_right.mpr odd).pow_right 9) odd ns j
+
+private theorem weight_neg {n j : ℕ} (one : n%8=1) (ns : ¬IsSquare n) (le : j≤512) :
+    weight n (512-j) = -weight n j :=
+  weightAt_neg ((Nat.coprime_two_right.mpr (Nat.odd_iff.mpr (by omega))).pow_right 9) one ns le
 
 private theorem taylor (j h : ℤ) (k : ℕ) : ∃ u : ℤ,
     (j+h)^(k+1)=j^(k+1)+(k+1:ℕ)*j^k*h+h^2*u := by
@@ -116,7 +126,7 @@ theorem scaled_moment {n : ℕ} (odd : Odd n) (ns : ¬IsSquare n) (c : ℕ → �
     have eq (t : ℕ) : X j t*Q j t=c j*P j*J n (j+512*t)+
         (90*512*c j*(1-(j:ℤ)^8))*((t:ℤ)*J n (j+512*t)) := by dsimp [X,Q]; ring
     simp_rw [eq,sum_add_distrib,←mul_sum,progression_zero odd ns]
-    unfold weight
+    unfold weight weightAt
     ring
   have divisible : (262144:ℤ) ∣
       ∑ j∈range 512,∑ t∈range n,X j t*(P (j+512*t)-Q j t) := by

@@ -1661,3 +1661,11 @@ import PrimeFactors.NegativeEightTamePair
 import PrimeFactors.NegativeEightFloorParity
 import PrimeFactors.NegativeEightQuarterPeriod
 import PrimeFactors.ReflectedIntegerPrecision
+import PrimeFactors.NegativeEightSeventhBit
+import PrimeFactors.NegativeTwoClassResidues
+import PrimeFactors.PeriodicEulerDerivative
+import PrimeFactors.BernoulliPeriodRefinement
+import PrimeFactors.PeriodicMomentCongruence
+import PrimeFactors.PeriodicMomentRows
+import PrimeFactors.EvenMomentPairBounds
+import PrimeFactors.QuadraticEvenMomentCongruences

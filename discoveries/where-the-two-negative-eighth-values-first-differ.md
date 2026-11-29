@@ -24,7 +24,7 @@ Pair $j$ with $T-j$. The two signs $c$ and $B$ both reverse, and the eighth powe
 
 ## The first surviving bits on two-prime inputs
 
-The following paper deduction uses $N=pq$ with distinct primes. It gives an explicit meaning to **the seventh bit of either gap**. Since $p,q$ have the same residue $r$ modulo eight,
+For $N=pq$ with distinct primes, Lean identifies **the seventh bit of either gap** directly from its finite Bernoulli moment. Since $p,q$ have the same residue $r$ modulo eight,
 \[
 (G_4/64)\bmod2=(G_8/64)\bmod2=
 \begin{cases}
@@ -32,7 +32,7 @@ The following paper deduction uses $N=pq$ with distinct primes. It gives an expl
 0,&r=1,7.
 \end{cases}
 \]
-Thus either exact gap modulo 128 determines whether 2 is a quadratic residue at both primes. The public product residue alone allows both outcomes. [Exhaustive small-product replay](../experiments/negative_eight_tame_pair.py)
+Thus either exact gap modulo 128 determines whether 2 is a quadratic residue at both primes. The public product residue alone allows both outcomes. [Seventh-bit theorem on both native periods](../PrimeFactors/NegativeEightSeventhBit.lean) · [Exhaustive small-product replay](../experiments/negative_eight_tame_pair.py)
 
 To derive this, divide the paired expression by 64 and reduce modulo two. Only $j<T/2$ with $j\equiv3,5\pmod8$ survive. All signs can now be reduced modulo two. In $B_j$, the Jacobi symbol becomes the indicator that $j+Tt$ is coprime to $N$, and only odd $t$ count. For $m=p,q,N$, let $u_m$ be the unique residue $0\le u_m<m$ with $m\mid j+Tu_m$. The list of $t<N$ divisible in this sense is $u_m,u_m+m,\ldots$, of odd length $N/m$. Its count of odd terms is $\lfloor (N/m)/2\rfloor+(u_m\bmod2)$. Inclusion–exclusion for $p,q$ and the even number of selected $j$ cancel all constant terms. What remains is the sum modulo two of three contributions $I_T(p)+I_T(q)+I_T(N)$.
 
@@ -43,7 +43,7 @@ There is also a two-floor expression for **the ninth bit of the sum**. In the sa
 K(m)=\sum_{\substack{1\le k<16,\ k\text{ odd}\\mk\equiv7,9\pmod{16}}}\lfloor mk/32\rfloor\pmod2,
 \qquad (G_4+G_8)/256\equiv K(p)+K(q)+K(N)\pmod2.
 \]
-Each $K$ has two terms. The two selected residues are $k,16-k$. Their sum of floors is congruent to $(m-1)/2+\lfloor mk/16\rfloor$ modulo two, so adding 16 to $m$ toggles $K$ by the odd number $k$ modulo two. This makes the final triple sum depend only on $p,q$ modulo 16. Both leading-bit deductions have independent residue-table checks. Lean also verifies the reduction of the inverse-defined floor sum to the small table at every dyadic level. The connection of that floor sum to the seventh bit and the formula for the ninth bit are paper deductions here. [Floor-sum proof](../PrimeFactors/NegativeEightFloorParity.lean) [All tame residues in the two floor identities](../tests/test_negative_eight_tame_pair.py)
+Each $K$ has two terms. The two selected residues are $k,16-k$. Their sum of floors is congruent to $(m-1)/2+\lfloor mk/16\rfloor$ modulo two, so adding 16 to $m$ toggles $K$ by the odd number $k$ modulo two. This makes the final triple sum depend only on $p,q$ modulo 16. Both leading-bit deductions have independent residue-table checks. Lean verifies the reduction of the inverse-defined floor sum and its full connection to the seventh bit. The ninth-bit formula is a paper deduction. [Floor-sum proof](../PrimeFactors/NegativeEightFloorParity.lean) [All tame residues in the two floor identities](../tests/test_negative_eight_tame_pair.py)
 
 ## What the observations cost
 

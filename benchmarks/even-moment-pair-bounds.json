@@ -1,0 +1,435 @@
+{
+  "products": [
+    33,
+    65,
+    161,
+    697,
+    1457
+  ],
+  "progression_periods": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "rows": [
+    {
+      "orders": [
+        0,
+        2
+      ],
+      "s": 1,
+      "odd_step": 1,
+      "required": [
+        4,
+        4,
+        6
+      ],
+      "valuations": [
+        [
+          4,
+          4,
+          6
+        ],
+        [
+          4,
+          4,
+          6
+        ],
+        [
+          5,
+          5,
+          6
+        ],
+        [
+          5,
+          5,
+          8
+        ],
+        [
+          9,
+          10,
+          9
+        ]
+      ],
+      "min_transfer_valuations": [
+        8,
+        9
+      ]
+    },
+    {
+      "orders": [
+        2,
+        6
+      ],
+      "s": 2,
+      "odd_step": 1,
+      "required": [
+        5,
+        5,
+        7
+      ],
+      "valuations": [
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          6,
+          6,
+          7
+        ],
+        [
+          6,
+          6,
+          9
+        ],
+        [
+          10,
+          11,
+          10
+        ]
+      ],
+      "min_transfer_valuations": [
+        10,
+        11
+      ]
+    },
+    {
+      "orders": [
+        4,
+        12
+      ],
+      "s": 3,
+      "odd_step": 1,
+      "required": [
+        6,
+        6,
+        8
+      ],
+      "valuations": [
+        [
+          6,
+          6,
+          8
+        ],
+        [
+          6,
+          6,
+          8
+        ],
+        [
+          7,
+          7,
+          8
+        ],
+        [
+          7,
+          7,
+          10
+        ],
+        [
+          11,
+          12,
+          11
+        ]
+      ],
+      "min_transfer_valuations": [
+        12,
+        13
+      ]
+    },
+    {
+      "orders": [
+        2,
+        18
+      ],
+      "s": 4,
+      "odd_step": 1,
+      "required": [
+        7,
+        7,
+        9
+      ],
+      "valuations": [
+        [
+          7,
+          7,
+          9
+        ],
+        [
+          7,
+          7,
+          9
+        ],
+        [
+          8,
+          8,
+          9
+        ],
+        [
+          8,
+          8,
+          11
+        ],
+        [
+          12,
+          13,
+          12
+        ]
+      ],
+      "min_transfer_valuations": [
+        14,
+        15
+      ]
+    },
+    {
+      "orders": [
+        6,
+        38
+      ],
+      "s": 5,
+      "odd_step": 1,
+      "required": [
+        8,
+        8,
+        10
+      ],
+      "valuations": [
+        [
+          8,
+          8,
+          10
+        ],
+        [
+          8,
+          8,
+          10
+        ],
+        [
+          9,
+          9,
+          10
+        ],
+        [
+          9,
+          9,
+          12
+        ],
+        [
+          13,
+          14,
+          13
+        ]
+      ],
+      "min_transfer_valuations": [
+        16,
+        17
+      ]
+    },
+    {
+      "orders": [
+        2,
+        14
+      ],
+      "s": 2,
+      "odd_step": 3,
+      "required": [
+        5,
+        5,
+        7
+      ],
+      "valuations": [
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          6,
+          6,
+          7
+        ],
+        [
+          6,
+          6,
+          9
+        ],
+        [
+          10,
+          11,
+          10
+        ]
+      ],
+      "min_transfer_valuations": [
+        10,
+        11
+      ]
+    },
+    {
+      "orders": [
+        6,
+        70
+      ],
+      "s": 6,
+      "odd_step": 1,
+      "required": [
+        9,
+        9,
+        11
+      ],
+      "valuations": [
+        [
+          9,
+          9,
+          11
+        ],
+        [
+          9,
+          9,
+          11
+        ],
+        [
+          10,
+          10,
+          11
+        ],
+        [
+          10,
+          10,
+          13
+        ],
+        [
+          14,
+          15,
+          14
+        ]
+      ],
+      "min_transfer_valuations": [
+        18,
+        19
+      ]
+    }
+  ],
+  "worked_example": {
+    "n": 33,
+    "orders": [
+      2,
+      6
+    ],
+    "native4": [
+      "-3212",
+      "-226375243052"
+    ],
+    "native8": [
+      "-18472",
+      "-20489673223432"
+    ],
+    "period": 128,
+    "menu4": "1346708065111200",
+    "menu8": "-259636797430560"
+  },
+  "costs": [
+    {
+      "n": 33,
+      "jacobi_table_entries": 33,
+      "native_odd_positions": 198,
+      "native_unit_power_multiplications": 8520,
+      "progression_terms": 134112
+    },
+    {
+      "n": 65,
+      "jacobi_table_entries": 65,
+      "native_odd_positions": 390,
+      "native_unit_power_multiplications": 20448,
+      "progression_terms": 264160
+    },
+    {
+      "n": 161,
+      "jacobi_table_entries": 161,
+      "native_odd_positions": 966,
+      "native_unit_power_multiplications": 56232,
+      "progression_terms": 654304
+    },
+    {
+      "n": 697,
+      "jacobi_table_entries": 697,
+      "native_odd_positions": 4182,
+      "native_unit_power_multiplications": 272640,
+      "progression_terms": 2832608
+    },
+    {
+      "n": 1457,
+      "jacobi_table_entries": 1457,
+      "native_odd_positions": 8742,
+      "native_unit_power_multiplications": 587880,
+      "progression_terms": 5921248
+    }
+  ],
+  "surplus_controls": [
+    {
+      "n": 3017,
+      "orders": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "valuations": [
+        [
+          5,
+          5,
+          11
+        ],
+        [
+          5,
+          5,
+          12
+        ]
+      ]
+    },
+    {
+      "n": 3281,
+      "orders": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "valuations": [
+        [
+          7,
+          12,
+          7
+        ],
+        [
+          7,
+          11,
+          7
+        ]
+      ]
+    }
+  ]
+}
