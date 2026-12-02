@@ -1,5 +1,27 @@
 [
   {
+    "id": "lehmer-count-mean-row-separation",
+    "category": "formulas",
+    "title": "Two random candidate rows disagree on nearly half the early grid sites",
+    "impact": "At width 1,009, two independently drawn rows with the same product residue differ at 167.898 to 168.098 of the first 337 sites on average, depending on that residue.",
+    "scope": "The rows are uniform ordered modular candidates with replacement. This describes average distance and includes equivalent pairs. It does not determine the distance of a particular pair or the cost of obtaining a parity.",
+    "detail": "Each site count is a generalized Lehmer opposite-parity count. Lean proves an exact finite mean and its transfer from the total squared count error. Zhang’s published asymptotic bounds the shortfall from half by 1.5+o(1) uniformly over first-half site lists and product classes.",
+    "sources": [
+      {
+        "label": "Mean, finite census and paper",
+        "href": "discoveries/how-many-early-parities-disagree-on-average.md"
+      },
+      {
+        "label": "Lehmer count transfer",
+        "href": "PrimeFactors/OddPrefixLehmerPopulation.lean"
+      },
+      {
+        "label": "Independent finite test",
+        "href": "tests/test_odd_prefix_lehmer_population.py"
+      }
+    ]
+  },
+  {
     "id": "doubled-first-third-row-identification",
     "category": "gains",
     "title": "Even sites can distinguish candidate endings near the middle of a prime grid",
