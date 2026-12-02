@@ -1,5 +1,25 @@
 [
   {
+    "id": "fifth-grid-7627769",
+    "description": "Ordinary midpoint baseline for the first measured equal-integer-slope row",
+    "n": "7627769",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["2683", "2843"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "fifth-grid-4677271",
+    "description": "Ordinary midpoint baseline for the second measured equal-integer-slope row",
+    "n": "4677271",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["2089", "2239"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "power-exponent-unbalanced-21",
     "description": "Unbalanced counterexample to cancellation of a product from the exponent",
     "n": "21",

@@ -1,5 +1,43 @@
 [
   {
+    "id": "universal-fifth-equal-integer-products",
+    "category": "gains",
+    "title": "Every two distinct positive integer factorizations disagree on at least one fifth of the phase interval",
+    "impact": "The guarantee holds for every pair of different unordered factorizations of the same integer. A shared prime across their reduced ratios raises the bound to one third. An even shared divisor forces exactly half.",
+    "scope": "Both candidate pairs are supplied, and their products agree as integers. At finite odd widths of at least twelve times their common slope product, at least one sixth of sites differ.",
+    "detail": "At width 149, two chosen prime products have endings (1,12) and (3,4). Their actual prefix readings differ at 48 of 149 sites. General one-third separation in the continuous model remains open for coprime reduced ratios.",
+    "sources": [
+      {
+        "label": "Full theorem and acquisition costs",
+        "href": "discoveries/when-equal-product-square-waves-must-disagree.md"
+      },
+      {
+        "label": "Universal one-fifth proof",
+        "href": "PrimeFactors/EqualProductWaveFifth.lean"
+      },
+      {
+        "label": "Independent shift bound",
+        "href": "PrimeFactors/SquareWaveOrbitProduct.lean"
+      },
+      {
+        "label": "Finite transfer and measured examples",
+        "href": "PrimeFactors/EqualProductWaveFiniteGrid.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_equal_product_wave_bounds.py"
+      },
+      {
+        "label": "First input certificate",
+        "href": "proofs/fifth-grid-7627769.lean"
+      },
+      {
+        "label": "Second input certificate",
+        "href": "proofs/fifth-grid-4677271.lean"
+      }
+    ]
+  },
+  {
     "id": "power-collision-exponents-equivalence",
     "category": "gains",
     "title": "Every multiplier that is a power of the balanced input can be dropped from a collision test",

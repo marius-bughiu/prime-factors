@@ -1924,3 +1924,11 @@ import PrimeFactors.OddGridSignedRelationThird
 import PrimeFactors.MonicQuadraticPrimePowerMaximum
 import PrimeFactors.MonicQuadraticMaximum
 import PrimeFactors.PowerCollisionEquivalence
+import PrimeFactors.SquareWavePhase
+import PrimeFactors.SquareWavePhaseSelection
+import PrimeFactors.SquareWaveShiftCorrelation
+import PrimeFactors.SquareWaveDisagreement
+import PrimeFactors.EqualProductWaveFifth
+import PrimeFactors.SquareWaveSharedDivisor
+import PrimeFactors.SquareWaveOrbitProduct
+import PrimeFactors.EqualProductWaveFiniteGrid
