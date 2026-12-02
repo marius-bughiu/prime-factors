@@ -1,5 +1,35 @@
 [
   {
+    "id": "align-factor-endings-across-overlapping-grids",
+    "category": "gains",
+    "title": "Overlapping grids recover four endings with 42 readings instead of 192",
+    "impact": "On 167,137, the grids at widths 35 and 55 align the four possible first-factor remainders modulo 385. A three-width chain gives four remainders modulo 5,005 with 112 supplied readings.",
+    "scope": "Each overlap must distinguish the two true factor remainders and their negatives. At a shared prime, the condition can be certified when both the positive and negative public product are nonsquares.",
+    "detail": "Independent evaluation gives 64 possibilities on the three separate prime grids for 167,137. For a second chosen product the shared width five cannot separate the two factors, and eight possibilities survive. The direct scan for the first 42 readings still reaches position 82,049.",
+    "sources": [
+      {
+        "label": "Theorem and measured comparisons",
+        "href": "discoveries/how-overlapping-grids-align-the-factor-endings.md"
+      },
+      {
+        "label": "Connected grids and public test",
+        "href": "PrimeFactors/OverlappingOddGridReadings.lean"
+      },
+      {
+        "label": "Independent Jacobi replay",
+        "href": "tests/test_composite_grid_endings.py"
+      },
+      {
+        "label": "167,137 certificate",
+        "href": "proofs/overlapping-grids-167137.lean"
+      },
+      {
+        "label": "168,821 certificate",
+        "href": "proofs/overlapping-grids-168821.lean"
+      }
+    ]
+  },
+  {
     "id": "odd-grid-spectrum-nine-frequencies",
     "category": "formulas",
     "title": "A true factor sum or difference appears among nine large frequencies",

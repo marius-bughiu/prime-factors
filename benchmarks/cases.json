@@ -1,5 +1,25 @@
 [
   {
+    "id": "overlapping-grids-167137",
+    "description": "The chosen ordinary overlapping width-35 and width-55 grids leave exactly four endings modulo 385.",
+    "n": "167137",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["397", "421"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "overlapping-grids-168821",
+    "description": "The chosen primes agree modulo the shared divisor five. The two grids leave eight first endings modulo 385.",
+    "n": "168821",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["401", "421"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "early-divisor-grid-2903667117521",
     "description": "The chosen pair has residues 1 and 105 modulo 131,074. Every one of its first 624 width-65,537 Jacobi-prefix parities is zero.",
     "n": "2903667117521",

@@ -22,6 +22,47 @@ class CompositeGridEndingsTests(unittest.TestCase):
                 else:
                     self.assertEqual(set(rows), {(a, b), (b, a), (width-a, width-b), (width-b, width-a)})
 
+    def test_overlapping_grids_align_the_four_signed_endings(self):
+        grids = (5, 7, 11, 35, 55, 65, 143, 385)
+        for n, expected in [
+            (167137, {12, 36, 349, 373}),
+            (168821, {16, 19, 36, 71, 314, 349, 366, 369}),
+        ]:
+            endpoints = {d: [j * n // d for j in range(1, d // 2 + 1)] for d in grids}
+            cumulative = {}
+            total = previous = 0
+            for end in sorted(set().union(*endpoints.values())):
+                total += sum(jacobi(x, n) for x in range(previous + 1, end + 1))
+                cumulative[end] = total % 2
+                previous = end
+
+            # Derive local candidate sets from the public product and actual readings.
+            candidates = {}
+            for d, ends in endpoints.items():
+                word = [cumulative[end] ^ (end % 2) for end in ends]
+                candidates[d] = set()
+                for a in range(1, d):
+                    if gcd(a, d) != 1:
+                        continue
+                    b = n * pow(a, -1, d) % d
+                    predicted = [((j*a % d) + (j*b % d)) % 2
+                                 for j in range(1, d // 2 + 1)]
+                    if predicted == word:
+                        candidates[d].add(a)
+
+            def combined(widths, period=385):
+                return {x for x in range(period)
+                        if all(x % d in candidates[d] for d in widths)}
+
+            self.assertEqual(combined((35, 55)), expected)
+            self.assertEqual(len(set(endpoints[35]) | set(endpoints[55])), 42)
+            if n == 167137:
+                chain = (35, 65, 143)
+                self.assertEqual(combined(chain, 5005), {397, 421, 4584, 4608})
+                self.assertEqual(len(set().union(*(endpoints[d] for d in chain))), 112)
+            self.assertEqual(len(combined((5, 7, 11))), 64 if n == 167137 else 32)
+            self.assertEqual(candidates[385], expected if n == 167137 else {16, 36, 349, 369})
+
     def test_different_unsigned_diagonals_give_identical_actual_readings(self):
         def prefix_word(n):
             bits, total, last = [], 0, 0
