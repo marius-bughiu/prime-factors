@@ -1,5 +1,25 @@
 [
   {
+    "id": "early-divisor-grid-2903667117521",
+    "description": "The chosen pair has residues 1 and 105 modulo 131,074. Every one of its first 624 width-65,537 Jacobi-prefix parities is zero.",
+    "n": "2903667117521",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["1703963", "1704067"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "early-divisor-grid-17592882305513",
+    "description": "The chosen close primes have residues 3 and 35 modulo 131,074. The first 624 inclusive parities agree with the (1,105) control.",
+    "n": "17592882305513",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["4194371", "4194403"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "sharp-paired-eighth-1058441",
     "description": "The chosen prime pair has 528,192 unit-frequency conjugate pairs. A sharp first-eighth absolute rounding certificate must retain at least 396,197 pairs.",
     "n": "1058441",

@@ -1,5 +1,53 @@
 [
   {
+    "id": "linear-ambiguity-early-grid",
+    "category": "gains",
+    "title": "A scan through the first 1/H of the grid leaves at most 1,025H + 32 endings",
+    "impact": "The earlier worst-case estimate grew quadratically with H. The linear rate is necessary when the guarantee covers every prime width. The first 1% now leaves at most 102,532 ordered remainders for any width.",
+    "scope": "The product residue and all initial Jacobi-prefix parity bits through floor(d/H) are supplied at odd prime width d. The direct computation of those bits can extend to floor(N/H).",
+    "detail": "At width 65,537 the exact cutoff bound leaves 4,128 first endings for the first quarter and 5,152 for the first fifth. At width 193 one answer retains 98 out of 192 endings at public residue one.",
+    "sources": [
+      {
+        "label": "Calculation and examples",
+        "href": "discoveries/how-many-odd-grid-endings-can-survive-a-short-scan.md"
+      },
+      {
+        "label": "Linear upper and lower bounds",
+        "href": "PrimeFactors/OddPrefixLinearAmbiguity.lean"
+      },
+      {
+        "label": "Finite Fourier tail",
+        "href": "PrimeFactors/OddPrefixFejerTailMass.lean"
+      }
+    ]
+  },
+  {
+    "id": "divisor-pairs-identical-early-grid",
+    "category": "limits",
+    "title": "Four different ending pairs can give the same first 624 parities",
+    "impact": "At width 65,537, four unordered ending pairs remain possible even after identifying each pair with its common negative. The 624 measured bits can all equal zero.",
+    "scope": "The products share the same public residue 105 modulo 131,074. The general construction works at every prime width above 2H with an odd product representative R at most H.",
+    "detail": "Every positive divisor of R and its negative yield compatible first endings. Two chosen examples use first residues 1 and 3. Lean proves every actual parity is zero on both products; both examples have close prime factors.",
+    "sources": [
+      {
+        "label": "Divisor construction and examples",
+        "href": "discoveries/why-many-divisor-pairs-share-the-first-parities.md"
+      },
+      {
+        "label": "General lower bound and actual readings",
+        "href": "PrimeFactors/OddPrefixDivisorObstruction.lean"
+      },
+      {
+        "label": "2,903,667,117,521 certificate",
+        "href": "proofs/early-divisor-grid-2903667117521.lean"
+      },
+      {
+        "label": "17,592,882,305,513 certificate",
+        "href": "proofs/early-divisor-grid-17592882305513.lean"
+      }
+    ]
+  },
+  {
     "id": "sharp-eighth-paired-unit-frequency-tail",
     "category": "limits",
     "title": "Rounding the sharp first-eighth sum by absolute errors needs almost every frequency pair",

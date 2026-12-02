@@ -1830,3 +1830,6 @@ import PrimeFactors.CachedAdaptiveDyadicPair
 import PrimeFactors.SharpJacobiAbsoluteTail
 import PrimeFactors.PairedSharpJacobiTail
 import PrimeFactors.RationalPairedJacobiTail
+import PrimeFactors.OddPrefixFejerTailMass
+import PrimeFactors.OddPrefixLinearAmbiguity
+import PrimeFactors.OddPrefixDivisorObstruction
