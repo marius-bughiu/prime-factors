@@ -1884,3 +1884,8 @@ import PrimeFactors.OddGridLogMomentInequality
 import PrimeFactors.OddGridSineLogMass
 import PrimeFactors.OddGridSineSpectralMass
 import PrimeFactors.OddGridLogDistance
+import PrimeFactors.OddPrefixRationalWrap
+import PrimeFactors.OddPrefixRationalPeriods
+import PrimeFactors.OddPrefixSmallRationalProducts
+import PrimeFactors.OddPrefixRationalBaseline
+import PrimeFactors.OddPrefixRationalBox

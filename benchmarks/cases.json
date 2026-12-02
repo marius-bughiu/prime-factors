@@ -1,5 +1,25 @@
 [
   {
+    "id": "rational-box-63899217533",
+    "description": "Selected 36-bit product whose width-2029 signed prefix first differs from 47646635357 at site 159. A direct scan there reaches 5007380772.",
+    "n": "63899217533",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["252617", "252949"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "rational-box-47646635357",
+    "description": "Selected counterpart at public remainder 1693 modulo 4058. Its actual parity at site 159 is one after agreement through site 158.",
+    "n": "47646635357",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["216431", "220147"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "log-distance-7646267",
     "description": "Selected prime pair at width 257. Its prefix word is exactly 42 sites away from that for 9885251 at the same public remainder.",
     "n": "7646267",

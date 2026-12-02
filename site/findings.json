@@ -1,5 +1,39 @@
 [
   {
+    "id": "rational-endings-first-third",
+    "category": "gains",
+    "title": "A first-third comparison can separate endings with small reduced numerators",
+    "impact": "At width 2,029 the arithmetic comparison singles out site 159, the first difference between two chosen prime products after 158 identical readings.",
+    "scope": "Two supplied candidate pairs at a shared product residue, a common scale s, and largest reduced numerator M. The proof requires 6s < d and either M ≤ 3 or 2sM² ≤ d.",
+    "detail": "Distinct denominators let one crossing discriminate even when the largest numerator repeats. The independent census covers 30,466 qualifying comparisons. A direct scan to compute site 159 on the chosen products still reaches several billion positions.",
+    "sources": [
+      {
+        "label": "Derivation and examples",
+        "href": "discoveries/when-rational-factor-endings-separate-in-the-first-third.md"
+      },
+      {
+        "label": "Identification theorem",
+        "href": "PrimeFactors/OddPrefixRationalBox.lean"
+      },
+      {
+        "label": "Small denominators and periods",
+        "href": "discoveries/when-small-rational-parity-words-can-coincide.md"
+      },
+      {
+        "label": "Bounded census",
+        "href": "tests/test_odd_prefix_rational_box.py"
+      },
+      {
+        "label": "First prime certificate",
+        "href": "proofs/rational-box-63899217533.lean"
+      },
+      {
+        "label": "Second prime certificate",
+        "href": "proofs/rational-box-47646635357.lean"
+      }
+    ]
+  },
+  {
     "id": "log-mass-odd-grid-distance",
     "category": "gains",
     "title": "A stronger erasure guarantee reduces the number of fixed parity readings",

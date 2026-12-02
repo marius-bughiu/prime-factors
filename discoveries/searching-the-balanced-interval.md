@@ -22,6 +22,8 @@ Two nearby candidate rows can be tested at just three fixed sites if each coordi
 
 At larger prime grid widths the same first-third guarantee also covers every comparison with unmatched folded endings at most $d/1024$. Isolating a later multiple supplies a distinguishing site even when the first two largest slopes cross together. Two chosen products differ just before the second crossing. [Later-wrap comparison and acquisition cost](how-a-later-wrap-distinguishes-two-factor-rows.md)
 
+A shared scale can express candidate factor endings as small reduced fractions. A proved size test then guarantees separation by the first third. Two selected products with the same public remainder agree at each of the first 158 sites and first differ at 159. [Criterion, exact selector and measurement costs](when-rational-factor-endings-separate-in-the-first-third.md)
+
 Multiplying all four candidate endings by a unit reinterprets an arithmetic progression of sites. For doubling, the first third also determines every comparison with doubled unmatched magnitude $M$ satisfying $M^2\le d$ or $720M\le d$. Two selected products first differ at 22 after their doubled rows separate at 11. [Doubled endings and signed controls](when-doubling-the-endings-settles-a-first-third-comparison.md)
 
 Two individually balanced readings can favor matching answers. At width 53 and product remainder 24, two independent rows agree at both sites 1 and 3 with probability 97/338. Their large-width collision probability tends to 41/162. The proof gives an exact variance formula for every menu of sites. [Joint counts and limits](when-two-early-parity-readings-agree.md)
