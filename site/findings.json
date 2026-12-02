@@ -1,5 +1,35 @@
 [
   {
+    "id": "coordinate-graph-signed-row-relations",
+    "category": "formulas",
+    "title": "A single coordinate identifies which possible factor rows a signed relation separates",
+    "impact": "Two distinct classes have a signed relation exactly when their coordinates differ by one. At width 1,019 there are 255 possible classes and 127 such comparisons for every nonzero product residue.",
+    "scope": "Candidate rows modulo an odd prime at fixed nonzero product. The exact counting formulas apply to widths congruent to three modulo four. First-third readings must be supplied.",
+    "detail": "At width 1,019 the edge count alone limits one observed word to at most 191 classes. Direct comparison of all predicted words gives one class each at the tested product residues 1 and 2. At width 257, two measured prime products occupy neighboring coordinates 76 and 77.",
+    "sources": [
+      {
+        "label": "Coordinate, edge counts and work required",
+        "href": "discoveries/how-signed-relations-connect-possible-factor-rows.md"
+      },
+      {
+        "label": "Why the character sums have these counts",
+        "href": "discoveries/counting-adjacent-square-sign-sites.md"
+      },
+      {
+        "label": "Lean survivor bound",
+        "href": "PrimeFactors/SignedRowSurvivors.lean"
+      },
+      {
+        "label": "Independent graph and word enumeration",
+        "href": "tests/test_signed_row_coordinates.py"
+      },
+      {
+        "label": "Measured comparison and costs",
+        "href": "discoveries/the-first-third-separates-zero-sum-grid-rows.md"
+      }
+    ]
+  },
+  {
     "id": "universal-fifth-equal-integer-products",
     "category": "gains",
     "title": "Every two distinct positive integer factorizations disagree on at least one fifth of the phase interval",

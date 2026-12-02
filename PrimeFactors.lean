@@ -1932,3 +1932,6 @@ import PrimeFactors.EqualProductWaveFifth
 import PrimeFactors.SquareWaveSharedDivisor
 import PrimeFactors.SquareWaveOrbitProduct
 import PrimeFactors.EqualProductWaveFiniteGrid
+import PrimeFactors.SignedRowCoordinates
+import PrimeFactors.SignedRowRunCounts
+import PrimeFactors.SignedRowSurvivors
