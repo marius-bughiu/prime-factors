@@ -1,5 +1,25 @@
 [
   {
+    "id": "prefix-sign-grid-3161",
+    "description": "Chosen product whose full width-64 parity profile agrees with 4,313 while the ordinary prime sum is 2 modulo 8.",
+    "n": "3161",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "109"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "prefix-sign-grid-4313",
+    "description": "Chosen product with the same full width-64 word as 3,161 and an ordinary prime sum of 6 modulo 8.",
+    "n": "4313",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["19", "227"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "public-grid-ten-doublings-2326537",
     "description": "Chosen small semiprime at public width-selector depth ten. The product-only Fermat baseline finishes at its sixth midpoint.",
     "n": "2326537",

@@ -1763,3 +1763,6 @@ import PrimeFactors.SeparatedProthExample
 import PrimeFactors.NinthSelectorLower
 import PrimeFactors.NinthSelectorMean
 import PrimeFactors.OneBitBytePrediction
+import PrimeFactors.RationalPrefixSignBalance
+import PrimeFactors.PrefixSignPrimeFrequency
+import PrimeFactors.FixedDyadicBytePredictionLimit

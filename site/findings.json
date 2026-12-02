@@ -1,5 +1,75 @@
 [
   {
+    "id": "single-dyadic-byte-prediction-cutoff",
+    "category": "limits",
+    "title": "One fixed dyadic reading cannot guarantee 50% byte prediction before N/16",
+    "impact": "For every earlier fixed numerator and power-of-two denominator, some eligible product remainder forces every binary prediction rule below half. This holds even with arbitrarily many additional public product bits.",
+    "scope": "Uniform odd first-factor endings at fixed product remainder. The dyadic fraction is chosen before the product class. The four witnesses use residue representatives and the result counts predictions of the signed sum byte.",
+    "detail": "Distinct factorizations of the auxiliary integer 945 give four different signed bytes with the same parity. Multiplying both endings by an odd unit adapts the witness to each reduced numerator.",
+    "sources": [
+      {
+        "label": "Threshold and quantifiers",
+        "href": "discoveries/how-early-one-fixed-parity-can-predict-the-signed-byte.md"
+      },
+      {
+        "label": "General obstruction",
+        "href": "PrimeFactors/FixedDyadicBytePredictionLimit.lean"
+      },
+      {
+        "label": "Bounded census",
+        "href": "experiments/fixed_dyadic_byte_prediction.py"
+      }
+    ]
+  },
+  {
+    "id": "actual-prime-sign-conditional-on-full-prefix-grid",
+    "category": "limits",
+    "title": "Even the full width-64 grid leaves the ordinary sum sign almost evenly split",
+    "impact": "Any rule for guessing whether the factor sum is 2 or 6 modulo 8 is correct on between 49.9039% and 50.0961% of the eligible prime products. The interval holds within every nonempty selection based on the observed data.",
+    "scope": "The observations are N modulo 128 and every Jacobi-prefix parity at jN/64. Each product in the specified pair of 1,024-bit prime intervals gets one vote. Lean takes the published endpoint estimates as premises.",
+    "detail": "Reflecting both factor residues pairs each correct cell with an incorrect one. The ordinary sign also determines whether −1 has a square root modulo N. Two chosen small products, 3,161 and 4,313, match on the whole grid and have opposite signs.",
+    "sources": [
+      {
+        "label": "Conditional bound and examples",
+        "href": "discoveries/how-often-a-full-prefix-grid-guesses-the-sum-sign.md"
+      },
+      {
+        "label": "Population and square-test proofs",
+        "href": "PrimeFactors/PrefixSignPrimeFrequency.lean"
+      },
+      {
+        "label": "Direct grid replay",
+        "href": "tests/test_prefix_sign_frequency.py"
+      },
+      {
+        "label": "3,161 certificate",
+        "href": "proofs/prefix-sign-grid-3161.lean"
+      },
+      {
+        "label": "4,313 certificate",
+        "href": "proofs/prefix-sign-grid-4313.lean"
+      }
+    ]
+  },
+  {
+    "id": "all-rational-prefix-sign-model-symmetry",
+    "category": "limits",
+    "title": "Every permitted rational prefix parity together still leaves both sum signs equally likely",
+    "impact": "Provided the common modulus is divisible by 8 and the fixed product is 1 modulo 8, exactly half the ordered unit residues in any nonempty observed group give each sign.",
+    "scope": "Uniform factor residues at a fixed product modulo T. All numerators are allowed, for each positive denominator d with 2d dividing T.",
+    "detail": "Negating both factors preserves the product and every observed parity. At every divisor of the common modulus, the two opposite sum residues occur equally often in each selected group.",
+    "sources": [
+      {
+        "label": "Uniform sample and reflected pairs",
+        "href": "discoveries/why-all-rational-prefix-parities-leave-the-sum-sign-balanced.md"
+      },
+      {
+        "label": "General reflection and conditional counts",
+        "href": "PrimeFactors/RationalPrefixSignBalance.lean"
+      }
+    ]
+  },
+  {
     "id": "actual-prime-mean-public-width",
     "category": "formulas",
     "title": "A grid chosen from the product needs fewer than seven readings on average in two prime intervals",
