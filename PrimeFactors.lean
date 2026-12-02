@@ -1904,3 +1904,7 @@ import PrimeFactors.OddPrefixRationalScaleSearch
 import PrimeFactors.OddPrefixRationalScaleSweep
 import PrimeFactors.FermatPowerBirthday
 import PrimeFactors.FermatPowerBirthdayPopulation
+import PrimeFactors.AffineExponentLanes
+import PrimeFactors.AffinePowerLocalPopulation
+import PrimeFactors.AffinePowerMenuPopulation
+import PrimeFactors.AffinePowerUnrestrictedPopulation

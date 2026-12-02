@@ -24,21 +24,26 @@ theorem gcd_iff {p q a b e : ℕ} (pp : p.Prime) (qp : q.Prime) (le : b≤a) :
   rw [Nat.coprime_mul_iff_left,pp.coprime_iff_not_dvd,qp.coprime_iff_not_dvd]
   simp only [not_and_or,not_not,localEq]
 
+/-- Exponent reduction at one prime for arbitrary public exponents. -/
+theorem reduced_divisor {p a b e : ℕ} (pp : p.Prime) (ua : a.Coprime p)
+    (ub : b.Coprime p) (le : b≤a) (hit : a^e ≡ b^e [MOD p]) :
+    p ∣ a^((p-1).gcd e)-b^((p-1).gcd e) := by
+  letI : NeZero p := ⟨pp.ne_zero⟩
+  let u := ZMod.unitOfCoprime a ua / ZMod.unitOfCoprime b ub
+  have criterion (j : ℕ) : u^j=1 ↔ a^j ≡ b^j [MOD p] := by
+    simp only [u,div_pow,div_eq_one,Units.ext_iff,Units.val_pow_eq_pow_val,
+      ZMod.coe_unitOfCoprime,←ZMod.eq_iff_modEq_nat,Nat.cast_pow]
+  have card : orderOf u∣p-1 := (Nat.prime_iff_card_units p).mp pp ▸ orderOf_dvd_card
+  have order := Nat.dvd_gcd card (orderOf_dvd_of_pow_eq_one ((criterion e).mpr hit))
+  exact (Nat.modEq_iff_dvd' (Nat.pow_le_pow_left le _)).mp
+    ((criterion _).mp (orderOf_dvd_iff_pow_eq_one.mp order)).symm
+
 /-- Local equality already forces the prime to divide the difference at
 the common predecessor gcd, even when the other prime gives different outputs. -/
 theorem prime_divides {a b p q : ℕ} (hp : p.Prime) (qp : 0<q) (le : b≤a)
     (ua : a.Coprime p) (ub : b.Coprime p) (pass : a^(p*q-1) ≡ b^(p*q-1) [MOD p]) :
     p ∣ a^((p-1).gcd (q-1)) - b^((p-1).gcd (q-1)) := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
-  let u := ZMod.unitOfCoprime a ua / ZMod.unitOfCoprime b ub
-  have criterion (j : ℕ) : u^j=1 ↔ a^j ≡ b^j [MOD p] := by
-    simp only [u,div_pow,div_eq_one,Units.ext_iff,Units.val_pow_eq_pow_val,
-      ZMod.coe_unitOfCoprime,←ZMod.eq_iff_modEq_nat,Nat.cast_pow]
-  have localOrder : orderOf u ∣ p-1 := (Nat.prime_iff_card_units p).mp hp ▸ orderOf_dvd_card
-  have order := Nat.dvd_gcd localOrder (orderOf_dvd_of_pow_eq_one ((criterion _).mpr pass))
-  rw [gcd_predecessor_product hp.pos qp] at order
-  exact (Nat.modEq_iff_dvd' (Nat.pow_le_pow_left le _)).mp
-    ((criterion _).mp (orderOf_dvd_iff_pow_eq_one.mp order)).symm
+  simpa only [gcd_predecessor_product hp.pos qp] using reduced_divisor hp ua ub le pass
 
 theorem prime_iff {a b p q : ℕ} (hp : p.Prime) (qp : 0<q) (le : b≤a)
     (ua : a.Coprime p) (ub : b.Coprime p) :

@@ -1,5 +1,35 @@
 [
   {
+    "id": "affine-power-menu-all-coefficients",
+    "category": "limits",
+    "title": "A whole family of product-dependent powers rarely agrees at either prime",
+    "impact": "Even after trying both signs and every kN ± c with k,c up to 2⁶⁴, fewer than one in 2⁹⁷ eligible full-size products admits a match between distinct bases through 2²⁵⁶.",
+    "scope": "All 2,048-bit products of two distinct 1,024-bit primes, counted once each. The choices of bases, coefficients and sign may depend on the input.",
+    "detail": "For 667, both 2N+3 and 7N−7 expose 29 with bases 3 and 2. At twenty bits, permitting common coefficient divisors through coefficient height three raises the number of matching products from 601 to 668 among 1,718 eligible inputs.",
+    "sources": [
+      {
+        "label": "Full bound and its scope",
+        "href": "discoveries/when-affine-exponent-coefficients-share-a-divisor.md"
+      },
+      {
+        "label": "Coprime case and small census",
+        "href": "discoveries/how-often-small-affine-exponents-match-even-one-factor.md"
+      },
+      {
+        "label": "Unrestricted Lean theorem",
+        "href": "PrimeFactors/AffinePowerUnrestrictedPopulation.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_affine_power_collision.py"
+      },
+      {
+        "label": "Certificate for 667",
+        "href": "proofs/circle-mark-menu-667.lean"
+      }
+    ]
+  },
+  {
     "id": "uniform-fermat-power-birthday",
     "category": "limits",
     "title": "Even an enormous collection of random Fermat powers rarely repeats at either prime",

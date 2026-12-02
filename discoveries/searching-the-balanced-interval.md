@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Allowing the public exponent to be any $kN\pm c$ still gives a collision at either prime on fewer than one in $2^{97}$ eligible products, even with coefficients up to $2^{64}$ and bases up to $2^{256}$. On 667 the exponents $2N+3$ and $7N-7$ each expose 29, while $N\pm1$ both miss for the same bases. [Coprime coefficients and toy census](how-often-small-affine-exponents-match-even-one-factor.md) · [Arbitrary shared coefficient divisors](when-affine-exponent-coefficients-share-a-divisor.md)
+
 For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives less than a $2^{-33}$ chance of any two agreeing at even one prime, averaged over eligible products. Agreement at both primes has probability below $2^{-517}$. [Exact conditional probabilities and population bounds](how-often-independent-fermat-powers-collide.md)
 
 A Lucas sequence can constrain the sum or the gap using only two public readings. With parameters (3,1), the Jacobi symbol of the product selects which quantity is restricted. Fewer than one in $2^{487}$ eligible full-size products passes the first test. [Exact signed alternatives, examples and rarity proof](how-often-a-lucas-test-restricts-the-factor-sum-or-gap.md)

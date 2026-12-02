@@ -15,7 +15,7 @@ noncomputable def exceptional (T : ℕ) :=
   eligible.filter fun z => T<(z.1-1).gcd (z.2-1)
 
 /-- The possible shifted multiples for a fixed common divisor. -/
-private def lane (f : ℕ → ℕ) (U d : ℕ) := (Icc 1 (U/d)).image fun k => f (d*k)
+private noncomputable def lane (f : ℕ → ℕ) (U d : ℕ) := (Icc 1 (U/d)).image fun k => f (d*k)
 
 private theorem lane_mem (f : ℕ → ℕ) {x U d : ℕ} (xp : 0<x) (bound : x≤U)
     (dp : 0<d) (dv : d∣x) : f x ∈ lane f U d := by
@@ -29,6 +29,25 @@ private theorem lane_mem (f : ℕ → ℕ) {x U d : ℕ} (xp : 0<x) (bound : x�
 private theorem lane_card (f : ℕ → ℕ) (U d : ℕ) : (lane f U d).card≤U/d := by
   apply Finset.card_image_le.trans
   simp [Nat.card_Icc]
+
+/-- The sum of the squared counts of partners above a divisor cutoff. -/
+theorem floor_square_tail {T : ℕ} (tp : 0<T) (U : ℕ) :
+    T*(∑ i∈range U,(U/(T+i+1))^2) ≤ U^2 := by
+  have cmp (i : ℕ) : ((U/(T+i+1):ℕ):ℝ)^2 ≤ (U:ℝ)^2*(1/((T:ℝ)+i+1)^2) := by
+    have round := Nat.cast_div_le (α:=ℝ) (m:=U) (n:=T+i+1)
+    push_cast at round
+    calc
+      _ ≤ ((U:ℝ)/((T:ℝ)+i+1))^2 := pow_le_pow_left₀ (by positivity) round _
+      _ = _ := by rw [div_pow]; ring
+  have cost := sum_le_sum (s:=range U) (fun i _ => cmp i)
+  rw [←mul_sum] at cost
+  have tail := weakPhase_square_tail tp U
+  have nz : 0≤1/((T:ℝ)+U) := by positivity
+  have tail' := tail.trans (sub_le_self _ nz)
+  have upper := cost.trans (mul_le_mul_of_nonneg_left tail' (sq_nonneg (U:ℝ)))
+  have rp : (0:ℝ)<T := by exact_mod_cast tp
+  rw [←div_eq_mul_one_div,le_div_iff₀ rp,mul_comm] at upper
+  exact_mod_cast upper
 
 /-- For pairs of positive coordinates at most U, even after applying a
 common function to both coordinates, a gcd above T costs at most U²/T. -/
@@ -56,22 +75,7 @@ theorem image_tail (f : ℕ → ℕ) {T U : ℕ} (tp : 0<T) (S : Finset (ℕ×�
     dsimp only [box]
     rw [card_product,←pow_two]
     exact Nat.pow_le_pow_left (lane_card ..) 2
-  have realTotal : (S.card:ℝ)≤∑ i∈range U,((U/(T+i+1):ℕ):ℝ)^2 := by exact_mod_cast total
-  have cmp (i : ℕ) : ((U/(T+i+1):ℕ):ℝ)^2 ≤ (U:ℝ)^2*(1/((T:ℝ)+i+1)^2) := by
-    have round := Nat.cast_div_le (α:=ℝ) (m:=U) (n:=T+i+1)
-    push_cast at round
-    calc
-      _ ≤ ((U:ℝ)/((T:ℝ)+i+1))^2 := pow_le_pow_left₀ (by positivity) round _
-      _ = _ := by rw [div_pow]; ring
-  have cost := realTotal.trans (sum_le_sum (fun i _ => cmp i))
-  rw [←mul_sum] at cost
-  have tail := weakPhase_square_tail tp U
-  have nz : 0≤1/((T:ℝ)+U) := by positivity
-  have tail' := tail.trans (sub_le_self _ nz)
-  have upper := cost.trans (mul_le_mul_of_nonneg_left tail' (sq_nonneg (U:ℝ)))
-  have rp : (0:ℝ)<T := by exact_mod_cast tp
-  rw [←div_eq_mul_one_div,le_div_iff₀ rp,mul_comm] at upper
-  exact_mod_cast upper
+  exact (Nat.mul_le_mul_left T total).trans (floor_square_tail tp U)
 
 private theorem prime_half {p : ℕ} (inP : p∈primes) :
     ∃ x, p=2*x+1 ∧ 0<x ∧ x≤2^1023 := by
