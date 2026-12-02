@@ -1,5 +1,49 @@
 [
   {
+    "id": "actual-prime-mean-public-width",
+    "category": "formulas",
+    "title": "A grid chosen from the product needs fewer than seven readings on average in two prime intervals",
+    "impact": "The average is between 5.37356 and 6.884 supplied readings to recover the five-bit signed sum, against a worst-case allowance of 4,089. Every doubling adds exactly two readings.",
+    "scope": "Each eligible 2,048-bit product in the stated pair of prime intervals is counted once. Lean takes published modulus-128 prime counts at the interval endpoints as hypotheses. A direct scan still visits ⌊3N/32⌋ positions.",
+    "detail": "A deliberately chosen small product, 2,326,537, needs ten doublings and 25 readings. Its direct scan takes 218,112 positions. The ordinary Fermat benchmark takes six square tests.",
+    "sources": [
+      {
+        "label": "Average and sample definition",
+        "href": "discoveries/how-many-readings-the-public-width-selector-needs-on-average.md"
+      },
+      {
+        "label": "Upper bound",
+        "href": "PrimeFactors/NinthSelectorMean.lean"
+      },
+      {
+        "label": "Lower bound and exact menu size",
+        "href": "PrimeFactors/NinthSelectorLower.lean"
+      },
+      {
+        "label": "Small chosen product certificate",
+        "href": "proofs/public-grid-ten-doublings-2326537.lean"
+      }
+    ]
+  },
+  {
+    "id": "one-bit-optimal-signed-byte-guess",
+    "category": "limits",
+    "title": "One binary reading can predict the signed sum byte on at most half the residue pairs",
+    "impact": "For every eligible fixed product suffix, the parity through N/16 achieves the 50% ceiling. A suffix-only guess reaches 25%. At N/32 the public byte 17 allows only 37.5% accuracy.",
+    "scope": "Uniform odd first-factor residues modulo 2ʰ for h ≥ 8, with the partner fixed by the public product. The probabilities count residues, and treat the reading as supplied.",
+    "detail": "Each of the four possible bytes has the same number E of rows. The best prediction scores E plus the difference between the largest and smallest counts returning true. The same 50% upper bound covers finite independent randomization.",
+    "sources": [
+      {
+        "label": "Exact accuracy formula and examples",
+        "href": "discoveries/how-well-one-bit-predicts-the-signed-sum-byte.md"
+      },
+      {
+        "label": "One-bit bounds and attainable readings",
+        "href": "PrimeFactors/OneBitBytePrediction.lean"
+      }
+    ]
+  },
+  {
     "id": "explicit-proth-midpoint-byte-obstruction",
     "category": "limits",
     "title": "A certified 2,048-bit example retains more than 2¹⁰¹⁰ midpoints after a free clue",

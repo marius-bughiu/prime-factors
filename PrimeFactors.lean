@@ -1760,3 +1760,6 @@ import PrimeFactors.NinthUniformRefinements
 import PrimeFactors.SeparatedMidpointByteCost
 import PrimeFactors.SignedByteMidpointBlocks
 import PrimeFactors.SeparatedProthExample
+import PrimeFactors.NinthSelectorLower
+import PrimeFactors.NinthSelectorMean
+import PrimeFactors.OneBitBytePrediction

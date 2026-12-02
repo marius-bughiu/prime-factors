@@ -10,6 +10,8 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **What does the correct sum byte buy in a plain midpoint search?** On the certified example 623,493,121, the public product byte leaves 33 of 526 midpoints. The correct signed sum byte leaves nine. In a separated family of balanced 2,048-bit products, even knowing the actual midpoint modulo 128 for free leaves more than 2¹⁰¹⁰ candidates. [Midpoint counts and their limits](discoveries/how-many-midpoints-survive-a-free-sum-byte.md)
 
+On two specified intervals of 1,024-bit primes, the grid chosen from the public product uses between 5.37356 and 6.884 readings on average to recover five signed sum bits. Directly obtaining the readings still requires scanning through 3/32 of the product. [Prime populations and measurement cost](discoveries/how-many-readings-the-public-width-selector-needs-on-average.md)
+
 The grid can be refined without listing every possible ending. Start with 256 ordered pairs and test at most 24 more each time the width doubles. On the example 26,441, the first refinement leaves four pairs, all giving the same five-bit answer. [Refinement and its separate measurement cost](discoveries/refining-only-the-ambiguous-sum-residues.md)
 
 **Can the product tell us which power-of-two grid to use?** Yes. Double the width while the product remainder is 9. Once that ambiguity is ruled out, the signed-sum byte is determined by readings ending at 3/32 of the product. For 26,441 this moves the five-bit scan from 3,305 positions to 2,478. [Width selection](discoveries/choosing-a-grid-from-the-public-product.md) · [Byte recovery on that grid](discoveries/reading-the-low-byte-on-a-product-dependent-grid.md)
