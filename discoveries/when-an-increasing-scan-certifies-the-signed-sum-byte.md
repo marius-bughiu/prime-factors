@@ -1,0 +1,21 @@
+# When does an increasing scan certify the signed sum byte?
+
+On the width-32 grid, the first **three** numerator positions suffice on average to certify the signed sum byte in the uniform eligible residue model. Two of the 64 ordered rows already certify after the first parity. Eight still require the fifth. Certification means that *every* residue pair compatible with the public product and all readings seen so far gives the same answer. [Exact stopping rule and census](../PrimeFactors/IncreasingByteCertification.lean)
+
+For a product $N=pq\equiv1\pmod8$, the signed byte is whichever of $p+q$ and $-(p+q)$ is two modulo eight, reduced modulo 256. At position $j$, the reading is the parity of the sum of the Jacobi symbols $(t/N)$ for $1\le t\le\lfloor jN/32\rfloor$. The public product byte and the readings identify the answer. Determining the sign of the ordinary sum is a separate question. [Signed-byte decoder](../PrimeFactors/AdaptiveByteReadings.lean) · [Ordinary sum sign](why-all-rational-prefix-parities-leave-the-sum-sign-balanced.md)
+
+| Public product modulo 32 | First certified at 1 | At 2 | At 3 | At 4 | At 5 | Mean last numerator |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | 4 | 12 | 0 | 0 | 2.75 |
+| 9 | 0 | 4 | 6 | 6 | 0 | 3.125 |
+| 17 | 2 | 2 | 4 | 0 | 8 | 3.625 |
+| 25 | 0 | 8 | 8 | 0 | 0 | 2.5 |
+| All four classes | 2 | 18 | 30 | 6 | 8 | 3 |
+
+Each row of the first four lines counts sixteen equally weighted odd first-factor residues modulo 32. The public product determines the second. At *each fixed eligible product byte*, all sixteen rows have the same number of lifts, so that line gives the exact conditional proportions at any fixed finer power-of-two product congruence. With all four classes equally weighted, the fractions still ambiguous after zero through five readings are $64/64$, $62/64$, $44/64$, $14/64$, $8/64$ and zero. The earlier worst-case result gave the last endpoint needed by an entire product class. The new count gives the earliest endpoint for each individual transcript. [Certification and multiplicity](../PrimeFactors/IncreasingByteCertification.lean) · [Worst-case endpoints](../PrimeFactors/AdaptiveByteReadings.lean)
+
+The proof uses the existing two-reading adaptive code as a label for the four possible bytes at a fixed public product. Every prefix bit, and the label, depends only on the two factor endings modulo 32. Each candidate row lifts to every compatible finer fixed product. Checking the sixteen rows therefore establishes both directions. At the listed endpoint all agreeing rows have the same label. One endpoint earlier there is a row with an identical transcript and a different label. Each such row also has arbitrarily large distinct prime representatives. A fixed-size range of primes requires its own population argument. [Projection, competing witnesses and prime realizations](../PrimeFactors/IncreasingByteCertification.lean)
+
+The stopping index needs more information than the two factor endings modulo 16. The products $7\cdot1063$ and $23\cdot1303$ both equal 17 modulo 256, and in both pairs the factors equal 7 modulo 16. The first pair certifies at $1/32$, the second at $2/32$. The full public byte still participates in computing the answer after the transcript identifies the label. [Checked control](../PrimeFactors/IncreasingByteCertification.lean)
+
+For a uniform sample of actual products the proof uses the separated bands $10X<p\le13X<q\le16X$, with $X=2^{1020}$, distinct primes and $pq\equiv1\pmod8$. Subject to the published modulo-128 endpoint estimates as explicit Lean premises, the mean last numerator lies strictly between **2.998677 and 3.001323**. To obtain this narrow interval, center the count at three. The 1,024 eligible ordered cells modulo 128 contribute 352 units of excess above three and 352 units of deficit below three before weighting by their actual prime counts. The remaining uncertainty comes from the per-cell count error. A last numerator $j$ still requires reaching $\lfloor jN/32\rfloor$ with an ordinary direct scan, an amount of work linear in $N$. [Prime-sample bound](../PrimeFactors/IncreasingByteCertification.lean) · [Endpoint estimates, Theorem 1.3](https://arxiv.org/pdf/1802.00085#page=5)

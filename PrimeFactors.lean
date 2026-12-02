@@ -1766,3 +1766,11 @@ import PrimeFactors.OneBitBytePrediction
 import PrimeFactors.RationalPrefixSignBalance
 import PrimeFactors.PrefixSignPrimeFrequency
 import PrimeFactors.FixedDyadicBytePredictionLimit
+import PrimeFactors.NinthSelectorTails
+import PrimeFactors.NinthSelectorFineBands
+import PrimeFactors.NinthSelectorFineMean
+import PrimeFactors.ByteSeventeenEarlyParity
+import PrimeFactors.DyadicPredictionOrbit
+import PrimeFactors.LargeDyadicBytePredictionLimit
+import PrimeFactors.ProductSelectedDyadicBytePredictionLimit
+import PrimeFactors.IncreasingByteCertification

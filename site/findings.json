@@ -1,5 +1,79 @@
 [
   {
+    "id": "public-product-selected-single-prefix-threshold",
+    "category": "limits",
+    "title": "Choosing a single reading from the product still requires reaching N/16 to guarantee 50% byte accuracy",
+    "impact": "For every public remainder ending in 17 modulo 256, every earlier dyadic reading leaves the best possible predictor below 50%. Reading at one sixteenth attains exactly 50% on every eligible remainder.",
+    "scope": "Uniform odd first-factor endings conditional on a fixed product modulo a power of two. One supplied parity predicts the signed sum modulo 256. The predictor may choose the endpoint after seeing the product remainder.",
+    "detail": "Six modular witnesses cover the smaller grids. On every reduced grid of width 512 or more, three of the four possible bytes can each give either answer, even with arbitrarily many additional public product bits.",
+    "sources": [
+      {
+        "label": "Product-dependent threshold",
+        "href": "discoveries/can-the-product-choose-an-earlier-half-accuracy-reading.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/ProductSelectedDyadicBytePredictionLimit.lean"
+      },
+      {
+        "label": "Fine-grid ambiguity",
+        "href": "PrimeFactors/LargeDyadicBytePredictionLimit.lean"
+      }
+    ]
+  },
+  {
+    "id": "increasing-width-32-byte-certification",
+    "category": "formulas",
+    "title": "An increasing width-32 scan certifies the signed byte at its third grid point on average",
+    "impact": "Of 64 equally weighted ordered rows, 2 certify at the first reading, 18 at the second, 30 at the third, 6 at the fourth and 8 at the fifth. Each earlier stop admits a different byte.",
+    "scope": "The public product remainder and successive Jacobi-prefix parities determine the signed sum modulo 256. For actual products in the two specified prime intervals the mean last index lies between 2.998677 and 3.001323 under the published endpoint estimates.",
+    "detail": "Two chosen products share the same public byte and both factor endings modulo 16. The first is certified at N/32 and the other at 2N/32. A direct scan to index j still visits floor(jN/32) positions.",
+    "sources": [
+      {
+        "label": "Stopping rule and examples",
+        "href": "discoveries/when-an-increasing-scan-certifies-the-signed-sum-byte.md"
+      },
+      {
+        "label": "Census and prime-population theorem",
+        "href": "PrimeFactors/IncreasingByteCertification.lean"
+      },
+      {
+        "label": "Independent stopping-time replay",
+        "href": "tests/test_increasing_byte_certification.py"
+      },
+      {
+        "label": "7,441 certificate",
+        "href": "proofs/byte-certification-first-7441.lean"
+      },
+      {
+        "label": "29,969 certificate",
+        "href": "proofs/byte-certification-second-29969.lean"
+      }
+    ]
+  },
+  {
+    "id": "public-width-selector-fine-prime-mean",
+    "category": "formulas",
+    "title": "The public width selector needs between 5.488 and 5.528 readings on average",
+    "impact": "The bound holds even when the first 1,024-bit prime is fixed and only the eligible second prime varies. It narrows the previous five-bit reading estimate of 5.37356 to 6.884.",
+    "scope": "Equal weight per product in two specified prime intervals, with N equal to 1 modulo 8. Lean assumes explicit counts at the right-interval endpoints for moduli 128 and 8,192. The direct scan still reaches floor(3N/32).",
+    "detail": "The proof counts how often the public product forces another grid doubling. A previously certified pair of primes makes the sample nonempty without any left-interval prime-count estimate.",
+    "sources": [
+      {
+        "label": "Mean and analytic assumptions",
+        "href": "discoveries/why-the-width-selector-averages-nearly-five-and-a-half-readings.md"
+      },
+      {
+        "label": "Fine mean theorem",
+        "href": "PrimeFactors/NinthSelectorFineMean.lean"
+      },
+      {
+        "label": "Counts beyond the last modulus",
+        "href": "PrimeFactors/NinthSelectorTails.lean"
+      }
+    ]
+  },
+  {
     "id": "single-dyadic-byte-prediction-cutoff",
     "category": "limits",
     "title": "One fixed dyadic reading cannot guarantee 50% byte prediction before N/16",
