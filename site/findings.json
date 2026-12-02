@@ -1,5 +1,27 @@
 [
   {
+    "id": "dyadic-parity-word-hyperbola-squares",
+    "category": "formulas",
+    "title": "A run of power-of-two sites encodes a whole binary word",
+    "impact": "At width 1,009 every four-bit word at sites 2, 4, 8 and 16 occurs in every nonzero product class. Two independent ordered candidates agree on that word with probability 6.29% to 7.22%.",
+    "scope": "This population samples modular candidates at a fixed public product residue. Finite error bounds take a square-count estimate as input. They do not give the word of an unknown factor pair.",
+    "detail": "The word is the XOR of the leading binary digits of the two scaled endings. Each prescribed word is a union of 2ᵏ modular-hyperbola cells. A published discrepancy estimate implies near-uniform relative frequency for 2ᵏ = o(d¹ᐟ⁴/log d).",
+    "sources": [
+      {
+        "label": "Full word, finite controls and primary source",
+        "href": "discoveries/how-often-a-string-of-binary-grid-readings-matches.md"
+      },
+      {
+        "label": "Cell decomposition and collision bound",
+        "href": "PrimeFactors/OddPrefixBinaryBoxPopulation.lean"
+      },
+      {
+        "label": "Independent word enumeration",
+        "href": "tests/test_odd_prefix_binary_box_population.py"
+      }
+    ]
+  },
+  {
     "id": "exact-first-site-in-five-integer-variables",
     "category": "gains",
     "title": "Five integer variables find the first difference between any two supplied rows",
