@@ -1,5 +1,35 @@
 [
   {
+    "id": "gcd-estimate-jacobi-missing-mass",
+    "category": "gains",
+    "title": "One gcd per draw estimates the missing Fourier mass more precisely",
+    "impact": "On 221, weighting a single random residue reduces the number of independent draws for the specified root-mean-square precision from 1,347 to 89. The optimal unbiased rule returning zero on coprime inputs needs 88.",
+    "scope": "This gain concerns statistical estimation. On balanced products the optimal rule in this class still needs order N³ᐟ² draws at that precision, and every positive reading already reveals a divisor.",
+    "detail": "The true normalized nonconstant spectrum is the public reciprocal-chord law conditioned on the unit frequencies. The exact missing fraction is also the proportion of nonzero residue pairs with a common nontrivial gcd with N.",
+    "sources": [
+      {
+        "label": "Estimators, precision and scope",
+        "href": "discoveries/can-a-gcd-sample-measure-the-missing-fourier-mass.md"
+      },
+      {
+        "label": "Sharp discrepancy and lattice count",
+        "href": "PrimeFactors/JacobiChordQuadrature.lean"
+      },
+      {
+        "label": "Single-draw weights and optimality",
+        "href": "PrimeFactors/JacobiChordSingleDraw.lean"
+      },
+      {
+        "label": "Exact independent enumeration",
+        "href": "tests/test_jacobi_chord_quadrature.py"
+      },
+      {
+        "label": "Certificate for 221",
+        "href": "proofs/coupled-divisor-bins-221.lean"
+      }
+    ]
+  },
+  {
     "id": "jacobi-shifted-prefix-rational-lag",
     "category": "formulas",
     "title": "A one-third lag separates a prime sum from a prime gap",

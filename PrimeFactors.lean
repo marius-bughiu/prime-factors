@@ -1856,3 +1856,6 @@ import PrimeFactors.JacobiPrefixRoundingFrequency
 import PrimeFactors.JacobiVarianceFactorPrecision
 import PrimeFactors.JacobiPrefixLagCovariance
 import PrimeFactors.JacobiRationalLagSlopes
+import PrimeFactors.JacobiChordQuadrature
+import PrimeFactors.JacobiChordSampleCost
+import PrimeFactors.JacobiChordSingleDraw
