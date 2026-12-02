@@ -1833,3 +1833,7 @@ import PrimeFactors.RationalPairedJacobiTail
 import PrimeFactors.OddPrefixFejerTailMass
 import PrimeFactors.OddPrefixLinearAmbiguity
 import PrimeFactors.OddPrefixDivisorObstruction
+import PrimeFactors.OddGridSpectralReading
+import PrimeFactors.FiniteScoreConcentration
+import PrimeFactors.OddGridSampledSpectrum
+import PrimeFactors.OddGridSpectralNorm

@@ -1,5 +1,57 @@
 [
   {
+    "id": "odd-grid-spectrum-nine-frequencies",
+    "category": "formulas",
+    "title": "A true factor sum or difference appears among nine large frequencies",
+    "impact": "The complete odd-prime word supplies a list of at most nine residues containing the sum or the difference of the true endings. Two quadratic equations per residue leave at most 36 possible first endings.",
+    "scope": "The public product remainder and the full half-grid of exact character-sum parities are given. At width 23 the chosen product 1,537 needs eleven readings through position 735.",
+    "detail": "A bounded-precision check finds four peaks at residues 1, 10, 13 and 22, leaving exactly four first endings. A separate Lean bound on total spectral mass allows a published deterministic Fourier search when the word can be queried at arbitrary positions.",
+    "sources": [
+      {
+        "label": "Mathematics, control and oracle costs",
+        "href": "discoveries/finding-a-factor-ending-sum-or-difference-in-a-supplied-spectrum.md"
+      },
+      {
+        "label": "Nine-frequency and 36-ending bounds",
+        "href": "PrimeFactors/OddGridSpectralReading.lean"
+      },
+      {
+        "label": "Normalized spectral mass",
+        "href": "PrimeFactors/OddGridSpectralNorm.lean"
+      },
+      {
+        "label": "Outward-rounded width-23 control",
+        "href": "tests/test_odd_grid_spectral_reading.py"
+      },
+      {
+        "label": "1,537 prime certificate",
+        "href": "proofs/allocation-content-1537.lean"
+      }
+    ]
+  },
+  {
+    "id": "sampled-odd-grid-true-frequency",
+    "category": "gains",
+    "title": "13,131 sampled readings detect a true sum or difference at width 65,537",
+    "impact": "With failure probability at most one in 1,048,576, the list contains at most 28 estimated peaks and includes a true sum or difference.",
+    "scope": "Sampling is uniform with replacement at a fixed input. Only the sampled readings must be correct. Direct evaluation at all 65,537 frequencies uses 860,566,347 weighted contributions after acquiring the parities.",
+    "detail": "Lean counts failing ordered samples and proves the finite concentration bound. The same derivation works at any odd prime width with a sample size depending logarithmically on the width and inverse failure tolerance.",
+    "sources": [
+      {
+        "label": "Reading model and example",
+        "href": "discoveries/finding-a-factor-ending-sum-or-difference-in-a-supplied-spectrum.md"
+      },
+      {
+        "label": "Confidence and selected-site theorem",
+        "href": "PrimeFactors/OddGridSampledSpectrum.lean"
+      },
+      {
+        "label": "Finite concentration proof",
+        "href": "PrimeFactors/FiniteScoreConcentration.lean"
+      }
+    ]
+  },
+  {
     "id": "linear-ambiguity-early-grid",
     "category": "gains",
     "title": "A scan through the first 1/H of the grid leaves at most 1,025H + 32 endings",
