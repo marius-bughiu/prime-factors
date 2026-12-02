@@ -1783,3 +1783,6 @@ import PrimeFactors.CenteredGridSignAmbiguity
 import PrimeFactors.CenteredGridSignWitness
 import PrimeFactors.SquarefreePrefixSignSymmetry
 import PrimeFactors.SquarefreePrefixSignStates
+import PrimeFactors.CenteredGridPrimeBands
+import PrimeFactors.CenteredGridPrimeObservations
+import PrimeFactors.CenteredGridSignFrequency

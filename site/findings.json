@@ -1,5 +1,31 @@
 [
   {
+    "id": "actual-prime-sign-after-signed-neighbor-readings",
+    "category": "limits",
+    "title": "Even the signed neighbors leave the ordinary sum sign within 2⁻³²¹ of a coin flip under Dirichlet GRH",
+    "impact": "Any decision rule is correct on a fraction within 2⁻³²¹ of one half in every nonempty group selected from the observed data. For the complete observation at 18,209 there are more than 2¹⁶⁹⁴ full-size products of each sign under the same estimates.",
+    "scope": "Uniform products in two specified 1,024-bit prime intervals. The observations are N modulo 128, the full width-64 parity grid, and the exact signed symbols at each grid point and both adjacent positions. Lean assumes explicit prime counts under Dirichlet GRH.",
+    "detail": "Reflecting both prime remainders modulo a 168-bit integer preserves the observations. Published progression estimates control the difference in prime populations in each pair of reflected cells.",
+    "sources": [
+      {
+        "label": "Population and analytic assumptions",
+        "href": "discoveries/does-the-signed-jacobi-grid-reveal-the-sign-among-large-primes.md"
+      },
+      {
+        "label": "Frequency and attained word",
+        "href": "PrimeFactors/CenteredGridSignFrequency.lean"
+      },
+      {
+        "label": "Modulus, totient and endpoint bounds",
+        "href": "PrimeFactors/CenteredGridPrimeBands.lean"
+      },
+      {
+        "label": "18,209 certificate",
+        "href": "proofs/centered-sign-conditional-18209.lean"
+      }
+    ]
+  },
+  {
     "id": "full-size-identical-centered-signed-increments",
     "category": "limits",
     "title": "Two chosen 2,048-bit products match on 576 signed Jacobi terms and differ in their prime-sum sign",
