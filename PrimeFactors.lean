@@ -1871,3 +1871,5 @@ import PrimeFactors.JacobiLagQuarterExtension
 import PrimeFactors.OddPrefixTinyDoubles
 import PrimeFactors.OddPrefixDilatedWrap
 import PrimeFactors.OddPrefixLehmerPopulation
+import PrimeFactors.OddPrefixDifferencePolytope
+import PrimeFactors.OddPrefixDifferencePolytopeControls

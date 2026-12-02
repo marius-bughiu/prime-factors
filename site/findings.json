@@ -1,5 +1,35 @@
 [
   {
+    "id": "exact-first-site-in-five-integer-variables",
+    "category": "gains",
+    "title": "Five integer variables find the first difference between any two supplied rows",
+    "impact": "Ten linear inequalities encode every distinguishing site on an interval exactly once. At width 2⁵²¹−1, an integer-set solver found the first difference at 2⁵¹⁹ and Lean proved the preceding interval empty.",
+    "scope": "This is a candidate-comparison algorithm on any positive odd grid width. It requires two proposed rows. Evaluating a signed prefix for the unknown factors is additional work.",
+    "detail": "Fixed-dimensional integer programming decides existence in polynomial time in the binary input length, and fixed-dimensional lattice-point counting gives the exact Hamming distance. The 521-bit grid uses specially chosen rows with a separate minimality proof.",
+    "sources": [
+      {
+        "label": "Five-coordinate system and complexity sources",
+        "href": "discoveries/finding-the-first-different-parity-by-integer-programming.md"
+      },
+      {
+        "label": "Lean bijection",
+        "href": "PrimeFactors/OddPrefixDifferencePolytope.lean"
+      },
+      {
+        "label": "Wide grid and independent minimality proof",
+        "href": "PrimeFactors/OddPrefixDifferencePolytopeControls.lean"
+      },
+      {
+        "label": "Optional exact solver",
+        "href": "experiments/odd_prefix_polytope.py"
+      },
+      {
+        "label": "Inequality checks",
+        "href": "tests/test_odd_prefix_polytope.py"
+      }
+    ]
+  },
+  {
     "id": "lehmer-count-mean-row-separation",
     "category": "formulas",
     "title": "Two random candidate rows disagree on nearly half the early grid sites",
