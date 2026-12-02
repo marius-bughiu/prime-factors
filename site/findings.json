@@ -1,5 +1,57 @@
 [
   {
+    "id": "exact-factor-from-early-jacobi-comparisons",
+    "category": "formulas",
+    "title": "At most 1,021 supplied early parities determine a 1,024-bit factor exactly",
+    "impact": "The corrected parity answers whether an endpoint has reached the smaller prime. For two 1,024-bit primes binary search can use an interval of at most 2¹⁰²¹ odd candidates.",
+    "scope": "Exact parities must be supplied at selected early endpoints. Every one lies at or below the integer square root of the product. A direct scan encounters the smaller prime, and a positive factorial gcd returns that prime outright.",
+    "detail": "The chosen product 600,550,121 returned 20,011 in twelve readings through position 20,409. Without a balance assumption a doubling and bisection procedure takes at most twice the smaller prime’s bit length. Its 101,909 control returns 101 in thirteen readings through position 128.",
+    "sources": [
+      {
+        "label": "Comparison, bounds and acquisition cost",
+        "href": "discoveries/when-an-early-prefix-parity-compares-the-smaller-prime.md"
+      },
+      {
+        "label": "Kernel-checked oracle algorithms",
+        "href": "PrimeFactors/FirstPrimeJacobiComparison.lean"
+      },
+      {
+        "label": "Independent signed sums",
+        "href": "tests/test_first_prime_jacobi_comparison.py"
+      },
+      {
+        "label": "600,550,121 certificate",
+        "href": "proofs/coarse-spectrum-600550121.lean"
+      },
+      {
+        "label": "101,909 certificate",
+        "href": "proofs/early-parity-101909.lean"
+      }
+    ]
+  },
+  {
+    "id": "normalized-block-gcd-positive-discrepancy",
+    "category": "limits",
+    "title": "In an unrestricted prime menu, block gcd replies certify a changed parity only after isolating the pair",
+    "impact": "If all distinct pairs of menu primes remain eligible initially, a transcript containing only unit or whole-product gcd replies can force a positive parity discrepancy only when one unordered pair survives.",
+    "scope": "The tests depend on prior normalized replies and common side information. Conditions that restrict which prime pairs may occur can change the conclusion. This is a query model for a hidden pair.",
+    "detail": "On 55 two unit replies already determine the pair 5 and 11. In a separate example a public remainder leaves four candidate products, all with changed parity, before any gcd query.",
+    "sources": [
+      {
+        "label": "Transcript model and counterexample",
+        "href": "discoveries/what-a-block-gcd-can-certify-before-it-splits.md"
+      },
+      {
+        "label": "Exact counts and controls",
+        "href": "PrimeFactors/NormalizedBlockGcdTranscripts.lean"
+      },
+      {
+        "label": "55 certificate",
+        "href": "proofs/prime-sum-polynomial-55-baseline.lean"
+      }
+    ]
+  },
+  {
     "id": "coarse-spectrum-short-odd-prime-grid",
     "category": "gains",
     "title": "A short run of readings locates a factor-ending frequency on a coarser grid",

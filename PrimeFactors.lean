@@ -1842,3 +1842,5 @@ import PrimeFactors.OddGridWindowedSineMass
 import PrimeFactors.OddGridWindowedLocator
 import PrimeFactors.OddGridCoarseFourier
 import PrimeFactors.OddGridCoarseLocator
+import PrimeFactors.FirstPrimeJacobiComparison
+import PrimeFactors.NormalizedBlockGcdTranscripts

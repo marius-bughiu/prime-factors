@@ -1,5 +1,15 @@
 [
   {
+    "id": "early-parity-101909",
+    "description": "The unbalanced control recovers 101 in thirteen supplied parity queries through position 128. Ordinary midpoint search checks 236 candidates.",
+    "n": "101909",
+    "max_steps": 236,
+    "status": "complete",
+    "factors": ["101", "1009"],
+    "remaining": [],
+    "fermat_steps": 236
+  },
+  {
     "id": "coarse-spectrum-600550121",
     "description": "The selected 20,011 and 30,011 prime control places the factor difference in the sixteen-site coarse-spectrum intervals and the sum outside.",
     "n": "600550121",
