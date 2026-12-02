@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For any modulus $d=s^2a$ with squarefree $a$, the largest possible number of roots of a monic quadratic is exactly $s2^{\omega(a)}$. The single formula $x(x-s)$ attains it. Without a decomposition, the root count $r$ satisfies the sharp inequality $3r^2\le8d$. [Proof, work required and exhaustive controls](the-most-roots-a-monic-quadratic-can-have.md)
+
 For all signed monic exponents $N^2+bN+c$ with $|b|,|c|\le2^{64}$ and bases through $2^{256}$, fewer than one in $2^{79}$ eligible products admits a match at either prime. In a bounded census, 47,083 admits only the repeated-square exponent $(N-1)^2$. [Population proof and controls](how-rare-are-collisions-for-signed-monic-exponents.md) · [Partner roots at composite moduli](how-many-residues-can-a-quadratic-keep.md)
 
 On 533,983 the exponent $N^2+1$ reveals the prime 1,021 where all the tested small affine exponents miss. At full size either $N^2\pm1$ gives matching powers at either prime on fewer than one in $2^{219}$ eligible products for bases through $2^{256}$. Allowing coprime coefficients in $kN^2\pm c$ through $2^{64}$ brings the bound to one in $2^{91}$. [Two signs and the geometric count](when-squaring-the-public-exponent-creates-a-local-match.md) · [Variable coefficients](how-often-primitive-quadratic-exponents-match-one-prime.md)

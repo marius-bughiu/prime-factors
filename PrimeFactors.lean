@@ -1921,3 +1921,5 @@ import PrimeFactors.OddGridOddShiftDistance
 import PrimeFactors.OddGridZeroSumThird
 import PrimeFactors.OddGridSignedRelation
 import PrimeFactors.OddGridSignedRelationThird
+import PrimeFactors.MonicQuadraticPrimePowerMaximum
+import PrimeFactors.MonicQuadraticMaximum

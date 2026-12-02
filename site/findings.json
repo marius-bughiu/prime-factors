@@ -1,5 +1,31 @@
 [
   {
+    "id": "exact-maximum-monic-quadratic-roots",
+    "category": "formulas",
+    "title": "One quadratic attains the largest possible root count at every modulus",
+    "impact": "For d = s²a with a squarefree, the maximum is s times two to the number of primes in a. The polynomial x(x−s) attains it. The sharp bound 3r² ≤ 8d can be used from d alone.",
+    "scope": "All positive moduli, including powers of two. Computing the exact formula requires a squarefree decomposition and the number of primes in its squarefree part.",
+    "detail": "At 120 the maximum is 16. The finite replay verified all 5,625,216 coefficient pairs through modulus 256. The result limits how many partner residues a monic relation can permit.",
+    "sources": [
+      {
+        "label": "Formula, examples and prior work",
+        "href": "discoveries/the-most-roots-a-monic-quadratic-can-have.md"
+      },
+      {
+        "label": "Lean proof of the maximum",
+        "href": "PrimeFactors/MonicQuadraticMaximum.lean"
+      },
+      {
+        "label": "Prime-power bounds",
+        "href": "PrimeFactors/MonicQuadraticPrimePowerMaximum.lean"
+      },
+      {
+        "label": "Exhaustive replay",
+        "href": "tests/test_monic_quadratic_maximum.py"
+      }
+    ]
+  },
+  {
     "id": "first-third-signed-zero-sum",
     "category": "gains",
     "title": "A signed sum relation guarantees that the first third distinguishes two factor rows",
