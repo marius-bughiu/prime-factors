@@ -1,5 +1,35 @@
 [
   {
+    "id": "rational-fermat-height-population",
+    "category": "limits",
+    "title": "Equal modular powers can reveal the sum even when every tested integer base fails",
+    "impact": "The ratio 5/3 gives the sum 1,640 for 636,679. Fewer than one in 2³⁵⁹ full-size products admits any such power collision among all integers up to 2²⁵⁶.",
+    "scope": "Distinct 1,024-bit primes with 2,048-bit product. Both arguments may depend on the input. The bounds concern equality modulo the entire product.",
+    "detail": "A scan of H−1 powers tests the complete height-H ratio menu. The same exceptional products admit a passing base obtained by rounding kN/d down with 0 < k < d ≤ H. Among 1,718 twenty-bit products, height eight gives 15 ratio passes and eight integer-base passes.",
+    "sources": [
+      {
+        "label": "Power data, census and finite bound",
+        "href": "discoveries/when-two-public-fermat-powers-agree.md"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/RationalFermatPassPopulation.lean"
+      },
+      {
+        "label": "Rounded bases",
+        "href": "PrimeFactors/RoundedFermatPasses.lean"
+      },
+      {
+        "label": "Power outputs and prime sum",
+        "href": "PrimeFactors/FermatPowerCollisionMenu.lean"
+      },
+      {
+        "label": "Prime certificate",
+        "href": "proofs/rational-fermat-sum-636679.lean"
+      }
+    ]
+  },
+  {
     "id": "rational-endings-first-third",
     "category": "gains",
     "title": "A first-third comparison can separate endings with small reduced numerators",

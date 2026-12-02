@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 636,679, integer bases 2 through 8 all fail Fermat’s test, yet the equal powers of 5 and 3 supply the sum 1,640. At full size fewer than one in $2^{359}$ eligible products allows any such collision among all positive arguments through $2^{256}$. Rounding fractions of the product with those denominators yields the identical set of passing products. [Powers, rounding equivalence and population bound](when-two-public-fermat-powers-agree.md)
+
 A successful Fermat power test can reveal a congruence for the prime sum using only the product. Three powers of two select the exact sum 12,222 for the chosen 35,851,037. Fewer than one in $2^{485}$ eligible 2,048-bit products passes the first test at any base from 2 through 65,536. [Derivation, control and population bounds](how-often-a-fermat-pass-supplies-a-factor-sum-congruence.md)
 
 Six signed low-26-bit quadratic readings at orders zero through −10 select two opposite possibilities for the prime sum modulo 512. The public product by itself permits fourteen modular sums. A seventh-degree measurement at sufficient precision separates the two equal-ending classes and gives two sum residues modulo 4096 in that branch. [Six-reading theorem](six-readings-for-the-low-bits-of-the-prime-sum.md) · [Extra diagonal digit](which-extra-reading-separates-equal-prime-endings.md)

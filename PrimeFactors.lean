@@ -1889,3 +1889,6 @@ import PrimeFactors.OddPrefixRationalPeriods
 import PrimeFactors.OddPrefixSmallRationalProducts
 import PrimeFactors.OddPrefixRationalBaseline
 import PrimeFactors.OddPrefixRationalBox
+import PrimeFactors.RationalFermatPassPopulation
+import PrimeFactors.FermatPowerCollisionMenu
+import PrimeFactors.RoundedFermatPasses

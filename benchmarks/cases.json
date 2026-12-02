@@ -1,5 +1,15 @@
 [
   {
+    "id": "rational-fermat-sum-636679",
+    "description": "Selected equal nonidentity Fermat powers of 5 and 3 yield the sum 1640 for two ten-bit primes. The ordinary midpoint baseline takes 23 tests.",
+    "n": "636679",
+    "max_steps": 23,
+    "status": "complete",
+    "factors": ["631", "1009"],
+    "remaining": [],
+    "fermat_steps": 23
+  },
+  {
     "id": "rational-box-63899217533",
     "description": "Selected 36-bit product whose width-2029 signed prefix first differs from 47646635357 at site 159. A direct scan there reaches 5007380772.",
     "n": "63899217533",
