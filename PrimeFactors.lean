@@ -1849,3 +1849,8 @@ import PrimeFactors.OddPrefixQuarterCollision
 import PrimeFactors.OddPrefixThirdSharedFloors
 import PrimeFactors.SparseZeroQueryLimit
 import PrimeFactors.PrimeSpacedZeroQueries
+import PrimeFactors.JacobiPrefixMeanSquare
+import PrimeFactors.CyclicReciprocalChordMass
+import PrimeFactors.JacobiPrefixVariance
+import PrimeFactors.JacobiPrefixRoundingFrequency
+import PrimeFactors.JacobiVarianceFactorPrecision

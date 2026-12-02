@@ -1,5 +1,61 @@
 [
   {
+    "id": "jacobi-prefix-variance-factor-precision",
+    "category": "formulas",
+    "title": "A precise full-period variance determines the prime sum",
+    "impact": "For two 1,024-bit primes, an absolute error at most 2⁻¹⁰²⁶ in the variance of the signed Jacobi prefixes suffices to round the integer midpoint and recover both factors.",
+    "scope": "The variance is defined from the product alone. Direct measurement traverses its full period, and no inexpensive evaluation at the required accuracy is known.",
+    "detail": "For p < q < 2p, the integer part of 24 times the variance always equals 2N−5. At twice that resolution the two possible outcomes test a factor-gap inequality. Two chosen products with gap twelve realize both outcomes.",
+    "sources": [
+      {
+        "label": "Accuracy and worked examples",
+        "href": "discoveries/how-much-precision-in-the-jacobi-prefix-variance-reveals-the-factors.md"
+      },
+      {
+        "label": "Lean rounding proof",
+        "href": "PrimeFactors/JacobiVarianceFactorPrecision.lean"
+      },
+      {
+        "label": "Independent exact measurements",
+        "href": "tests/test_jacobi_prefix_mean_square.py"
+      },
+      {
+        "label": "Certificate for 493",
+        "href": "proofs/lehman-later-square-493.lean"
+      },
+      {
+        "label": "Certificate for 589",
+        "href": "proofs/changed-mask-frequency-589.lean"
+      }
+    ]
+  },
+  {
+    "id": "jacobi-prefix-exact-mean-square-tail",
+    "category": "limits",
+    "title": "The discarded Fourier energy bounds how many signed prefixes round correctly",
+    "impact": "On 697, discarding the middle quarter of frequencies certifies at least 529 correct integer readings from the total error energy. Checking every endpoint certifies 671 correct and identifies all 26 rounding failures.",
+    "scope": "The approximation uses exact retained Fourier coefficients. The guarantee counts endpoints across a full period. A specified endpoint still needs its own error bound.",
+    "detail": "For every pair of distinct odd primes the exact mean-square error is a sum of reciprocal squared chords. With a symmetric cutoff J below half the smaller prime it lies between N/(16π²J) and N/(8J).",
+    "sources": [
+      {
+        "label": "Mean-square error and endpoint checks",
+        "href": "discoveries/what-mean-square-error-can-certify-for-signed-jacobi-prefixes.md"
+      },
+      {
+        "label": "Optimal projection theorem",
+        "href": "PrimeFactors/JacobiPrefixMeanSquare.lean"
+      },
+      {
+        "label": "Rounding frequency and spectral bounds",
+        "href": "PrimeFactors/JacobiPrefixRoundingFrequency.lean"
+      },
+      {
+        "label": "Certificate for 697",
+        "href": "proofs/adaptive-three-square-697-baseline.lean"
+      }
+    ]
+  },
+  {
     "id": "sparse-zero-exact-randomized-query-limit",
     "category": "limits",
     "title": "Two individual symbol queries are exactly 75% reliable on a constructed prime menu",
