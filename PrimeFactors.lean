@@ -1815,3 +1815,12 @@ import PrimeFactors.OddGridNearHalf
 import PrimeFactors.OddGridCentralTolerance
 import PrimeFactors.OddGridHarmonicExceptions
 import PrimeFactors.OddGridSampleRecovery
+import PrimeFactors.OddGridLocalDifferences
+import PrimeFactors.OddPrefixThirdWindow
+import PrimeFactors.OddPrefixThirdSpectrum
+import PrimeFactors.OddPrefixThirdResonance
+import PrimeFactors.OddPrefixWindowCompetitors
+import PrimeFactors.OddPrefixThirdCompetitors
+import PrimeFactors.OddPrefixThirdProfileCount
+import PrimeFactors.OddPrefixFejerWindow
+import PrimeFactors.OddPrefixFejerResonance

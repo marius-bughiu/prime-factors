@@ -1,5 +1,65 @@
 [
   {
+    "id": "all-positive-fractions-bounded-odd-prime-ambiguity",
+    "category": "gains",
+    "title": "A fixed fraction of the odd prime grid leaves a bounded number of endings",
+    "impact": "The first floor(d/H) sites leave at most 480H² possible first endings for every integer H at least one. This cap stays fixed as the prime width d increases. A sharper choice gives 7,232 endings for the first quarter and 11,312 for the first fifth.",
+    "scope": "A public product remainder and exact inclusive Jacobi-prefix parities are supplied. H controls the physical scan through at most floor(N/H). The result counts survivors without promising an efficient decoder for that list.",
+    "detail": "A finite Fourier window shows that any matching competitors must satisfy one of a bounded list of short modular equations. The public product turns each equation involving an unknown ending into a polynomial of degree at most two.",
+    "sources": [
+      {
+        "label": "Proof and scan cost",
+        "href": "discoveries/how-far-the-odd-grid-can-be-shortened-with-bounded-ambiguity.md"
+      },
+      {
+        "label": "Fourier window",
+        "href": "PrimeFactors/OddPrefixFejerWindow.lean"
+      },
+      {
+        "label": "All fractions and explicit constants",
+        "href": "PrimeFactors/OddPrefixFejerResonance.lean"
+      },
+      {
+        "label": "Product-compatible candidate count",
+        "href": "PrimeFactors/OddPrefixWindowCompetitors.lean"
+      }
+    ]
+  },
+  {
+    "id": "first-third-192-endings-48-profiles",
+    "category": "gains",
+    "title": "The first third of a prime grid leaves at most 192 first endings and 48 profiles",
+    "impact": "The numeric bounds hold for every attainable observation, including nonconstant rows. Determining whether every first-third observation fixes a unique complete profile remains open.",
+    "scope": "Two odd prime factors and an odd prime width coprime to their product. The required input includes the public residue and each parity from numerator one through ceiling(d/3).",
+    "detail": "At width 1,009 two chosen nonconstant rows sharing remainder one modulo 2,018 give identical actual readings for the first 21 sites and differ at site 22. A separate local criterion uses sixteen candidate-dependent translated sites.",
+    "sources": [
+      {
+        "label": "First-third research note",
+        "href": "discoveries/how-many-odd-grid-rows-can-survive-the-first-third.md"
+      },
+      {
+        "label": "All ordered endings",
+        "href": "PrimeFactors/OddPrefixThirdCompetitors.lean"
+      },
+      {
+        "label": "Profile count",
+        "href": "PrimeFactors/OddPrefixThirdProfileCount.lean"
+      },
+      {
+        "label": "Local test",
+        "href": "discoveries/how-sixteen-sites-can-distinguish-two-odd-grid-rows.md"
+      },
+      {
+        "label": "128,998,633 certificate",
+        "href": "proofs/first-third-grid-128998633.lean"
+      },
+      {
+        "label": "107,506,933 certificate",
+        "href": "proofs/first-third-grid-107506933.lean"
+      }
+    ]
+  },
+  {
     "id": "near-half-distance-and-exceptional-ending-count",
     "category": "formulas",
     "title": "A short-relation test puts the disagreement rate between 40% and 60%",

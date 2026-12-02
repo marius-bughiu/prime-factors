@@ -1,5 +1,25 @@
 [
   {
+    "id": "first-third-grid-128998633",
+    "description": "The chosen nonconstant row at width 1,009 agrees with the 107,506,933 row through site 21. Site 22 distinguishes the products.",
+    "n": "128998633",
+    "max_steps": 80,
+    "status": "complete",
+    "factors": ["10093", "12781"],
+    "remaining": [],
+    "fermat_steps": 80
+  },
+  {
+    "id": "first-third-grid-107506933",
+    "description": "The chosen prime pair has the same remainder modulo 2,018 as 128,998,633 and its actual first 21 inclusive readings agree with that product.",
+    "n": "107506933",
+    "max_steps": 85,
+    "status": "complete",
+    "factors": ["9127", "11779"],
+    "remaining": [],
+    "fermat_steps": 85
+  },
+  {
     "id": "near-half-grid-901978980697",
     "description": "The chosen prime pair has endings 1 and 8 modulo 65,537. Its public remainder modulo 131,074 matches the companion ending pair 2 and 4.",
     "n": "901978980697",
