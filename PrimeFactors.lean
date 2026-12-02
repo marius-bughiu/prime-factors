@@ -1877,3 +1877,6 @@ import PrimeFactors.OddPrefixBinaryBoxPopulation
 import PrimeFactors.FermatPassSumLanes
 import PrimeFactors.FermatPassPopulation
 import PrimeFactors.FixedBaseFermatPassPopulation
+import PrimeFactors.BinaryRowHammingMoments
+import PrimeFactors.LehmerThirdSiteCollision
+import PrimeFactors.LehmerConsecutiveCollisions

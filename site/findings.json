@@ -1,5 +1,35 @@
 [
   {
+    "id": "lehmer-joint-reading-collisions",
+    "category": "limits",
+    "title": "Two individually balanced grid readings can favor matching answers",
+    "impact": "At width 53 and product remainder 24, two random candidate rows agree at sites 1 and 3 with probability 97/338, about 28.7%.",
+    "scope": "Independent, uniformly drawn ordered endings at a fixed public remainder. Transferring these counts to primes in a specified interval requires a separate distribution estimate.",
+    "detail": "The finite proofs give single- and two-site contributions to the Hamming variance for any menu. A deduction from Weil’s bound gives the limiting two-site probability 41/162 at sites 1 and 3, compared with 1/4 at sites 1 and 2.",
+    "sources": [
+      {
+        "label": "Finite counts and analytic deduction",
+        "href": "discoveries/when-two-early-parity-readings-agree.md"
+      },
+      {
+        "label": "Moment and tail identities",
+        "href": "PrimeFactors/BinaryRowHammingMoments.lean"
+      },
+      {
+        "label": "Middle-third counts",
+        "href": "PrimeFactors/LehmerThirdSiteCollision.lean"
+      },
+      {
+        "label": "Consecutive-site collision floor",
+        "href": "PrimeFactors/LehmerConsecutiveCollisions.lean"
+      },
+      {
+        "label": "Independent bounded controls",
+        "href": "tests/test_lehmer_pair_collisions.py"
+      }
+    ]
+  },
+  {
     "id": "fermat-pass-sum-lane-population",
     "category": "limits",
     "title": "Three modular powers give the prime sum on a rare class of products",

@@ -24,6 +24,8 @@ At larger prime grid widths the same first-third guarantee also covers every com
 
 Multiplying all four candidate endings by a unit reinterprets an arithmetic progression of sites. For doubling, the first third also determines every comparison with doubled unmatched magnitude $M$ satisfying $M^2\le d$ or $720M\le d$. Two selected products first differ at 22 after their doubled rows separate at 11. [Doubled endings and signed controls](when-doubling-the-endings-settles-a-first-third-comparison.md)
 
+Two individually balanced readings can favor matching answers. At width 53 and product remainder 24, two independent rows agree at both sites 1 and 3 with probability 97/338. Their large-width collision probability tends to 41/162. The proof gives an exact variance formula for every menu of sites. [Joint counts and limits](when-two-early-parity-readings-agree.md)
+
 A classical opposite-parity count gives the exact mean number of differences between two independently drawn candidate rows at a fixed product residue. At width 1,009 the first 337 readings differ at about 168 sites on average in every class. [Fixed-class formula and finite census](how-many-early-parities-disagree-on-average.md)
 
 For any two proposed rows at an odd width, five integer variables and ten linear inequalities encode every site where their parity predictions differ. Fixed-dimensional algorithms can find the earliest difference or count them exactly. On the chosen 521-bit grid the first distinguishing index is $2^{519}$. [Exact reduction and independent solver replay](finding-the-first-different-parity-by-integer-programming.md)
