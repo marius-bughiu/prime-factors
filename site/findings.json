@@ -1,5 +1,35 @@
 [
   {
+    "id": "optimal-adaptive-dyadic-factor-ending-queries",
+    "category": "gains",
+    "title": "Four or five supplied readings determine the two factor endings at width 128",
+    "impact": "The 31 first-quarter readings can be reduced to four when the product is 3 or 5 modulo eight and five when it is 1 or 7. At width 2ᵉ these worst-case counts are e−3 and e−2, respectively, for e at least three.",
+    "scope": "Two distinct odd prime factors. The input is the public remainder and a way to ask for a chosen prefix parity. The output permits swapping the factors and changing both signs together.",
+    "detail": "At width 128 the public remainder allows either 16 or 17 distinguishable classes. Every class contains actual prime products, even above an arbitrary lower bound. A direct scan to supply a bit can still extend nearly one quarter of the way to N.",
+    "sources": [
+      {
+        "label": "Decoder, examples and input model",
+        "href": "discoveries/how-many-supplied-bits-recover-the-dyadic-factor-endings.md"
+      },
+      {
+        "label": "Executable Lean decoder",
+        "href": "PrimeFactors/AdaptiveDyadicPair.lean"
+      },
+      {
+        "label": "Class count",
+        "href": "PrimeFactors/DyadicSignedOrbitCount.lean"
+      },
+      {
+        "label": "Worst-case lower bound",
+        "href": "PrimeFactors/DyadicPairQueryLower.lean"
+      },
+      {
+        "label": "3,007 certificate",
+        "href": "proofs/adaptive-dyadic-pair-3007.lean"
+      }
+    ]
+  },
+  {
     "id": "recover-factor-endings-at-any-odd-prime-grid",
     "category": "formulas",
     "title": "Half an odd prime grid recovers both factor remainders up to a swap and a common sign",

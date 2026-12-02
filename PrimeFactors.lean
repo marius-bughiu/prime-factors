@@ -1794,3 +1794,6 @@ import PrimeFactors.OddGridFactorClasses
 import PrimeFactors.AllOddDyadicProfiles
 import PrimeFactors.ThirdGridPrefixObstruction
 import PrimeFactors.ThirdGridFlatProfiles
+import PrimeFactors.AdaptiveDyadicPair
+import PrimeFactors.DyadicSignedOrbitCount
+import PrimeFactors.DyadicPairQueryLower
