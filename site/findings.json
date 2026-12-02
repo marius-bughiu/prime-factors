@@ -1,5 +1,61 @@
 [
   {
+    "id": "nonconstant-first-quarter-for-every-prime",
+    "category": "limits",
+    "title": "Two changing prime-grid words can agree through the first quarter at every width above 24",
+    "impact": "The explicit rows have identical product residue and represent different pairs. Their first unequal reading is one or two sites past floor(d/4), according to d modulo four.",
+    "scope": "The theorem applies to every prime denominator d above 24. At width 37 two chosen prime products have the same first ten actual readings and differ at eleven.",
+    "detail": "At the rounded-up third, a separate proof rules out ambiguity if a paired coordinate has matching integer floor sequences. At width 2,017 an exhaustive modular census checked all 4,064,256 ordered rows. General uniqueness at the rounded-up third remains open.",
+    "sources": [
+      {
+        "label": "Changing-word theorem and census",
+        "href": "discoveries/how-long-can-two-changing-prime-grid-words-agree.md"
+      },
+      {
+        "label": "Exact quarter threshold",
+        "href": "PrimeFactors/OddPrefixQuarterCollision.lean"
+      },
+      {
+        "label": "Sufficient first-third separation condition",
+        "href": "PrimeFactors/OddPrefixThirdSharedFloors.lean"
+      },
+      {
+        "label": "All-product finite census",
+        "href": "experiments/odd_prefix_collision_population.py"
+      },
+      {
+        "label": "1,663,139 certificate",
+        "href": "proofs/quarter-collision-1663139.lean"
+      },
+      {
+        "label": "6,875,773 certificate",
+        "href": "proofs/quarter-collision-6875773.lean"
+      }
+    ]
+  },
+  {
+    "id": "exact-population-flat-floor-third",
+    "category": "formulas",
+    "title": "At the rounded-down third, only two product classes can have ambiguous constant readings",
+    "impact": "Across every nonzero product at prime width d above six, exactly twelve ordered rows admit two pairs from a constant normalized word if three is a square modulo d, and zero otherwise.",
+    "scope": "The result concerns the first floor(d/3) readings after removing the public correction. The exceptional product residues are +3 and −3. At the rounded-up third all constant words identify a pair.",
+    "detail": "At d = 1,009 exactly twelve of 1,016,064 ordered rows have this ambiguity. A separate bound for scans through floor(d/H) counts all unequal zero rows over every product by a function of H alone.",
+    "sources": [
+      {
+        "label": "Exact counts and shorter-window bound",
+        "href": "discoveries/how-often-a-constant-early-word-leaves-two-factor-pairs.md"
+      },
+      {
+        "label": "Lean classification",
+        "href": "PrimeFactors/OddPrefixFlatPopulation.lean"
+      },
+      {
+        "label": "Finite census test",
+        "href": "tests/test_odd_prefix_collision_population.py"
+      }
+    ]
+  },
+  {
     "id": "exact-factor-from-early-jacobi-comparisons",
     "category": "formulas",
     "title": "At most 1,021 supplied early parities determine a 1,024-bit factor exactly",

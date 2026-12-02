@@ -1,5 +1,25 @@
 [
   {
+    "id": "quarter-collision-1663139",
+    "description": "The selected (1,26) row modulo 37 agrees with the (4,25) row through site ten and differs at eleven.",
+    "n": "1663139",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["1259", "1321"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "quarter-collision-6875773",
+    "description": "The selected primes have residues (4,25) modulo 37 and the same public residue 63 modulo 74 as the paired (1,26) control.",
+    "n": "6875773",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["2557", "2689"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "early-parity-101909",
     "description": "The unbalanced control recovers 101 in thirteen supplied parity queries through position 128. Ordinary midpoint search checks 236 candidates.",
     "n": "101909",

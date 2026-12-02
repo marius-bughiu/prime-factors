@@ -1844,3 +1844,6 @@ import PrimeFactors.OddGridCoarseFourier
 import PrimeFactors.OddGridCoarseLocator
 import PrimeFactors.FirstPrimeJacobiComparison
 import PrimeFactors.NormalizedBlockGcdTranscripts
+import PrimeFactors.OddPrefixFlatPopulation
+import PrimeFactors.OddPrefixQuarterCollision
+import PrimeFactors.OddPrefixThirdSharedFloors
