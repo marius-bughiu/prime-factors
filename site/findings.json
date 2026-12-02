@@ -1,5 +1,31 @@
 [
   {
+    "id": "uniform-fermat-power-birthday",
+    "category": "limits",
+    "title": "Even an enormous collection of random Fermat powers rarely repeats at either prime",
+    "impact": "With 2⁴⁸⁰ independent unit draws, the chance of any two outputs agreeing at either prime is below 2⁻³³. Agreement modulo the product has probability below 2⁻⁵¹⁷.",
+    "scope": "Uniformly chosen products of two distinct 1,024-bit primes with 2,048-bit product, followed by independent uniform units drawn with replacement. All use exponent N−1.",
+    "detail": "The exact conditional probabilities depend on the common divisor of the two prime predecessors. For 77, direct enumeration of 216,000 triples finds 168,960 containing a pair that agrees at exactly one prime.",
+    "sources": [
+      {
+        "label": "Full derivation and finite population bounds",
+        "href": "discoveries/how-often-independent-fermat-powers-collide.md"
+      },
+      {
+        "label": "Lean counting proof",
+        "href": "PrimeFactors/FermatPowerBirthdayPopulation.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_fermat_power_birthday.py"
+      },
+      {
+        "label": "Prime certificate for 77",
+        "href": "proofs/three-square-radius-77-baseline.lean"
+      }
+    ]
+  },
+  {
     "id": "convergent-scale-start-search",
     "category": "gains",
     "title": "A linear number of continued-fraction starts suffices to find a short comparison scale",

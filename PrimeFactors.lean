@@ -1902,3 +1902,5 @@ import PrimeFactors.SquareWaveArcCovariance
 import PrimeFactors.OddPrefixRationalGap
 import PrimeFactors.OddPrefixRationalScaleSearch
 import PrimeFactors.OddPrefixRationalScaleSweep
+import PrimeFactors.FermatPowerBirthday
+import PrimeFactors.FermatPowerBirthdayPopulation
