@@ -1,5 +1,25 @@
 [
   {
+    "id": "rational-gap-9261563",
+    "description": "Selected prime pair with prescribed equal-product grid endings at width 157. Its first fourteen readings agree with 6791011 and the fifteenth differs.",
+    "n": "9261563",
+    "max_steps": 35,
+    "status": "complete",
+    "factors": ["2617", "3539"],
+    "remaining": [],
+    "fermat_steps": 35
+  },
+  {
+    "id": "rational-gap-6791011",
+    "description": "Selected counterpart at public remainder 133 modulo 314. A direct scan to its first separating reading would reach 648822.",
+    "n": "6791011",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["2591", "2621"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "trace-three-lucas-329",
     "description": "Selected scalar Lucas pass at index 328 with the matrix equal to 281 times the identity modulo 329. The scalar and identity tests differ.",
     "n": "329",

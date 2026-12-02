@@ -1,5 +1,39 @@
 [
   {
+    "id": "convergent-scale-start-search",
+    "category": "gains",
+    "title": "A linear number of continued-fraction starts suffices to find a short comparison scale",
+    "impact": "At width 1,000,003 the example needs five distinct filtered starts. The successful lookup at start three takes twelve record visits and returns scale six.",
+    "scope": "Two supplied candidate pairs on a prime grid with a short scale meeting the rational box or gap criterion. Here linear refers to the bit length of the grid width.",
+    "detail": "At most 4B starts and 16B² interval visits suffice, where B is twice the base-two logarithm rounded down, plus four. At width 157 a numerator-gap criterion applies where the earlier square bound fails. Two chosen products first disagree at site 15.",
+    "sources": [
+      {
+        "label": "Search, completeness and cost",
+        "href": "discoveries/how-a-linear-list-of-starts-replaces-four-convergent-choices.md"
+      },
+      {
+        "label": "Executable Lean selector",
+        "href": "PrimeFactors/OddPrefixRationalScaleSweep.lean"
+      },
+      {
+        "label": "Numerator gap and measured comparison",
+        "href": "discoveries/when-the-next-rational-numerator-sets-the-cutoff.md"
+      },
+      {
+        "label": "Arithmetic replay",
+        "href": "tests/test_odd_prefix_scale_sweep.py"
+      },
+      {
+        "label": "First prime certificate",
+        "href": "proofs/rational-gap-9261563.lean"
+      },
+      {
+        "label": "Second prime certificate",
+        "href": "proofs/rational-gap-6791011.lean"
+      }
+    ]
+  },
+  {
     "id": "equal-product-square-wave-distance",
     "category": "formulas",
     "title": "A one-third distance is sharp for every dilation of a ratio-three pair",

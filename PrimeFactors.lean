@@ -1899,3 +1899,6 @@ import PrimeFactors.TraceThreeLucasMatrix
 import PrimeFactors.TraceThreeLucasReadout
 import PrimeFactors.ThirdRatioSquareWaveDistance
 import PrimeFactors.SquareWaveArcCovariance
+import PrimeFactors.OddPrefixRationalGap
+import PrimeFactors.OddPrefixRationalScaleSearch
+import PrimeFactors.OddPrefixRationalScaleSweep
