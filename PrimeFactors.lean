@@ -1913,3 +1913,7 @@ import PrimeFactors.DivisorWeightedTail
 import PrimeFactors.NegativeSquareRootMean
 import PrimeFactors.QuadraticPowerMenuPopulation
 import PrimeFactors.PrimitiveQuadraticPowerMenu
+import PrimeFactors.MonicQuadraticRootCount
+import PrimeFactors.RepeatedQuadraticRootCount
+import PrimeFactors.MonicQuadraticRootAverage
+import PrimeFactors.SignedMonicPowerPopulation

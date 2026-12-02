@@ -1,5 +1,25 @@
 [
   {
+    "id": "signed-monic-47083",
+    "description": "Ordinary midpoint baseline for the repeated-square monic exponent control",
+    "n": "47083",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["197", "239"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
+    "id": "signed-monic-33823",
+    "description": "Ordinary midpoint baseline for the input missed by the bounded monic menu",
+    "n": "33823",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["149", "227"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "quadratic-power-533983",
     "description": "Ordinary midpoint baseline for the public positive quadratic exponent control",
     "n": "533983",

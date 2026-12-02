@@ -1,5 +1,39 @@
 [
   {
+    "id": "monic-signed-quadratic-power-population",
+    "category": "limits",
+    "title": "A bound covers every signed monic quadratic exponent within the coefficient budget",
+    "impact": "Even if the exponent and bases are chosen for each product, fewer than one in 2⁷⁹ full-size products admits a local match for N²+bN+c.",
+    "scope": "Both signed coefficients lie between −2⁶⁴ and 2⁶⁴, and positive distinct bases are at most 2²⁵⁶. The sample counts each 2,048-bit product of two distinct 1,024-bit primes once.",
+    "detail": "The root estimate includes repeated roots and even moduli. At 47,083 only (N−1)² gives a match in the small census. At 33,823 each of the 25 small signed quadratics misses.",
+    "sources": [
+      {
+        "label": "Full bound and controls",
+        "href": "discoveries/how-rare-are-collisions-for-signed-monic-exponents.md"
+      },
+      {
+        "label": "General root bounds",
+        "href": "discoveries/how-many-residues-can-a-quadratic-keep.md"
+      },
+      {
+        "label": "Lean population theorem",
+        "href": "PrimeFactors/SignedMonicPowerPopulation.lean"
+      },
+      {
+        "label": "Independent census",
+        "href": "tests/test_signed_monic_power_population.py"
+      },
+      {
+        "label": "Certificate for 47,083",
+        "href": "proofs/signed-monic-47083.lean"
+      },
+      {
+        "label": "Certificate for 33,823",
+        "href": "proofs/signed-monic-33823.lean"
+      }
+    ]
+  },
+  {
     "id": "quadratic-power-menus-local-matches",
     "category": "limits",
     "title": "Squaring the product in the exponent finds new toy matches but rarely works at full size",

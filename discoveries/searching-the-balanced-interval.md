@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For all signed monic exponents $N^2+bN+c$ with $|b|,|c|\le2^{64}$ and bases through $2^{256}$, fewer than one in $2^{79}$ eligible products admits a match at either prime. In a bounded census, 47,083 admits only the repeated-square exponent $(N-1)^2$. [Population proof and controls](how-rare-are-collisions-for-signed-monic-exponents.md) · [Partner roots at composite moduli](how-many-residues-can-a-quadratic-keep.md)
+
 On 533,983 the exponent $N^2+1$ reveals the prime 1,021 where all the tested small affine exponents miss. At full size either $N^2\pm1$ gives matching powers at either prime on fewer than one in $2^{219}$ eligible products for bases through $2^{256}$. Allowing coprime coefficients in $kN^2\pm c$ through $2^{64}$ brings the bound to one in $2^{91}$. [Two signs and the geometric count](when-squaring-the-public-exponent-creates-a-local-match.md) · [Variable coefficients](how-often-primitive-quadratic-exponents-match-one-prime.md)
 
 Allowing the public exponent to be any $kN\pm c$ still gives a collision at either prime on fewer than one in $2^{97}$ eligible products, even with coefficients up to $2^{64}$ and bases up to $2^{256}$. On 667 the exponents $2N+3$ and $7N-7$ each expose 29, while $N\pm1$ both miss for the same bases. [Coprime coefficients and toy census](how-often-small-affine-exponents-match-even-one-factor.md) · [Arbitrary shared coefficient divisors](when-affine-exponent-coefficients-share-a-divisor.md)
