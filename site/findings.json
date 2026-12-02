@@ -1,5 +1,31 @@
 [
   {
+    "id": "jacobi-variance-public-and-varying-digits",
+    "category": "limits",
+    "title": "The leading product bits can predict 62 fractional variance digits",
+    "impact": "For two 1,024-bit primes, a product with 32 leading one bits fixes the first 62 fractional binary digits of 24 times the Jacobi-prefix variance using only integer arithmetic on N.",
+    "scope": "In another region more than 2¹⁹⁴⁸ full-size products per outcome share the first 37 product bits and give opposite first fractional digits. The population count uses explicit unconditional published prime-count estimates as Lean inputs.",
+    "detail": "Both products 555,911 and 555,913 start with the same sixteen of their twenty bits but give opposite first digits. The public upper-bound test identifies some variance readings that cannot further narrow the search under the factor-width promise.",
+    "sources": [
+      {
+        "label": "Public test, prime boxes and small controls",
+        "href": "discoveries/which-digits-of-the-jacobi-variance-the-product-already-predicts.md"
+      },
+      {
+        "label": "Lean quantization and count",
+        "href": "PrimeFactors/JacobiVariancePublicDigits.lean"
+      },
+      {
+        "label": "Certificate for 555,911",
+        "href": "proofs/variance-shared-prefix-555911.lean"
+      },
+      {
+        "label": "Certificate for 555,913",
+        "href": "proofs/variance-shared-prefix-555913.lean"
+      }
+    ]
+  },
+  {
     "id": "first-wrap-witness-for-candidate-factor-rows",
     "category": "gains",
     "title": "One division locates the first distinguishing parity for two candidate rows",

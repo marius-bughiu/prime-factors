@@ -1,5 +1,25 @@
 [
   {
+    "id": "variance-shared-prefix-555911",
+    "description": "The selected primes give the higher of two normalized variance bins on products differing by two and sharing sixteen leading bits.",
+    "n": "555911",
+    "max_steps": 11,
+    "status": "complete",
+    "factors": ["631", "881"],
+    "remaining": [],
+    "fermat_steps": 11
+  },
+  {
+    "id": "variance-shared-prefix-555913",
+    "description": "The selected more separated primes give the lower variance bin at the same sixteen leading product bits as 555911.",
+    "n": "555913",
+    "max_steps": 28,
+    "status": "complete",
+    "factors": ["569", "977"],
+    "remaining": [],
+    "fermat_steps": 28
+  },
+  {
     "id": "prime-spaced-word-56065",
     "description": "The selected primes give zeros at five, ten and fifteen through position sixteen and +1 everywhere else. The product is one modulo 256.",
     "n": "56065",

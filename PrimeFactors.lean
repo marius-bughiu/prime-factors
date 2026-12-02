@@ -1861,3 +1861,4 @@ import PrimeFactors.JacobiChordSampleCost
 import PrimeFactors.JacobiChordSingleDraw
 import PrimeFactors.OddPrefixTernarySeparation
 import PrimeFactors.OddPrefixFirstWrap
+import PrimeFactors.JacobiVariancePublicDigits
