@@ -1893,3 +1893,7 @@ import PrimeFactors.RationalFermatPassPopulation
 import PrimeFactors.FermatPowerCollisionMenu
 import PrimeFactors.RoundedFermatPasses
 import PrimeFactors.LocalFermatCollisionPopulation
+import PrimeFactors.TraceThreeLucasRank
+import PrimeFactors.TraceThreeLucasPopulation
+import PrimeFactors.TraceThreeLucasMatrix
+import PrimeFactors.TraceThreeLucasReadout

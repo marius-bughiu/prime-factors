@@ -1,5 +1,39 @@
 [
   {
+    "id": "trace-three-lucas-sum-or-gap",
+    "category": "limits",
+    "title": "A Lucas test can restrict the sum or the gap, with the choice visible in the product",
+    "impact": "Two public sequence readings give gap classes 16 and 33 modulo 49 on 377, and sum classes 38 and 43 modulo 81 on 1,819. Fewer than one in 2⁴⁸⁷ eligible full-size products passes the first test.",
+    "scope": "Ordinary fixed-parameter Lucas sequence U(3,1) and distinct prime factors above five. The probability covers two 1,024-bit primes whose product has 2,048 bits.",
+    "detail": "The product’s Jacobi symbol chooses sum or gap. A selected second reading gives a squared modulus and retains an overall sign ambiguity. Five of 1,718 twenty-bit products passed the scalar test, and four also passed the stricter matrix identity test.",
+    "sources": [
+      {
+        "label": "Lucas result, cases and computation costs",
+        "href": "discoveries/how-often-a-lucas-test-restricts-the-factor-sum-or-gap.md"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/TraceThreeLucasPopulation.lean"
+      },
+      {
+        "label": "Sum and gap readouts",
+        "href": "PrimeFactors/TraceThreeLucasReadout.lean"
+      },
+      {
+        "label": "Independent doubling controls",
+        "href": "tests/test_trace_three_lucas.py"
+      },
+      {
+        "label": "Gap control certificate",
+        "href": "proofs/jacobi-common-lift-377.lean"
+      },
+      {
+        "label": "Sum control certificate",
+        "href": "proofs/trace-three-lucas-1819.lean"
+      }
+    ]
+  },
+  {
     "id": "local-fermat-power-match-population",
     "category": "limits",
     "title": "A Fermat-power match at even one prime is rare across the entire low-height menu",

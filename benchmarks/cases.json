@@ -1,5 +1,25 @@
 [
   {
+    "id": "trace-three-lucas-329",
+    "description": "Selected scalar Lucas pass at index 328 with the matrix equal to 281 times the identity modulo 329. The scalar and identity tests differ.",
+    "n": "329",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["7", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "trace-three-lucas-1819",
+    "description": "Selected Lucas pass with positive Jacobi symbol. Two public readings restrict the prime sum to 38 or 43 modulo 81.",
+    "n": "1819",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "107"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "local-fermat-match-536131",
     "description": "Selected twenty-bit product with distinct public Fermat powers of 3 and 4 giving equal residues at 541 and unequal residues at 991.",
     "n": "536131",

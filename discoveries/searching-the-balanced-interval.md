@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A Lucas sequence can constrain the sum or the gap using only two public readings. With parameters (3,1), the Jacobi symbol of the product selects which quantity is restricted. Fewer than one in $2^{487}$ eligible full-size products passes the first test. [Exact signed alternatives, examples and rarity proof](how-often-a-lucas-test-restricts-the-factor-sum-or-gap.md)
+
 Even a match at only one prime is rare at full size for the exponent $N-1$. Fewer than one in $2^{230}$ eligible products has any such match among all distinct positive integer arguments up to $2^{256}$. On 536,131, the powers of 3 and 4 coincide at exactly the prime 541. [Exact local criterion, census and finite population bound](when-public-powers-match-at-only-one-prime.md)
 
 On 636,679, integer bases 2 through 8 all fail Fermat’s test, yet the equal powers of 5 and 3 supply the sum 1,640. At full size fewer than one in $2^{359}$ eligible products allows any such collision among all positive arguments through $2^{256}$. Rounding fractions of the product with those denominators yields the identical set of passing products. [Powers, rounding equivalence and population bound](when-two-public-fermat-powers-agree.md)
