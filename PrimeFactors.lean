@@ -1935,3 +1935,11 @@ import PrimeFactors.EqualProductWaveFiniteGrid
 import PrimeFactors.SignedRowCoordinates
 import PrimeFactors.SignedRowRunCounts
 import PrimeFactors.SignedRowSurvivors
+import PrimeFactors.OddGridPolynomialCertificate
+import PrimeFactors.OddGridDegreeTwentyFive
+import PrimeFactors.OddGridRankOneSpectrum
+import PrimeFactors.OddGridHalfSineMoment
+import PrimeFactors.OddGridAbsoluteSineMean
+import PrimeFactors.OddGridResonantCoefficientSum
+import PrimeFactors.OddGridRankOneCoefficientBound
+import PrimeFactors.OddGridRankOneThird

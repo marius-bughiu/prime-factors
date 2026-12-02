@@ -1,5 +1,57 @@
 [
   {
+    "id": "single-line-odd-relations-first-third",
+    "category": "gains",
+    "title": "Even eight surviving relations can force two rows to differ in the first third",
+    "impact": "A difference is guaranteed if every surviving short relation lies on one integer line. If none survive, a difference occurs by 30.75% of the grid, up to rounding.",
+    "scope": "Two supplied inequivalent equal-product rows at an odd prime width above 50. The relation test uses all signed odd coefficients through 25. Grid readings for the unknown factors are an additional input.",
+    "detail": "At width 50,021 a pair chosen to have eight relations on the same line differs at 7,661 of the first 16,674 sites. At width 401 a pair with no short relation differs at 67 of the first 134 sites.",
+    "sources": [
+      {
+        "label": "Rank-one criterion and work required",
+        "href": "discoveries/when-one-short-relation-still-separates-two-rows.md"
+      },
+      {
+        "label": "Lean proof of first-third separation",
+        "href": "PrimeFactors/OddGridRankOneThird.lean"
+      },
+      {
+        "label": "Sharper mean and prefix bound",
+        "href": "PrimeFactors/OddGridAbsoluteSineMean.lean"
+      },
+      {
+        "label": "Independent bounded replay",
+        "href": "tests/test_rank_one_fourier.py"
+      }
+    ]
+  },
+  {
+    "id": "degree-25-odd-relation-first-third",
+    "category": "gains",
+    "title": "A check of odd coefficients through 25 certifies an early disagreement",
+    "impact": "When the check succeeds, some predicted reading differs by site ⌈157d/480⌉. More than d/160 of the sites in the first third differ.",
+    "scope": "Two supplied factor-ending pairs at any prime width d > 50. The four endings must have no cancelling linear relation with odd coefficients of magnitude at most 25.",
+    "detail": "At width 401 the chosen rows pass at 25 and fail at the next odd cutoff, 27. At width 1,000,003 the test certifies 432 of 512 specified comparisons. Checking the condition needs at most 676 pair sums on each side.",
+    "sources": [
+      {
+        "label": "Full bound and arithmetic examples",
+        "href": "discoveries/when-odd-frequencies-through-25-separate-two-grid-rows.md"
+      },
+      {
+        "label": "Finite separation proof",
+        "href": "PrimeFactors/OddGridDegreeTwentyFive.lean"
+      },
+      {
+        "label": "Polynomial and exact squared mean",
+        "href": "PrimeFactors/OddGridPolynomialCertificate.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_odd_grid_degree_twenty_five.py"
+      }
+    ]
+  },
+  {
     "id": "coordinate-graph-signed-row-relations",
     "category": "formulas",
     "title": "A single coordinate identifies which possible factor rows a signed relation separates",
