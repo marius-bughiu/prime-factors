@@ -1,5 +1,15 @@
 [
   {
+    "id": "coarse-spectrum-600550121",
+    "description": "The selected 20,011 and 30,011 prime control places the factor difference in the sixteen-site coarse-spectrum intervals and the sum outside.",
+    "n": "600550121",
+    "max_steps": 505,
+    "status": "complete",
+    "factors": ["20011", "30011"],
+    "remaining": [],
+    "fermat_steps": 505
+  },
+  {
     "id": "overlapping-grids-167137",
     "description": "The chosen ordinary overlapping width-35 and width-55 grids leave exactly four endings modulo 385.",
     "n": "167137",

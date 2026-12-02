@@ -1,0 +1,106 @@
+{
+  "product": "600550121",
+  "selected_primes": [
+    "20011",
+    "30011"
+  ],
+  "denominator": 65537,
+  "shared_scan": {
+    "signed_jacobi_evaluations": 146616,
+    "zero_terms": 11,
+    "stored_signed_prefix_totals": 16
+  },
+  "signed_prefix_totals": [
+    -1,
+    53,
+    -1,
+    22,
+    46,
+    52,
+    41,
+    71,
+    39,
+    230,
+    288,
+    284,
+    379,
+    181,
+    282,
+    177
+  ],
+  "retention_rule": "64 times absolute approximate score >= 5*d*L",
+  "certified_absolute_score_error": "d*L/64",
+  "weight_absolute_error": "1/256",
+  "phase_coordinate_absolute_error": "1/1024",
+  "interval_precision_bits": 128,
+  "observations": [
+    {
+      "sites": 12,
+      "last_character": 109962,
+      "length": 21846,
+      "bins_scored": 3072,
+      "raw": "111000111000",
+      "normalized": "001011110100",
+      "kept_bins": 1963,
+      "conservative_indices_per_bin": 23,
+      "conservative_slots_before_clipping": 45149,
+      "exact_phase_indices": 41878,
+      "weight_cosine_enclosures": 24,
+      "phase_cosine_enclosures": 3072,
+      "positive_weighted_cosine_products": 36864,
+      "general_complex_score_terms": 76800,
+      "label_check": {
+        "near_zero_ending_residues": [
+          20011
+        ],
+        "alternatives": {
+          "difference": {
+            "frequency": 55537,
+            "phase_index": 60537,
+            "cell": 2837,
+            "retained": true
+          },
+          "sum": {
+            "frequency": 50022,
+            "phase_index": 25011,
+            "cell": 1172,
+            "retained": false
+          }
+        }
+      }
+    },
+    {
+      "sites": 16,
+      "last_character": 146616,
+      "length": 16385,
+      "bins_scored": 4096,
+      "raw": "1110001110001101",
+      "normalized": "0010111101000001",
+      "kept_bins": 2951,
+      "conservative_indices_per_bin": 18,
+      "conservative_slots_before_clipping": 53118,
+      "exact_phase_indices": 47217,
+      "weight_cosine_enclosures": 32,
+      "phase_cosine_enclosures": 4096,
+      "positive_weighted_cosine_products": 65536,
+      "general_complex_score_terms": 135168,
+      "label_check": {
+        "near_zero_ending_residues": [],
+        "alternatives": {
+          "difference": {
+            "frequency": 55537,
+            "phase_index": 60537,
+            "cell": 3783,
+            "retained": true
+          },
+          "sum": {
+            "frequency": 50022,
+            "phase_index": 25011,
+            "cell": 1563,
+            "retained": false
+          }
+        }
+      }
+    }
+  ]
+}

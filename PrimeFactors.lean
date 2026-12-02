@@ -1838,3 +1838,7 @@ import PrimeFactors.FiniteScoreConcentration
 import PrimeFactors.OddGridSampledSpectrum
 import PrimeFactors.OddGridSpectralNorm
 import PrimeFactors.OverlappingOddGridReadings
+import PrimeFactors.OddGridWindowedSineMass
+import PrimeFactors.OddGridWindowedLocator
+import PrimeFactors.OddGridCoarseFourier
+import PrimeFactors.OddGridCoarseLocator

@@ -1,5 +1,35 @@
 [
   {
+    "id": "coarse-spectrum-short-odd-prime-grid",
+    "category": "gains",
+    "title": "A short run of readings locates a factor-ending frequency on a coarser grid",
+    "impact": "The locator scores 256J frequencies from the first J supplied parities. It lists intervals covering a true sum or difference whenever both ends lie outside a separate near-zero candidate set.",
+    "scope": "For prime width d and 5 ≤ J < d/2, score evaluation takes at most 256J(2J+1) complex terms after phase and weight preparation. Acquisition of the input bits is charged separately.",
+    "detail": "At width 65,537, sixteen actual parities for 600,550,121 yielded 2,951 intervals covering 47,217 phase residues. They include the difference and exclude the sum. The direct shared scan saw eleven zero symbols; ordinary midpoint search took 505 tests.",
+    "sources": [
+      {
+        "label": "Mathematics, setup and costs",
+        "href": "discoveries/locating-a-factor-ending-frequency-from-a-short-grid.md"
+      },
+      {
+        "label": "Data bridge and coverage",
+        "href": "PrimeFactors/OddGridCoarseLocator.lean"
+      },
+      {
+        "label": "Rounded phase and weight bound",
+        "href": "PrimeFactors/OddGridCoarseFourier.lean"
+      },
+      {
+        "label": "Integer-interval receipt",
+        "href": "benchmarks/odd-grid-coarse-locator.json"
+      },
+      {
+        "label": "Prime certificate",
+        "href": "proofs/coarse-spectrum-600550121.lean"
+      }
+    ]
+  },
+  {
     "id": "align-factor-endings-across-overlapping-grids",
     "category": "gains",
     "title": "Overlapping grids recover four endings with 42 readings instead of 192",
