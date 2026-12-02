@@ -1,5 +1,15 @@
 [
   {
+    "id": "arithmetic-dyadic-selector-1342332931",
+    "description": "The chosen pair 32,771 and 40,961 gives ten zero prefix bits at width 8,192 and exercises the long first-difference site 1,367. The benchmark independently finds the factors with 229 midpoint tests.",
+    "n": "1342332931",
+    "max_steps": 229,
+    "status": "complete",
+    "factors": ["32771", "40961"],
+    "remaining": [],
+    "fermat_steps": 229
+  },
+  {
     "id": "fixed-prime-grid-113353",
     "description": "The chosen pair 263 and 431 has two possible unordered endings modulo 514 after the fourteen fixed width-257 readings. The certificate checks the underlying primes and their product.",
     "n": "113353",

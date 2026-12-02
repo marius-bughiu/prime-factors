@@ -81,11 +81,67 @@ private theorem compatible {h n p q : ℕ} (pos : 0<h) (po : Odd p) (eq : p*q≡
     rw [e,Nat.add_mul_mod_self_left]
     exact other.symm
 
-private structure Valid (h p q : ℕ) (s : State) : Prop where
+/-- A public state represents the true width-h product and complete profile. -/
+structure Valid (h p q : ℕ) (s : State) : Prop where
   oddA : Odd s.a
   oddB : Odd s.b
   product : p*q≡s.a*s.b [MOD h]
   word : ∀j<h,raw h p q j=raw h s.a s.b j
+
+/-- The product modulo four supplies the entire initial state. -/
+theorem initial_valid {p q n : ℕ} (po : Odd p) (qo : Odd q) (prod : p*q≡n [MOD width 0]) :
+    Valid (width 0) p q ⟨1,n%4,[]⟩ := by
+  have odd : Odd (n%4) := by
+    have m:=prod.of_dvd (by decide : 2∣4)
+    exact Nat.odd_iff.mpr ((Nat.mod_mod_of_dvd n (by decide : 2∣4)).trans ((show n%2=p*q%2 from m.symm).trans (Nat.odd_iff.mp (po.mul qo))))
+  have cp : p*q≡1*(n%4) [MOD width 0] := by change p*q%4=(1*(n%4))%4; simpa [width] using prod
+  refine ⟨by change Odd 1; decide,odd,cp,quarter 0 po qo (by decide : Odd 1) odd cp ?_⟩
+  intro j small
+  have : j=0:=by change 4*j<4 at small; omega
+  subst j; simp [NinthPrefixRefinement.raw,TripledDyadicPrefix.raw]
+
+/-- After matching the additional public product bit, the true profile is
+one of two public rows. Either selector may use this refinement step. -/
+theorem refinement (k : ℕ) {p q n : ℕ} (po : Odd p) (qo : Odd q) (s : State)
+    (co : Valid (width k) p q s) (prod : p*q≡n [MOD 2*width k]) :
+    let h:=width k
+    let (a,b):=representative h n s
+    Odd a ∧ Odd b ∧ p*q≡a*b [MOD 2*h] ∧ p*q≡(a+h)*(b+h) [MOD 2*h] ∧
+      ((∀j<2*h,raw (2*h) p q j=raw (2*h) a b j) ∨
+       (∀j<2*h,raw (2*h) p q j=raw (2*h) (a+h) (b+h) j)) := by
+  let h:=width k
+  let a:=(representative h n s).1
+  let b:=(representative h n s).2
+  have pos : 0<h:=Nat.two_pow_pos _
+  have dvd : h∣2*h:=dvd_mul_left ..
+  have two : 2∣h:=pow_dvd_pow 2 (show 1≤k+2 by omega)
+  have he:=even_iff_two_dvd.mpr two
+  have fine:=next k
+  have ao : Odd a:=co.oddA
+  have bo : Odd b:=by
+    change Odd (if s.a*s.b%(2*h)=n%(2*h) then s.b else s.b+h)
+    split_ifs <;> first | exact co.oddB | exact co.oddB.add_even he
+  have cp : p*q≡a*b [MOD 2*h]:=prod.trans (compatible pos co.oddA (co.product.symm.trans (prod.of_dvd dvd))).symm
+  have cs : p*q≡(a+h)*(b+h) [MOD 2*h]:=cp.trans (PlusGridAffineLifts.common_lift he ao bo).symm
+  have coarse (j : ℕ) (jl : j<h) : raw h p q j=raw h a b j := by
+    rw [co.word j jl]
+    change raw h s.a s.b j=raw h s.a (if s.a*s.b%(2*h)=n%(2*h) then s.b else s.b+h) j
+    split_ifs
+    · rfl
+    · rw [show raw h s.a s.b j=raw h (s.a%h) (s.b%h) j from
+        DyadicParityLaneCollapse.reduce_factors pos two co.oddA co.oddB j,
+        show raw h s.a (s.b+h) j=raw h (s.a%h) ((s.b+h)%h) j from
+        DyadicParityLaneCollapse.reduce_factors pos two co.oddA (co.oddB.add_even he) j,Nat.add_mod_right]
+  have options:=lifts k po qo ao bo cp coarse
+  have convertWord {u v : ℕ} (uo : Odd u) (vo : Odd v) (pr : p*q≡u*v [MOD 2*h])
+      (rep : Represents (2*h) p q (u%(2*h)) (v%(2*h))) : ∀j<2*h,raw (2*h) p q j=raw (2*h) u v j := by
+    have f : 2^(k+1+2)=2*h:=fine
+    rw [←f] at pr rep ⊢
+    exact (profile_iff (k+1) po qo uo vo pr).mpr rep
+  have W : (∀j<2*h,raw (2*h) p q j=raw (2*h) a b j) ∨
+      (∀j<2*h,raw (2*h) p q j=raw (2*h) (a+h) (b+h) j) :=
+    options.imp (convertWord ao bo cp) (convertWord (ao.add_even he) (bo.add_even he) cs)
+  exact ⟨ao,bo,cp,cs,W⟩
 
 /-- The state invariant is an equality of complete profiles. It lets the
 decoder retain the meaning of the old observations after doubling. -/
@@ -95,14 +151,7 @@ private theorem consistent (k : ℕ) {p q n : ℕ} (po : Odd p) (qo : Odd q)
     Valid (width k) p q (decode k n read) := by
   induction k generalizing read with
   | zero =>
-    have odd : Odd (n%4) := by
-      have m:=prod.of_dvd (by decide : 2∣4)
-      exact Nat.odd_iff.mpr ((Nat.mod_mod_of_dvd n (by decide : 2∣4)).trans ((show n%2=p*q%2 from m.symm).trans (Nat.odd_iff.mp (po.mul qo))))
-    have cp : p*q≡1*(n%4) [MOD width 0] := by change p*q%4=(1*(n%4))%4; simpa [width] using prod
-    refine ⟨by change Odd 1; decide,odd,cp,quarter 0 po qo (by decide : Odd 1) odd cp ?_⟩
-    intro j small
-    have : j=0:=by change 4*j<4 at small; omega
-    subst j; simp [NinthPrefixRefinement.raw,TripledDyadicPrefix.raw]
+    exact initial_valid po qo prod
   | succ k ih =>
     let h:=width k
     let s:=decode k n (fun j=>read (2*j))
@@ -118,30 +167,11 @@ private theorem consistent (k : ℕ) {p q n : ℕ} (po : Odd p) (qo : Odd q)
       intro j jp jl
       simpa only [NinthPrefixRefinement.scale (width k) 2 p q j (by decide)] using
         bits (2*j) (by omega) (by change 4*j<h at jl; change 4*(2*j)<2*h; omega))
-    have ao : Odd a:=co.oddA
-    have bo : Odd b:=by
-      change Odd (if s.a*s.b%(2*h)=n%(2*h) then s.b else s.b+h)
-      split_ifs <;> first | exact co.oddB | exact co.oddB.add_even he
-    have cp : p*q≡a*b [MOD 2*h]:=prod.trans (compatible pos co.oddA (co.product.symm.trans (prod.of_dvd dvd))).symm
-    have cs : p*q≡(a+h)*(b+h) [MOD 2*h]:=cp.trans (PlusGridAffineLifts.common_lift he ao bo).symm
-    have coarse (j : ℕ) (jl : j<h) : raw h p q j=raw h a b j := by
-      rw [co.word j jl]
-      change raw h s.a s.b j=raw h s.a (if s.a*s.b%(2*h)=n%(2*h) then s.b else s.b+h) j
-      split_ifs
-      · rfl
-      · rw [show raw h s.a s.b j=raw h (s.a%h) (s.b%h) j from
-          DyadicParityLaneCollapse.reduce_factors pos two co.oddA co.oddB j,
-          show raw h s.a (s.b+h) j=raw h (s.a%h) ((s.b+h)%h) j from
-          DyadicParityLaneCollapse.reduce_factors pos two co.oddA (co.oddB.add_even he) j,Nat.add_mod_right]
-    have options:=lifts k po qo ao bo cp coarse
-    have convertWord {u v : ℕ} (uo : Odd u) (vo : Odd v) (pr : p*q≡u*v [MOD 2*h])
-        (rep : Represents (2*h) p q (u%(2*h)) (v%(2*h))) : ∀j<2*h,raw (2*h) p q j=raw (2*h) u v j := by
-      have f : 2^(k+1+2)=2*h:=fine
-      rw [←f] at pr rep ⊢
-      exact (profile_iff (k+1) po qo uo vo pr).mpr rep
-    have W : (∀j<2*h,raw (2*h) p q j=raw (2*h) a b j) ∨
-        (∀j<2*h,raw (2*h) p q j=raw (2*h) (a+h) (b+h) j) :=
-      options.imp (convertWord ao bo cp) (convertWord (ao.add_even he) (bo.add_even he) cs)
+    obtain ⟨ao,bo,cp,cs,W⟩:=refinement k po qo s co prod
+    change Odd a at ao
+    change Odd b at bo
+    change (∀j<2*h,raw (2*h) p q j=raw (2*h) a b j) ∨
+      (∀j<2*h,raw (2*h) p q j=raw (2*h) (a+h) (b+h) j) at W
     change Valid (width (k+1)) p q (advance h n read s)
     rw [fine]
     change Valid (2*h) p q (match firstDifference h a b with

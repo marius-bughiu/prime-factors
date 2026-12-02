@@ -1,5 +1,31 @@
 [
   {
+    "id": "direct-dyadic-separating-numerator",
+    "category": "gains",
+    "title": "A modular inverse chooses the next dyadic reading without searching the grid",
+    "impact": "At width 8,192 two candidate rows first differ at numerator 1,367. The arithmetic rule selects it in thirteen inverse steps, replacing 1,368 tries by the earlier selector.",
+    "scope": "This reduces the decoder’s local work using the public product remainder and the earlier supplied bits. The rule retains the optimal four-or-five worst-case reading count at width 128.",
+    "detail": "For 1,342,332,931, ten supplied zeros return the common-sign class of 1 and 3 modulo 8,192. The largest direct prefix reaches 293,635,328. The chosen primes were independently found by 229 midpoint tests.",
+    "sources": [
+      {
+        "label": "Formula, costs and examples",
+        "href": "discoveries/how-to-choose-a-dyadic-prefix-without-scanning-the-grid.md"
+      },
+      {
+        "label": "Selector proof",
+        "href": "PrimeFactors/DyadicQuarterSeparator.lean"
+      },
+      {
+        "label": "End-to-end decoder",
+        "href": "PrimeFactors/DirectAdaptiveDyadicPair.lean"
+      },
+      {
+        "label": "1,342,332,931 certificate",
+        "href": "proofs/arithmetic-dyadic-selector-1342332931.lean"
+      }
+    ]
+  },
+  {
     "id": "fixed-odd-prime-factor-ending-schedules",
     "category": "gains",
     "title": "Fourteen fixed readings distinguish all factor-ending pairs at width 257",
