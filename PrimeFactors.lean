@@ -1917,3 +1917,7 @@ import PrimeFactors.MonicQuadraticRootCount
 import PrimeFactors.RepeatedQuadraticRootCount
 import PrimeFactors.MonicQuadraticRootAverage
 import PrimeFactors.SignedMonicPowerPopulation
+import PrimeFactors.OddGridOddShiftDistance
+import PrimeFactors.OddGridZeroSumThird
+import PrimeFactors.OddGridSignedRelation
+import PrimeFactors.OddGridSignedRelationThird

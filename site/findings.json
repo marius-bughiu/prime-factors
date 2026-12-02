@@ -1,5 +1,57 @@
 [
   {
+    "id": "first-third-signed-zero-sum",
+    "category": "gains",
+    "title": "A signed sum relation guarantees that the first third distinguishes two factor rows",
+    "impact": "When four candidate endings obey any signed sum of zero with coefficients ±1, inequivalent equal-product rows differ at one third or more of the nonzero sites. A difference occurs by the first third.",
+    "scope": "Two supplied candidate pairs at any odd prime grid width, with the same product residue. Obtaining the actual prefix readings has a separate cost.",
+    "detail": "At width 257 two chosen products both have changing readings and first differ at site 22. Their direct prefixes run to 142,452 and 279,204 terms. A sumset bound proves the general one-versus-three case.",
+    "sources": [
+      {
+        "label": "Count, scope and measured examples",
+        "href": "discoveries/the-first-third-separates-zero-sum-grid-rows.md"
+      },
+      {
+        "label": "Classification and verified examples",
+        "href": "PrimeFactors/OddGridSignedRelationThird.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_odd_grid_shift_and_zero_sum.py"
+      },
+      {
+        "label": "First input certificate",
+        "href": "proofs/signed-sum-1664099.lean"
+      },
+      {
+        "label": "Second input certificate",
+        "href": "proofs/signed-sum-3261611.lean"
+      }
+    ]
+  },
+  {
+    "id": "first-third-short-odd-shift",
+    "category": "gains",
+    "title": "One modular shift can certify many disagreements in an initial interval",
+    "impact": "At width 1,009, every common dilation of (1,8) against (2,4) has at least 82 different readings in the first 337. Direct enumeration gives an observed minimum of 106.",
+    "scope": "Four supplied unit endings at an odd modulus with a common shift whose four signed displacements have a short odd total magnitude.",
+    "detail": "The shift can lie beyond the interval being measured. At dilation 137, a shift of 464 certifies a difference inside the interval and enumeration gives 169 different sites.",
+    "sources": [
+      {
+        "label": "Proof and width-1,009 census",
+        "href": "discoveries/when-an-odd-shift-separates-two-changing-grid-words.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/OddGridOddShiftDistance.lean"
+      },
+      {
+        "label": "Independent enumeration",
+        "href": "tests/test_odd_grid_shift_and_zero_sum.py"
+      }
+    ]
+  },
+  {
     "id": "monic-signed-quadratic-power-population",
     "category": "limits",
     "title": "A bound covers every signed monic quadratic exponent within the coefficient budget",
