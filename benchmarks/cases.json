@@ -3,11 +3,11 @@
     "id": "centered-sign-conditional-18209",
     "description": "The chosen complete width-64 observation has a nonzero prefix parity and a signed triple of minus one, plus one, minus one at the second center. The separate conditional theorem counts full-size products sharing that observation.",
     "n": "18209",
-    "max_steps": 0,
+    "max_steps": 1,
     "status": "complete",
     "factors": ["131", "139"],
     "remaining": [],
-    "fermat_steps": 0
+    "fermat_steps": 1
   },
   {
     "id": "centered-signed-window-negative-2048",
