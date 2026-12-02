@@ -1,5 +1,117 @@
 [
   {
+    "id": "recover-factor-endings-at-any-odd-prime-grid",
+    "category": "formulas",
+    "title": "Half an odd prime grid recovers both factor remainders up to a swap and a common sign",
+    "impact": "The first floor(d/2) supplied parities determine the unsigned, unordered factor endings modulo 2d for every odd prime width d coprime to N. Five readings at d=11 leave the four possible first endings 7, 9, 13 and 15 for 377.",
+    "scope": "N is the product of two distinct odd primes. The decoder uses N modulo 2d and inclusive Jacobi-prefix parities. The last direct reading approaches half the product as the width increases.",
+    "detail": "A finite-difference identity classifies coincidences of the two modular parity columns. An independent census checked all 68,556 unordered pairs through prime width 127.",
+    "sources": [
+      {
+        "label": "Mathematics and 377 example",
+        "href": "discoveries/what-a-rational-prefix-grid-determines-at-an-odd-prime.md"
+      },
+      {
+        "label": "Lean recovery theorem",
+        "href": "PrimeFactors/OddPrimePrefixRecovery.lean"
+      },
+      {
+        "label": "General shift argument",
+        "href": "PrimeFactors/OddPrefixShiftKernel.lean"
+      },
+      {
+        "label": "Independent census",
+        "href": "tests/test_odd_prime_prefix_recovery.py"
+      },
+      {
+        "label": "377 certificate",
+        "href": "proofs/jacobi-common-lift-377.lean"
+      }
+    ]
+  },
+  {
+    "id": "complete-odd-grid-exact-candidate-count",
+    "category": "gains",
+    "title": "With an odd grid supplied, four trial positions per block usually survive",
+    "impact": "For distinct nonopposite factor endings, exactly four possible odd positions survive in any block of 2d trial integers. Equal or opposite endings leave two choices per distinct prime divisor of d, multiplied across the divisors.",
+    "scope": "A public product remainder and the first floor(d/2) prefix parities are supplied. The theorem covers odd composite widths and prime powers. The counts measure the surviving trial positions after receiving the readings.",
+    "detail": "At width 105, the chosen products 88,831 and 6,931 match on all 52 half-grid readings. Both have equal factor endings, but their endings 1 and 29 modulo 105 are different even up to sign. This branch leaves eight of the original 48 odd unit endings.",
+    "sources": [
+      {
+        "label": "Candidate counts and costs",
+        "href": "discoveries/how-many-odd-factor-endings-survive-a-complete-grid.md"
+      },
+      {
+        "label": "Decoder and interval count",
+        "href": "PrimeFactors/OddGridFactorClasses.lean"
+      },
+      {
+        "label": "Exact multiplicities",
+        "href": "PrimeFactors/OddGridProfileMultiplicity.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_composite_grid_endings.py"
+      },
+      {
+        "label": "88,831 certificate",
+        "href": "proofs/composite-flat-endings-88831.lean"
+      },
+      {
+        "label": "6,931 certificate",
+        "href": "proofs/composite-flat-endings-6931.lean"
+      }
+    ]
+  },
+  {
+    "id": "all-odd-dyadic-factor-endings-first-quarter",
+    "category": "formulas",
+    "title": "The first quarter of a power-of-two grid determines factor endings for every odd product",
+    "impact": "At width d at least four, the first d/4−1 positive prefix readings and N modulo d determine both factor endings modulo d, up to swapping and simultaneous negation. With the next product bit supplied there are at most two classes modulo 2d.",
+    "scope": "Two distinct odd prime factors and power-of-two widths. This extends reconstruction to the product classes 3 and 5 modulo eight. Direct acquisition still scans to floor((d/4−1)N/d).",
+    "detail": "The chosen products 35 and 3,811 have the same remainder modulo 64 and the same complete width-32 readings, yet their factor endings differ at width 64.",
+    "sources": [
+      {
+        "label": "Proof and exact input cost",
+        "href": "discoveries/which-endings-the-complete-dyadic-profile-determines.md"
+      },
+      {
+        "label": "All product classes",
+        "href": "PrimeFactors/AllOddDyadicProfiles.lean"
+      },
+      {
+        "label": "3,811 certificate",
+        "href": "proofs/dyadic-common-upper-bit-3811.lean"
+      }
+    ]
+  },
+  {
+    "id": "sharp-first-third-flat-ending-detection",
+    "category": "limits",
+    "title": "One third of an odd grid detects equal or opposite endings, and can be necessary",
+    "impact": "The first ceiling(d/3) sites identify every constant residual row. At infinitely many prime widths every earlier site can agree on a flat and a nonflat pair of actual prime products sharing the same public remainder.",
+    "scope": "The upper bound concerns constant residual rows at odd widths coprime to N. The full first-third reconstruction conjecture for two nonconstant rows with the same product remains open.",
+    "detail": "At width 13 the chosen products 1,537 and 731 both give four initial zero readings. The fifth separates them. Arbitrarily large prime widths and arbitrarily large prime representatives are covered by the lower theorem.",
+    "sources": [
+      {
+        "label": "First-third theorem and sharpness",
+        "href": "discoveries/when-the-first-third-detects-a-flat-parity-grid.md"
+      },
+      {
+        "label": "Flat-row upper bound",
+        "href": "PrimeFactors/ThirdGridFlatProfiles.lean"
+      },
+      {
+        "label": "Prime-width lower bound",
+        "href": "PrimeFactors/ThirdGridPrefixObstruction.lean"
+      },
+      {
+        "label": "731 certificate",
+        "href": "proofs/first-third-flat-731.lean"
+      }
+    ]
+  },
+  {
     "id": "actual-prime-sign-after-signed-neighbor-readings",
     "category": "limits",
     "title": "Even the signed neighbors leave the ordinary sum sign within 2⁻³²¹ of a coin flip under Dirichlet GRH",

@@ -1,5 +1,45 @@
 [
   {
+    "id": "composite-flat-endings-88831",
+    "description": "Chosen width-105 diagonal pair whose first ending is 1. Its public remainder and 52 half-grid readings agree with those of 6,931.",
+    "n": "88831",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["211", "421"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
+    "id": "composite-flat-endings-6931",
+    "description": "Chosen width-105 diagonal pair whose first ending is 29, sharing its public remainder and half-grid readings with 88,831.",
+    "n": "6931",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["29", "239"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "first-third-flat-731",
+    "description": "Chosen product with equal factor endings at width 13. The fifth parity is its first disagreement with 1,537.",
+    "n": "731",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "dyadic-common-upper-bit-3811",
+    "description": "Chosen product with the same width-32 parities and public remainder modulo 64 as 35, but different factor endings at width 64.",
+    "n": "3811",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["37", "103"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "centered-sign-conditional-18209",
     "description": "The chosen complete width-64 observation has a nonzero prefix parity and a signed triple of minus one, plus one, minus one at the second center. The separate conditional theorem counts full-size products sharing that observation.",
     "n": "18209",

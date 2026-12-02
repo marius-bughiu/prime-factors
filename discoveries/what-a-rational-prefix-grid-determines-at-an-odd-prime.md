@@ -1,0 +1,21 @@
+# What a rational prefix grid determines at an odd prime
+
+Let `N = pq` be a product of distinct odd primes, and let `ℓ` be another odd prime. Given `N mod 2ℓ` and the parity of the inclusive Jacobi sum through each `⌊jN/ℓ⌋` for `j = 1,…,(ℓ−1)/2`, the unordered factor endings modulo `2ℓ` are determined up to a common sign. For example, an observed class might consist of `{7,13}` and `{−7,−13}`. This includes the cases where both factors have the same ending or opposite endings. Simultaneous negation preserves the public remainder and every reading at the denominator. [Reconstruction theorem](../PrimeFactors/OddPrimePrefixRecovery.lean) · [Sign symmetry for actual primes](../PrimeFactors/FiniteRationalPrefixAmbiguity.lean)
+
+For the small product `377 = 13 × 29`, take `ℓ = 11`. The public remainder is 3 modulo 22. The endpoints are 34, 68, 102, 137 and 171. The five actual parities are `11011`. Removing the publicly known floor contributions gives `11000`, the last row of the table. [Checked example](../PrimeFactors/OddPrimePrefixRecovery.lean) · [Independent Jacobi sums and residue enumeration](../tests/test_odd_prime_prefix_recovery.py)
+
+| Possible unordered endings modulo 22, up to common sign | Five remaining bits |
+|---|---|
+| {1, 3} or {19, 21} | 00011 |
+| {5, 5} or {17, 17} | 00000 |
+| {7, 13} or {9, 15} | 11000 |
+
+The finite proof starts with inclusion–exclusion. After removing the terms involving the public product and the empty subset, each observed bit is the sum modulo two of `⌊jp/ℓ⌋` and `⌊jq/ℓ⌋`. Since the factor representatives and denominator are odd, this equals the sum of the parities of the two least remainders `jp mod ℓ` and `jq mod ℓ`. Replacing a nonzero site `j` by `ℓ−j` complements both remainder parities, so the first half covers the whole grid. [Floor identity](../PrimeFactors/FiniteRationalPrefixAmbiguity.lean) · [Reduction and reflection](../PrimeFactors/OddPrimePrefixRecovery.lean)
+
+For one unit ending `a`, moving the site back by its inverse modulo `ℓ` moves the remainder back by exactly one. Its parity changes everywhere except at the wrap from zero to `ℓ−1`, both even. Suppose two pairs have identical remainder-parity sums and write `u,v,w,z` for the four inverse endings. Apply the four inverse-step differences to the equality. The terms that occur in pairs cancel modulo two. What remains says that the inverse endings occurring an odd number of times form a set preserved by `x ↦ s−x`, with `s = u+v+w+z` modulo `ℓ`. [Finite-difference identity](../PrimeFactors/OddPrefixShiftKernel.lean)
+
+If the four inverses are distinct, summing that reflection over the set gives `s = 4s−s`, so `s = 0` because two is invertible. The set therefore consists of two opposite pairs. If exactly two inverses occur an odd number of times, the same sum forces the repeated inverse to be zero, impossible for a unit. Consequently all collisions are swaps, common signs, two equal-ending pairs, or two opposite-ending pairs. This argument works at every odd modulus greater than one. At a prime modulus the public product resolves the final two families because a nonzero square has only two opposite roots. Oddness then lifts each ending uniquely from modulo `ℓ` to modulo `2ℓ`. [General collision classification](../PrimeFactors/OddPrefixShiftKernel.lean) · [Prime-field conclusion](../PrimeFactors/OddPrimePrefixRecovery.lean)
+
+A separate bounded check enumerates all 68,556 unordered pairs of unit endings, allowing repeats, across the 30 odd primes through 127. The public remainder and half-grid bits give exactly 34,700 classes, agreeing in both directions with exchange and common sign. The result complements the earlier power-of-two classification, where the multiplicative group and sign ambiguities differ. [Reproducible tests](../tests/test_odd_prime_prefix_recovery.py) · [Earlier power-of-two kernel](what-all-the-half-indicators-determine.md)
+
+These are supplied observations about modular endings. Direct acquisition uses `(ℓ−1)/2` endpoint parities, with one scan reaching `⌊(ℓ−1)N/(2ℓ)⌋`. For `ℓ = 11` that is `⌊5N/11⌋` Jacobi positions. The theorem gives no faster way to obtain them. [Endpoint hypotheses and range](../PrimeFactors/OddPrimePrefixRecovery.lean)

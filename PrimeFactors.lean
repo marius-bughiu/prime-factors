@@ -1786,3 +1786,11 @@ import PrimeFactors.SquarefreePrefixSignStates
 import PrimeFactors.CenteredGridPrimeBands
 import PrimeFactors.CenteredGridPrimeObservations
 import PrimeFactors.CenteredGridSignFrequency
+import PrimeFactors.OddPrefixShiftKernel
+import PrimeFactors.OddPrimePrefixRecovery
+import PrimeFactors.OddGridFlatCounts
+import PrimeFactors.OddGridProfileMultiplicity
+import PrimeFactors.OddGridFactorClasses
+import PrimeFactors.AllOddDyadicProfiles
+import PrimeFactors.ThirdGridPrefixObstruction
+import PrimeFactors.ThirdGridFlatProfiles

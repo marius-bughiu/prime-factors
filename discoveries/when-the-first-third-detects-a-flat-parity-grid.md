@@ -1,0 +1,19 @@
+# When the first third detects a flat parity grid
+
+Let `d>1` be odd and let the product be coprime to d. At the grid point `j/d`, remove the two publicly determined floor terms from the Jacobi-prefix parity. The resulting bit is the sum modulo 2 of two columns. For a unit ending a, its column at j is the parity of the least remainder of `j·a` modulo d. A **flat** row has the same bit at every nonzero site. [Jacobi prefix and column identity](../PrimeFactors/OddPrimePrefixRecovery.lean)
+
+**The first ⌈d/3⌉ sites recognize every flat row.** All zeros on those sites means the two endings are equal modulo d. All ones means they are negatives. In either case the entire row is determined, including the zero at site zero. For prime d, the supplied product remainder also determines the unordered pair of endings up to simultaneous negation. The first-third test itself covers every odd composite d as well. [First-third theorem](../PrimeFactors/ThirdGridFlatProfiles.lean)
+
+## Why the shorter test works
+
+Write `K=⌈d/3⌉`. Suppose two individual columns agree through K. Their values at the first site say the two least endings have the same parity. The later readings then determine whether their integer floor counts `floor(ja/d)` and `floor(jb/d)` have the same parity. Each count starts at zero and rises by zero or one per site. Equality of their parities at every step forces equality of the counts at every step. [Column injectivity](../PrimeFactors/ThirdGridFlatProfiles.lean)
+
+If the endings are distinct, order them as `a<b`. They differ by at least two. To find a step where the counts differ, place the first K+1 multiples of `a+1` modulo d, starting at zero, into K consecutive bins of at most three residues. Two multiples land in the same bin. Subtracting gives integers j and k with `1≤j≤K` and `|j(a+1)−kd|≤2`. When `j≥2`, the multiple `kd` lies between `ja` and `jb`; the lower equality is impossible because a is a unit and `j<d`. When the two multiples are only one step apart, the ending lies near zero or d, and the step K itself separates the floor counts. This proves that a single column is uniquely identified on the first third. Adding a column to itself gives zeros, and the column of its negative complements it at every nonzero site. [Rational separation proof](../PrimeFactors/ThirdGridFlatProfiles.lean)
+
+## What remains open
+
+The one-third endpoint is necessary for infinitely many prime widths, even when both products are made of arbitrarily large primes. For every prime $d\equiv1\pmod{12}$, three has an odd square root $s$ modulo $2d$. One product has factor endings $(1,3)$, the other $(s,s)$. Their public remainders agree and the first differing reading is exactly $j=\lceil d/3\rceil$. At width 13 the products $1{,}537=53\cdot29$ and $731=17\cdot43$ both give four initial zero readings. The fifth is zero for the first product and one for the second. [Sharpness and arbitrarily large prime realizations](../PrimeFactors/ThirdGridPrefixObstruction.lean)
+
+For **two nonconstant rows with the same product remainder**, whether the first third always determines the entire row remains open here. The product condition matters. At d=11 the endings (1,9) and (5,7) have different products modulo 22. Their two-column bits agree at sites 1 through 4 and differ at site 5. [Checked example](../PrimeFactors/ThirdGridFlatProfiles.lean)
+
+The jumps of a rational floor sequence are closely related to rational Beatty sets. Graham and O’Bryant give an explicit Fourier formula for the indicator of such a set over a full period. The open question concerns two sums of columns agreeing on a restricted interval with a shared product. The proven first-third test uses the elementary bin argument above. Obtaining the K prefix measurements from an integer remains a separate computational cost. [Graham and O’Bryant, Theorem 1.1](https://mathweb.ucsd.edu/~ronspubs/05_02_fraenkel_tiling.pdf)
