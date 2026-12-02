@@ -45,7 +45,7 @@ class FermatPassTest(unittest.TestCase):
 
     def test_all_ten_bit_prime_pairs(self):
         primes = [p for p in range(512, 1024) if all(p%d for d in range(2, isqrt(p)+1))]
-        counts = {h: [0, 0] for h in (5, 8, 16, 32)}
+        counts = {h: [0, 0, 0] for h in (5, 8, 16, 32)}
         total = 0
         for p, q in combinations(primes, 2):
             n = p*q
@@ -56,9 +56,17 @@ class FermatPassTest(unittest.TestCase):
             for h, row in counts.items():
                 row[0] += 1 in values[1:h]
                 row[1] += len(set(values[:h])) < h
+                row[2] += min(len({v%p for v in values[:h]}), len({v%q for v in values[:h]})) < h
             self.assertEqual(
                 len(set(values[:5])) < 5,
                 any(pow(k*n//d, n-1, n) == 1 for d in range(2, 6) for k in range(1, d)),
             )
         self.assertEqual(total, 1718)
-        self.assertEqual(counts, {5: [7, 14], 8: [8, 15], 16: [16, 38], 32: [28, 91]})
+        self.assertEqual(counts, {5: [7, 14, 125], 8: [8, 15, 210],
+                                  16: [16, 38, 360], 32: [28, 91, 865]})
+
+    def test_partial_equality_at_one_prime(self):
+        n = 536131
+        x, y = (pow(a, n-1, n) for a in (3, 4))
+        self.assertEqual((x, y, gcd(y-x, n)), (97791, 214106, 541))
+        self.assertEqual(n//541, 991)

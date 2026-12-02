@@ -1892,3 +1892,4 @@ import PrimeFactors.OddPrefixRationalBox
 import PrimeFactors.RationalFermatPassPopulation
 import PrimeFactors.FermatPowerCollisionMenu
 import PrimeFactors.RoundedFermatPasses
+import PrimeFactors.LocalFermatCollisionPopulation

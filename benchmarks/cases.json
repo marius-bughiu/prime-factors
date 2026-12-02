@@ -1,5 +1,15 @@
 [
   {
+    "id": "local-fermat-match-536131",
+    "description": "Selected twenty-bit product with distinct public Fermat powers of 3 and 4 giving equal residues at 541 and unequal residues at 991.",
+    "n": "536131",
+    "max_steps": 34,
+    "status": "complete",
+    "factors": ["541", "991"],
+    "remaining": [],
+    "fermat_steps": 34
+  },
+  {
     "id": "rational-fermat-sum-636679",
     "description": "Selected equal nonidentity Fermat powers of 5 and 3 yield the sum 1640 for two ten-bit primes. The ordinary midpoint baseline takes 23 tests.",
     "n": "636679",

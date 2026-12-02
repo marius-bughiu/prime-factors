@@ -100,29 +100,31 @@ private theorem small_count {a b B T : ℕ} (bp : 0<b) (ba : b<a) (bits : a≤2^
   obtain ⟨hit,ok⟩ := mem_sdiff.mp hz
   exact (mem_union.mp (sub hit)).resolve_right ok
 
+/-- A common exceptional set is charged only once for a whole menu. -/
+theorem menu_with_common_tail {ι α : Type*} [DecidableEq α] (A : Finset ι)
+    (hits : ι → Finset α) (L : Finset α) (C : ℕ)
+    (bound : ∀ i∈A, (hits i \ L).card ≤ C) :
+    (A.biUnion hits).card ≤ A.card*C + L.card := by
+  let F (i : ι) := hits i \ L
+  have sub : A.biUnion hits ⊆ A.biUnion F ∪ L := by
+    intro z hz
+    obtain ⟨i,hi,hit⟩ := mem_biUnion.mp hz
+    by_cases h : z∈L
+    · exact mem_union_right _ h
+    · exact mem_union_left _ (mem_biUnion.mpr ⟨i,hi,mem_sdiff.mpr ⟨hit,h⟩⟩)
+  have fine : (A.biUnion F).card ≤ A.card*C :=
+    card_biUnion_le.trans ((sum_le_sum bound).trans_eq (by simp))
+  exact (card_le_card sub).trans ((card_union_le _ _).trans (Nat.add_le_add_right fine _))
+
 /-- All the specified bases share the same large-gcd tail. The small-gcd
 part contributes at most one copy of the Mersenne-type bound per base. -/
 theorem menu_count {ι : Type*} (A : Finset ι) (num den : ι → ℕ) {B T : ℕ}
     (bounds : ∀ i∈A, 0<den i ∧ den i<num i ∧ num i≤2^B ∧ num i≤X) :
     (A.biUnion (fun i => passes (num i) (den i))).card ≤ A.card*(T*(B*T/1023)^2) + (CommonPredecessorTail.exceptional T).card := by
-  let L := CommonPredecessorTail.exceptional T
-  let F (i : ι) := passes (num i) (den i) \ L
-  have sub : A.biUnion (fun i => passes (num i) (den i)) ⊆ A.biUnion F ∪ L := by
-    intro z hz
-    obtain ⟨a,ha,hit⟩ := mem_biUnion.mp hz
-    by_cases h : z∈L
-    · exact mem_union_right _ h
-    · exact mem_union_left _ (mem_biUnion.mpr ⟨a,ha,mem_sdiff.mpr ⟨hit,h⟩⟩)
-  have fine : (A.biUnion F).card ≤ A.card*(T*(B*T/1023)^2) := by
-    apply card_biUnion_le.trans
-    calc
-      _ ≤ ∑ _a∈A,T*(B*T/1023)^2 := by
-        apply sum_le_sum
-        intro a ha
-        obtain ⟨bp,ba,bits,small⟩ := bounds a ha
-        exact small_count bp ba bits small
-      _ = _ := by simp
-  exact (card_le_card sub).trans ((card_union_le _ _).trans (Nat.add_le_add_right fine _))
+  apply menu_with_common_tail
+  intro i hi
+  obtain ⟨bp,ba,bits,small⟩ := bounds i hi
+  exact small_count bp ba bits small
 
 /-- All positive, strictly ordered rational representatives of height at most 2^B.
 Reducing the fraction is unnecessary for the upper bound. -/

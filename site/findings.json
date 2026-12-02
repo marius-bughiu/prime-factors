@@ -1,5 +1,31 @@
 [
   {
+    "id": "local-fermat-power-match-population",
+    "category": "limits",
+    "title": "A Fermat-power match at even one prime is rare across the entire low-height menu",
+    "impact": "Fewer than one in 2²³⁰ eligible full-size products admits a match at either prime among every pair of positive arguments up to 2²⁵⁶. At height 65,536 the bound is one in 2⁴⁷².",
+    "scope": "Public exponent N−1 for a 2,048-bit product of two distinct 1,024-bit primes. The count includes complete matches and every proper gcd from these differences.",
+    "detail": "At one prime the matching condition reduces exactly to divisibility of a difference of powers at the common predecessor gcd. On the chosen 536,131 the outputs of 3 and 4 give the prime 541. A separate census counts 210 matches at either prime among 1,718 twenty-bit products at height eight.",
+    "sources": [
+      {
+        "label": "Argument, example and finite population",
+        "href": "discoveries/when-public-powers-match-at-only-one-prime.md"
+      },
+      {
+        "label": "Local and full-size bounds",
+        "href": "PrimeFactors/LocalFermatCollisionPopulation.lean"
+      },
+      {
+        "label": "Independent census",
+        "href": "tests/test_fermat_pass_population.py"
+      },
+      {
+        "label": "Prime certificate",
+        "href": "proofs/local-fermat-match-536131.lean"
+      }
+    ]
+  },
+  {
     "id": "rational-fermat-height-population",
     "category": "limits",
     "title": "Equal modular powers can reveal the sum even when every tested integer base fails",

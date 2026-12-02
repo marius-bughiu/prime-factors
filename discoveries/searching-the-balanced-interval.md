@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Even a match at only one prime is rare at full size for the exponent $N-1$. Fewer than one in $2^{230}$ eligible products has any such match among all distinct positive integer arguments up to $2^{256}$. On 536,131, the powers of 3 and 4 coincide at exactly the prime 541. [Exact local criterion, census and finite population bound](when-public-powers-match-at-only-one-prime.md)
+
 On 636,679, integer bases 2 through 8 all fail Fermat’s test, yet the equal powers of 5 and 3 supply the sum 1,640. At full size fewer than one in $2^{359}$ eligible products allows any such collision among all positive arguments through $2^{256}$. Rounding fractions of the product with those denominators yields the identical set of passing products. [Powers, rounding equivalence and population bound](when-two-public-fermat-powers-agree.md)
 
 A successful Fermat power test can reveal a congruence for the prime sum using only the product. Three powers of two select the exact sum 12,222 for the chosen 35,851,037. Fewer than one in $2^{485}$ eligible 2,048-bit products passes the first test at any base from 2 through 65,536. [Derivation, control and population bounds](how-often-a-fermat-pass-supplies-a-factor-sum-congruence.md)
