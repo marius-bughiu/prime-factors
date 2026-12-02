@@ -1897,3 +1897,5 @@ import PrimeFactors.TraceThreeLucasRank
 import PrimeFactors.TraceThreeLucasPopulation
 import PrimeFactors.TraceThreeLucasMatrix
 import PrimeFactors.TraceThreeLucasReadout
+import PrimeFactors.ThirdRatioSquareWaveDistance
+import PrimeFactors.SquareWaveArcCovariance

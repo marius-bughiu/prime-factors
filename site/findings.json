@@ -1,5 +1,35 @@
 [
   {
+    "id": "equal-product-square-wave-distance",
+    "category": "formulas",
+    "title": "A one-third distance is sharp for every dilation of a ratio-three pair",
+    "impact": "The exact limiting disagreement fraction is at least one third for (u,3v) against (3u,v). Equality after removing common scale occurs only for 1 × 12 against 3 × 4.",
+    "scope": "Candidate rows formed from positive integer slopes with exactly equal integer products, then read on growing prime grids. The one-third claim for all such slopes remains a conjecture.",
+    "detail": "A covariance bound reduces the question to finitely many checks for each fixed slope ratio, verified for eleven small ratios. A separate exact census checked 238,689 primitive comparisons through product 16,384. These are counts of supplied observations.",
+    "sources": [
+      {
+        "label": "Formula, proof scope and census",
+        "href": "discoveries/how-far-apart-are-equal-product-square-waves.md"
+      },
+      {
+        "label": "Ratio-three Lean proof",
+        "href": "PrimeFactors/ThirdRatioSquareWaveDistance.lean"
+      },
+      {
+        "label": "Covariance inequalities",
+        "href": "PrimeFactors/SquareWaveArcCovariance.lean"
+      },
+      {
+        "label": "Exact finite computation",
+        "href": "experiments/equal_product_wave_distances.py"
+      },
+      {
+        "label": "Regression controls",
+        "href": "tests/test_equal_product_wave_distances.py"
+      }
+    ]
+  },
+  {
     "id": "trace-three-lucas-sum-or-gap",
     "category": "limits",
     "title": "A Lucas test can restrict the sum or the gap, with the choice visible in the product",
