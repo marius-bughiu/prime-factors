@@ -1923,3 +1923,4 @@ import PrimeFactors.OddGridSignedRelation
 import PrimeFactors.OddGridSignedRelationThird
 import PrimeFactors.MonicQuadraticPrimePowerMaximum
 import PrimeFactors.MonicQuadraticMaximum
+import PrimeFactors.PowerCollisionEquivalence

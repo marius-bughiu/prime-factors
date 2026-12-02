@@ -1,5 +1,35 @@
 [
   {
+    "id": "power-collision-exponents-equivalence",
+    "category": "gains",
+    "title": "Every multiplier that is a power of the balanced input can be dropped from a collision test",
+    "impact": "Testing NˢE for every s ≥ 0 returns the same gcd as testing E, for every pair of bases. This removes infinitely many redundant tests from those menus.",
+    "scope": "Products of distinct 1,024-bit primes in the study, allowing E and s to vary with the input. The theorem concerns equality of outputs and gcd readings.",
+    "detail": "On 667 the three exponent choices E, NE and N²E give different residues but exactly the same divisor 29. At 21, whose prime factors have different widths, the gcd changes from 3 to 21.",
+    "sources": [
+      {
+        "label": "Explanation and scope",
+        "href": "discoveries/which-power-exponents-give-exactly-the-same-collisions.md"
+      },
+      {
+        "label": "Complete local invariant",
+        "href": "PrimeFactors/PowerCollisionEquivalence.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_power_collision_equivalence.py"
+      },
+      {
+        "label": "Certificate for 667",
+        "href": "proofs/circle-mark-menu-667.lean"
+      },
+      {
+        "label": "Certificate for 21",
+        "href": "proofs/power-exponent-unbalanced-21.lean"
+      }
+    ]
+  },
+  {
     "id": "exact-maximum-monic-quadratic-roots",
     "category": "formulas",
     "title": "One quadratic attains the largest possible root count at every modulus",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Multiplying a public exponent by any power of $N$ leaves every power-difference gcd unchanged on balanced inputs. At a prime, positive exponents $e,f$ give the same collision partition precisely when their gcds with $p-1$ agree. [Exact invariant, full equality of menus and boundary examples](which-power-exponents-give-exactly-the-same-collisions.md)
+
 For any modulus $d=s^2a$ with squarefree $a$, the largest possible number of roots of a monic quadratic is exactly $s2^{\omega(a)}$. The single formula $x(x-s)$ attains it. Without a decomposition, the root count $r$ satisfies the sharp inequality $3r^2\le8d$. [Proof, work required and exhaustive controls](the-most-roots-a-monic-quadratic-can-have.md)
 
 For all signed monic exponents $N^2+bN+c$ with $|b|,|c|\le2^{64}$ and bases through $2^{256}$, fewer than one in $2^{79}$ eligible products admits a match at either prime. In a bounded census, 47,083 admits only the repeated-square exponent $(N-1)^2$. [Population proof and controls](how-rare-are-collisions-for-signed-monic-exponents.md) · [Partner roots at composite moduli](how-many-residues-can-a-quadratic-keep.md)
