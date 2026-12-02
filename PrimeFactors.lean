@@ -1808,3 +1808,10 @@ import PrimeFactors.OddPrefixLinearDistance
 import PrimeFactors.OddGridSeparatingSchedules
 import PrimeFactors.DyadicQuarterSeparator
 import PrimeFactors.DirectAdaptiveDyadicPair
+import PrimeFactors.OddGridHarmonics
+import PrimeFactors.OddGridCubicSmooth
+import PrimeFactors.OddGridCosineMoment
+import PrimeFactors.OddGridNearHalf
+import PrimeFactors.OddGridCentralTolerance
+import PrimeFactors.OddGridHarmonicExceptions
+import PrimeFactors.OddGridSampleRecovery

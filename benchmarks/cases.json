@@ -1,5 +1,25 @@
 [
   {
+    "id": "near-half-grid-901978980697",
+    "description": "The chosen prime pair has endings 1 and 8 modulo 65,537. Its public remainder modulo 131,074 matches the companion ending pair 2 and 4.",
+    "n": "901978980697",
+    "max_steps": 566,
+    "status": "complete",
+    "factors": ["917519", "983063"],
+    "remaining": [],
+    "fermat_steps": 566
+  },
+  {
+    "id": "near-half-grid-24159957817283",
+    "description": "Twin primes chosen with endings 2 and 4 at width 65,537. Their parity profile differs from the companion pair at exactly 16,384 half-grid sites.",
+    "n": "24159957817283",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["4915277", "4915279"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "arithmetic-dyadic-selector-1342332931",
     "description": "The chosen pair 32,771 and 40,961 gives ten zero prefix bits at width 8,192 and exercises the long first-difference site 1,367. The benchmark independently finds the factors with 229 midpoint tests.",
     "n": "1342332931",

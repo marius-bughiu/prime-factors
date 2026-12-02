@@ -1,5 +1,39 @@
 [
   {
+    "id": "near-half-distance-and-exceptional-ending-count",
+    "category": "formulas",
+    "title": "A short-relation test puts the disagreement rate between 40% and 60%",
+    "impact": "Two distinct ending pairs differ at close to half the readings when four bounded odd coefficients cannot give a zero sum of their endings. For a fixed true pair and public product, at most 45,837,325,148,672 first endings can fail the test, independently of width.",
+    "scope": "The 40%–60% statement uses prime widths above 256 and odd coefficients of magnitude at most 2,187. The exception count applies above width 2,187 and can exceed the entire population at small widths. The bounds use finite Fourier analysis.",
+    "detail": "At width 65,537 two chosen products share remainder 65,545 modulo 131,074. Their ending pairs (1,8) and (2,4) pass the test. Independent evaluation of the exact floor identity gives 16,384 discrepancies among 32,768 sites.",
+    "sources": [
+      {
+        "label": "Mathematics, sample count and direct cost",
+        "href": "discoveries/when-two-odd-grid-words-differ-at-nearly-half-the-sites.md"
+      },
+      {
+        "label": "Fourier bound",
+        "href": "PrimeFactors/OddGridNearHalf.lean"
+      },
+      {
+        "label": "Exceptional pair count",
+        "href": "PrimeFactors/OddGridHarmonicExceptions.lean"
+      },
+      {
+        "label": "Verified fixed-input probability bound",
+        "href": "PrimeFactors/OddGridSampleRecovery.lean"
+      },
+      {
+        "label": "901,978,980,697 certificate",
+        "href": "proofs/near-half-grid-901978980697.lean"
+      },
+      {
+        "label": "24,159,957,817,283 certificate",
+        "href": "proofs/near-half-grid-24159957817283.lean"
+      }
+    ]
+  },
+  {
     "id": "direct-dyadic-separating-numerator",
     "category": "gains",
     "title": "A modular inverse chooses the next dyadic reading without searching the grid",

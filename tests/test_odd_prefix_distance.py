@@ -43,3 +43,18 @@ class OddPrefixDistanceTest(unittest.TestCase):
                     ),
                     minimum,
                 )
+
+    def test_equal_product_nonresonant_prime_pairs(self):
+        width = 65537
+        left = (917519, 983063)
+        right = (4915277, 4915279)
+        self.assertEqual(tuple(p % width for p in left + right), (1, 8, 2, 4))
+        self.assertEqual(left[0] * left[1] % (2 * width), 65545)
+        self.assertEqual(right[0] * right[1] % (2 * width), 65545)
+
+        def reading(pair, j):
+            p, q = pair
+            return (j * (p*q) // width - j*p // width - j*q // width + j // width) % 2
+
+        differing = sum(reading(left, j) != reading(right, j) for j in range(1, width // 2 + 1))
+        self.assertEqual(differing, 16384)
