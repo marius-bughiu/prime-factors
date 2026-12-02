@@ -17,6 +17,29 @@ theorem fixed_product {l : ℕ} [Fact l.Prime] (lo : Odd l) (a b c e : (ZMod l)�
 
 open private PrimeFactors.FiniteRationalPrefixAmbiguity.floor_bit from PrimeFactors.FiniteRationalPrefixAmbiguity
 
+/-- A column disagreement forces a difference between the two supplied
+Jacobi readings whenever the public product remainders coincide. -/
+theorem measured_subset {l p q c e : ℕ} [Fact l.Prime] (lo : Odd l)
+    (pp : p.Prime) (qp : q.Prime) (cp : c.Prime) (ep : e.Prime) (pq : p≠q) (ce : c≠e)
+    (po : Odd p) (qo : Odd q) (co : Odd c) (eo : Odd e)
+    (pc : p.Coprime l) (qc : q.Coprime l) (cc : c.Coprime l) (ec : e.Coprime l)
+    (prod : p*q ≡ c*e [MOD l*2]) :
+    ((Icc 1 (l/2)).filter (fun j : ℕ =>
+      column (ZMod.unitOfCoprime p pc) j + column (ZMod.unitOfCoprime q qc) j ≠
+      column (ZMod.unitOfCoprime c cc) j + column (ZMod.unitOfCoprime e ec) j)) ⊆
+    ((Icc 1 (l/2)).filter (fun j : ℕ =>
+      (JacobiEighthParity.characterSum (p*q) (j*(p*q)/l):Bit) ≠
+      (JacobiEighthParity.characterSum (c*e) (j*(c*e)/l):Bit))) := by
+  intro j hj
+  obtain ⟨ji,dis⟩:=mem_filter.mp hj
+  refine mem_filter.mpr ⟨ji,fun eq=>dis ?_⟩
+  rw [FiniteRationalPrefixAmbiguity.raw_four_floors pp qp pq,
+    FiniteRationalPrefixAmbiguity.raw_four_floors cp ep ce,
+    PrimeFactors.FiniteRationalPrefixAmbiguity.floor_bit prod j] at eq
+  linear_combination eq + OddPrimePrefixRecovery.floor_column lo po pc j +
+    OddPrimePrefixRecovery.floor_column lo qo qc j - OddPrimePrefixRecovery.floor_column lo co cc j -
+    OddPrimePrefixRecovery.floor_column lo eo ec j
+
 /-- At fixed public product residue modulo twice the denominator, the same
 lower bound counts the actual inclusive Jacobi-prefix parity disagreements. -/
 theorem measured {l p q c e : ℕ} [Fact l.Prime] (lo : Odd l)
@@ -35,15 +58,7 @@ theorem measured {l p q c e : ℕ} [Fact l.Prime] (lo : Odd l)
     apply Units.ext
     simp only [Units.val_mul,ZMod.coe_unitOfCoprime,←Nat.cast_mul]
     exact (ZMod.natCast_eq_natCast_iff ..).mpr (prod.of_dvd (dvd_mul_right l 2))
-  refine (fixed_product lo _ _ _ _ product distinct).trans (Nat.mul_le_mul_left 64 (card_le_card ?_))
-  intro j hj
-  obtain ⟨ji,dis⟩:=mem_filter.mp hj
-  refine mem_filter.mpr ⟨ji,fun eq=>dis ?_⟩
-  rw [FiniteRationalPrefixAmbiguity.raw_four_floors pp qp pq,
-    FiniteRationalPrefixAmbiguity.raw_four_floors cp ep ce,
-    PrimeFactors.FiniteRationalPrefixAmbiguity.floor_bit prod j] at eq
-  linear_combination eq + OddPrimePrefixRecovery.floor_column lo po pc j +
-    OddPrimePrefixRecovery.floor_column lo qo qc j - OddPrimePrefixRecovery.floor_column lo co cc j -
-    OddPrimePrefixRecovery.floor_column lo eo ec j
+  exact (fixed_product lo _ _ _ _ product distinct).trans
+    (Nat.mul_le_mul_left 64 (card_le_card (measured_subset lo pp qp cp ep pq ce po qo co eo pc qc cc ec prod)))
 
 end PrimeFactors.OddPrefixLinearDistance

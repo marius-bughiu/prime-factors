@@ -1,0 +1,19 @@
+# How many supplied parity readings may be lost?
+
+At any odd prime width $d$, two inequivalent pairs of factor endings with the same product residue disagree on **more than $3/56$ of the half-grid**. One can erase any $\lfloor 3H/56\rfloor$ of the $H=(d-1)/2$ readings and still distinguish every pair. The previous uniform guarantee was $\lfloor H/32\rfloor$. At width 65,537 this raises the guaranteed erasures from 1,024 to 1,755. The ambiguity always allows swapping the two endings and changing both signs together. [Distance theorem for actual signed prefixes](../PrimeFactors/OddGridLogDistance.lean)
+
+The improvement also reduces the number of readings in a schedule chosen before seeing the product. Thirteen independent positions halve the probability of missing a fixed difference because $2(53/56)^{13}<1$. There are fewer than $d^3$ comparisons across all product remainders. Consequently one list of at most $39m$ positions distinguishes them all when $d\le2^m$. At width 65,537 this gives **663 instead of 1,122**. This is an existence proof. Selecting a schedule and obtaining the signed-prefix answers each cost work. A direct scan can reach nearly half the product. [Schedule proof](../PrimeFactors/OddGridLogDistance.lean) · [Counting argument](../PrimeFactors/OddGridSeparatingSchedules.lean)
+
+## What makes the stronger estimate possible?
+
+For four candidate endings $a,b,c,e$, put $F(t)=16\prod_{u\in(a,b,c,e)}\sin(2\pi tu/d)$. A negative value marks a disagreement at site $2t$ modulo $d$. Opposite sites give the same answer and $F(0)=0$. Expanding into sixteen additive characters gives integer coefficients $c_k$. No positive term has frequency zero for inequivalent rows of equal product, so $\sum_t F(t)\le0$. [Sign correspondence](../PrimeFactors/OddPrefixSineSites.lean) · [Signed mean](../PrimeFactors/OddPrefixSineDistance.lean)
+
+Two facts also control the magnitudes. First, the product of $|1-\exp(2\pi it/d)|$ over $t=1,\ldots,d-1$ is $d$ by the roots-of-unity factorization. Multiplication by twice any unit permutes these sites. Applying this identity to each sine gives $\prod_{t\ne0}|F(t)|=d^4$, so the sum of their logarithms is positive. Second, put $M=\sum_k |c_k|$. The triangle inequality gives $|F(t)|\le M\le16$. Parseval and the integrality of $c_k$ give $\sum_t F(t)^2=d\sum_k c_k^2\ge dM$. [Exact product](../PrimeFactors/OddGridSineLogMass.lean) · [Exact energy](../PrimeFactors/OddGridSineSpectralMass.lean)
+
+For $0<x\le16$ the elementary bound $19\log x\le21x-20-x^2$ combines the two facts. After summation it gives $21\sum_t|F(t)|\ge20(d-1)+dM$. The signed mean implies $\sum_t|F(t)|\le2MC$, where $C$ counts the negative complete sites. Using $0<M\le16$ now gives $56C>3(d-1)$. Halving both counts proves the claim. [Scalar inequality and finite sums](../PrimeFactors/OddGridLogMomentInequality.lean)
+
+## How close is the guarantee on a small grid?
+
+At width 257, the least observed distance is **42 of 128**. An independent exhaustive check compared all 524,288 inequivalent unordered row comparisons at a shared product residue. Exactly 256 comparisons attained the minimum. The new uniform theorem permits six erasures at this width. The exhaustive count permits 41. [Exhaustive check](../tests/test_odd_prefix_distance.py)
+
+Two selected products attain the minimum. The first is $7{,}646{,}267=2{,}699\cdot2{,}833$. The second is $9{,}885{,}251=2{,}957\cdot3{,}343$. Both have remainder 3 modulo 514. Lean checks the exact 42 disagreements between their 128 signed-prefix parities using the four-floor identity. The ordinary midpoint benchmark takes one test on the first input and six on the second. The theorem supplies no product-only shortcut to a parity reading. [Measured words](../PrimeFactors/OddGridLogDistance.lean) · [Benchmark fixtures](../benchmarks/cases.json)

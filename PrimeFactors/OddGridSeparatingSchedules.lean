@@ -12,20 +12,16 @@ namespace PrimeFactors.OddGridSeparatingSchedules
 open Finset OddPrefixShiftKernel
 open scoped Classical
 
-/-- Twenty-two draws reduce the surviving fraction by at least a factor of two. -/
-private theorem half_block {p H : ℕ} (h : 32*p≤31*H) : 2*p^22≤H^22 := by
-  have pow := Nat.pow_le_pow_left h 22
+/-- Clearing denominators transfers a per-draw agreement bound to a block. -/
+private theorem half_block {p H keep den k : ℕ} (d : 0 < den)
+    (h : den*p ≤ keep*H) (decay : 2*keep^k ≤ den^k) : 2*p^k ≤ H^k := by
+  have pow := Nat.pow_le_pow_left h k
   rw [mul_pow,mul_pow] at pow
-  apply Nat.le_of_mul_le_mul_left (c:=32^22) _ (by decide)
+  apply Nat.le_of_mul_le_mul_left (c:=den^k) _ (pow_pos d _)
   calc
-    32^22*(2*p^22) = 2*(32^22*p^22) := by ring
-    _ ≤ 2*(31^22*H^22) := Nat.mul_le_mul_left 2 pow
-    _ ≤ 32^22*H^22 := by rw [←Nat.mul_assoc]; exact Nat.mul_le_mul_right _ (by decide +kernel)
-
-private theorem shrink {p H : ℕ} (h : 32*p≤31*H) (s : ℕ) :
-    2^s*p^(22*s) ≤ H^(22*s) := by
-  rw [pow_mul,pow_mul,←mul_pow]
-  exact Nat.pow_le_pow_left (half_block h) s
+    den^k*(2*p^k) = 2*(den^k*p^k) := by ring
+    _ ≤ 2*(keep^k*H^k) := Nat.mul_le_mul_left 2 pow
+    _ ≤ den^k*H^k := by rw [←Nat.mul_assoc]; exact Nat.mul_le_mul_right _ decay
 
 private abbrev U (l : ℕ) := (ZMod l)ˣ
 private abbrev Triple (l : ℕ) := U l × U l × U l
@@ -45,32 +41,22 @@ def Separates (l : ℕ) (S : Finset ℕ) := ∀a b c e : U l, a*b=c*e →
 /-- Finite counting, with the distance hypothesis visible. A *single* schedule
 works for every product residue. Repeated entries of the sampled tuple
 are discarded. -/
-theorem of_distance {l m : ℕ} [Fact l.Prime] (bits : l≤2^m)
-    (distance : ∀a b c e : U l, a*b=c*e → ¬Equivalent a b c e →
-      l/2 < 32*((Icc 1 (l/2)).filter fun j : ℕ => column a j+column b j ≠ column c j+column e j).card) :
-    ∃ S : Finset ℕ, S⊆Icc 1 (l/2) ∧ S.card≤66*m ∧ Separates l S := by
+theorem of_fraction {l m keep den block : ℕ} [Fact l.Prime] (bits : l≤2^m)
+    (den_pos : 0 < den) (block_pos : 0 < block) (decay : 2*keep^block ≤ den^block)
+    (agreement : ∀ a b c e : U l, a*b=c*e → ¬Equivalent a b c e →
+      den*((Icc 1 (l/2)).filter fun j : ℕ => column a j+column b j = column c j+column e j).card
+        ≤ keep*(l/2)) :
+    ∃ S : Finset ℕ, S⊆Icc 1 (l/2) ∧ S.card≤(3*block)*m ∧ Separates l S := by
   classical
   let H := l/2
-  let p := 31*H/32
-  let k := 22*(3*m)
+  let p := keep*H/den
+  let k := block*(3*m)
   have size : (Icc 1 (l/2)).card=H := by simp [Nat.card_Icc,H]
   have pass (v : Triple l) (hv : v∈rivals l) : (agree v).card≤p := by
     obtain ⟨r,a,c⟩ := v
-    have ne := (mem_filter.mp hv).2
-    have eq : a*(r/a)=c*(r/c) := by simp [mul_comm]
-    have w := distance a (r/a) c (r/c) eq ne
-    have sum := filter_card_add_filter_neg_card_eq_card
-      (s:=Icc 1 (l/2)) (p:=fun j : ℕ => column a j+column (r/a) j = column c j+column (r/c) j)
-    change ((Icc 1 (l/2)).filter _).card≤p
-    rw [size] at sum
-    let miss := (Icc 1 (l/2)).filter fun j : ℕ => column a j+column (r/a) j ≠ column c j+column (r/c) j
-    have same : ((Icc 1 (l/2)).filter fun j : ℕ => ¬column a j+column (r/a) j = column c j+column (r/c) j) = miss := by
-      ext j; simp [miss]
-    rw [same] at sum
-    have weight : H < 32*miss.card := by
-      exact w
-    dsimp only [p]
-    omega
+    exact (Nat.le_div_iff_mul_le den_pos).mpr (by
+      rw [mul_comm]
+      exact agreement a (r/a) c (r/c) (by simp [mul_comm]) (mem_filter.mp hv).2)
   have count := surviving_sample_count (rivals l) agree p k pass
   have lp : 1<l := (Fact.out : l.Prime).one_lt
   have hp : 0<H := by dsimp [H]; omega
@@ -85,10 +71,13 @@ theorem of_distance {l m : ℕ} [Fact l.Prime] (bits : l≤2^m)
     · have mp : 0<m := by cases m with
         | zero => simp at bits; omega
         | succ m => omega
-      simp only [zero,zero_pow (by dsimp [k]; omega : k≠0),mul_zero]
+      simp only [zero,zero_pow (by exact Nat.mul_ne_zero block_pos.ne' (by omega) : k≠0),mul_zero]
       exact pow_pos hp _
     · exact (Nat.mul_lt_mul_of_pos_right tr (pow_pos (Nat.pos_of_ne_zero zero) _)).trans_le
-        (shrink (Nat.mul_div_le (31*H) 32) (3*m))
+        (by
+          change 2^(3*m)*p^(block*(3*m)) ≤ H^(block*(3*m))
+          rw [pow_mul p,pow_mul H,←mul_pow]
+          exact Nat.pow_le_pow_left (half_block den_pos (Nat.mul_div_le (keep*H) den) decay) _)
   let pool := Fintype.piFinset (fun _ : Fin k => Icc 1 (l/2))
   have more : (rivals l |>.biUnion (fun v => Fintype.piFinset (fun _ : Fin k => agree v))).card < pool.card := by
     rw [Fintype.card_piFinset_const,size]; exact count.trans_lt room
@@ -98,7 +87,7 @@ theorem of_distance {l m : ℕ} [Fact l.Prime] (bits : l≤2^m)
   · intro j hj
     obtain ⟨i,_,rfl⟩ := mem_image.mp hj
     exact legal i
-  · exact card_image_le.trans (by simp [k]; omega)
+  · exact card_image_le.trans (by simp [k, Nat.mul_left_comm, Nat.mul_assoc])
   · intro a b c e prod same
     apply Classical.byContradiction
     intro diff
@@ -113,6 +102,25 @@ theorem of_distance {l m : ℕ} [Fact l.Prime] (bits : l≤2^m)
       refine ⟨legal i,?_⟩
       change column a (f i)+column (r/a) (f i)=column c (f i)+column (r/c) (f i)
       simpa only [rb,re] using same (f i) (mem_image_of_mem _ (mem_univ i))
+
+/-- Convert a distance estimate to the number of sites that can agree. -/
+theorem agreement_add_distance {l : ℕ} (a b c e : U l) :
+    ((Icc 1 (l/2)).filter fun j : ℕ => column a j+column b j = column c j+column e j).card +
+    ((Icc 1 (l/2)).filter fun j : ℕ => column a j+column b j ≠ column c j+column e j).card =
+      l/2 := by
+  classical
+  simpa only [Nat.card_Icc, Nat.add_sub_cancel] using filter_card_add_filter_neg_card_eq_card
+    (s:=Icc 1 (l/2)) (p:=fun j : ℕ => column a j+column b j = column c j+column e j)
+
+theorem of_distance {l m : ℕ} [Fact l.Prime] (bits : l≤2^m)
+    (distance : ∀a b c e : U l, a*b=c*e → ¬Equivalent a b c e →
+      l/2 < 32*((Icc 1 (l/2)).filter fun j : ℕ => column a j+column b j ≠ column c j+column e j).card) :
+    ∃ S : Finset ℕ, S⊆Icc 1 (l/2) ∧ S.card≤66*m ∧ Separates l S := by
+  apply of_fraction (keep:=31) (den:=32) (block:=22) bits (by decide) (by decide) (by decide +kernel)
+  intro a b c e h ne
+  have := distance a b c e h ne
+  have := agreement_add_distance a b c e
+  omega
 
 /-- The numerators depend on the prime width alone. A list of at most
 66 times the bit length works simultaneously for every public remainder. -/

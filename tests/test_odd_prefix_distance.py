@@ -58,3 +58,39 @@ class OddPrefixDistanceTest(unittest.TestCase):
 
         differing = sum(reading(left, j) != reading(right, j) for j in range(1, width // 2 + 1))
         self.assertEqual(differing, 16384)
+
+    def test_minimum_across_all_classes_at_width_257(self):
+        width = 257
+        columns = [floor_column(a, width) for a in range(width)]
+        minimum = width
+        comparisons = 0
+        attaining = 0
+        for residue in range(1, width):
+            words = {}
+            for a in range(1, width):
+                b = residue * pow(a, -1, width) % width
+                orbit = min((a, b), (b, a), (width-a, width-b), (width-b, width-a))
+                word = columns[a] ^ columns[b]
+                self.assertEqual(words.setdefault(orbit, word), word)
+            for left, right in combinations(words.values(), 2):
+                distance = bin(left ^ right).count("1")
+                comparisons += 1
+                if distance < minimum:
+                    minimum, attaining = distance, 0
+                if distance == minimum:
+                    attaining += 1
+        self.assertEqual((minimum, attaining, comparisons), (42, 256, 524288))
+
+    def test_products_realizing_the_minimum(self):
+        def prefix_word(p, q):
+            n = p*q
+            self.assertEqual(n % 514, 3)
+            word = 0
+            for j in range(1, 129):
+                end = j*n//257
+                units = end - end//p - end//q + end//n
+                word |= (units % 2) << (j - 1)
+            return word
+
+        diff = prefix_word(2699, 2833) ^ prefix_word(2957, 3343)
+        self.assertEqual(bin(diff).count("1"), 42)

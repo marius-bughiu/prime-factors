@@ -1,5 +1,7 @@
 # Choosing odd-prime grid readings before seeing the product
 
+The uniform schedule bound has since improved to 39 times the bit length. At width 65,537 it gives 663 supplied readings. [Improved proof](a-stronger-distance-between-odd-grid-rows.md)
+
 At prime width 257, the same fourteen yes/no readings work for **every** product of two distinct odd primes coprime to 257. Together with the public remainder modulo 514, they determine the two factor endings modulo 514 up to swapping them and changing both signs. The full half-grid has 128 readings. An independent exhaustive check tested the fourteen positions on all 32,896 unordered residue pairs, representing 16,512 distinct classes. [Exhaustive check](../tests/test_odd_prime_prefix_recovery.py)
 
 The fourteen numerators, in order, are 1, 2, 10, 28, 31, 38, 46, 55, 59, 69, 81, 95, 105 and 113. Each asks for the parity of the signed Jacobi sum through floor(jN/257). For the chosen product 113,353 = 263 × 431, the public remainder is 273 and the answers are 11010100001000. The two possible unordered pairs modulo 514 are (263,431) and (83,251). The last reading reaches position 49,840. Eleven ordinary midpoint tests, after small-prime division, found these particular factors. [Checked readings](../PrimeFactors/OddGridSeparatingSchedules.lean) · [Independent direct sums](../tests/test_odd_prime_prefix_recovery.py)

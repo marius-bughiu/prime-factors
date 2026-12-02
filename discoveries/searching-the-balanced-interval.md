@@ -48,6 +48,8 @@ At every odd prime width $d$ coprime to the product, half a grid of supplied Jac
 
 At width $2^e$ for $e\ge 3$, an adaptive decoder needs exactly $e-3$ supplied bits in the worst case for products congruent to 3 or 5 modulo eight, and $e-2$ otherwise. Both bounds concern recovery of the unordered pair up to common sign. All ending classes occur on primes above any chosen lower bound. [Decoder, optimality and prime examples](how-many-supplied-bits-recover-the-dyadic-factor-endings.md)
 
+The exact product and squared magnitudes of four sine waves raise the uniform disagreement bound to more than $3/56$ of each odd-prime half-grid. At width 65,537 it suffices to supply a fixed list of at most 663 readings. An exhaustive comparison at width 257 finds the true minimum distance there is 42 out of 128. [Stronger distance and measured controls](a-stronger-distance-between-odd-grid-rows.md)
+
 At every odd prime width, inequivalent ending pairs with the same public remainder disagree on more than one in 32 of the half-grid readings. This implies that one fixed list of at most 66 times the bit length of the width distinguishes all products. Fourteen readings work at width 257 in an exhaustive check. [Distance proof](how-many-odd-grid-readings-can-be-missing.md) · [Universal fixed list](choosing-odd-prime-grid-readings-before-seeing-the-product.md)
 
 An explicit modular inverse and a single division select a separating power-of-two numerator after an initial parity test. At width 8,192 this can replace 1,368 candidate-position checks by thirteen inverse lifts. [Arithmetic selector and end-to-end example](how-to-choose-a-dyadic-prefix-without-scanning-the-grid.md)

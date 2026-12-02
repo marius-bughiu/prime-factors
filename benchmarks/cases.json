@@ -1,5 +1,25 @@
 [
   {
+    "id": "log-distance-7646267",
+    "description": "Selected prime pair at width 257. Its prefix word is exactly 42 sites away from that for 9885251 at the same public remainder.",
+    "n": "7646267",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["2699", "2833"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "log-distance-9885251",
+    "description": "Second selected prime pair attaining the measured minimum 42-site distance at width 257. Six ordinary midpoint tests find these primes.",
+    "n": "9885251",
+    "max_steps": 6,
+    "status": "complete",
+    "factors": ["2957", "3343"],
+    "remaining": [],
+    "fermat_steps": 6
+  },
+  {
     "id": "fermat-pass-sum-35851037",
     "description": "Selected base-two strong pseudoprime. Powers at the reduced exponents for 13 and 47 select the sum 12222. The ordinary midpoint baseline uses 124 tests.",
     "n": "35851037",

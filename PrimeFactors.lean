@@ -1880,3 +1880,7 @@ import PrimeFactors.FixedBaseFermatPassPopulation
 import PrimeFactors.BinaryRowHammingMoments
 import PrimeFactors.LehmerThirdSiteCollision
 import PrimeFactors.LehmerConsecutiveCollisions
+import PrimeFactors.OddGridLogMomentInequality
+import PrimeFactors.OddGridSineLogMass
+import PrimeFactors.OddGridSineSpectralMass
+import PrimeFactors.OddGridLogDistance

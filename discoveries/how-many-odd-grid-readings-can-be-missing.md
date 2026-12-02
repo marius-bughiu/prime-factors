@@ -1,5 +1,7 @@
 # How many odd-grid readings can be missing?
 
+A later proof raises the guaranteed discrepancy fraction to more than $3/56$ of the half-grid by using the exact product and squared magnitudes of the sine signal. [Stronger distance theorem](a-stronger-distance-between-odd-grid-rows.md)
+
 At an odd prime denominator ℓ, **two inequivalent ending pairs with the same public product differ at more than one in 32 of the half-grid readings**. If M=(ℓ−1)/2 sites are available, any floor(M/32) of them may be missing and every pair remains distinguishable up to interchange and simultaneous sign. The result applies to inclusive Jacobi-prefix parity at floor(jN/ℓ) for products of two distinct odd primes coprime to ℓ when the products agree modulo 2ℓ. [Fourier distance bound](../PrimeFactors/OddPrefixSineDistance.lean) · [Column and floor identities](../PrimeFactors/OddPrimePrefixRecovery.lean)
 
 ## Why a fixed fraction differs

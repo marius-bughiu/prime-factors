@@ -1,5 +1,35 @@
 [
   {
+    "id": "log-mass-odd-grid-distance",
+    "category": "gains",
+    "title": "A stronger erasure guarantee reduces the number of fixed parity readings",
+    "impact": "At width 65,537 up to 1,755 arbitrary readings can be lost. One fixed list of at most 663 positions suffices, improving the previous limit of 1,122.",
+    "scope": "Supplied signed Jacobi-prefix parity on an odd prime grid. The two pairs have the same public product remainder and different endings after allowing interchange and simultaneous sign.",
+    "detail": "Every such comparison differs on more than 3/56 of the half-grid. The exact product of four sine magnitudes and integrality of their Fourier coefficients improve the earlier 1/32 bound. Producing the readings from the product still has a separate cost.",
+    "sources": [
+      {
+        "label": "Distance, erasures and example",
+        "href": "discoveries/a-stronger-distance-between-odd-grid-rows.md"
+      },
+      {
+        "label": "Lean theorems",
+        "href": "PrimeFactors/OddGridLogDistance.lean"
+      },
+      {
+        "label": "Exhaustive distance control",
+        "href": "tests/test_odd_prefix_distance.py"
+      },
+      {
+        "label": "First prime certificate",
+        "href": "proofs/log-distance-7646267.lean"
+      },
+      {
+        "label": "Second prime certificate",
+        "href": "proofs/log-distance-9885251.lean"
+      }
+    ]
+  },
+  {
     "id": "lehmer-joint-reading-collisions",
     "category": "limits",
     "title": "Two individually balanced grid readings can favor matching answers",
