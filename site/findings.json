@@ -1,5 +1,35 @@
 [
   {
+    "id": "fermat-pass-sum-lane-population",
+    "category": "limits",
+    "title": "Three modular powers give the prime sum on a rare class of products",
+    "impact": "The powers select the exact sum 12,222 for 35,851,037. At full size fewer than one in 2⁴⁸⁵ eligible products passes even one base from 2 through 65,536.",
+    "scope": "Product-only power tests on distinct primes of the same bit width. The population bound weights equally all sorted pairs of 1,024-bit primes whose product has 2,048 bits.",
+    "detail": "A pass at N−1 and a failure at (N−1)/r certify a squared prime-power modulus for the sum. The example was selected for passing. The ordinary midpoint benchmark takes 124 tests.",
+    "sources": [
+      {
+        "label": "Power tests and counting argument",
+        "href": "discoveries/how-often-a-fermat-pass-supplies-a-factor-sum-congruence.md"
+      },
+      {
+        "label": "Checked congruences",
+        "href": "PrimeFactors/FermatPassSumLanes.lean"
+      },
+      {
+        "label": "Whole-menu rarity bound",
+        "href": "PrimeFactors/FixedBaseFermatPassPopulation.lean"
+      },
+      {
+        "label": "Exact passing-unit counts",
+        "href": "PrimeFactors/FermatPassPopulation.lean"
+      },
+      {
+        "label": "Prime certificate",
+        "href": "proofs/fermat-pass-sum-35851037.lean"
+      }
+    ]
+  },
+  {
     "id": "dyadic-parity-word-hyperbola-squares",
     "category": "formulas",
     "title": "A run of power-of-two sites encodes a whole binary word",

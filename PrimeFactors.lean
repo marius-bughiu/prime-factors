@@ -1874,3 +1874,6 @@ import PrimeFactors.OddPrefixLehmerPopulation
 import PrimeFactors.OddPrefixDifferencePolytope
 import PrimeFactors.OddPrefixDifferencePolytopeControls
 import PrimeFactors.OddPrefixBinaryBoxPopulation
+import PrimeFactors.FermatPassSumLanes
+import PrimeFactors.FermatPassPopulation
+import PrimeFactors.FixedBaseFermatPassPopulation

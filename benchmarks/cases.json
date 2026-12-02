@@ -1,5 +1,15 @@
 [
   {
+    "id": "fermat-pass-sum-35851037",
+    "description": "Selected base-two strong pseudoprime. Powers at the reduced exponents for 13 and 47 select the sum 12222. The ordinary midpoint baseline uses 124 tests.",
+    "n": "35851037",
+    "max_steps": 124,
+    "status": "complete",
+    "factors": ["4889", "7333"],
+    "remaining": [],
+    "fermat_steps": 124
+  },
+  {
     "id": "doubled-wrap-2702207",
     "description": "The selected primes give endings 5 and 51 at width 101. Their actual site-22 parity is one after agreeing with the other row at every earlier site.",
     "n": "2702207",
