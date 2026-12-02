@@ -1,5 +1,15 @@
 [
   {
+    "id": "sharp-paired-eighth-1058441",
+    "description": "The chosen prime pair has 528,192 unit-frequency conjugate pairs. A sharp first-eighth absolute rounding certificate must retain at least 396,197 pairs.",
+    "n": "1058441",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["1009", "1049"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "first-third-grid-128998633",
     "description": "The chosen nonconstant row at width 1,009 agrees with the 107,506,933 row through site 21. Site 22 distinguishes the products.",
     "n": "128998633",

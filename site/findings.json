@@ -1,5 +1,75 @@
 [
   {
+    "id": "sharp-eighth-paired-unit-frequency-tail",
+    "category": "limits",
+    "title": "Rounding the sharp first-eighth sum by absolute errors needs almost every frequency pair",
+    "impact": "For a 2,048-bit product of two distinct odd primes the omitted fraction must be below 2⁻⁵⁰⁷, even after conjugate terms are combined exactly.",
+    "scope": "The rounding certificate bounds the sum of absolute contributions from omitted pairs by one half. Other ways of bounding the total signed error and methods that smooth the endpoint remain open.",
+    "detail": "For 1,058,441 this certificate needs at least 396,197 pairs. The direct sum ends at 132,305, and midpoint search factors the chosen example in one test.",
+    "sources": [
+      {
+        "label": "Proof, rounding condition and direct comparison",
+        "href": "discoveries/why-one-sharp-jacobi-prefix-has-a-large-absolute-tail.md"
+      },
+      {
+        "label": "Rational endpoints and 2,048-bit bound",
+        "href": "PrimeFactors/RationalPairedJacobiTail.lean"
+      },
+      {
+        "label": "Checked factors for 1,058,441",
+        "href": "proofs/sharp-paired-eighth-1058441.lean"
+      }
+    ]
+  },
+  {
+    "id": "first-sixteen-65537-prime-coverage",
+    "category": "limits",
+    "title": "Sixteen consecutive bits leave four guesses with at most 20.020% success",
+    "impact": "At width 65,537 at least 52,416 of 65,536 ordered first endings fall outside any four guesses per observed word, for every fixed product remainder.",
+    "scope": "The modular count is unconditional. The 20.020% bound for actual 2,048-bit products uses two specified disjoint prime intervals and published prime-count inequalities conditional on Dirichlet GRH.",
+    "detail": "There are just 40 cells for the folded sixteen-site floor vectors. The conditional sample has more than 2²⁰⁰⁸ distinct products for each eligible public residue. At remainder eight, a complete modular census gives a sharper four-guess optimum of 9,872 endings.",
+    "sources": [
+      {
+        "label": "Cell count and actual-prime frequency",
+        "href": "discoveries/how-many-first-endings-can-early-consecutive-prefixes-cover.md"
+      },
+      {
+        "label": "General finite bound",
+        "href": "PrimeFactors/EarlyOddGridPopulation.lean"
+      },
+      {
+        "label": "Prime bands and conditional transfer",
+        "href": "PrimeFactors/EarlyOddGridPrimeFrequency.lean"
+      },
+      {
+        "label": "Independent residue census",
+        "href": "tests/test_odd_prime_prefix_recovery.py"
+      }
+    ]
+  },
+  {
+    "id": "cached-dyadic-decoder-linear-inverse-lifts",
+    "category": "gains",
+    "title": "Carrying one modular inverse reduces 85 selector tests to 11",
+    "impact": "The decoder chooses the same ten questions on 1,342,332,931. It uses exactly one inverse lift per width doubling for every input.",
+    "scope": "This reduces the cost of choosing the indices when the indicated parities are supplied. A direct scan for this example still reaches position 293,635,328.",
+    "detail": "Lean proves agreement with the earlier decoder for every possible sequence of answers. At width 64 the example falls from fifteen tests to four. At width eight a case with no questions incurs one cache maintenance test.",
+    "sources": [
+      {
+        "label": "Cost accounting and checked examples",
+        "href": "discoveries/carrying-one-inverse-through-the-dyadic-decoder.md"
+      },
+      {
+        "label": "Verified decoder",
+        "href": "PrimeFactors/CachedAdaptiveDyadicPair.lean"
+      },
+      {
+        "label": "Checked factors for 1,342,332,931",
+        "href": "proofs/arithmetic-dyadic-selector-1342332931.lean"
+      }
+    ]
+  },
+  {
     "id": "all-positive-fractions-bounded-odd-prime-ambiguity",
     "category": "gains",
     "title": "A fixed fraction of the odd prime grid leaves a bounded number of endings",

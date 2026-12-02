@@ -56,14 +56,17 @@ private theorem nextOdd_props (n : ℕ) : n<nextOdd n ∧ nextOdd n≤n+2 ∧ Od
   rw [Nat.odd_iff]
   omega
 
-/-- A raw separator for the lower halves at 2h, h=2^k. The numerator is
-positive and less than 2h outside the equal and complementary cases. -/
-def multiplierAt (k h a b : ℕ) : ℕ :=
-  let u:=(inverseState a (k+1)).2
+/-- Use a supplied inverse of the first ending to separate the two halves. -/
+def multiplierUsing (h b u : ℕ) : ℕ :=
   let c:=b*u%(2*h)
   if h≤c then u else
     let v:=min c (h-c)
     nextOdd (h/v)*u%(2*h)
+
+/-- A raw separator for the lower halves at 2h, h=2^k. The numerator is
+positive and less than 2h outside the equal and complementary cases. -/
+def multiplierAt (k h a b : ℕ) : ℕ :=
+  multiplierUsing h b (inverseState a (k+1)).2
 
 def multiplier (k a b : ℕ) : ℕ := multiplierAt k (2^k) a b
 
@@ -262,12 +265,15 @@ private theorem score_bit {h A B j : ℕ} (hp : 0<h) (two : 2∣h) (ao : Odd A) 
 
 /-- Select a proper first-quarter numerator or certify that the two public
 candidate readings coincide on every odd numerator. -/
-def chooseAt (k h A B : ℕ) : Option ℕ × ℕ :=
+def chooseUsing (h A B : ℕ) (mult : ℕ→ℕ→ℕ) (charge : ℕ) : Option ℕ × ℕ :=
   let a:=A%h
   let b:=B%h
   if raw (2*h) A B 1 != raw (2*h) (A+h) (B+h) 1 then (some 1,0)
   else if a=b ∨ a+b=h then (none,0)
-  else (some (fold h (multiplierAt k h a b)),k+1)
+  else (some (fold h (mult a b)),charge)
+
+def chooseAt (k h A B : ℕ) : Option ℕ × ℕ :=
+  chooseUsing h A B (multiplierAt k h) (k+1)
 
 def choose (k A B : ℕ) : Option ℕ := (chooseAt k (2^k) A B).1
 
@@ -289,7 +295,7 @@ theorem choose_correct {k A B : ℕ} (depth : 2≤k) (ao : Odd A) (bo : Odd B) :
   · have test : (raw (2*h) A B 1 != raw (2*h) (A+h) (B+h) 1)=false := by simpa using miss
     by_cases special : a=b ∨ a+b=h
     · change (match choose k A B with | none => _ | some j => _)
-      simp only [choose,chooseAt,show (2^k)=h from rfl, test,Bool.false_eq_true,if_false,if_pos (show A%h=B%h ∨ A%h+B%h=h from special)]
+      simp only [choose,chooseAt,chooseUsing,show (2^k)=h from rfl, test,Bool.false_eq_true,if_false,if_pos (show A%h=B%h ∨ A%h+B%h=h from special)]
       intro j jo
       apply (score_bit hp two ao bo jo miss).mpr
       rcases special with eq|sum
@@ -298,10 +304,10 @@ theorem choose_correct {k A B : ℕ} (depth : 2≤k) (ao : Odd A) (bo : Odd B) :
     · have cross:=multiplier_correct depth (Nat.mod_lt A hp) (Nat.mod_lt B hp) aOdd bOdd
           (fun eq=>special (Or.inl eq)) (fun eq=>special (Or.inr eq))
       obtain ⟨jp,jl,jo,sep⟩:=fold_correct hp four cross.2.1 aOdd bOdd cross.2.2
-      simp only [choose,chooseAt,show (2^k)=h from rfl,test,Bool.false_eq_true,if_false,if_neg (show ¬(A%h=B%h ∨ A%h+B%h=h) from special)]
+      simp only [choose,chooseAt,chooseUsing,show (2^k)=h from rfl,test,Bool.false_eq_true,if_false,if_neg (show ¬(A%h=B%h ∨ A%h+B%h=h) from special)]
       exact ⟨jp,jl,jo,fun eq=>sep ((score_bit hp two ao bo jo miss).mp eq)⟩
   · have test : (raw (2*h) A B 1 != raw (2*h) (A+h) (B+h) 1)=true := by simpa using miss
-    simp only [choose,chooseAt,show (2^k)=h from rfl,test,if_true]
+    simp only [choose,chooseAt,chooseUsing,show (2^k)=h from rfl,test,if_true]
     obtain ⟨v,hv⟩:=four
     exact ⟨by decide,by omega,by decide,miss⟩
 
@@ -334,7 +340,7 @@ def selectAt (k h A B : ℕ) : Option ℕ × ℕ :=
 /-- The counter records zero on the two cheap branches and k+1 inverse
 lift tests on the multiplier branch. -/
 theorem tests_le (k h A B : ℕ) : (selectAt k h A B).2≤k+1 := by
-  simp only [selectAt,chooseAt]
+  simp only [selectAt,chooseAt,chooseUsing]
   split_ifs <;> simp
 
 def selector (k A B : ℕ) : Option ℕ := (selectAt k (2^k) A B).1

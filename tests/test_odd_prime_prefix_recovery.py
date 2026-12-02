@@ -1,5 +1,6 @@
 """Independent finite checks of prime-grid endpoint classes and inclusive sums."""
 
+from collections import Counter
 from itertools import combinations, combinations_with_replacement
 from math import gcd, isqrt
 import unittest
@@ -93,3 +94,13 @@ class OddPrimePrefixRecoveryTests(unittest.TestCase):
 
         self.assertTrue(separates([1, 2, 3, 5, 10, 11]))
         self.assertFalse(any(separates(sites) for sites in combinations(range(1, 16), 5)))
+
+    def test_population_for_first_sixteen_sites_at_public_residue_eight(self):
+        width = 65537
+        columns = {a: sum((j * a % width % 2) << (j - 1) for j in range(1, 17))
+                   for a in range(1, width)}
+        populations = Counter(columns[a] ^ columns[8 * pow(a, -1, width) % width] for a in columns)
+        # Within each observation the rule may name at most four first endings.
+        self.assertEqual(len(populations), 2468)
+        self.assertEqual(sum(min(4, size) for size in populations.values()), 9872)
+        self.assertEqual(sum(populations.values()), 65536)

@@ -1824,3 +1824,9 @@ import PrimeFactors.OddPrefixThirdCompetitors
 import PrimeFactors.OddPrefixThirdProfileCount
 import PrimeFactors.OddPrefixFejerWindow
 import PrimeFactors.OddPrefixFejerResonance
+import PrimeFactors.EarlyOddGridPopulation
+import PrimeFactors.EarlyOddGridPrimeFrequency
+import PrimeFactors.CachedAdaptiveDyadicPair
+import PrimeFactors.SharpJacobiAbsoluteTail
+import PrimeFactors.PairedSharpJacobiTail
+import PrimeFactors.RationalPairedJacobiTail
