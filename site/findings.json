@@ -1,5 +1,61 @@
 [
   {
+    "id": "fixed-odd-prime-factor-ending-schedules",
+    "category": "gains",
+    "title": "Fourteen fixed readings distinguish all factor-ending pairs at width 257",
+    "impact": "The same fourteen numerators work for all 32,896 unordered residue pairs. At every odd prime width a single fixed schedule of at most 66 times the width’s bit length distinguishes all product-compatible classes.",
+    "scope": "The public remainder and the selected prefix parities are supplied. The output permits swapping the factors and negating both. The general upper bound proves that a schedule exists.",
+    "detail": "At width 31, six fixed readings suffice and every five-position schedule fails on some pair. For the chosen product 113,353 the width-257 scan extends to 49,840, while a standard midpoint search takes eleven square tests.",
+    "sources": [
+      {
+        "label": "Schedules and costs",
+        "href": "discoveries/choosing-odd-prime-grid-readings-before-seeing-the-product.md"
+      },
+      {
+        "label": "Lean counting and actual readings",
+        "href": "PrimeFactors/OddGridSeparatingSchedules.lean"
+      },
+      {
+        "label": "Width-31 and width-257 checks",
+        "href": "tests/test_odd_prime_prefix_recovery.py"
+      },
+      {
+        "label": "113,353 certificate",
+        "href": "proofs/fixed-prime-grid-113353.lean"
+      }
+    ]
+  },
+  {
+    "id": "linear-distance-odd-prime-factor-ending-profiles",
+    "category": "formulas",
+    "title": "Distinct factor endings disagree on more than one in 32 readings",
+    "impact": "At every odd prime width, any one thirty-second of the half-grid readings can be erased and the remaining readings still distinguish every ending class at a fixed public product remainder.",
+    "scope": "The products each have two distinct odd primes coprime to the width. The theorem concerns exact supplied Jacobi-prefix parity and treats a pair and its simultaneous negative as equivalent.",
+    "detail": "An integer Fourier coefficient gives a uniform lower bound for the number of discrepancies. A family with equal product and endings (1,12) and (3,4) disagrees on about one in three as prime widths grow. The sharp general fraction remains open.",
+    "sources": [
+      {
+        "label": "Mathematics, erasures and scope",
+        "href": "discoveries/how-many-odd-grid-readings-can-be-missing.md"
+      },
+      {
+        "label": "Measured distance theorem",
+        "href": "PrimeFactors/OddPrefixLinearDistance.lean"
+      },
+      {
+        "label": "Fourier coefficient proof",
+        "href": "PrimeFactors/OddPrefixSineDistance.lean"
+      },
+      {
+        "label": "Upper-bound family",
+        "href": "PrimeFactors/OddPrefixThirdFamily.lean"
+      },
+      {
+        "label": "Independent distances",
+        "href": "tests/test_odd_prefix_distance.py"
+      }
+    ]
+  },
+  {
     "id": "optimal-adaptive-dyadic-factor-ending-queries",
     "category": "gains",
     "title": "Four or five supplied readings determine the two factor endings at width 128",

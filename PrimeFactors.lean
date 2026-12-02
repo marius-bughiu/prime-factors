@@ -1797,3 +1797,12 @@ import PrimeFactors.ThirdGridFlatProfiles
 import PrimeFactors.AdaptiveDyadicPair
 import PrimeFactors.DyadicSignedOrbitCount
 import PrimeFactors.DyadicPairQueryLower
+import PrimeFactors.OddPrefixDifferenceRuns
+import PrimeFactors.OddPrefixShortSteps
+import PrimeFactors.OddPrefixDistance
+import PrimeFactors.OddPrefixThirdFamily
+import PrimeFactors.OddPrefixSineWave
+import PrimeFactors.OddPrefixSineDistance
+import PrimeFactors.OddPrefixSineSites
+import PrimeFactors.OddPrefixLinearDistance
+import PrimeFactors.OddGridSeparatingSchedules

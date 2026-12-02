@@ -1,0 +1,45 @@
+"""Bounded controls for distances between odd-prime half-grid parity words."""
+
+from itertools import combinations
+import unittest
+
+
+def odd_lift(residue, modulus):
+    return residue if residue % 2 else residue + modulus
+
+
+def floor_column(residue, modulus):
+    ending = odd_lift(residue, modulus)
+    return sum(
+        ((site * ending // modulus) % 2) << (site - 1)
+        for site in range(1, modulus // 2 + 1)
+    )
+
+
+class OddPrefixDistanceTest(unittest.TestCase):
+    def test_equal_product_family(self):
+        for prime in (5, 7, 11, 13, 17, 19, 23, 89, 251, 601):
+            with self.subTest(prime=prime):
+                word = 0
+                for ending in (1, 12, 3, 4):
+                    word ^= floor_column(ending % prime, prime)
+                quotient, remainder = divmod(prime, 24)
+                residual = 0 if remainder <= 5 else 4 if remainder <= 17 else 8
+                self.assertEqual(2 * bin(word).count("1"), 8 * quotient + residual)
+
+    def test_minimum_distances_at_two_primes(self):
+        for prime, minimum in ((17, 2), (89, 14)):
+            with self.subTest(prime=prime):
+                columns = [floor_column(a, prime) for a in range(prime)]
+                rows = [set() for _ in range(prime)]
+                for a in range(1, prime):
+                    for b in range(a, prime):
+                        rows[a * b % prime].add(columns[a] ^ columns[b])
+                self.assertEqual(
+                    min(
+                        bin(left ^ right).count("1")
+                        for words in rows
+                        for left, right in combinations(words, 2)
+                    ),
+                    minimum,
+                )

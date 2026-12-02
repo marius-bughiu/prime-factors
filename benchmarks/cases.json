@@ -1,5 +1,15 @@
 [
   {
+    "id": "fixed-prime-grid-113353",
+    "description": "The chosen pair 263 and 431 has two possible unordered endings modulo 514 after the fourteen fixed width-257 readings. The certificate checks the underlying primes and their product.",
+    "n": "113353",
+    "max_steps": 11,
+    "status": "complete",
+    "factors": ["263", "431"],
+    "remaining": [],
+    "fermat_steps": 11
+  },
+  {
     "id": "adaptive-dyadic-pair-3007",
     "description": "The chosen pair 31 and 97 uses five supplied parity readings to recover its common-sign class at width 128. This certificate checks the underlying primes and their product.",
     "n": "3007",
