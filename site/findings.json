@@ -1,5 +1,49 @@
 [
   {
+    "id": "first-wrap-witness-for-candidate-factor-rows",
+    "category": "gains",
+    "title": "One division locates the first distinguishing parity for two candidate rows",
+    "impact": "After the first two predictions agree, the largest remaining folded ending M gives a candidate site ⌈d/M⌉. It is the first difference whenever the next-largest ending has yet to wrap there. This always works when M² ≤ d.",
+    "scope": "The selector compares two proposed rows at an odd prime width. The actual Jacobi-prefix parity at its chosen site must still be obtained independently.",
+    "detail": "At width 101 the rows (1,10) and (2,5) first differ at 11. The same test distinguishes (1,1) and (7,29) at 4 even though 29² exceeds 101. In the square-root range the proof characterizes exactly which shorter cutoff retains both rows.",
+    "sources": [
+      {
+        "label": "Selector and range",
+        "href": "discoveries/when-the-first-wrap-distinguishes-two-factor-rows.md"
+      },
+      {
+        "label": "Executable first-site proof",
+        "href": "PrimeFactors/OddPrefixFirstWrap.lean"
+      }
+    ]
+  },
+  {
+    "id": "three-sites-compare-nearby-endings",
+    "category": "gains",
+    "title": "Three fixed parities settle candidate endings within three places",
+    "impact": "At any prime width above three, site one and the two sites around one third distinguish two equal-product candidate rows whose corresponding least residues differ by at most three, up to swap and common sign.",
+    "scope": "The coordinate radius applies to the supplied candidate rows. At radius four the three readings can coincide, even though a different earlier site distinguishes the pair.",
+    "detail": "The obstruction (5,14) versus (7,10) holds at every prime width above 36. At width 37 the chosen candidate rows (1,26) and (4,25) agree at sites one and thirteen but differ at twelve.",
+    "sources": [
+      {
+        "label": "Three-site test and counterexample",
+        "href": "discoveries/when-three-sites-settle-nearby-factor-endings.md"
+      },
+      {
+        "label": "Ternary signatures in Lean",
+        "href": "PrimeFactors/OddPrefixTernarySeparation.lean"
+      },
+      {
+        "label": "Certificate for the first width-37 row",
+        "href": "proofs/quarter-collision-1663139.lean"
+      },
+      {
+        "label": "Certificate for the second width-37 row",
+        "href": "proofs/quarter-collision-6875773.lean"
+      }
+    ]
+  },
+  {
     "id": "gcd-estimate-jacobi-missing-mass",
     "category": "gains",
     "title": "One gcd per draw estimates the missing Fourier mass more precisely",

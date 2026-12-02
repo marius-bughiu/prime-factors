@@ -1859,3 +1859,5 @@ import PrimeFactors.JacobiRationalLagSlopes
 import PrimeFactors.JacobiChordQuadrature
 import PrimeFactors.JacobiChordSampleCost
 import PrimeFactors.JacobiChordSingleDraw
+import PrimeFactors.OddPrefixTernarySeparation
+import PrimeFactors.OddPrefixFirstWrap
