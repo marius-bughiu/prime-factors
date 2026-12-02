@@ -1854,3 +1854,5 @@ import PrimeFactors.CyclicReciprocalChordMass
 import PrimeFactors.JacobiPrefixVariance
 import PrimeFactors.JacobiPrefixRoundingFrequency
 import PrimeFactors.JacobiVarianceFactorPrecision
+import PrimeFactors.JacobiPrefixLagCovariance
+import PrimeFactors.JacobiRationalLagSlopes

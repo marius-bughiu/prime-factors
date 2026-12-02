@@ -1,5 +1,35 @@
 [
   {
+    "id": "jacobi-shifted-prefix-rational-lag",
+    "category": "formulas",
+    "title": "A one-third lag separates a prime sum from a prime gap",
+    "impact": "For primes above three, the product modulo three tells whether a supplied one-third slope gives the exact prime sum or the absolute prime gap. Either quantity determines the factors.",
+    "scope": "The slope compares full-period sums of squared changes in the signed Jacobi prefix. Direct measurement visits every origin. A cumulative gcd formula also requires the unknown totient.",
+    "detail": "At the center of the period, 2¹⁰²³ consecutive lags give one variance plus public offsets when both primes have 1,024 bits. On the chosen products 91, 55 and 77 the same measured one-third slope of 24 yields sums 20 and 16 and gap 4.",
+    "sources": [
+      {
+        "label": "Lag identities and acquisition cost",
+        "href": "discoveries/what-a-shifted-jacobi-prefix-variance-can-add.md"
+      },
+      {
+        "label": "Covariance and midpoint block",
+        "href": "PrimeFactors/JacobiPrefixLagCovariance.lean"
+      },
+      {
+        "label": "Rational slopes and recovered quantities",
+        "href": "PrimeFactors/JacobiRationalLagSlopes.lean"
+      },
+      {
+        "label": "Independent signed-period replay",
+        "href": "tests/test_jacobi_lag_covariance.py"
+      },
+      {
+        "label": "Certificate for 77",
+        "href": "proofs/three-square-radius-77-baseline.lean"
+      }
+    ]
+  },
+  {
     "id": "jacobi-prefix-variance-factor-precision",
     "category": "formulas",
     "title": "A precise full-period variance determines the prime sum",
