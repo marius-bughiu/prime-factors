@@ -1865,3 +1865,6 @@ import PrimeFactors.JacobiVariancePublicDigits
 import PrimeFactors.OddPrefixIsolatedMultipleCount
 import PrimeFactors.OddPrefixIsolatedWrap
 import PrimeFactors.OddPrefixIsolatedWrapControls
+import PrimeFactors.JacobiLagRefinement
+import PrimeFactors.JacobiLagQuarter
+import PrimeFactors.JacobiLagQuarterExtension

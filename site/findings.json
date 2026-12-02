@@ -1,5 +1,39 @@
 [
   {
+    "id": "first-quarter-rational-lag-refinement",
+    "category": "gains",
+    "title": "A quarter of an even lag grid determines every interior reading",
+    "impact": "For every even width coprime to a product of distinct odd primes, the first quarter of the signed lag slopes determines all proper sites. Seven readings give all 29 at width 30 on 221.",
+    "scope": "Each supplied slope refers to changes over an entire Jacobi period. On the chosen product, direct acquisition of the seven readings takes 3,094 squared differences after preparing the prefix table.",
+    "detail": "A coarse slope equals the sum of its finer children under a coprime refinement. The quarter is exact for rational arrays obeying reflection and doubling. Integer arrays have one extra parity constraint at one sixth when six divides the width.",
+    "sources": [
+      {
+        "label": "Reconstruction, sharpness and upstream inspiration",
+        "href": "discoveries/how-much-of-a-rational-lag-grid-needs-measuring.md"
+      },
+      {
+        "label": "Refinement formula",
+        "href": "PrimeFactors/JacobiLagRefinement.lean"
+      },
+      {
+        "label": "Quarter reconstruction",
+        "href": "PrimeFactors/JacobiLagQuarter.lean"
+      },
+      {
+        "label": "Abstract rational and integer extensions",
+        "href": "PrimeFactors/JacobiLagQuarterExtension.lean"
+      },
+      {
+        "label": "Direct signed-symbol replay",
+        "href": "tests/test_jacobi_lag_refinement.py"
+      },
+      {
+        "label": "Certificate for 221",
+        "href": "proofs/coupled-divisor-bins-221.lean"
+      }
+    ]
+  },
+  {
     "id": "later-wrap-prime-grid-linear-range",
     "category": "gains",
     "title": "A later crossing distinguishes two candidate rows over a fixed fraction of the grid",
