@@ -1,5 +1,39 @@
 [
   {
+    "id": "later-wrap-prime-grid-linear-range",
+    "category": "gains",
+    "title": "A later crossing distinguishes two candidate rows over a fixed fraction of the grid",
+    "impact": "The first rounded-up third distinguishes equal-product candidate rows when every unmatched folded ending is at most d/1024. In the large-ending case a local random trial selects a distinguishing site with probability at least 16/55.",
+    "scope": "The calculations choose a site from two proposed rows. The actual Jacobi-prefix reading is supplied separately. The first-third question for unrestricted endings remains open.",
+    "detail": "At width 1,068,101 the first crossing fails. Two chosen prime products agree at site 2057 and differ at 2056. Direct scans there would exceed a trillion positions on either input. Both chosen products took one ordinary midpoint test.",
+    "sources": [
+      {
+        "label": "Proof and actual prime products",
+        "href": "discoveries/how-a-later-wrap-distinguishes-two-factor-rows.md"
+      },
+      {
+        "label": "Isolation count",
+        "href": "PrimeFactors/OddPrefixIsolatedMultipleCount.lean"
+      },
+      {
+        "label": "First-third theorem",
+        "href": "PrimeFactors/OddPrefixIsolatedWrap.lean"
+      },
+      {
+        "label": "Inclusive parity proof",
+        "href": "PrimeFactors/OddPrefixIsolatedWrapControls.lean"
+      },
+      {
+        "label": "First certificate",
+        "href": "proofs/isolated-wrap-neighbor-1026789096333139.lean"
+      },
+      {
+        "label": "Second certificate",
+        "href": "proofs/isolated-wrap-neighbor-78911325329090393.lean"
+      }
+    ]
+  },
+  {
     "id": "jacobi-variance-public-and-varying-digits",
     "category": "limits",
     "title": "The leading product bits can predict 62 fractional variance digits",

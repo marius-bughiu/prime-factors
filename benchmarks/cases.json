@@ -1,5 +1,25 @@
 [
   {
+    "id": "isolated-wrap-neighbor-1026789096333139",
+    "description": "The selected primes realize the first candidate row. At grid width 1068101 the measured parities are zero at both sites 2056 and 2057.",
+    "n": "1026789096333139",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["32043031", "32044069"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "isolated-wrap-neighbor-78911325329090393",
+    "description": "The selected close primes realize the second row, with measured parities one and zero at sites 2056 and 2057.",
+    "n": "78911325329090393",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["280911593", "280911601"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "variance-shared-prefix-555911",
     "description": "The selected primes give the higher of two normalized variance bins on products differing by two and sharing sixteen leading bits.",
     "n": "555911",

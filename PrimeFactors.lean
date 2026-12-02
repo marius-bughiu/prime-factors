@@ -1862,3 +1862,6 @@ import PrimeFactors.JacobiChordSingleDraw
 import PrimeFactors.OddPrefixTernarySeparation
 import PrimeFactors.OddPrefixFirstWrap
 import PrimeFactors.JacobiVariancePublicDigits
+import PrimeFactors.OddPrefixIsolatedMultipleCount
+import PrimeFactors.OddPrefixIsolatedWrap
+import PrimeFactors.OddPrefixIsolatedWrapControls
