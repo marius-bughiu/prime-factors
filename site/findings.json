@@ -1,5 +1,87 @@
 [
   {
+    "id": "full-size-identical-centered-signed-increments",
+    "category": "limits",
+    "title": "Two chosen 2,048-bit products match on 576 signed Jacobi terms and differ in their prime-sum sign",
+    "impact": "The two products have the same public byte, the same full width-64 parity grid, the same enormous parity neighborhoods, and the same signed increments at radius four. The ordinary factor sums end in 138 and 118.",
+    "scope": "Both products were constructed from supplied, certified 1,024-bit primes in the two specified intervals. The example uses no RH or prime-count estimate. Each product-only benchmark receives one midpoint test and remains partial.",
+    "detail": "Of the 576 shared signed entries on the first 64 grid positions, 96 are negative, 479 positive and one zero. For any prescribed finite window there are also arbitrarily large prime pairs on both sides of the sign ambiguity.",
+    "sources": [
+      {
+        "label": "Full-size examples and scope",
+        "href": "discoveries/two-2048-bit-products-with-the-same-centered-jacobi-readings.md"
+      },
+      {
+        "label": "Four checked prime certificates",
+        "href": "PrimeFactors/CenteredGridPrimeExamples.lean"
+      },
+      {
+        "label": "Matched full-size observations",
+        "href": "PrimeFactors/CenteredGridSignWitness.lean"
+      },
+      {
+        "label": "Arbitrary finite radii",
+        "href": "PrimeFactors/CenteredGridSignAmbiguity.lean"
+      },
+      {
+        "label": "Direct signed-symbol replay",
+        "href": "tests/test_centered_grid_sign_witness.py"
+      }
+    ]
+  },
+  {
+    "id": "centered-jacobi-small-prime-symbol-equivalence",
+    "category": "formulas",
+    "title": "Signed Jacobi values near the grid encode exactly the symbols at small odd primes",
+    "impact": "For a window of radius R at denominator 64, one term requires a Jacobi calculation with denominator at most 64R+63. Given the public remainder modulo 64, the complete window and the small-prime symbol list determine each other.",
+    "scope": "N exceeds one and is 1 modulo 8. The result evaluates individual terms, or differences between adjacent inclusive prefixes. An absolute prefix sum still requires a starting value.",
+    "detail": "A radius-one control matches all 192 signed entries on two chosen 31-bit products with opposite ordinary sum signs. The least public period divisible by 64 for all eligible integers is 64 times the product of the relevant odd primes.",
+    "sources": [
+      {
+        "label": "Derivation and examples",
+        "href": "discoveries/what-signed-increments-near-the-grid-can-detect.md"
+      },
+      {
+        "label": "Evaluation, converse and period",
+        "href": "PrimeFactors/CenteredJacobiIncrements.lean"
+      },
+      {
+        "label": "First 31-bit certificate",
+        "href": "proofs/centered-sign-1648730393.lean"
+      },
+      {
+        "label": "Second 31-bit certificate",
+        "href": "proofs/centered-sign-1541708057.lean"
+      }
+    ]
+  },
+  {
+    "id": "squarefree-prefix-factor-sign-orbits",
+    "category": "limits",
+    "title": "For k distinct primes, factor signs alone give 2ᵏ⁻¹ choices with the same product residue and parity readings",
+    "impact": "Changing the sign of any individual factor ending preserves every rational prefix parity on the supported grids. Fixing the product leaves exactly 2^(k−1) ordered sign assignments. All occur on actual primes above any given lower bound.",
+    "scope": "At least two distinct prime factors are units modulo the observation modulus. The count also applies to unordered endings when the sign pairs of the different coordinates are disjoint.",
+    "detail": "The products 105, 11,977, 12,905 and 15,753 share remainder 9 modulo 32 and the same nonconstant denominator-16 profile. Each uses a different unordered triple of factor residues.",
+    "sources": [
+      {
+        "label": "Sign choices and concrete triples",
+        "href": "discoveries/which-factor-signs-rational-prefix-parities-forget.md"
+      },
+      {
+        "label": "General parity recurrence",
+        "href": "PrimeFactors/SquarefreePrefixSignSymmetry.lean"
+      },
+      {
+        "label": "Ordered and unordered choices",
+        "href": "PrimeFactors/SquarefreePrefixSignStates.lean"
+      },
+      {
+        "label": "11,977 certificate",
+        "href": "proofs/three-prime-prefix-signs-11977.lean"
+      }
+    ]
+  },
+  {
     "id": "near-grid-prefix-parity-shifts",
     "category": "limits",
     "title": "A radius of 2¹⁰¹⁷ around each interior width-64 cutoff adds no parity information",

@@ -1,5 +1,105 @@
 [
   {
+    "id": "centered-signed-window-negative-2048",
+    "description": "Chosen product from the matched 2,048-bit signed-window pair. The separate Lean theorem certifies its supplied primes. One product-only midpoint test leaves the input unresolved.",
+    "n": "19440698964773027913067237848457941120525338122899772501799475915852790309388353818361441830954302162944810699189282000687437355484583808365036568514421685341043271883046841806094258491819829693118603813929768504807460056948307784112960823540838137720555645342948678948698264544543164528527584889906450576956246047388437726995850252518191858814579094461598855761525928029576310989919282460272227558773365729263692132823192841971654825392472338817194837306565950888470810001916533318488563849887602155654060889531584649942607558858831677432015482652782634654182182467360354837022826235491913997699242224534041646109017",
+    "max_steps": 1,
+    "status": "partial",
+    "factors": [],
+    "remaining": [
+      "19440698964773027913067237848457941120525338122899772501799475915852790309388353818361441830954302162944810699189282000687437355484583808365036568514421685341043271883046841806094258491819829693118603813929768504807460056948307784112960823540838137720555645342948678948698264544543164528527584889906450576956246047388437726995850252518191858814579094461598855761525928029576310989919282460272227558773365729263692132823192841971654825392472338817194837306565950888470810001916533318488563849887602155654060889531584649942607558858831677432015482652782634654182182467360354837022826235491913997699242224534041646109017"
+    ],
+    "fermat_steps": 1
+  },
+  {
+    "id": "centered-signed-window-positive-2048",
+    "description": "Chosen product from the matched 2,048-bit signed-window pair. The separate Lean theorem certifies its supplied primes. One product-only midpoint test leaves the input unresolved.",
+    "n": "18935745744908793554861461574470192296628577918956272444863258846842054292219181373930604633939424747712895947366843967295866439408372766312573038259626344957250008337870285986715256579178936572552308939622498569691398117927733037451777727249934790269675927181052643906207639816197141504897269456896575715560547522322089661003750421938891173516845884991767414950106942656947911795941155840216515355986626352871394934411054442179843717003592371155790787634079981833649939160112361643725931373785934579032279112345254688298516357391392332860567550417885490137719661293571988043492014866357397396376791323323693313274457",
+    "max_steps": 1,
+    "status": "partial",
+    "factors": [],
+    "remaining": [
+      "18935745744908793554861461574470192296628577918956272444863258846842054292219181373930604633939424747712895947366843967295866439408372766312573038259626344957250008337870285986715256579178936572552308939622498569691398117927733037451777727249934790269675927181052643906207639816197141504897269456896575715560547522322089661003750421938891173516845884991767414950106942656947911795941155840216515355986626352871394934411054442179843717003592371155790787634079981833649939160112361643725931373785934579032279112345254688298516357391392332860567550417885490137719661293571988043492014866357397396376791323323693313274457"
+    ],
+    "fermat_steps": 1
+  },
+  {
+    "id": "three-prime-prefix-signs-105",
+    "description": "Chosen three-prime product sharing its public remainder modulo 32 and every denominator-16 prefix parity with the other three sign choices in this control.",
+    "n": "105",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": [
+      "3",
+      "5",
+      "7"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "three-prime-prefix-signs-11977",
+    "description": "Chosen three-prime product sharing its public remainder modulo 32 and every denominator-16 prefix parity with the other three sign choices in this control.",
+    "n": "11977",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": [
+      "7",
+      "29",
+      "59"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "three-prime-prefix-signs-12905",
+    "description": "Chosen three-prime product sharing its public remainder modulo 32 and every denominator-16 prefix parity with the other three sign choices in this control.",
+    "n": "12905",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": [
+      "5",
+      "29",
+      "89"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "three-prime-prefix-signs-15753",
+    "description": "Chosen three-prime product sharing its public remainder modulo 32 and every denominator-16 prefix parity with the other three sign choices in this control.",
+    "n": "15753",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": [
+      "3",
+      "59",
+      "89"
+    ],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
+    "id": "centered-sign-1648730393",
+    "description": "Chosen 31-bit semiprime in the matched radius-one signed Jacobi controls. An ordinary product-only midpoint search certifies the factors separately.",
+    "n": "1648730393",
+    "max_steps": 223,
+    "status": "complete",
+    "factors": ["36571", "45083"],
+    "remaining": [],
+    "fermat_steps": 223
+  },
+  {
+    "id": "centered-sign-1541708057",
+    "description": "Chosen 31-bit semiprime in the matched radius-one signed Jacobi controls. An ordinary product-only midpoint search certifies the factors separately.",
+    "n": "1541708057",
+    "max_steps": 45,
+    "status": "complete",
+    "factors": ["37441", "41177"],
+    "remaining": [],
+    "fermat_steps": 45
+  },
+  {
     "id": "rational-window-boundary-6497",
     "description": "Chosen small product whose second position beyond the width-64 midpoint at numerator 23 is a multiple of the least prime. That even offset flips the central Jacobi-prefix parity.",
     "n": "6497",
