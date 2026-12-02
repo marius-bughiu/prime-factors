@@ -1,5 +1,39 @@
 [
   {
+    "id": "quadratic-power-menus-local-matches",
+    "category": "limits",
+    "title": "Squaring the product in the exponent finds new toy matches but rarely works at full size",
+    "impact": "For either N²−1 or N²+1, fewer than one in 2²¹⁹ eligible products admits any local match among all bases through 2²⁵⁶. The plus sign alone occurs on fewer than one in 2²²⁷.",
+    "scope": "Products of distinct 1,024-bit primes with 2,048-bit product. Bases are distinct positive integers. A separate bound permits coprime coefficients through 2⁶⁴ in kN² ± c.",
+    "detail": "At 533,983 the positive exponent exposes 1,021 while every kN ± c with k,c through three misses on bases 1 to 4. A geometric count of square roots of minus one sharpens the full-size estimate. At 551 a variable-coefficient exponent exposes 29.",
+    "sources": [
+      {
+        "label": "Full-size bounds and finite census",
+        "href": "discoveries/when-squaring-the-public-exponent-creates-a-local-match.md"
+      },
+      {
+        "label": "Variable coefficients",
+        "href": "discoveries/how-often-primitive-quadratic-exponents-match-one-prime.md"
+      },
+      {
+        "label": "Geometric count",
+        "href": "PrimeFactors/NegativeSquareRootMean.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_quadratic_power_menus.py"
+      },
+      {
+        "label": "Certificate for 533,983",
+        "href": "proofs/quadratic-power-533983.lean"
+      },
+      {
+        "label": "Certificate for 551",
+        "href": "proofs/inverse-cyclotomic-551.lean"
+      }
+    ]
+  },
+  {
     "id": "affine-power-menu-all-coefficients",
     "category": "limits",
     "title": "A whole family of product-dependent powers rarely agrees at either prime",

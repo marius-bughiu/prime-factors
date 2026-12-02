@@ -1,5 +1,15 @@
 [
   {
+    "id": "quadratic-power-533983",
+    "description": "Ordinary midpoint baseline for the public positive quadratic exponent control",
+    "n": "533983",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["523", "1021"],
+    "remaining": [],
+    "fermat_steps": 42
+  },
+  {
     "id": "rational-gap-9261563",
     "description": "Selected prime pair with prescribed equal-product grid endings at width 157. Its first fourteen readings agree with 6791011 and the fifteenth differs.",
     "n": "9261563",

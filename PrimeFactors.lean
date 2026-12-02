@@ -1908,3 +1908,8 @@ import PrimeFactors.AffineExponentLanes
 import PrimeFactors.AffinePowerLocalPopulation
 import PrimeFactors.AffinePowerMenuPopulation
 import PrimeFactors.AffinePowerUnrestrictedPopulation
+import PrimeFactors.QuadraticPartnerRoots
+import PrimeFactors.DivisorWeightedTail
+import PrimeFactors.NegativeSquareRootMean
+import PrimeFactors.QuadraticPowerMenuPopulation
+import PrimeFactors.PrimitiveQuadraticPowerMenu
