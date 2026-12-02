@@ -1,5 +1,15 @@
 [
   {
+    "id": "rational-window-boundary-6497",
+    "description": "Chosen small product whose second position beyond the width-64 midpoint at numerator 23 is a multiple of the least prime. That even offset flips the central Jacobi-prefix parity.",
+    "n": "6497",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["73", "89"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "byte-certification-first-7441",
     "description": "Chosen product whose signed sum byte is certified at the first width-32 numerator. Both factors are 7 modulo 16.",
     "n": "7441",

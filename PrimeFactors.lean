@@ -1774,3 +1774,6 @@ import PrimeFactors.DyadicPredictionOrbit
 import PrimeFactors.LargeDyadicBytePredictionLimit
 import PrimeFactors.ProductSelectedDyadicBytePredictionLimit
 import PrimeFactors.IncreasingByteCertification
+import PrimeFactors.RationalPrefixOffsetParity
+import PrimeFactors.OffsetGridSignFrequency
+import PrimeFactors.FineDyadicBytePredictionRate

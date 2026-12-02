@@ -1,5 +1,49 @@
 [
   {
+    "id": "near-grid-prefix-parity-shifts",
+    "category": "limits",
+    "title": "A radius of 2¹⁰¹⁷ around each interior width-64 cutoff adds no parity information",
+    "impact": "For two 1,024-bit primes, an even shift preserves the central prefix parity and an odd shift flips it. This holds simultaneously at every allowed shift around all 63 interior grid points.",
+    "scope": "With the product modulo 128 and all these parities, the ordinary sign remains 49.9039%–50.0961% predictable on every nonempty observed group in the two specified prime intervals, under explicit prime-count estimates.",
+    "detail": "A shared prime at position x divides the small difference 64x − jN. For the chosen small example 6,497, equality with the least prime at offset +2 shows why the strict inequality in the single-position test matters.",
+    "sources": [
+      {
+        "label": "Shift theorem and sign bound",
+        "href": "discoveries/when-shifting-a-jacobi-prefix-only-changes-its-parity-by-the-offset.md"
+      },
+      {
+        "label": "Actual-population proof",
+        "href": "PrimeFactors/OffsetGridSignFrequency.lean"
+      },
+      {
+        "label": "Independent endpoint replay",
+        "href": "tests/test_rational_prefix_offset_parity.py"
+      },
+      {
+        "label": "6,497 certificate",
+        "href": "proofs/rational-window-boundary-6497.lean"
+      }
+    ]
+  },
+  {
+    "id": "fine-grid-single-byte-prediction-rate",
+    "category": "limits",
+    "title": "One fine-grid reading predicts the signed byte on at most 40.625% of residue pairs",
+    "impact": "For every eligible product class and every reduced dyadic denominator of at least 512, one parity gives at most 13 correct predictions per 32 ordered factor endings on average. If both guesses avoid one exceptional byte the ceiling drops to 31.25%.",
+    "scope": "Uniform odd first-factor endings at a fixed public product remainder, with the grid and two guesses allowed to depend on that remainder. This counts correct guesses of a signed sum byte.",
+    "detail": "The proof counts each compatible shift in two orders. Exhaustive enumeration at width 512 achieves a smaller maximum of 86/256 across all 16,384 eligible combinations of numerator and product remainder.",
+    "sources": [
+      {
+        "label": "Count and reproducible finite census",
+        "href": "discoveries/how-often-one-fine-grid-parity-can-predict-the-signed-byte.md"
+      },
+      {
+        "label": "General upper bound and checked example",
+        "href": "PrimeFactors/FineDyadicBytePredictionRate.lean"
+      }
+    ]
+  },
+  {
     "id": "public-product-selected-single-prefix-threshold",
     "category": "limits",
     "title": "Choosing a single reading from the product still requires reaching N/16 to guarantee 50% byte accuracy",
