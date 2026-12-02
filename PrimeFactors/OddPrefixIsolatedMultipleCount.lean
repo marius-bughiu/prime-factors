@@ -117,18 +117,20 @@ def Isolated (d M : ℕ) (ns : List ℕ) (k : ℕ) : Prop :=
   ∀n∈ns,∀h : ℕ, ¬ ((k*n:ℤ)-(h*M:ℕ)).natAbs*d<M*n
 
 /-- Each counted index i corresponds to the distinct multiple k=6i+1. -/
-noncomputable def good (d M : ℕ) (ns : List ℕ) : Finset ℕ :=
-  (range (5*(M/90))).filter (fun i=>Isolated d M ns (6*i+1))
+noncomputable def candidates (d M : ℕ) (ns : List ℕ) (B : ℕ) : Finset ℕ :=
+  (range (5*B)).filter (fun i=>Isolated d M ns (6*i+1))
 
-private theorem det_bound {d M n k h : ℕ} (width : 1024*M≤d) (short : n<M)
-    (close : (det k n h M).natAbs*d<M*n) : (det k n h M).natAbs≤M/1024 := by
+noncomputable def good (d M : ℕ) (ns : List ℕ) : Finset ℕ := candidates d M ns (M/90)
+
+private theorem det_bound {s d M n k h : ℕ} (sp : 0<s) (width : s*M≤d) (short : n<M)
+    (close : (det k n h M).natAbs*d<M*n) : (det k n h M).natAbs≤M/s := by
   let z:=(det k n h M).natAbs
-  have tight : 1024*z*M<n*M := by
-    calc 1024*z*M=z*(1024*M) := by ring
+  have tight : s*z*M<n*M := by
+    calc s*z*M=z*(s*M) := by ring
          _ ≤ z*d := Nat.mul_le_mul_left _ width
          _ < n*M := by rwa [Nat.mul_comm n M]
   have low := Nat.lt_of_mul_lt_mul_right tight
-  exact (Nat.le_div_iff_mul_le (by decide : 0<1024)).mpr (by omega)
+  exact (Nat.le_div_iff_mul_le sp).mpr (by rw [Nat.mul_comm]; exact low.le.trans short.le)
 
 private theorem div_of_exact {k n h M : ℕ} (zero : (det k n h M).natAbs=0) :
     M∣k*n := by
@@ -137,19 +139,19 @@ private theorem div_of_exact {k n h M : ℕ} (zero : (det k n h M).natAbs=0) :
   have zn : k*n=h*M := by exact_mod_cast z
   exact ⟨h,zn.trans (Nat.mul_comm h M)⟩
 
-/-- The explicit lower count remains after all three rivals are removed. -/
-theorem count_isolated {d M : ℕ} (big : 1024≤M) (width : 1024*M≤d) (ns : List ℕ)
-    (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
-    2*(M/90)-6*(M/1024)≤(good d M ns).card := by
-  let B:=M/90
-  let T:=M/1024
+/-- A packet count at a freely chosen positive determinant threshold and
+number of packets. Neither parameter needs to divide the domain width. -/
+theorem packet_count {s d M B : ℕ} (sp : 0<s) (mp : 0<M) (width : s*M≤d) (fit : 30*B≤M)
+    (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    2*B-6*(M/s)≤(candidates d M ns B).card := by
+  let T:=M/s
   let C:=range (5*B)
   let A (n : ℕ):=C.filter (fun i=>M∣(6*i+1)*n)
   let Q (n : ℕ):=C.filter (fun i=>near M n T (6*i+1))
   let bad:=ns.toFinset.biUnion (fun n=>A n ∪ Q n)
   have lim (i : ℕ) (hi : i∈C) : 6*i+1<M := by
     have cap:=mem_range.mp hi
-    dsimp [B] at cap; omega
+    omega
   have qb (n : ℕ) : (Q n).card≤2*T := by
     have sub : (Q n).card≤((range M).filter (near M n T)).card := by
       apply card_le_card_of_injOn (fun i=>6*i+1)
@@ -157,7 +159,7 @@ theorem count_isolated {d M : ℕ} (big : 1024≤M) (width : 1024*M≤d) (ns : L
         have h:=mem_filter.mp hi
         exact mem_filter.mpr ⟨mem_range.mpr (lim i h.1),h.2⟩
       · intro i _ j _ eq; change 6*i+1=6*j+1 at eq; omega
-    exact sub.trans (nonzero_count (by omega : 0<M) T)
+    exact sub.trans (nonzero_count mp T)
   have badBound : bad.card≤3*(B+2*T) := by
     calc bad.card ≤ ∑n∈ns.toFinset,(A n ∪ Q n).card := card_biUnion_le
          _ ≤ ∑_n∈ns.toFinset,(B+2*T) := by
@@ -168,7 +170,7 @@ theorem count_isolated {d M : ℕ} (big : 1024≤M) (width : 1024*M≤d) (ns : L
          _ ≤ 3*(B+2*T) := by
            simp only [sum_const,nsmul_eq_mul]
            exact Nat.mul_le_mul_right _ (ns.toFinset_card_le.trans size)
-  have cover : C⊆bad∪good d M ns := by
+  have cover : C⊆bad∪candidates d M ns B := by
     intro i hi
     by_cases keep : Isolated d M ns (6*i+1)
     · exact mem_union_right _ (mem_filter.mpr ⟨hi,keep⟩)
@@ -182,12 +184,18 @@ theorem count_isolated {d M : ℕ} (big : 1024≤M) (width : 1024*M≤d) (ns : L
       by_cases zero : (det (6*i+1) n h M).natAbs=0
       · exact mem_union_left _ (mem_filter.mpr ⟨hi,div_of_exact zero⟩)
       · exact mem_union_right _ (mem_filter.mpr ⟨hi,h,Nat.pos_of_ne_zero zero,
-          det_bound width (bounds n hn).2 held⟩)
+          det_bound sp width (bounds n hn).2 held⟩)
   have room := (card_le_card cover).trans (card_union_le ..)
-  change (range (5*B)).card≤bad.card+(good d M ns).card at room
+  change (range (5*B)).card≤bad.card+(candidates d M ns B).card at room
   rw [card_range] at room
   change 2*B-6*T≤_
   omega
+
+/-- The original one-third count. -/
+theorem count_isolated {d M : ℕ} (big : 1024≤M) (width : 1024*M≤d) (ns : List ℕ)
+    (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    2*(M/90)-6*(M/1024)≤(good d M ns).card :=
+  packet_count (by decide : 0<1024) (by omega) width (by omega) ns size bounds
 
 theorem exists_isolated_multiple {d M : ℕ} (big : 1024≤M) (small : 1024*M≤d)
     (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
@@ -199,6 +207,71 @@ theorem exists_isolated_multiple {d M : ℕ} (big : 1024≤M) (small : 1024*M≤
   obtain ⟨bound,ok⟩:=mem_filter.mp hi
   have room:=mem_range.mp bound
   exact ⟨6*i+1,by omega,by omega,ok⟩
+
+/-- Lower population of isolated candidate multiples not past the 1/H
+cutoff. The hypothesis on the grid width is linear in H and M. -/
+theorem early_count {d M H : ℕ} (hp : 0<H) (mp : 0<M) (width : (120*H)*M≤d)
+    (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    2*(M/(30*H))-6*(M/(120*H))≤(candidates d M ns (M/(30*H))).card := by
+  have hp' : 0<30*H:=by omega
+  have fit : 30*(M/(30*H))≤M := by
+    have le:=Nat.mul_le_mul_right (M/(30*H)) (by omega : 30≤30*H)
+    exact le.trans (Nat.mul_div_le _ _)
+  exact packet_count (by omega) mp width fit ns size bounds
+
+/-- Every counted index gives a genuine isolated numerator strictly before
+the cutoff. Different indices give distinct numerators. -/
+theorem early_member {d M H i : ℕ} (hp : 0<H) {ns : List ℕ}
+    (mem : i∈candidates d M ns (M/(30*H))) :
+    0<6*i+1 ∧ (6*i+1)%6=1 ∧ H*(6*i+1)<M ∧ Isolated d M ns (6*i+1) := by
+  obtain ⟨idx,keep⟩:=mem_filter.mp mem
+  have cap:=mem_range.mp idx
+  refine ⟨by omega,by omega,?_,keep⟩
+  have less : 6*i+1<30*(M/(30*H)) := by omega
+  calc H*(6*i+1)<H*(30*(M/(30*H))) := Nat.mul_lt_mul_of_pos_left less hp
+       _ = (30*H)*(M/(30*H)) := by ring
+       _ ≤ M := Nat.mul_div_le _ _
+
+/-- An isolated k occurs by M/H. Below the first full packet threshold,
+k=1 suffices because every nonzero integer determinant is already too big. -/
+private theorem early_witness {d M H : ℕ} (hp : 0<H) (room : H≤M) (width : (120*H)*M≤d)
+    (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    ∃ k : ℕ, 0<k ∧ H*k≤M ∧ (H<M → H*k<M) ∧ Isolated d M ns k := by
+  have mp:=hp.trans_le room
+  have sp : 0<120*H := by omega
+  by_cases small : M<120*H
+  · refine ⟨1,by decide,by simpa using room,by simp,?_⟩
+    intro n hn h close
+    have held : (det 1 n h M).natAbs*d<M*n := by simpa [det] using close
+    have near:=det_bound sp width (bounds n hn).2 held
+    rw [Nat.div_eq_of_lt small] at near
+    have hit:=div_of_exact (Nat.eq_zero_of_le_zero near)
+    exact Nat.not_dvd_of_pos_of_lt (bounds n hn).1 (bounds n hn).2 (by simpa using hit)
+  · let T:=M/(120*H)
+    let B:=M/(30*H)
+    have tp : 0<T := Nat.div_pos (by omega) sp
+    have room' : 4*T≤B := by
+      apply (Nat.le_div_iff_mul_le (by omega : 0<30*H)).mpr
+      calc 4*T*(30*H)=T*(120*H) := by ring
+           _ ≤ M := Nat.div_mul_le_self ..
+    have bound:=early_count hp mp width ns size bounds
+    change 2*B-6*T≤(candidates d M ns B).card at bound
+    obtain ⟨i,hi⟩:=card_pos.mp (by omega : 0<(candidates d M ns B).card)
+    obtain ⟨positive,_,early,keep⟩:=early_member hp hi
+    exact ⟨6*i+1,positive,early.le,fun _=>early,keep⟩
+
+theorem early_exists {d M H : ℕ} (hp : 0<H) (room : H≤M) (width : (120*H)*M≤d)
+    (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    ∃ k : ℕ, 0<k ∧ H*k≤M ∧ Isolated d M ns k := by
+  obtain ⟨k,positive,early,_,isolated⟩:=early_witness hp room width ns size bounds
+  exact ⟨k,positive,early,isolated⟩
+
+/-- Under strict room, the witness is strictly earlier than the cutoff. -/
+theorem early_strict {d M H : ℕ} (hp : 0<H) (room : H<M) (width : (120*H)*M≤d)
+    (ns : List ℕ) (size : ns.length≤3) (bounds : ∀n∈ns, 0<n ∧ n<M) :
+    ∃ k : ℕ, 0<k ∧ H*k<M ∧ Isolated d M ns k := by
+  obtain ⟨k,positive,_,early,isolated⟩:=early_witness hp room.le width ns size bounds
+  exact ⟨k,positive,early room,isolated⟩
 
 /-- Different candidate indices have disjoint pairs of neighboring grid
 sites. If at least one of the two sites is observed for every candidate,

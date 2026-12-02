@@ -1868,3 +1868,5 @@ import PrimeFactors.OddPrefixIsolatedWrapControls
 import PrimeFactors.JacobiLagRefinement
 import PrimeFactors.JacobiLagQuarter
 import PrimeFactors.JacobiLagQuarterExtension
+import PrimeFactors.OddPrefixTinyDoubles
+import PrimeFactors.OddPrefixDilatedWrap

@@ -1,5 +1,35 @@
 [
   {
+    "id": "doubled-first-third-row-identification",
+    "category": "gains",
+    "title": "Even sites can distinguish candidate endings near the middle of a prime grid",
+    "impact": "Doubling all endings turns even sites into ordinary sites of a new comparison. If its largest unmatched folded magnitude M satisfies M² ≤ d or 720M ≤ d, the original first third determines which of two inequivalent equal-product rows survives.",
+    "scope": "This tests candidate rows at a prime width above 72. The tiny remaining cases are settled by the first two original parities. The cost of obtaining the actual parities for an unknown product is separate.",
+    "detail": "At width 101 the original raw endings (51,5) and (1,53) have large magnitudes. After doubling, the first useful even site is 22. Two chosen prime products agree at all 21 earlier sites and both take one ordinary midpoint test.",
+    "sources": [
+      {
+        "label": "Dilation, cutoff and selected products",
+        "href": "discoveries/when-doubling-the-endings-settles-a-first-third-comparison.md"
+      },
+      {
+        "label": "Parity transfer and identification",
+        "href": "PrimeFactors/OddPrefixDilatedWrap.lean"
+      },
+      {
+        "label": "Tiny doubled representatives",
+        "href": "PrimeFactors/OddPrefixTinyDoubles.lean"
+      },
+      {
+        "label": "First certificate",
+        "href": "proofs/doubled-wrap-2702207.lean"
+      },
+      {
+        "label": "Second certificate",
+        "href": "proofs/doubled-wrap-400013.lean"
+      }
+    ]
+  },
+  {
     "id": "first-quarter-rational-lag-refinement",
     "category": "gains",
     "title": "A quarter of an even lag grid determines every interior reading",
