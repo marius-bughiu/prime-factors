@@ -1,5 +1,35 @@
 [
   {
+    "id": "sparse-zero-exact-randomized-query-limit",
+    "category": "limits",
+    "title": "Two individual symbol queries are exactly 75% reliable on a constructed prime menu",
+    "impact": "The first 300 signed symbols hide either two or three zeros. Even an adaptive randomized reader with two point queries cannot guarantee better than 75% success, and a matching strategy attains that rate.",
+    "scope": "The eight genuine semiprimes can share any prescribed number of low product bits. The reader receives only that common clue and queried symbols. This bounds a hidden-input query model, while a factoring algorithm receives the full numerical product.",
+    "detail": "A general minimax law gives d/(2d−q) success for a possible singleton zero among d positions after q probes. Two concrete products sharing the byte one give three and two zero positions through sixteen, respectively.",
+    "sources": [
+      {
+        "label": "Exact models and signed prime examples",
+        "href": "discoveries/how-many-point-queries-can-detect-the-parity-of-sparse-zeros.md"
+      },
+      {
+        "label": "Adaptive randomized minimax proof",
+        "href": "PrimeFactors/SparseZeroQueryLimit.lean"
+      },
+      {
+        "label": "Prime-spaced construction and attainment",
+        "href": "PrimeFactors/PrimeSpacedZeroQueries.lean"
+      },
+      {
+        "label": "56,065 certificate",
+        "href": "proofs/prime-spaced-word-56065.lean"
+      },
+      {
+        "label": "62,209 certificate",
+        "href": "proofs/prime-spaced-word-62209.lean"
+      }
+    ]
+  },
+  {
     "id": "nonconstant-first-quarter-for-every-prime",
     "category": "limits",
     "title": "Two changing prime-grid words can agree through the first quarter at every width above 24",

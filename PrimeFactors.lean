@@ -1847,3 +1847,5 @@ import PrimeFactors.NormalizedBlockGcdTranscripts
 import PrimeFactors.OddPrefixFlatPopulation
 import PrimeFactors.OddPrefixQuarterCollision
 import PrimeFactors.OddPrefixThirdSharedFloors
+import PrimeFactors.SparseZeroQueryLimit
+import PrimeFactors.PrimeSpacedZeroQueries
