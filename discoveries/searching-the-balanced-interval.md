@@ -14,6 +14,8 @@ Allowing the public exponent to be any $kN\pm c$ still gives a collision at eith
 
 For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives less than a $2^{-33}$ chance of any two agreeing at even one prime, averaged over eligible products. Agreement at both primes has probability below $2^{-517}$. [Exact conditional probabilities and population bounds](how-often-independent-fermat-powers-collide.md)
 
+On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
+
 Allow both signed Lucas parameters to depend on the public product, with magnitudes through $2^{511}$. Fewer than one in $2^{227}$ eligible products passes any regular whole-product test in this range. Four parameter families always give an exact zero at the public index. [Population bounds](how-often-varying-both-lucas-parameters-produces-a-pass.md) · [Automatic cases](which-lucas-parameters-always-pass.md)
 
 A Lucas sequence can constrain the sum or the gap using only two public readings. With parameters (3,1), the Jacobi symbol of the product selects which quantity is restricted. Fewer than one in $2^{487}$ eligible full-size products passes the first test. [Exact signed alternatives, examples and rarity proof](how-often-a-lucas-test-restricts-the-factor-sum-or-gap.md)

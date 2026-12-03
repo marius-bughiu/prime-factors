@@ -1,5 +1,25 @@
 [
   {
+    "id": "lucas-readout-10084177",
+    "description": "Ordinary midpoint baseline for a selected variable-parameter Lucas readout",
+    "n": "10084177",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["2593", "3889"],
+    "remaining": [],
+    "fermat_steps": 66
+  },
+  {
+    "id": "lucas-readout-37399",
+    "description": "Ordinary midpoint baseline for a selected variable-parameter Lucas readout",
+    "n": "37399",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["149", "251"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
     "id": "variable-lucas-3599",
     "description": "Midpoint baseline for a small nonzero Lucas pass with signed parameters",
     "n": "3599",

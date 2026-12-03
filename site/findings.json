@@ -1,5 +1,31 @@
 [
   {
+    "id": "varying-lucas-sum-or-gap-controls",
+    "category": "cases",
+    "title": "Two public Lucas readings fix a sum or a gap on selected products",
+    "impact": "On 10,084,177 they select one of 51 possible sums. On 37,399 they select one of 27 possible gaps. Testing for squares modulo 256 alone leaves six and four possibilities.",
+    "scope": "Two selected small semiprimes. Both the public pass and a miss at a divided index are required. The whole-product pass is rare for regular bounded parameters at 2,048 bits.",
+    "detail": "The positive-symbol case gives the sum 6,482. The negative-symbol case gives the gap 102. Both misses have gcd one with the product. Even a failed reading can restrict the factor pair here.",
+    "sources": [
+      {
+        "label": "Equations, examples and work",
+        "href": "discoveries/when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md"
+      },
+      {
+        "label": "Signed readout and uniqueness proofs",
+        "href": "PrimeFactors/VariableLucasReadout.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_variable_lucas_readout.py"
+      },
+      {
+        "label": "Frequency limit",
+        "href": "PrimeFactors/VariableLucasHeightPopulation.lean"
+      }
+    ]
+  },
+  {
     "id": "both-lucas-parameters-whole-box",
     "category": "limits",
     "title": "Even varying both Lucas parameters rarely produces a whole-product pass",
