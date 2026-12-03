@@ -1,5 +1,15 @@
 [
   {
+    "id": "uniform-one-prime-713",
+    "description": "Midpoint baseline for the exact local Lucas norm census at primes 23 and 31",
+    "n": "713",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["23", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "uniform-lucas-norm-2173",
     "description": "Ordinary midpoint baseline for a member of the twelve-bit uniform Lucas norm census with five passing choices",
     "n": "2173",

@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+A uniformly drawn unit norm hits either prime with mean probability below $2^{-987}$. Across $2^{480}$ such draws the bound is $2^{-507}$. At any fixed product one can also count the exact four gcd outcomes at a second index among first-test passes. [Local mean](how-often-a-uniform-lucas-norm-hits-either-prime.md) · [Second-index count](how-many-passing-norms-survive-the-second-lucas-reading.md)
+
 For a fixed unit trace and a uniformly drawn valid norm, the exact number of whole-product passes is a sum of four squares. On 37,399 exactly one in 63 valid norms passes. Averaged over the full-width prime products, the fraction is below $2^{-997}$. [Input distribution, field root counts and population proof](how-many-lucas-norms-pass-at-a-fixed-trace.md)
 
 With both regular Lucas parameters bounded in magnitude by 256, fewer than one in $2^{479}$ eligible products has a match at even one prime. On 2,501 different choices match 41 alone and 61 alone. [Proof and small controls](how-often-one-prime-divides-a-lucas-test-term.md)

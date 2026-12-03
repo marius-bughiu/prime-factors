@@ -1985,3 +1985,7 @@ import PrimeFactors.LucasNormAllIndices
 import PrimeFactors.UniformLucasNormCount
 import PrimeFactors.UniformLucasNormExact
 import PrimeFactors.UniformLucasNormPopulation
+import PrimeFactors.UniformLucasLocalCount
+import PrimeFactors.UniformLucasLocalExact
+import PrimeFactors.UniformLucasLocalPopulation
+import PrimeFactors.LucasSecondReadingCounts

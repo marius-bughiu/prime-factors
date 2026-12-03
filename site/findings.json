@@ -1,11 +1,59 @@
 [
   {
+    "id": "uniform-lucas-either-prime-mean",
+    "category": "limits",
+    "title": "A random unit norm rarely matches even one prime at full width",
+    "impact": "The mean chance of a match at either prime is below 2⁻⁹⁸⁷. The chance of any such match in 2⁴⁸⁰ draws is below 2⁻⁵⁰⁷ under the stated marginal sampling law.",
+    "scope": "Uniform eligible products, unit trace, uniformly drawn unit norm at each product. The one-draw bound also holds when conditioning on a unit discriminant or counting every singular discriminant as a success.",
+    "detail": "At 209 the 180 unit norms give 40 hits at 11 alone, 10 at 19 alone and 21 at both. The exact local count and full-width average allow the trace to depend on the input.",
+    "sources": [
+      {
+        "label": "Sampling and arithmetic examples",
+        "href": "discoveries/how-often-a-uniform-lucas-norm-hits-either-prime.md"
+      },
+      {
+        "label": "Exact count at either prime",
+        "href": "PrimeFactors/UniformLucasLocalExact.lean"
+      },
+      {
+        "label": "Mean and repeated draws",
+        "href": "PrimeFactors/UniformLucasLocalPopulation.lean"
+      },
+      {
+        "label": "Bounded replay",
+        "href": "tests/test_uniform_lucas_local.py"
+      }
+    ]
+  },
+  {
+    "id": "two-lucas-tests-exact-gcd-cells",
+    "category": "formulas",
+    "title": "After a Lucas pass, four exact counts predict the gcd outcomes of a second reading",
+    "impact": "At 37,399 the 577 negative-sign first passes split into 400 units, 80 gcds equal to 149, 80 equal to 251 and 17 zeros for the second reading.",
+    "scope": "Any positive second index, with a fixed unit trace. Rates require a specified distribution of norms. The worked product was selected for its first pass.",
+    "detail": "Given a sign class of size C² and c second-index roots per prime among its C first-pass roots, the two proper-gcd cells each have c(C−c) members. Knowing these counts requires prime information.",
+    "sources": [
+      {
+        "label": "Formulas and conditioning",
+        "href": "discoveries/how-many-passing-norms-survive-the-second-lucas-reading.md"
+      },
+      {
+        "label": "Counts and gcd outcomes",
+        "href": "PrimeFactors/LucasSecondReadingCounts.lean"
+      },
+      {
+        "label": "Every norm at 37,399",
+        "href": "tests/test_lucas_second_reading_counts.py"
+      }
+    ]
+  },
+  {
     "id": "exact-lucas-passing-norms",
     "category": "formulas",
     "title": "Four gcds give the exact number of passing Lucas norms at every fixed unit trace",
     "impact": "Exactly 581 out of 36,603 valid norms pass on 37,399. The fraction is one in 63 for every trace coprime to this product.",
     "scope": "Products of two distinct odd primes. The count uses both primes separately. A local formula also counts roots at every positive index, including repeated characteristic roots.",
-    "detail": "Each choice of the two discriminant signs contributes the square of half their common signed-neighbor gcd minus one. Both public admissibility checks are included. Direct recurrence checks cover all norm choices on 15 small products.",
+    "detail": "For each pair of discriminant signs, the common signed-neighbor gcd g contributes (g/2 − 1)² passing norms. Both public admissibility checks are included. Direct recurrence checks cover all norm choices on 15 small products.",
     "sources": [
       {
         "label": "Formulas and worked fractions",
