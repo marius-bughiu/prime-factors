@@ -2028,3 +2028,7 @@ import PrimeFactors.CubicDiscriminantSampling
 import PrimeFactors.LucasSquareRateSharp
 import PrimeFactors.LucasSquareRateSharpObstructions
 import PrimeFactors.LucasSquareRateSharpFamily
+import PrimeFactors.CubicReciprocalRateCounts
+import PrimeFactors.CubicReciprocalRateGap
+import PrimeFactors.CubicReciprocalRateExamples
+import PrimeFactors.CubicReciprocalRateFrequency

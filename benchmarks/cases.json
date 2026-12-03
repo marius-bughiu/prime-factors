@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-pointwise-1739",
+    "description": "Small-field control for the two-sided stationary count at 37 and 47 outside the high signed-square family",
+    "n": "1739",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["37", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "near-sharp-lucas-rate-360885587",
     "description": "Midpoint baseline for a selected prime pair approaching the sharp public Lucas pass-rate ceiling",
     "n": "360885587",

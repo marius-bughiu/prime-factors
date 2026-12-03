@@ -1,5 +1,31 @@
 [
   {
+    "id": "pointwise-cubic-rare-high-family",
+    "category": "limits",
+    "title": "A signed square test identifies the products with the highest cubic pass rates",
+    "impact": "The high family has probability very close to one in 1,296. Every other full-width input has probability below 1/(72−2⁻¹⁰⁰⁶)², about one in 5,184.",
+    "scope": "Each fixed pair of distinct 1,024-bit primes, for uniform choices of all cubic coefficient pairs or those squarefree at both primes. The high family occupies less than 2⁻¹⁰⁰³ of eligible 2,048-bit products.",
+    "detail": "The square root of 24N+1 must be an integer congruent to 5 modulo 12. Both the high family and the next lower family have deliberately constructed 2,048-bit prime-certified examples. The earlier square formula already gives the factors on the high family.",
+    "sources": [
+      {
+        "label": "Finite bounds and examples",
+        "href": "discoveries/which-balanced-products-maximize-the-cubic-pass-rate.md"
+      },
+      {
+        "label": "Pointwise theorem",
+        "href": "PrimeFactors/CubicReciprocalRateGap.lean"
+      },
+      {
+        "label": "Full-size certificates",
+        "href": "PrimeFactors/CubicReciprocalRateExamples.lean"
+      },
+      {
+        "label": "Frequency proof",
+        "href": "PrimeFactors/CubicReciprocalRateFrequency.lean"
+      }
+    ]
+  },
+  {
     "id": "sharp-lucas-square-certificate",
     "category": "limits",
     "title": "304 square misses certify a Lucas pass rate below one in 1,224 at full width",
