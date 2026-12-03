@@ -1,5 +1,25 @@
 [
   {
+    "id": "irreducible-twin-six-4334723",
+    "description": "Midpoint baseline for the twin pair with six irreducible coefficient matches at its larger prime",
+    "n": "4334723",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["2081", "2083"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "split-mixed-cubic-247",
+    "description": "Small control for seven split matches and zero mixed matches at prime 13 and exponent 19",
+    "n": "247",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["13", "19"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "reciprocal-cubic-36019",
     "description": "Ordinary midpoint baseline for the selected cubic whose two public traces both single out 181",
     "n": "36019",

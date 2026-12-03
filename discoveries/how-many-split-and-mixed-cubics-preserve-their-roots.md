@@ -1,0 +1,19 @@
+# How many split and mixed cubics preserve their three roots?
+
+Fix a prime $p$, an integer $q>p$, and a squarefree polynomial $X^3-rX^2+sX-1$ over $\mathbf F_p$. The three distinct roots have product one. We ask how often raising each root to the $q$th power permutes the same three roots. When all three are in the base field, their number of possible root sets $C$ satisfies
+
+$$6C\le g(g-1)+3(p-1-g),\qquad g=\gcd(p-1,q-1).$$
+
+If the cubic instead has one base root and a conjugate pair in the quadratic field, the count $M$ of coefficient pairs represented by these spectra is exact:
+
+$$2M=\gcd(q-1,p^2-1)+\gcd(q-p,p^2-1)-2g.$$
+
+At $p=5,q=7$, there is one split match and there are two mixed matches. Both attain the corresponding upper bounds. At $p=13,q=19$, there are seven split matches and no mixed matches. These counts concern all coefficient pairs at the specified local prime and exponent. [Split bound](../PrimeFactors/CubicSplitPermutationCount.lean) · [Exact mixed count](../PrimeFactors/CubicMixedPermutationCount.lean) · [Independent finite checks](../tests/test_cubic_split_and_mixed.py)
+
+**Three base roots.** Among the $p-1$ nonzero elements, $g$ are fixed by the power map. A triple fixed pointwise accounts for six ordered pairs of distinct fixed roots. For any such pair $x,y$, the third is already forced by $xyz=1$. Distinct triples therefore use disjoint pairs. Every remaining preserved triple has at least two moved elements. If $x$ moves, its triple contains both $x$ and $x^q$, which again force the third root. At most $g(g-1)/6$ triples are fixed pointwise and at most $(p-1-g)/2$ contain a moved root. [Disjointness and count](../PrimeFactors/CubicSplitPermutationCount.lean)
+
+**A conjugate pair.** Write $y,y^p$ for the two non-base roots. The remaining root is $(y\,y^p)^{-1}$. The $q$th-power map commutes with the $p$th-power map, so a permutation must fix $y$ or take it to its conjugate. These are precisely $y^{q-1}=1$ and $y^{q-p}=1$. Their common roots lie in the base field because the exponents differ by $p-1$. Each equation includes exactly $g$ base roots, which must be removed from its count. The non-base roots form two-element conjugate pairs, and the two seeds in each pair give the same coefficient pair. The exact formula follows from the power-kernel sizes in the cyclic multiplicative group of order $p^2-1$. [Permutation criterion, coefficient equality and exact count](../PrimeFactors/CubicMixedPermutationCount.lean)
+
+A separate theorem starts directly with the $p^2$ canonical coefficient pairs $(r,s)$. It counts those having three distinct roots and the required permutation in an algebraic closure. Each base-split row determines its own triple of units, and every irreducible match belongs to the existing irreducible family. Each remaining row contains at least two non-base roots in the union of the $(q-1)$th and $(q-p)$th roots of unity. Distinct coefficient pairs cannot share any such root. Subtract their two equations at a common nonzero root $y$ to obtain $(r-r')y=s-s'$; if the coefficients differed, this would put $y$ in the base field. This gives a bound for all three types together without requiring a factorization-type label as input. [Canonical coefficient coverage](../PrimeFactors/CubicPermutationTypeCoverage.lean) · [Irreducible family count](../PrimeFactors/CubicIrreducibleFamilyCount.lean)
+
+The small replay loops through every coefficient pair for eight primes from 3 to 23 and every exponent $p<q\le2p$. It checks the power traces by the cubic recurrence and determines the splitting type by counting base-field roots. The arithmetic describes the frequency of a local permutation test when the prime modulus is specified. It provides no estimate of the cost of obtaining either prime of an unknown product. [Replay](../tests/test_cubic_split_and_mixed.py)

@@ -1,5 +1,79 @@
 [
   {
+    "id": "uniform-cubic-pair-mean",
+    "category": "limits",
+    "title": "Two uniformly chosen cubic coefficients rarely give a whole-product pass",
+    "impact": "The probability of both central trace congruences holding is below 2⁻⁹⁹⁹, averaged over eligible 2,048-bit products and the two sampled coefficients.",
+    "scope": "Uniform coefficient pairs modulo each product, either unrestricted or conditioned on three distinct roots at each prime. The estimate concerns simultaneous matches across both primes.",
+    "detail": "At 77 the unrestricted sample has 121 matches among 5,929 pairs. Conditioning on squarefreeness at both primes gives 81 among 4,773. Fixed or deliberately selected coefficients require different analysis.",
+    "sources": [
+      {
+        "label": "Sample space and finite replay",
+        "href": "discoveries/how-often-two-uniform-cubic-coefficients-pass.md"
+      },
+      {
+        "label": "Population proof",
+        "href": "PrimeFactors/CubicCoefficientPopulation.lean"
+      },
+      {
+        "label": "Exact squarefree denominator",
+        "href": "PrimeFactors/CubicRegularCoefficientCount.lean"
+      },
+      {
+        "label": "CRT and local tests",
+        "href": "PrimeFactors/CubicCoefficientSampling.lean"
+      }
+    ]
+  },
+  {
+    "id": "irreducible-cubic-partner-count",
+    "category": "formulas",
+    "title": "Three gcds count irreducible cubics preserved by the partner power",
+    "impact": "For distinct same-width odd primes the conditional fraction at a specified prime p is below 6/p. Among 3,852 irreducible cubics at 107, exactly two pass with exponent 109.",
+    "scope": "Monic norm-one irreducible cubics modulo one known prime. The count takes both primes as inputs. The gap bound at the smaller prime also holds for arbitrary gaps of at least two.",
+    "detail": "Exact twin-prime formulas distinguish both directions. At the larger prime of 2,081 and 2,083 two separate branches give six matches together.",
+    "sources": [
+      {
+        "label": "Exact count and twin examples",
+        "href": "discoveries/how-often-an-irreducible-cubic-permutes-its-roots.md"
+      },
+      {
+        "label": "Count proof",
+        "href": "PrimeFactors/CubicIrreducibleFamilyCount.lean"
+      },
+      {
+        "label": "Gap-dependent theorem",
+        "href": "PrimeFactors/CubicIrreducibleFamilyGap.lean"
+      }
+    ]
+  },
+  {
+    "id": "cubic-counts-split-and-mixed",
+    "category": "formulas",
+    "title": "Splitting type controls how many distinct-root cubics preserve both traces",
+    "impact": "The mixed count is an exact combination of three gcds. At prime 5 and exponent 7, one split and two mixed cubics attain the respective upper bounds.",
+    "scope": "Cubic polynomials with unit root product, three distinct roots and a specified prime p below the exponent q.",
+    "detail": "Over the field of 13 elements at exponent 19 there are seven split matches and no mixed matches. Combining the three local types bounds the full coefficient sample.",
+    "sources": [
+      {
+        "label": "Type counts and examples",
+        "href": "discoveries/how-many-split-and-mixed-cubics-preserve-their-roots.md"
+      },
+      {
+        "label": "Mixed count",
+        "href": "PrimeFactors/CubicMixedPermutationCount.lean"
+      },
+      {
+        "label": "Split bound",
+        "href": "PrimeFactors/CubicSplitPermutationCount.lean"
+      },
+      {
+        "label": "Joint coverage",
+        "href": "PrimeFactors/CubicPermutationTypeCoverage.lean"
+      }
+    ]
+  },
+  {
     "id": "cubic-central-readings-opposite-primes",
     "category": "cases",
     "title": "Two cubic readings select opposite primes of 11,663",
