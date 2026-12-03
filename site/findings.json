@@ -1,5 +1,31 @@
 [
   {
+    "id": "trinomial-window-product-and-center",
+    "category": "limits",
+    "title": "Two trinomial readings determine a whole window around the product",
+    "impact": "At 35, two anchors give all ten values at indices 30 to 39. The extension fails at the next index in both directions.",
+    "scope": "With two 1,024-bit primes, the guaranteed window covers every offset below 2¹⁰²³ from its corresponding anchor. Acquiring the anchor values is a separate calculation.",
+    "detail": "At the central index (N−1)/2 the two genuine readings A and B satisfy N dividing A(A−B) for distinct primes above three. At 2,491 they are 0 and 2,149.",
+    "sources": [
+      {
+        "label": "Window formulas and costs",
+        "href": "discoveries/how-many-trinomial-readings-are-near-the-product.md"
+      },
+      {
+        "label": "Composite and midpoint formulas",
+        "href": "PrimeFactors/CubicHasseWindowProduct.lean"
+      },
+      {
+        "label": "Companion identity",
+        "href": "PrimeFactors/CubicHasseWindowNeighbor.lean"
+      },
+      {
+        "label": "Independent bounded controls",
+        "href": "tests/test_cubic_hasse_windows.py"
+      }
+    ]
+  },
+  {
     "id": "public-translation-coefficient-support",
     "category": "limits",
     "title": "Every useful central-coefficient index already shares a prime with the product",

@@ -2101,3 +2101,6 @@ import PrimeFactors.CubicHasseTrinomialControl
 import PrimeFactors.CubicHasseSupport
 import PrimeFactors.CubicHassePublicSupport
 import PrimeFactors.CubicHasseOffsetSupport
+import PrimeFactors.CubicHasseWindowReflection
+import PrimeFactors.CubicHasseWindowProduct
+import PrimeFactors.CubicHasseWindowNeighbor

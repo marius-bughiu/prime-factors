@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two genuine trinomial residues determine all the nearby residues in a window whose width is limited by the smaller prime. At 35 this predicts ten readings and fails on both sides at the next offset. The upstream cost is obtaining the two anchors themselves. [Window formulas and boundary tests](how-many-trinomial-readings-are-near-the-product.md)
+
 For the mixed cubic polynomial at 209 the only nonzero translation coefficients are 132 at exponent 38 and 198 at exponent 95. Both exponents already reveal 19 by gcd. More generally, nearby lower-order coefficient probes can only survive when a short interval of indices contains a nonunit. [Exact support and limits of probing individual indices](which-translation-exponents-can-carry-a-factor.md)
 
 A short trinomial recurrence describes one translated cubic reading. Even after 32,015 genuine values on 64,367, its equations modulo the product permit 337 possible answers. The true answer is zero at both primes. [Exact range, control and missing input](what-the-trinomial-recurrence-forgets.md)
