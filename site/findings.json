@@ -1,5 +1,31 @@
 [
   {
+    "id": "compressed-first-third-four-rounds",
+    "category": "gains",
+    "title": "15,153 supplied readings determine the whole first third of a 511-bit grid",
+    "impact": "Four rounds suffice for every eligible product. At width 211, seven actual readings of 437 predict all 71 sites.",
+    "scope": "The lists use the public product remainder and answers to earlier rounds. Their construction can require enumerating the possible prime endings.",
+    "detail": "At a 127-bit width the bound is 12,849. Direct measurement in the example reaches position 130, compared with 147 for all 71 sites. At the large widths, a direct acquisition can still extend to about one third of the product.",
+    "sources": [
+      {
+        "label": "Schedules and measurement costs",
+        "href": "discoveries/compressing-the-entire-first-third-of-a-prime-grid.md"
+      },
+      {
+        "label": "Large-width proof",
+        "href": "PrimeFactors/CompressedFirstThirdLargeWidths.lean"
+      },
+      {
+        "label": "Finite sampling and completion",
+        "href": "PrimeFactors/FiniteObservationSchedules.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_compressed_first_third.py"
+      }
+    ]
+  },
+  {
     "id": "first-third-raw-ending-quartic-catalog",
     "category": "formulas",
     "title": "A public catalog of quartics contains every ambiguous first ending",

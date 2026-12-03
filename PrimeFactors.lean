@@ -1962,3 +1962,7 @@ import PrimeFactors.BilinearProductProjection
 import PrimeFactors.BilinearProductSlices
 import PrimeFactors.ShortOddProductProjection
 import PrimeFactors.OddGridFirstThirdQuartics
+import PrimeFactors.FiniteObservationSchedules
+import PrimeFactors.OddThirdWordCells
+import PrimeFactors.CompressedFirstThirdReadings
+import PrimeFactors.CompressedFirstThirdLargeWidths

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a 511-bit prime grid, four successive lists of at most 15,153 supplied parity readings in total determine every reading through the first third. At width 211, seven measured sites on 437 suffice for all 71. Constructing the general lists and acquiring the answers still require additional work. [Schedules and costs](compressing-the-entire-first-third-of-a-prime-grid.md)
+
 Multiplying a public exponent by any power of $N$ leaves every power-difference gcd unchanged on balanced inputs. At a prime, positive exponents $e,f$ give the same collision partition precisely when their gcds with $p-1$ agree. [Exact invariant, full equality of menus and boundary examples](which-power-exponents-give-exactly-the-same-collisions.md)
 
 For any modulus $d=s^2a$ with squarefree $a$, the largest possible number of roots of a monic quadratic is exactly $s2^{\omega(a)}$. The single formula $x(x-s)$ attains it. Without a decomposition, the root count $r$ satisfies the sharp inequality $3r^2\le8d$. [Proof, work required and exhaustive controls](the-most-roots-a-monic-quadratic-can-have.md)

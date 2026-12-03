@@ -1,5 +1,15 @@
 [
   {
+    "id": "compressed-first-third-437",
+    "description": "Midpoint baseline for the 71-site first-third word recovered from seven supplied parities at width 211",
+    "n": "437",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["19", "23"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "split-grid-19366950504469",
     "description": "Ordinary midpoint baseline for a prime product in the split first-third comparison at width 50021",
     "n": "19366950504469",
