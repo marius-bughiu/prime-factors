@@ -1,5 +1,25 @@
 [
   {
+    "id": "sharp-lucas-cell-165169",
+    "description": "Midpoint baseline for equality in the four-cell concentration bound",
+    "n": "165169",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["331", "499"],
+    "remaining": [],
+    "fermat_steps": 9
+  },
+  {
+    "id": "square-menu-620021",
+    "description": "Midpoint baseline for the 304 public square tests certifying a Lucas pass rate below one in 289",
+    "n": "620021",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["739", "839"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "uniform-one-prime-713",
     "description": "Midpoint baseline for the exact local Lucas norm census at primes 23 and 31",
     "n": "713",

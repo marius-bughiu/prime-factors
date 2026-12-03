@@ -1,5 +1,49 @@
 [
   {
+    "id": "lucas-public-square-menu-rate",
+    "category": "limits",
+    "title": "A list of square tests can bound the Lucas pass rate before sampling",
+    "impact": "When all k(k+3) integer-square tests miss, fewer than one in (k+1)² valid norms passes at this particular product.",
+    "scope": "Every pair of distinct 1,024-bit primes and every unit trace. The check uses the product and k. It estimates whole-product matches.",
+    "detail": "At 620,021 all 304 tests miss for k=16. With the prime factors supplied, the exact count is 85 out of 616,869. Ordinary midpoint search takes two positions on this selected example.",
+    "sources": [
+      {
+        "label": "Public certificate and costs",
+        "href": "discoveries/how-square-tests-bound-the-lucas-pass-rate-of-one-product.md"
+      },
+      {
+        "label": "Lean checker and example",
+        "href": "PrimeFactors/LucasRateSquareMenu.lean"
+      }
+    ]
+  },
+  {
+    "id": "lucas-neighbor-twin-pass-gap",
+    "category": "formulas",
+    "title": "One square identifies the only high-rate Lucas case at full width",
+    "impact": "If N+1 is a square, more than one quarter of valid norms passes. Otherwise fewer than one in 24 passes.",
+    "scope": "A fixed product of two distinct 1,024-bit primes, any trace coprime to it, and norms giving unit discriminants.",
+    "detail": "The square identifies twins with center √(N+1). The sharp numerator bound for other neighbor configurations is attained by the smaller primes 331 and 499.",
+    "sources": [
+      {
+        "label": "Pointwise rates and conditions",
+        "href": "discoveries/when-many-norms-pass-at-one-fixed-product.md"
+      },
+      {
+        "label": "Sharp arithmetic bound",
+        "href": "PrimeFactors/LucasNeighborConcentration.lean"
+      },
+      {
+        "label": "Width and probability theorem",
+        "href": "PrimeFactors/LucasNeighborRateGap.lean"
+      },
+      {
+        "label": "Square criteria",
+        "href": "PrimeFactors/LucasRateSquareTests.lean"
+      }
+    ]
+  },
+  {
     "id": "uniform-lucas-either-prime-mean",
     "category": "limits",
     "title": "A random unit norm rarely matches even one prime at full width",

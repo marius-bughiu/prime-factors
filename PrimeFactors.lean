@@ -1989,3 +1989,7 @@ import PrimeFactors.UniformLucasLocalCount
 import PrimeFactors.UniformLucasLocalExact
 import PrimeFactors.UniformLucasLocalPopulation
 import PrimeFactors.LucasSecondReadingCounts
+import PrimeFactors.LucasNeighborConcentration
+import PrimeFactors.LucasNeighborRateGap
+import PrimeFactors.LucasRateSquareTests
+import PrimeFactors.LucasRateSquareMenu
