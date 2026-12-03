@@ -1,5 +1,31 @@
 [
   {
+    "id": "bounded-degree-uniform-curve-family",
+    "category": "limits",
+    "title": "A low-degree family rarely selects a separating curve at random",
+    "impact": "With at least half the parameters admitted at each prime, a uniform draw succeeds with probability below d/2^501 for two 1,024-bit primes and a nonconstant parameter map of degree at most d.",
+    "scope": "Uses the stated published prime-field class-number estimates. The bound includes input-dependent families satisfying the hypotheses. Biased sampling has a different distribution.",
+    "detail": "At 5,429 every admissible Legendre parameter misses. Both factors are 1 modulo 4, and the character sum of every completely split smooth cubic is nonzero at either prime.",
+    "sources": [
+      {
+        "label": "Families, weighting and examples",
+        "href": "discoveries/can-a-one-parameter-curve-family-make-hasse-zeros-common.md"
+      },
+      {
+        "label": "CRT count and full-width bound",
+        "href": "PrimeFactors/CubicHasseParametricCurvesPopulation.lean"
+      },
+      {
+        "label": "Legendre obstruction",
+        "href": "PrimeFactors/CubicHasseParametricCurvesLegendre.lean"
+      },
+      {
+        "label": "Independent counts",
+        "href": "tests/test_cubic_hasse_parametric_curves.py"
+      }
+    ]
+  },
+  {
     "id": "repeated-class-polynomial-roots",
     "category": "formulas",
     "title": "A repeated root can hide a prime from the coordinate gcd",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A low-degree parameterization can concentrate smooth curves only so far. Under the stated prime-field estimates a uniformly sampled parameter succeeds with probability below $d/2^{501}$ for a nonconstant degree-$d$ family admitting at least half the parameters at each full-width prime. Every Legendre choice misses at $61\cdot89$. [Population proof and complete-miss examples](can-a-one-parameter-curve-family-make-hasse-zeros-common.md)
+
 At 221, squaring each of nine readings in a quadratic ring changes the coordinate gcd from 1 to 13. The same correction works in any positive degree using that degree as the exponent. [Why repeated roots matter and what the correction costs](when-a-class-polynomial-has-repeated-roots.md)
 
 Keeping only whether a mixed cubic reading is zero preserves the split prime as its least period. Its Boolean difference table can continue indefinitely modulo the other prime. At 209, knowing only these bits for a hidden cubic constant takes exactly six queries to distinguish one zero residue from four. [Observation model, exact query counts and cost](what-a-boolean-cubic-reading-can-measure.md)
