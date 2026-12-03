@@ -1943,3 +1943,9 @@ import PrimeFactors.OddGridAbsoluteSineMean
 import PrimeFactors.OddGridResonantCoefficientSum
 import PrimeFactors.OddGridRankOneCoefficientBound
 import PrimeFactors.OddGridRankOneThird
+import PrimeFactors.BilinearRelationIntersection
+import PrimeFactors.BilinearResultantRulings
+import PrimeFactors.ShortOddBilinearRelations
+import PrimeFactors.OddBilinearCoefficientHeight
+import PrimeFactors.BilinearRelationMenu
+import PrimeFactors.OddGridBilinearRankBridge

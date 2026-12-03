@@ -1,5 +1,35 @@
 [
   {
+    "id": "bilinear-shapes-short-relation-pairs",
+    "category": "formulas",
+    "title": "Two independent relations usually restrict four possible endings to two normalized shapes",
+    "impact": "The two shapes are roots of explicit quadratics. If the intersection is a whole coordinate line, one additional relation that fails somewhere on it leaves at most one shape.",
+    "scope": "Two candidate pairs of the same product residue modulo a prime. Normalization divides the rival endings by the first ending. An unknown product still requires a source for the relations.",
+    "detail": "At width 29 the example leaves exactly (4,7) and (11,12). Above width 625, every inequivalent pair matching throughout the first third must have at least two independent short relations. Across a menu of m rows, at most m(m−1) normalized shapes can have such relations without a common coordinate line.",
+    "sources": [
+      {
+        "label": "Shape count and two examples",
+        "href": "discoveries/when-two-short-relations-isolate-a-grid-shape.md"
+      },
+      {
+        "label": "Intersection and ruling cases",
+        "href": "PrimeFactors/BilinearRelationIntersection.lean"
+      },
+      {
+        "label": "Finite menu bound",
+        "href": "PrimeFactors/BilinearRelationMenu.lean"
+      },
+      {
+        "label": "Transfer from matching readings",
+        "href": "PrimeFactors/OddGridBilinearRankBridge.lean"
+      },
+      {
+        "label": "Independent enumeration",
+        "href": "tests/test_bilinear_relation_menu.py"
+      }
+    ]
+  },
+  {
     "id": "single-line-odd-relations-first-third",
     "category": "gains",
     "title": "Even eight surviving relations can force two rows to differ in the first third",
