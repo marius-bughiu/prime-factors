@@ -1,5 +1,15 @@
 [
   {
+    "id": "single-cubic-twin-1763",
+    "description": "Small-prime baseline for exactly fourteen forward matches among irreducible norm-one cubics at 41 with partner 43",
+    "n": "1763",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["41", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "three-split-cycles-15481",
     "description": "Ordinary midpoint baseline for a prime pair exhibiting fixed, transposed and three-cycle root triples",
     "n": "15481",

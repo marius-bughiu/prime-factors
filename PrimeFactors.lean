@@ -2018,3 +2018,8 @@ import PrimeFactors.CubicDiscriminantConditioning
 import PrimeFactors.CubicSplitExactFixed
 import PrimeFactors.CubicSplitExactOrbits
 import PrimeFactors.CubicSplitExactCount
+import PrimeFactors.CubicSingleTrace
+import PrimeFactors.CubicSingleRepeated
+import PrimeFactors.CubicSingleTwinTrace
+import PrimeFactors.CubicSingleTwinSlope
+import PrimeFactors.CubicSingleTwinCount

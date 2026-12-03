@@ -1,5 +1,31 @@
 [
   {
+    "id": "one-cubic-trace-twin-exact-count",
+    "category": "formulas",
+    "title": "At the smaller twin prime exactly one in p irreducible cubics passes the forward trace",
+    "impact": "For 107 and 109, exactly 36 of the 3,852 cubics pass the forward check and only two pass both. The forward value determines the reciprocal value in this family.",
+    "scope": "Norm-one irreducible cubics over the smaller prime p of a twin pair with p above 3. The exact enumeration at exponent p+2 also holds for every odd p without a prime-partner requirement.",
+    "detail": "A line through a double point parametrizes the forward equation. Frobenius fixes a set of p+1 possible slopes with at most two exceptions. Outside this family a forward-only pass can occur for irreducible cubics as well.",
+    "sources": [
+      {
+        "label": "Counts and acquisition costs",
+        "href": "discoveries/when-one-cubic-trace-determines-the-other.md"
+      },
+      {
+        "label": "Single-read criterion",
+        "href": "PrimeFactors/CubicSingleTrace.lean"
+      },
+      {
+        "label": "Parametrization",
+        "href": "PrimeFactors/CubicSingleTwinSlope.lean"
+      },
+      {
+        "label": "Exact fraction",
+        "href": "PrimeFactors/CubicSingleTwinCount.lean"
+      }
+    ]
+  },
+  {
     "id": "exact-split-cubic-permutation-count",
     "category": "formulas",
     "title": "Three gcds count every split cubic preserved by the partner power",
