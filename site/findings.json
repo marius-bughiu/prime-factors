@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-row-gcd-stable-at-all-powers",
+    "category": "limits",
+    "title": "Higher precision leaves every Pascal-column gcd unchanged",
+    "impact": "At 851, columns 322 and 324 give different residues modulo 851², but both gcds stay 23 at every positive power.",
+    "scope": "For N = pq with primes p < q < 2p. The theorem covers each individual coefficient of row N−1 at every positive power of N.",
+    "detail": "A successful entry contains exactly one copy of the smaller prime. Every other entry is coprime to N. The full residues can still distinguish columns.",
+    "sources": [
+      {
+        "label": "Residue comparison, proof and scope",
+        "href": "discoveries/can-higher-precision-reveal-more-pascal-columns.md"
+      },
+      {
+        "label": "Power-gcd theorem",
+        "href": "PrimeFactors/NodalPascalLifts.lean"
+      },
+      {
+        "label": "10,606 integer checks",
+        "href": "tests/test_nodal_pascal_lifts.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-row-factor-interval",
     "category": "formulas",
     "title": "The columns that share a prime factor form one exact interval",

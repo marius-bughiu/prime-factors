@@ -1,0 +1,16 @@
+# Can higher precision reveal more Pascal columns?
+
+For distinct primes $p<q<2p$, taking the gcd of an entry in Pascal row $N-1$ with $N^2$, $N^3$, or any higher power gives exactly the same answer as taking its gcd with $N=pq$. The extra digits can distinguish entries that agree modulo $N$. At $N=851=23\cdot37$, for example, the following two selected columns first differ at the second digit. [Lean proof](../PrimeFactors/NodalPascalLifts.lean) · [Exact integer tests](../tests/test_nodal_pascal_lifts.py)
+
+| Column in row 850 | Remainder modulo 851 | Remainder modulo 724,201 | Gcd with every positive power of 851 |
+| ---: | ---: | ---: | ---: |
+| 322 | 460 | 602,117 | 23 |
+| 324 | 460 | 523,825 | 23 |
+
+For every valid column $0\le k<N$ and every $e\ge1$, the gcd of $\binom{N-1}{k}$ with $N^e$ is $p$ on the interval $N-p^2\le k<p^2$ and 1 everywhere else. The earlier theorem locates the interval. The new proof counts carries to show that each successful entry contains exactly one copy of $p$. This classification covers the gcd of each individual entry. The table shows why it leaves open what can be learned from the full residues or comparisons between them. [Original interval proof](../PrimeFactors/NodalPascalSpectrum.lean) · [Valuation and power-gcd proofs](../PrimeFactors/NodalPascalLifts.lean)
+
+To see the carry count, write $N-1$ in base $p$. Its final digit is $p-1$, so subtracting $k$ never borrows from the next digit at this first step. The entire row index is below $p^3$, leaving only one possible borrow. Kummer’s theorem identifies this count with the exponent of $p$ in the entry. In base $q$, the row has just two digits and ends in $q-1$, leaving no possible borrow. [Lean carry count](../PrimeFactors/NodalPascalLifts.lean)
+
+**How far does the conclusion extend?** Farhi proved that the least common multiple of the entries in row $N-1$ is $\operatorname{lcm}(1,\ldots,N)/N$. Taking the exponent of $p$ gives the largest exponent occurring in any column, $\lfloor\log_p N\rfloor-1=\lfloor\log_p q\rfloor$. For the larger prime $q$ the corresponding maximum is zero. It follows that the gcd stays unchanged at every positive precision for *every* column exactly when $q<p^2$. This wider criterion follows from Farhi’s published theorem. The Lean module here proves the interval formula for the balanced range $q<2p$. Beyond the wider threshold, $N=33=3\cdot11$ already shows a change. At column 6 the entry is 906,192, whose gcd increases from 3 to 9 at precision two and stays 9 thereafter. [Farhi’s paper](https://arxiv.org/abs/0906.2295) · [Boundary checks](../tests/test_nodal_pascal_lifts.py)
+
+The bounded replay checked all 10,606 valid columns on the 25 balanced prime pairs with $N\le1000$, including the pair 2 and 3. Exactly 3,578 columns gave the smaller prime. Each entry was divided by its predicted gcd and the quotient checked for coprimality with $N$. This certifies the claim for every exponent on each finite control. The tests also compare gcds directly at exponents 2 and 5. The proof assumes the Pascal entry is available. The precision count does not bound the cost of obtaining it. [Replay](../tests/test_nodal_pascal_lifts.py) · [Costs of the underlying Pascal readout](pascal-readout.md)

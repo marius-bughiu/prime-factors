@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-row-lift-851",
+    "description": "Two columns with common residue 460 modulo 851 split modulo its square but keep gcd 23. Baseline verifies the prime factors separately.",
+    "n": "851",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["23", "37"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "nodal-pascal-spectrum-17363",
     "description": "Columns 7954 through 9408 of Pascal row 17362 share the factor 97 with 17363. The independent baseline finds 97 by trial division and checks both prime factors.",
     "n": "17363",
