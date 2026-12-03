@@ -1,5 +1,15 @@
 [
   {
+    "id": "coincident-elliptic-cubic-readings-1333",
+    "description": "The two rational complex-multiplication traces both give −32 at the selected split primes 31 and 43",
+    "n": "1333",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["31", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "cubic-permutation-sign-1363",
     "description": "Small product with positive whole-plane permutation sign, sharing its low byte with a negative control",
     "n": "1363",

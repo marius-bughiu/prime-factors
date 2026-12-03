@@ -36,6 +36,8 @@ On the equal-coefficient diagonal, a single quadratic reading gives both cubic t
 
 For a supplied factorization, four local splitting types give an exact gcd formula for the number of cubic coefficient pairs that pass. At $33{,}127=157\cdot211$ the formula gives 625 passes, 361 of them squarefree. [Complete count](a-gcd-formula-for-the-complete-cubic-coefficient-plane.md)
 
+The two rational CM traces in the signed discriminant family produce identical readings for all eligible products. On $1{,}333=31\cdot43$ both give $-32$. Every good trace has the same factor-sum residue modulo three. [Elliptic interpretation, cheap branches and costs](which-cubic-traces-give-independent-elliptic-readings.md)
+
 A window of $H$ consecutive trace-three discriminants detects a nonunit no more often than $2H$ consecutive ordinary gcd tests at a uniform starting residue. At full width the hit probability for $2^{40}$ cubic entries is below $2^{-981}$. [Exact window law and comparisons](how-often-a-shifted-cubic-row-hits.md)
 
 One coefficient row already suffices with its exact zero count. At trace three, the row contains $2(p+q)-4$ zeros, while its signed sum reduces to one public Jacobi symbol. At $83\cdot137$ the 436 zeros recover the sum 220. [Row theorem, example and work](what-a-fixed-cubic-discriminant-row-counts.md)

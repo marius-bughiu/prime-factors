@@ -1,5 +1,31 @@
 [
   {
+    "id": "two-cm-cubic-traces-one-reading",
+    "category": "limits",
+    "title": "The two rational CM choices in the cubic discriminant family give identical readings",
+    "impact": "The traces 0 and −6 both give −32 at 1,333. They agree for every product of two distinct primes above three.",
+    "scope": "Among smooth rational traces in this elliptic family, these are the only ones with integral j-invariant. A direct signed row sum takes one Jacobi evaluation per residue.",
+    "detail": "Their common reading vanishes precisely when at least one prime is 2 modulo 3. Every good trace gives the same prime-sum information modulo three. On products congruent to 2 modulo 3 the common CM reading is known from the product alone.",
+    "sources": [
+      {
+        "label": "Curve, formulas and costs",
+        "href": "discoveries/which-cubic-traces-give-independent-elliptic-readings.md"
+      },
+      {
+        "label": "Rational classification",
+        "href": "PrimeFactors/CubicDiscriminantEllipticIntegral.lean"
+      },
+      {
+        "label": "Local and product equalities",
+        "href": "PrimeFactors/CubicDiscriminantEllipticCM.lean"
+      },
+      {
+        "label": "Modulo-three proof",
+        "href": "PrimeFactors/CubicDiscriminantEllipticThird.lean"
+      }
+    ]
+  },
+  {
     "id": "cubic-coefficient-permutation-sign",
     "category": "formulas",
     "title": "The sign of a cubic permutation splits into two local signs",

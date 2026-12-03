@@ -2075,3 +2075,7 @@ import PrimeFactors.CubicPowerRamification
 import PrimeFactors.CubicPowerRamificationProduct
 import PrimeFactors.CubicPowerRamificationPopulation
 import PrimeFactors.CubicPermutationSign
+import PrimeFactors.CubicDiscriminantElliptic
+import PrimeFactors.CubicDiscriminantEllipticCM
+import PrimeFactors.CubicDiscriminantEllipticIntegral
+import PrimeFactors.CubicDiscriminantEllipticThird
