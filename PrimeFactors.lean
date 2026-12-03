@@ -2023,3 +2023,5 @@ import PrimeFactors.CubicSingleRepeated
 import PrimeFactors.CubicSingleTwinTrace
 import PrimeFactors.CubicSingleTwinSlope
 import PrimeFactors.CubicSingleTwinCount
+import PrimeFactors.CubicDiscriminantSum
+import PrimeFactors.CubicDiscriminantSampling

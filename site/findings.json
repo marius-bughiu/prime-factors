@@ -1,5 +1,31 @@
 [
   {
+    "id": "zero-cubic-count-prime-sum",
+    "category": "formulas",
+    "title": "A cubic discriminant count accurate to half the product fixes the exact prime sum",
+    "impact": "At 187 every estimate from 4,573 to 4,759 gives the sum 28 and the factors 11 and 17. The true count is 4,666.",
+    "scope": "A supplied estimate of the number of zero Jacobi signs across all N² coefficient pairs, with distinct primes 5 ≤ p < q < 2p. The count-acquisition problem remains open.",
+    "detail": "The decoder uses one division and one square root after receiving the estimate. For independent uniform sampling, at least 2³⁰⁶⁹ draws are necessary to achieve the required RMS precision at 1,024-bit prime width.",
+    "sources": [
+      {
+        "label": "Decoder, costs and examples",
+        "href": "discoveries/recovering-the-prime-sum-from-a-cubic-discriminant-count.md"
+      },
+      {
+        "label": "Count and factor recovery",
+        "href": "PrimeFactors/CubicDiscriminantSum.lean"
+      },
+      {
+        "label": "Exact sampling error",
+        "href": "PrimeFactors/CubicDiscriminantSampling.lean"
+      },
+      {
+        "label": "Bounded replay",
+        "href": "tests/test_cubic_discriminant_sum.py"
+      }
+    ]
+  },
+  {
     "id": "one-cubic-trace-twin-exact-count",
     "category": "formulas",
     "title": "At the smaller twin prime exactly one in p irreducible cubics passes the forward trace",

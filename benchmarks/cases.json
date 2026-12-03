@@ -1,5 +1,15 @@
 [
   {
+    "id": "zero-cubic-count-187",
+    "description": "Small-prime baseline for recovery from a cubic discriminant count with 93 rows of allowed error",
+    "n": "187",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["11", "17"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "single-cubic-twin-1763",
     "description": "Small-prime baseline for exactly fourteen forward matches among irreducible norm-one cubics at 41 with partner 43",
     "n": "1763",

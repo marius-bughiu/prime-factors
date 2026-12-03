@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+A count of the zero cubic-discriminant signs, accurate to half the product, determines the exact sum of balanced primes. At 187 the true count is 4,666 and 187 consecutive count estimates all give 28. An ordinary uniform sample mean needs at least $2^{3069}$ draws at full width to meet the RMS precision target. [Decoder, assumptions and sampling cost](recovering-the-prime-sum-from-a-cubic-discriminant-count.md)
+
 For a twin-prime pair $p,p+2$ with $p>3$, exactly one in $p$ irreducible norm-one cubics at the smaller prime passes the ordinary trace. At 107 that is 36 of 3,852 cubics. Only two of them pass both traces. [Single and double reading counts](when-one-cubic-trace-determines-the-other.md)
 
 For a completely split, squarefree cubic, three gcds at the specified local prime count all partner-power matches exactly. At prime 113 and exponent 137 there are thirteen, where the previous bound allowed 61. [Exact count and three cycle types](exactly-how-many-split-cubics-preserve-both-traces.md)
