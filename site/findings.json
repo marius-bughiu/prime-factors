@@ -1,5 +1,57 @@
 [
   {
+    "id": "both-lucas-parameters-whole-box",
+    "category": "limits",
+    "title": "Even varying both Lucas parameters rarely produces a whole-product pass",
+    "impact": "For parameter magnitudes through 2²⁵⁶, fewer than one in 2³⁵⁵ eligible products passes anywhere. Through 2⁵¹¹, the fraction stays below one in 2²²⁷.",
+    "scope": "Distinct 1,024-bit primes with a 2,048-bit product. Both parameters may depend on the input. The test uses regular signed parameters and the public Jacobi index.",
+    "detail": "One common count of large divisors of signed prime neighbors covers the entire parameter range. In the 12-bit census, 2 of 14 products pass with parameter magnitudes through three. The usual (3,1) choice misses all 14.",
+    "sources": [
+      {
+        "label": "Mathematics, tables and small census",
+        "href": "discoveries/how-often-varying-both-lucas-parameters-produces-a-pass.md"
+      },
+      {
+        "label": "Five finite bounds",
+        "href": "PrimeFactors/VariableLucasHeightPopulation.lean"
+      },
+      {
+        "label": "Shared count",
+        "href": "PrimeFactors/VariableLucasMenu.lean"
+      },
+      {
+        "label": "Independent arithmetic",
+        "href": "tests/test_variable_lucas_height.py"
+      }
+    ]
+  },
+  {
+    "id": "lucas-public-zero-term-classification",
+    "category": "formulas",
+    "title": "Four parameter families make a Lucas test pass automatically",
+    "impact": "An exact criterion separates the tests whose public term is identically zero from those whose integer term can supply divisibility information.",
+    "scope": "Every odd modulus greater than one at which the discriminant has nonzero Jacobi sign. The result also covers repeated prime factors.",
+    "detail": "The automatic families are P=0 or P² equal to Q, 2Q or 3Q. At 25 two sequences with the same squarefree discriminant give remainders 0 and 15. Unit rescalings preserve every modular pass.",
+    "sources": [
+      {
+        "label": "Classification and examples",
+        "href": "discoveries/which-lucas-parameters-always-pass.md"
+      },
+      {
+        "label": "Equivalence for odd inputs",
+        "href": "PrimeFactors/VariableLucasUniversalPass.lean"
+      },
+      {
+        "label": "Integer zeros and scaling",
+        "href": "PrimeFactors/VariableLucasDegeneracy.lean"
+      },
+      {
+        "label": "Common-index equivalence",
+        "href": "PrimeFactors/VariableLucasRank.lean"
+      }
+    ]
+  },
+  {
     "id": "compressed-first-third-four-rounds",
     "category": "gains",
     "title": "15,153 supplied readings determine the whole first third of a 511-bit grid",

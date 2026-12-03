@@ -1966,3 +1966,9 @@ import PrimeFactors.FiniteObservationSchedules
 import PrimeFactors.OddThirdWordCells
 import PrimeFactors.CompressedFirstThirdReadings
 import PrimeFactors.CompressedFirstThirdLargeWidths
+import PrimeFactors.VariableLucasRank
+import PrimeFactors.VariableLucasDegeneracy
+import PrimeFactors.VariableLucasUniversalPass
+import PrimeFactors.VariableLucasGrowth
+import PrimeFactors.VariableLucasMenu
+import PrimeFactors.VariableLucasHeightPopulation

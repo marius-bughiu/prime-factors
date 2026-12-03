@@ -14,6 +14,8 @@ Allowing the public exponent to be any $kN\pm c$ still gives a collision at eith
 
 For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives less than a $2^{-33}$ chance of any two agreeing at even one prime, averaged over eligible products. Agreement at both primes has probability below $2^{-517}$. [Exact conditional probabilities and population bounds](how-often-independent-fermat-powers-collide.md)
 
+Allow both signed Lucas parameters to depend on the public product, with magnitudes through $2^{511}$. Fewer than one in $2^{227}$ eligible products passes any regular whole-product test in this range. Four parameter families always give an exact zero at the public index. [Population bounds](how-often-varying-both-lucas-parameters-produces-a-pass.md) · [Automatic cases](which-lucas-parameters-always-pass.md)
+
 A Lucas sequence can constrain the sum or the gap using only two public readings. With parameters (3,1), the Jacobi symbol of the product selects which quantity is restricted. Fewer than one in $2^{487}$ eligible full-size products passes the first test. [Exact signed alternatives, examples and rarity proof](how-often-a-lucas-test-restricts-the-factor-sum-or-gap.md)
 
 Even a match at only one prime is rare at full size for the exponent $N-1$. Fewer than one in $2^{230}$ eligible products has any such match among all distinct positive integer arguments up to $2^{256}$. On 536,131, the powers of 3 and 4 coincide at exactly the prime 541. [Exact local criterion, census and finite population bound](when-public-powers-match-at-only-one-prime.md)
