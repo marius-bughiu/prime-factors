@@ -1,5 +1,25 @@
 [
   {
+    "id": "split-grid-19366950504469",
+    "description": "Ordinary midpoint baseline for a prime product in the split first-third comparison at width 50021",
+    "n": "19366950504469",
+    "max_steps": 1200,
+    "status": "complete",
+    "factors": ["4301959", "4501891"],
+    "remaining": [],
+    "fermat_steps": 1136
+  },
+  {
+    "id": "split-grid-1100978516999",
+    "description": "Ordinary midpoint baseline for a prime product in the split first-third comparison at width 50021",
+    "n": "1100978516999",
+    "max_steps": 1200,
+    "status": "complete",
+    "factors": ["1000423", "1100513"],
+    "remaining": [],
+    "fermat_steps": 1193
+  },
+  {
     "id": "fifth-grid-7627769",
     "description": "Ordinary midpoint baseline for the first measured equal-integer-slope row",
     "n": "7627769",

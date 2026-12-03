@@ -1,5 +1,53 @@
 [
   {
+    "id": "first-third-true-prime-endings-population",
+    "category": "gains",
+    "title": "The first third identifies both endings for almost all full-size prime products",
+    "impact": "At the verified 511-bit grid width, fewer than one eligible 2,048-bit product in 2^458 can have an inequivalent rival that matches every supplied first-third reading. The corresponding bound at width 2^127−1 is one in 2^75.",
+    "scope": "Products of distinct 1,024-bit primes whose product has 2,048 bits. Endings are recovered up to swapping and a common sign. The result requires supplied Jacobi-prefix parities.",
+    "detail": "This finite count uses explicit prime counts and allows all nonzero modular rival pairs. The straightforward shared scan to obtain the readings exceeds 2^2045 positions for every eligible input.",
+    "sources": [
+      {
+        "label": "Eligible population, widths and cost",
+        "href": "discoveries/how-often-the-first-third-determines-prime-endings.md"
+      },
+      {
+        "label": "Population proof",
+        "href": "PrimeFactors/OddGridFirstThirdPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "first-third-absolute-ambiguous-endings",
+    "category": "gains",
+    "title": "An absolute ceiling bounds how many true endings can share their first-third readings",
+    "impact": "At most 417,653,215,200 ordered first endings can have any inequivalent rival, for every fixed nonzero product residue and every prime width above 1,250.",
+    "scope": "Modular candidates and supplied first-third readings. The ceiling becomes informative as the width exceeds it.",
+    "detail": "At width 50,021 two selected prime products have 64 short relations yet differ at 5,560 first-third sites. Their first differing Jacobi readings require direct scans through 126,606,681,493 and 7,197,376,603 positions.",
+    "sources": [
+      {
+        "label": "Uniform bound and genuine examples",
+        "href": "discoveries/how-many-true-endings-can-share-a-first-third-word.md"
+      },
+      {
+        "label": "Absolute ceiling",
+        "href": "PrimeFactors/OddGridFirstThirdExceptions.lean"
+      },
+      {
+        "label": "Two-column separation",
+        "href": "PrimeFactors/OddGridSplitResonances.lean"
+      },
+      {
+        "label": "Actual Jacobi readings",
+        "href": "PrimeFactors/OddGridSplitReadings.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_first_third_exception_shapes.py"
+      }
+    ]
+  },
+  {
     "id": "bilinear-shapes-short-relation-pairs",
     "category": "formulas",
     "title": "Two independent relations usually restrict four possible endings to two normalized shapes",
