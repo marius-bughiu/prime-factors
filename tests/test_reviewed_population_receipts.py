@@ -1,0 +1,134 @@
+"""Check the real input files and generated Lean bytes of four published receipts."""
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+TARGETS = {
+    'rectangular_winner_receipt': 'PrimeFactors.RectangularWinners.checked',
+    'trace_population_receipt': 'PrimeFactors.Generated.TracePopulation.counts',
+    'intermediate_menu_receipt': 'PrimeFactors.GeneratedIntermediateMenu.checked',
+    'intermediate_private_shift_receipt': 'PrimeFactors.Generated.PrivateShiftWindow.checked',
+}
+
+
+def capture_drivers(root, commands):
+    """Run the exact entrypoints on copies. Intercept only the final call to Lean."""
+    sys.path.insert(0, str(root))
+    from scripts import factor
+    reads = set()
+    result = {}
+
+    def record_read(event, args):
+        if event != 'open' or not isinstance(args[0], str):
+            return
+        path = Path(args[0]).absolute()
+        if path.is_relative_to(root):
+            relative = path.relative_to(root)
+            if relative.parts[0] in ('research', 'benchmarks'):
+                reads.add(relative.as_posix())
+
+    sys.addaudithook(record_read)
+    for name, command in commands.items():
+        reads.clear()
+        verified = {}
+        def capture(path, theorem):
+            if path.parent != root/'build/site/proofs' or path.name in verified:
+                raise AssertionError(f'unexpected or repeated proof {path}')
+            verified[path.name] = theorem
+        with patch.object(factor, 'verify_file', capture), redirect_stdout(StringIO()):
+            sys.argv = [name, *command[3:]]
+            runpy.run_module(command[2], run_name='__main__')
+        result[name] = dict(reads=sorted(reads), checked=verified)
+    print(json.dumps(result))
+
+
+class ReviewedPopulationReceipts(unittest.TestCase):
+    def test_exact_fixtures_imports_and_proof_bytes(self):
+        from scripts import verify_checks as v
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            inputs = v.Inputs(v.ROOT)
+            reviews = {}
+            for check in v.CHECKS:
+                if check.name not in TARGETS:
+                    continue
+                recipe = v.REVIEWED_GENERATORS.get(check)
+                if not recipe:
+                    continue
+                try:
+                    sources = v.local_imports(v.ROOT, v.ROOT/(check.command[2].replace('.', '/')+'.py'))
+                except v.UntrackedProcess:
+                    continue  # This driver now requires a full replay.
+                if sources is None:
+                    continue
+                data = [v.ROOT/name for name in check.data]
+                if (dict(inputs.entries(data)) != recipe['fixtures'] or
+                        v.digest(v.canonical(inputs.entries(sources))) != recipe['driver_sha256']):
+                    continue  # Intentional fixture/driver changes replay without a narrow record.
+                reviews[check] = recipe
+                for path in [*sources, *data]:
+                    destination = root/path.relative_to(v.ROOT)
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path, destination)
+            if not reviews:
+                self.skipTest('the reviewed input versions have all changed')
+            commands = {c.name: c.command for c in reviews}
+            worker = subprocess.run([sys.executable, '-I', '-B', str(Path(__file__).resolve()),
+                                     '--capture', str(root), json.dumps(commands)],
+                                    check=True, capture_output=True, text=True, cwd=root)
+            report = json.loads(worker.stdout)
+            self.assertEqual(set(report), set(commands))
+            for check, recipe in reviews.items():
+                with self.subTest(name=check.name):
+                    observed = report[check.name]
+                    self.assertEqual(observed['reads'], sorted(check.data))
+                    self.assertEqual(observed['checked'], dict.fromkeys(check.outputs, TARGETS[check.name]))
+                    roots = set()
+                    for name in check.outputs:
+                        data = (root/'build/site/proofs'/name).read_bytes()
+                        self.assertEqual(v.digest(data), recipe['output_sha256'][name])
+                        roots.update(v.benchmark_state.project_imports(data.decode()))
+                    self.assertEqual(roots, set(recipe['roots']))
+                    if check.name == 'intermediate_private_shift_receipt':
+                        for name in roots:
+                            lean = root/name
+                            lean.parent.mkdir(parents=True, exist_ok=True)
+                            lean.write_text('example : True := trivial\n')
+                        self.check_stale_witness(v, root, check)
+
+    def check_stale_witness(self, v, root, check):
+        # A previously successful record and its restored output can both still
+        # exist when a witness changes. The command must get a clean output dir.
+        proofs = root/'build/site/proofs'
+        cache = root/'state'
+        original = {name: (proofs/name).read_bytes() for name in check.outputs}
+        def publish(*args, **kwargs):
+            for name, data in original.items():
+                (proofs/name).write_bytes(data)
+        def reject(*args, **kwargs):
+            self.assertTrue(all(not (proofs/name).exists() for name in check.outputs))
+            raise subprocess.CalledProcessError(1, check.command)
+        self.assertEqual(v.run(check, v.Inputs(root), 'review', cache, publish), 'ran')
+        (root/'benchmarks/unrelated-control.json').write_text('{}')
+        self.assertEqual(v.run(check, v.Inputs(root), 'review', cache, reject), 'reused')
+        witness = root/check.data[0]
+        data = witness.read_bytes()
+        try:
+            witness.write_text('{"different_witness":true}')
+            with redirect_stdout(StringIO()), self.assertRaises(subprocess.CalledProcessError):
+                v.run(check, v.Inputs(root), 'review', cache, reject)
+        finally:
+            witness.write_bytes(data)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--capture']:
+    capture_drivers(Path(sys.argv[2]), json.loads(sys.argv[3]))

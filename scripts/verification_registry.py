@@ -114,12 +114,15 @@ CHECKS = (
         'research/three-target-limits.json', 'research/certified-control.json')),
     experiment('negative_menu_control', '--check', data=('research/negative-menu-control.json',), lean=True),
     experiment('divisor_weight_sectors', '--check', data=RESEARCH, lean=True),
-    experiment('rectangular_winner_receipt', data=RESEARCH, lean=True, proof='rectangular-exact'),
-    experiment('trace_population_receipt', data=RESEARCH, lean=True, proof='trace-population'),
+    experiment('rectangular_winner_receipt', lean=True, proof='rectangular-exact', data=(
+        'research/certified-control.json', 'benchmarks/unit-quartic.json',
+        'research/rectangular-multiplier-products.json', 'research/rectangular-winning-rows.json')),
+    experiment('trace_population_receipt', lean=True, proof='trace-population', data=(
+        'research/certified-control.json', 'benchmarks/unit-quartic.json')),
     experiment('intermediate_menu_receipt', '--check', data=('benchmarks/intermediate-totient-rows.json',), lean=True,
                proof='intermediate-menu-exclusion'),
-    experiment('intermediate_private_shift_receipt', '--check', data=RESEARCH, lean=True,
-               proof='intermediate-private-shift'),
+    experiment('intermediate_private_shift_receipt', '--check', lean=True, proof='intermediate-private-shift',
+               data=('research/certified-control.json', 'benchmarks/unit-quartic.json')),
     experiment('full_width_totient_divisor', '--check', data=RESEARCH, lean=True),
     experiment('fixed_window_digit_packing', '--check', data=(
         'research/fixed-window-digit-packing.json', 'benchmarks/intermediate-totient-rows.json',
@@ -197,6 +200,15 @@ CHECKS = (
 )
 
 
+# These two files supply the actual fresh and crossed prime witnesses to published_controls().
+_PUBLISHED_CONTROL_DIGESTS = {
+    'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925',
+    'benchmarks/unit-quartic.json': '407253ee9b4eb36df4cd324821d2bcc727e0e90e7ebb54a8301d9aca259be1fc',
+}
+_CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSignature.lean',
+                    'PrimeFactors/PartialOrder.lean')
+
+
 # Each reviewed command kernel-checks its generated sources. The first two also
 # compare them with source hashes in the receipt. Pin the raw inputs and the transitive Python
 # driver digest measured by verify_checks. Take the union of project imports
@@ -221,6 +233,48 @@ REVIEWED_GENERATORS = {
         },
         'roots': ('PrimeFactors/ThreeRootTargets.lean', 'PrimeFactors/Certificate.lean',
                   'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
+    },
+    # The reviewed entrypoints emit exactly two public proofs. Both hashes were
+    # matched to an independent checkout's successful kernel receipts. Pin every
+    # observed fixture, including the retrospective rectangular comparison, and
+    # all imports appearing in either output. A change runs the command uncached.
+    **{
+        experiment(name, *args, data=tuple(fixtures), lean=True, proof=prefix): {
+            'driver_sha256': driver,
+            'fixtures': fixtures,
+            'output_sha256': {f'{prefix}-fresh-2048.lean': fresh, f'{prefix}-crossed-2048.lean': crossed},
+            'roots': roots,
+        }
+        for name, args, prefix, fixtures, driver, fresh, crossed, roots in (
+            ('rectangular_winner_receipt', (), 'rectangular-exact', {
+                **_PUBLISHED_CONTROL_DIGESTS,
+                'research/rectangular-multiplier-products.json': '5dd4345b37cd1ddc6f0880f95dcec673f3a54c94cdbdc1535a70f9e623e58d3a',
+                'research/rectangular-winning-rows.json': 'bbd2c57b3fec854ce498dea356b0f3e9c550fa468ea67af474056fa22c7a6aec',
+             },
+             '443d03c4287e8a27a38e0af8e38f864393ecf40760c51ea66d723195e009c170',
+             '13ef62c62359e5d0f9c37154e553c726350e2409684d05ea74a723f2e2662c32',
+             'f469c85ff895d7afa52a43859c3fc8db2bc2eea7f90f69298211ebf1f2852447',
+             (*_CONTROL_IMPORTS, 'PrimeFactors/RectangularRowNormalization.lean',
+              'PrimeFactors/RectangularDistinctProducts.lean')),
+            ('trace_population_receipt', (), 'trace-population', _PUBLISHED_CONTROL_DIGESTS,
+             '5c9d0e37326fb75d3446552fb7a5114ef144a4958016b6cb363715440a656325',
+             '2000b143bece9233eff4675aa0aaa0520bbae27346109acd5adb333148833bac',
+             'bdb5efabf89d675a0a10feb5fba8853cfee324008452587865c0c878215c155d',
+             (*_CONTROL_IMPORTS, 'PrimeFactors/TraceOrderPopulation.lean', 'PrimeFactors/PowerImageDenominator.lean')),
+            ('intermediate_menu_receipt', ('--check',), 'intermediate-menu-exclusion', {
+                'benchmarks/intermediate-totient-rows.json': 'f8fd1324cbb29e3972e7574e5d8ba037be9a7d587c9658003639937521ee627f',
+             },
+             '9387c97e318be6392c1d2cd0843b699bebd2c8d25799167c9946144d2bc7c928',
+             'faaaf126df7c74ae56e0afc755ed9765ee5f7542d13be2475c7616d9e98adf5a',
+             '090431abfddd9e5cd2311706ca95f0e4e5e9f531808206a01c93738ec8a4837a',
+             ('PrimeFactors/IntermediateMenuCertificate.lean',)),
+            ('intermediate_private_shift_receipt', ('--check',), 'intermediate-private-shift',
+             _PUBLISHED_CONTROL_DIGESTS,
+             '75bc7caf493917c6b6c315da22dcfe25303da6f67de5bb7a3406b1627ce73c0d',
+             'cbe73f353737bf9b0dd2f9b986b128e9be3e55e6f373950083b4f963a5194857',
+             '885ce9c2ad0aa0f518f6bdfbca2476f4bb3260382665a9cd60e2bf309977c4b8',
+             (*_CONTROL_IMPORTS, 'PrimeFactors/IntermediatePrivateShiftWindow.lean')),
+        )
     },
     # Both commands publish their fresh and crossed kernel-checked proofs.
     # Exact output bytes are required before a narrow record may be saved or restored.
