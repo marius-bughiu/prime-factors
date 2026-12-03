@@ -1,5 +1,31 @@
 [
   {
+    "id": "boolean-cubic-reading-exact-period-and-query-cost",
+    "category": "limits",
+    "title": "A zero-only cubic reading keeps the hidden period and loses the short difference table",
+    "impact": "At 35 the numeric third differences vanish everywhere. For the zero-only bits, some starting point survives every order modulo 5.",
+    "scope": "The query count assumes a hidden unit parameter and reports only whether the numeric coefficient is zero. At 209 it takes exactly six queries in the worst case to distinguish one zero site from four.",
+    "detail": "At 341 the corresponding sharp count is ten. The zero pattern has period equal to the split prime, and the degree of its Boolean interpolant in that field is one less than the prime. Neither statement makes the oracle cheap to evaluate.",
+    "sources": [
+      {
+        "label": "Observation model and cost",
+        "href": "discoveries/what-a-boolean-cubic-reading-can-measure.md"
+      },
+      {
+        "label": "Finite-difference theorem",
+        "href": "PrimeFactors/CubicHasseBooleanDifferences.lean"
+      },
+      {
+        "label": "Actual period and zero count",
+        "href": "PrimeFactors/CubicHasseBooleanMask.lean"
+      },
+      {
+        "label": "Sharp query theorem",
+        "href": "PrimeFactors/CubicHasseHiddenUnitQueries.lean"
+      }
+    ]
+  },
+  {
     "id": "random-good-curves-rare-at-full-width",
     "category": "limits",
     "title": "A separating curve exists for every balanced pair, but uniform curve draws rarely find one",

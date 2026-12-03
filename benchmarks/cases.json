@@ -1,5 +1,15 @@
 [
   {
+    "id": "ten-hidden-cubic-orbits-341",
+    "description": "The zero-only model at the selected primes 11 and 31 has one singleton and ten possible three-site orbits",
+    "n": "341",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["11", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "random-smooth-curve-population-1591",
     "description": "Exactly 113 of 1,591 equally weighted local curve-label pairs distinguish the selected primes 37 and 43",
     "n": "1591",

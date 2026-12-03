@@ -2129,3 +2129,6 @@ import PrimeFactors.CubicHasseRandomCurvesOrdinary
 import PrimeFactors.CubicHasseRandomCurvesBounds
 import PrimeFactors.CubicHasseRandomCurvesControl
 import PrimeFactors.CubicHasseRandomCurvesFixed
+import PrimeFactors.CubicHasseBooleanDifferences
+import PrimeFactors.CubicHasseBooleanMask
+import PrimeFactors.CubicHasseHiddenUnitQueries
