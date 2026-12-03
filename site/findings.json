@@ -1,5 +1,31 @@
 [
   {
+    "id": "which-primes-a-second-pascal-digit-can-reveal",
+    "category": "limits",
+    "title": "A second Pascal digit tests a public harmonic numerator",
+    "impact": "The same columns reveal 223 on 47,053 and give gcd 1 on 47,897. Through column 708 every such comparison gives gcd 1 for two 1,024-bit primes.",
+    "scope": "Before the smaller prime, compare signed entries whose difference is divided by N. Across all pairs through column 2³⁰, fewer than 2⁸⁶ distinct 1,024-bit primes can divide the resulting public numerators.",
+    "detail": "For columns 1 and 7 the harmonic sum is 223/140. Before the first nonunit the comparison is equivalent to taking a gcd against the numerator. The population bound counts possible primes, including for adaptively chosen endpoints.",
+    "sources": [
+      {
+        "label": "Calculation and scope of the count",
+        "href": "discoveries/what-a-second-pascal-digit-reveals.md"
+      },
+      {
+        "label": "Lift identity",
+        "href": "PrimeFactors/PascalHarmonicLifts.lean"
+      },
+      {
+        "label": "Large-prime population bound",
+        "href": "PrimeFactors/HarmonicIntervalPopulation.lean"
+      },
+      {
+        "label": "Exact integer controls",
+        "href": "tests/test_pascal_harmonic_lifts.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-witness-for-maximum-valuation",
     "category": "formulas",
     "title": "A specified prime selects a Pascal column of maximum valuation",

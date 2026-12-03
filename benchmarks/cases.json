@@ -1,5 +1,15 @@
 [
   {
+    "id": "harmonic-second-pascal-digit-47053",
+    "description": "The normalized difference of signed columns 1 and 7 reveals 223. The harmonic numerator of that interval is the same public integer. Baseline verifies the prime factors separately.",
+    "n": "47053",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["211", "223"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "pascal-peak-witness-155",
     "description": "The column 124 chosen using the prime 5 realizes a second power of 5 at 155. Baseline verifies the prime factors separately.",
     "n": "155",

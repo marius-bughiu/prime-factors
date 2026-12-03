@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A second Pascal digit before the smaller prime tests the numerator of an ordinary harmonic sum. Columns 1 and 7 reveal 223 on 47,053 and give gcd 1 on 47,897. Across all pairs through column $2^{30}$ fewer than $2^{86}$ distinct 1,024-bit primes can occur. [Lift identity, finite population and size cutoff](what-a-second-pascal-digit-reveals.md)
+
 Farhi’s maximum-valuation theorem identifies a column of Pascal row $N-1$ using a supplied prime. At 155, column 124 gives gcd 25 modulo the square. For distinct primes $N=pq$, all columns have $p$-valuation at most one exactly when $q<p^2$. [Formalization, explicit witness and cost](which-pascal-column-attains-the-largest-prime-power.md)
 
 One translation of the degree-$(m+1)$ nodal polynomial detects the smaller prime exactly when $(m-1)(q-p)<p$. At 4,819 the reading succeeds at $m=3$ and misses at $m=6$. Any success costs at least $p(q-p)$ direct binomial updates. [Gap theorem, Fermat comparison and full-width bound](when-a-higher-degree-nodal-reading-hits.md)
