@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+On the equal-coefficient diagonal, a single quadratic reading gives both cubic traces. The exact pass count is 25 at 187 and exceeds one quarter for every twin-prime product. Under uniform full-width product and coefficient draws its mean is below $2^{-997}$. [Diagonal reduction and counts](when-a-reciprocal-cubic-is-just-one-quadratic-reading.md)
+
 For a supplied factorization, four local splitting types give an exact gcd formula for the number of cubic coefficient pairs that pass. At $33{,}127=157\cdot211$ the formula gives 625 passes, 361 of them squarefree. [Complete count](a-gcd-formula-for-the-complete-cubic-coefficient-plane.md)
 
 A count of the zero cubic-discriminant signs, accurate to half the product, determines the exact sum of balanced primes. At 187 the true count is 4,666 and 187 consecutive count estimates all give 28. An ordinary uniform sample mean needs at least $2^{3069}$ draws at full width to meet the RMS precision target. [Decoder, assumptions and sampling cost](recovering-the-prime-sum-from-a-cubic-discriminant-count.md)

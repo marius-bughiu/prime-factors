@@ -2036,3 +2036,8 @@ import PrimeFactors.CubicSplitCanonical
 import PrimeFactors.CubicMixedCanonical
 import PrimeFactors.CubicCanonicalPartition
 import PrimeFactors.CubicCoefficientGcdFormula
+import PrimeFactors.CubicReciprocalSlice
+import PrimeFactors.CubicReciprocalSliceCount
+import PrimeFactors.CubicReciprocalSliceCRT
+import PrimeFactors.CubicReciprocalSliceEndpoints
+import PrimeFactors.CubicReciprocalSlicePopulation

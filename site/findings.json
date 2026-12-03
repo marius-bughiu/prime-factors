@@ -1,5 +1,27 @@
 [
   {
+    "id": "diagonal-cubic-four-gcds",
+    "category": "limits",
+    "title": "A cubic with equal coefficients gives one independent reading",
+    "impact": "The two readings coincide at every index. Exactly 1,369 of 5,183 diagonal coefficients pass on a selected twin-prime product.",
+    "scope": "For distinct odd primes the exact count uses four gcds of their signed neighbors. For a uniform eligible 2,048-bit product and a uniform diagonal coefficient the mean pass probability is below 2⁻⁹⁹⁷.",
+    "detail": "Five integer coefficients always pass at indices greater than one and coprime to six. Combining the known local passes at two different primes counts additional residues using the factorization.",
+    "sources": [
+      {
+        "label": "Count and assumptions",
+        "href": "discoveries/when-a-reciprocal-cubic-is-just-one-quadratic-reading.md"
+      },
+      {
+        "label": "CRT proof",
+        "href": "PrimeFactors/CubicReciprocalSliceCRT.lean"
+      },
+      {
+        "label": "Population bound",
+        "href": "PrimeFactors/CubicReciprocalSlicePopulation.lean"
+      }
+    ]
+  },
+  {
     "id": "complete-cubic-plane-gcd-count",
     "category": "formulas",
     "title": "A fixed number of gcds counts every simultaneous cubic pass",
