@@ -1975,3 +1975,7 @@ import PrimeFactors.VariableLucasHeightPopulation
 import PrimeFactors.VariableLucasReadout
 import PrimeFactors.VariableLucasLocalMenu
 import PrimeFactors.VariableLucasLocalPopulation
+import PrimeFactors.PairedGridWordMultiplicity
+import PrimeFactors.PairedGridWordPopulation
+import PrimeFactors.FirstThirdTranscriptCapacity
+import PrimeFactors.PairedGridSignedSums

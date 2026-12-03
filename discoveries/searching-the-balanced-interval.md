@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two supplied first-third words at the 511- and 521-bit widths determine at most two integer sums except on a fraction below $2^{-458}+2^{-469}$ of eligible products. A square test distinguishes the two in the worked example 563,539. For each fixed product residue the two words separately need 509 and 519 bits to label. [Two-width theorem, example and acquisition cost](how-two-prime-grid-words-combine.md) · [Alphabet lower bounds](how-many-bits-a-first-third-word-contains.md)
+
 On a 511-bit prime grid, four successive lists of at most 15,153 supplied parity readings in total determine every reading through the first third. At width 211, seven measured sites on 437 suffice for all 71. Constructing the general lists and acquiring the answers still require additional work. [Schedules and costs](compressing-the-entire-first-third-of-a-prime-grid.md)
 
 Multiplying a public exponent by any power of $N$ leaves every power-difference gcd unchanged on balanced inputs. At a prime, positive exponents $e,f$ give the same collision partition precisely when their gcds with $p-1$ agree. [Exact invariant, full equality of menus and boundary examples](which-power-exponents-give-exactly-the-same-collisions.md)

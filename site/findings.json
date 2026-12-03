@@ -1,5 +1,53 @@
 [
   {
+    "id": "two-first-third-words-two-integer-sums",
+    "category": "gains",
+    "title": "Two supplied grid words narrow the actual prime sum to two integers",
+    "impact": "The 511- and 521-bit grids leave at most two sums on all eligible products except a fraction below 2⁻⁴⁵⁸ + 2⁻⁴⁶⁹. For 563,539 the two sums are 1,516 and 1,568, and one passes the square test.",
+    "scope": "Both first-third observation words and compatible local representatives are needed. Their acquisition and the search for representatives can be expensive.",
+    "detail": "Taking the sum removes swap ambiguity. The four remaining CRT sign choices form two opposite pairs. The small direct measurement reaches position 216,745, compared with eight ordinary midpoint tests.",
+    "sources": [
+      {
+        "label": "Inputs, agreement and costs",
+        "href": "discoveries/how-two-prime-grid-words-combine.md"
+      },
+      {
+        "label": "Two integer sums",
+        "href": "PrimeFactors/PairedGridSignedSums.lean"
+      },
+      {
+        "label": "Population union bound",
+        "href": "PrimeFactors/PairedGridWordPopulation.lean"
+      },
+      {
+        "label": "Direct Jacobi replay",
+        "href": "tests/test_paired_grid_word_multiplicity.py"
+      }
+    ]
+  },
+  {
+    "id": "exact-binary-length-first-third-words",
+    "category": "limits",
+    "title": "A 511-bit prime grid needs exactly 509 bits to label its first-third words",
+    "impact": "At the 127-, 511- and 521-bit widths, the respective optimal label lengths are 125, 509 and 519 bits.",
+    "scope": "At each fixed unit product residue the encoding handles every modular row. The alphabet permits arbitrary binary labels. Actual site queries can require more bits.",
+    "detail": "After discarding the bounded number of ambiguous endings each remaining observation word represents at most four endings. Counting complete words supplies the matching storage upper bound.",
+    "sources": [
+      {
+        "label": "Storage and query models",
+        "href": "discoveries/how-many-bits-a-first-third-word-contains.md"
+      },
+      {
+        "label": "Matching bounds",
+        "href": "PrimeFactors/FirstThirdTranscriptCapacity.lean"
+      },
+      {
+        "label": "Finite alphabets",
+        "href": "tests/test_first_third_transcript_capacity.py"
+      }
+    ]
+  },
+  {
     "id": "variable-lucas-either-prime-population",
     "category": "limits",
     "title": "A Lucas test seldom matches even one prime across a bounded parameter range",

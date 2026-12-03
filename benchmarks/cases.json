@@ -1,5 +1,15 @@
 [
   {
+    "id": "two-grid-sums-563539",
+    "description": "Ordinary midpoint baseline for the two measured grids giving two integer sum candidates",
+    "n": "563539",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["653", "863"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "one-prime-lucas-2773",
     "description": "Baseline for a six-bit prime pair where the norm −1 and trace 3 give a one-prime Lucas match",
     "n": "2773",
