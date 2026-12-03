@@ -28,6 +28,8 @@ For any fixed eligible full-width product, a uniformly drawn pair of distinct cu
 
 At a smaller prime $p$ with partner $p<q<2p$ dividing $p^2+p+1$, the cubic power map attains a fraction strictly between $2/3-1/(6p)$ and $2/3$ of the local outputs. Every missing row is irreducible. [Images and individual preimages](where-the-cubic-power-map-loses-a-third-of-the-plane.md)
 
+When the whole cubic coefficient map is a permutation, its sign factors into the two local signs. Square permutations and root inversion give explicit public cases. The general local character formula uses a written determinant argument. [Permutation sign, costs and proof status](the-sign-of-the-cubic-coefficient-permutation.md)
+
 On all but a fraction below $2^{-1006}$ of eligible full-width products, the two cubic readings at the product index give a different output for every different coefficient pair. Even on the exceptional products one local map stays injective. [Permutation criterion, finite bounds and costs](when-cubic-powering-permutes-every-coefficient-pair.md)
 
 On the equal-coefficient diagonal, a single quadratic reading gives both cubic traces. The exact pass count is 25 at 187 and exceeds one quarter for every twin-prime product. Under uniform full-width product and coefficient draws its mean is below $2^{-997}$. [Diagonal reduction and counts](when-a-reciprocal-cubic-is-just-one-quadratic-reading.md)

@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-permutation-sign-1363",
+    "description": "Small product with positive whole-plane permutation sign, sharing its low byte with a negative control",
+    "n": "1363",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["29", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "regular-to-singular-cubic-103861",
     "description": "Selected exceptional prime pair with 366 local regular inputs acquiring a repeated root",
     "n": "103861",

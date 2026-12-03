@@ -2074,3 +2074,4 @@ import PrimeFactors.CubicStationaryOrientationCount
 import PrimeFactors.CubicPowerRamification
 import PrimeFactors.CubicPowerRamificationProduct
 import PrimeFactors.CubicPowerRamificationPopulation
+import PrimeFactors.CubicPermutationSign

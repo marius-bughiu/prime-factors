@@ -1,5 +1,27 @@
 [
   {
+    "id": "cubic-coefficient-permutation-sign",
+    "category": "formulas",
+    "title": "The sign of a cubic permutation splits into two local signs",
+    "impact": "The whole-plane sign differs on 851 and 1,363 even though both have the same low byte. Square permutations and root inversion have direct public sign formulas.",
+    "scope": "Lean verifies the CRT sign law and the square and inversion cases. The general known-prime Jacobi formula includes a written argument for its geometric determinant step.",
+    "detail": "A local sign concerns the permutation of every coefficient pair. It is different from the three-root permutation on one stationary pair. The two-prime character formula uses the individual primes, and direct enumeration requires visiting every pair.",
+    "sources": [
+      {
+        "label": "Formula and proof status",
+        "href": "discoveries/the-sign-of-the-cubic-coefficient-permutation.md"
+      },
+      {
+        "label": "Kernel-checked components",
+        "href": "PrimeFactors/CubicPermutationSign.lean"
+      },
+      {
+        "label": "Cycle and determinant controls",
+        "href": "tests/test_cubic_permutation_sign.py"
+      }
+    ]
+  },
+  {
     "id": "cubic-regular-to-singular-probability",
     "category": "limits",
     "title": "A change to zero in the cubic discriminant is observable but exceptionally rare",
