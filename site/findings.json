@@ -1,5 +1,31 @@
 [
   {
+    "id": "single-cubic-discriminant-row",
+    "category": "formulas",
+    "title": "One row of cubic discriminants encodes the prime sum",
+    "impact": "The 52 zero entries in one row for 187 give (52+4)/2 = 28, the sum of its prime factors.",
+    "scope": "For a product of distinct primes above three, the exact zero count at trace three suffices. Direct counting takes one evaluation per residue of the product.",
+    "detail": "The signed sum has a cheap Jacobi formula. The zero count depends on the factors. An elliptic curve point count gives the frequencies of all four possible local root counts when the trace varies.",
+    "sources": [
+      {
+        "label": "Row and point-count formulas",
+        "href": "discoveries/what-a-fixed-cubic-discriminant-row-counts.md"
+      },
+      {
+        "label": "CRT identity",
+        "href": "PrimeFactors/CubicDiscriminantFiberCRT.lean"
+      },
+      {
+        "label": "Signed sum",
+        "href": "PrimeFactors/CubicDiscriminantFiberThree.lean"
+      },
+      {
+        "label": "Local frequencies",
+        "href": "PrimeFactors/CubicDiscriminantFiberPointCount.lean"
+      }
+    ]
+  },
+  {
     "id": "diagonal-cubic-four-gcds",
     "category": "limits",
     "title": "A cubic with equal coefficients gives one independent reading",

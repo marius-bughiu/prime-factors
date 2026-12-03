@@ -1,5 +1,15 @@
 [
   {
+    "id": "single-cubic-row-zero-count-11371",
+    "description": "Two inert primes on the j-invariant-zero curve with 436 singular entries in the trace-three row",
+    "n": "11371",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["83", "137"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "diagonal-cubic-5183",
     "description": "Selected twin-prime example with 1,369 passing diagonal coefficient choices",
     "n": "5183",
