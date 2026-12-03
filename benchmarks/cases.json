@@ -1,5 +1,15 @@
 [
   {
+    "id": "translated-sextic-hasse-reading-527",
+    "description": "On this selected mixed product, the translated cubic coefficient at one is 289 modulo 527, giving gcd 17",
+    "n": "527",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["17", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "distinct-ordered-cubic-permutations-989",
     "description": "Of 1,440 stationary ordered draws at the selected primes 23 and 43, 1,200 give different root permutations and 720 give opposite parities",
     "n": "989",

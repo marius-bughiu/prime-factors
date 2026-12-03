@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A translated coefficient of $X^3+1$ at 527 gives 289, whose gcd with 527 is 17. Thirty of the 31 possible shifts modulo 31 expose that factor. At 2,048 bits the literal coefficient sum at one is longer than $2^{2044}$ terms. [Mixed-prime identity, uniform success rates and acquisition cost](which-shifts-of-a-cubic-with-constant-term-reveal-a-factor.md)
+
 When three cubic roots are chosen in advance, their positions distinguish all six possible permutations at each prime. At 323 the two permutations differ on 576 of 864 stationary draws even though their signs agree on every draw. Two ordinary modular powers suffice for the global comparison. [Exact counts and the cost of choosing the roots](what-naming-the-three-cubic-roots-reveals.md)
 
 Two supplied first-third words at the 511- and 521-bit widths determine at most two integer sums except on a fraction below $2^{-458}+2^{-469}$ of eligible products. A square test distinguishes the two in the worked example 563,539. For each fixed product residue the two words separately need 509 and 519 bits to label. [Two-width theorem, example and acquisition cost](how-two-prime-grid-words-combine.md) · [Alphabet lower bounds](how-many-bits-a-first-third-word-contains.md)

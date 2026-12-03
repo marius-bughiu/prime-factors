@@ -1,5 +1,31 @@
 [
   {
+    "id": "translated-cubic-mixed-modulo-three",
+    "category": "formulas",
+    "title": "A translated cubic coefficient singles out one prime on many shifts",
+    "impact": "For 527, shifting by one gives 289 and exposes 17. Exactly 30 of 31 shifts modulo 31 work.",
+    "scope": "For balanced primes in opposite nonzero classes modulo three, at least one third of all public shifts work. The direct formula at one exceeds 2²⁰⁴⁴ terms on a 2,048-bit input.",
+    "detail": "At 209, 165 of the 209 shifts recover 11. The unshifted coefficient has the same divisibility status at both primes. Lean connects the product-index coefficient to the prime-index polynomials and the prime-field character sum.",
+    "sources": [
+      {
+        "label": "Worked shifts and exact cost",
+        "href": "discoveries/which-shifts-of-a-cubic-with-constant-term-reveal-a-factor.md"
+      },
+      {
+        "label": "Composite polynomial identity",
+        "href": "PrimeFactors/CubicHasseFrobenius.lean"
+      },
+      {
+        "label": "Finite count and direct length",
+        "href": "PrimeFactors/CubicHasseSexticCounts.lean"
+      },
+      {
+        "label": "Independent bounded calculations",
+        "href": "tests/test_cubic_hasse_sextic.py"
+      }
+    ]
+  },
+  {
     "id": "ordered-cubic-roots-see-permutation-disagreement",
     "category": "gains",
     "title": "Three named roots detect disagreements that a sign misses",

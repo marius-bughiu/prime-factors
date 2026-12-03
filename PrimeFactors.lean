@@ -2081,3 +2081,9 @@ import PrimeFactors.CubicDiscriminantEllipticIntegral
 import PrimeFactors.CubicDiscriminantEllipticThird
 import PrimeFactors.CubicOrderedSplit
 import PrimeFactors.CubicOrderedSplitCRT
+import PrimeFactors.CubicHasseCoefficient
+import PrimeFactors.CubicHasseCharacter
+import PrimeFactors.CubicHasseSeparation
+import PrimeFactors.CubicHasseSextic
+import PrimeFactors.CubicHasseSexticCounts
+import PrimeFactors.CubicHasseFrobenius
