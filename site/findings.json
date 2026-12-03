@@ -1,5 +1,31 @@
 [
   {
+    "id": "nodal-menu-184-orders",
+    "category": "gains",
+    "title": "A public list of 184 difference orders suffices in the nodal measurement model",
+    "impact": "At 1,891 the public list includes order 10, which gives the factor 31 at 1,860 of 1,891 starting positions.",
+    "scope": "For two 1,024-bit primes and a 2,048-bit product. One weighted square check handles near-ties. On each remaining input one listed order succeeds on more than three quarters of starting positions.",
+    "detail": "The bound counts supplied high-order differences. A direct difference near the square-root order still needs many translations. When ordinary translations are available, the nodal value at −1 already suffices.",
+    "sources": [
+      {
+        "label": "Counted observations and full cost",
+        "href": "discoveries/how-many-difference-orders-separate-the-nodal-degrees.md"
+      },
+      {
+        "label": "Arithmetic menu",
+        "href": "PrimeFactors/CubicHasseNodalOrderMenuScaled.lean"
+      },
+      {
+        "label": "Uniform-start theorem",
+        "href": "PrimeFactors/CubicHasseNodalOrderMenuReadings.lean"
+      },
+      {
+        "label": "Small complete census",
+        "href": "tests/test_cubic_hasse_nodal_order_menu.py"
+      }
+    ]
+  },
+  {
     "id": "nodal-degree-two-candidates",
     "category": "formulas",
     "title": "One fixed nodal cubic gives two factor candidates for every balanced pair",

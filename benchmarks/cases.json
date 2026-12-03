@@ -1,5 +1,15 @@
 [
   {
+    "id": "nodal-difference-menu-1891",
+    "description": "The public order 10 produces a gcd of 31 at 1860 of 1891 starts. The scaled menu also contains the successful order 14. Baseline verifies the prime factors separately.",
+    "n": "1891",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["31", "61"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "nodal-cubic-measured-and-diagonal-1961",
     "description": "The nodal cubic has order 21 at 1961. Its top difference yields 53. One public diagonal at half-index 22 yields 37. Baseline verifies the prime factors separately.",
     "n": "1961",

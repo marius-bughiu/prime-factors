@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+In the nodal high-order-difference model, one weighted square check and at most 184 public orders suffice at full width. At least one order separates the factors on more than three quarters of starting positions after the square check misses. Computing those differences directly still takes square-root-sized tables. [Proof and direct counts at 1,891](how-many-difference-orders-separate-the-nodal-degrees.md)
+
 For the fixed cubic $X^2(X+1)$, the last nonzero difference yields two candidates on every balanced pair. A single translation at $-1$ gives a simpler diagonal-binomial formula. At 1,961 the public square-root index yields 1,036 and gcd 37 in 22 updates. [Order proof](the-difference-degree-of-a-nodal-cubic.md) · [Single translation and exact first successful index](one-translation-of-the-nodal-cubic.md)
 
 On the same 6,552 smooth curves at 91, the gcd across the readings found a factor for 1,296 curves and the last difference did so for 6,480. For a full-width uniform smooth draw the all-zero chance is below $2^{-1008}$ under the stated class-number estimates. [Measurement comparison, population proof and acquisition cost](how-often-a-random-cubic-order-survives.md)

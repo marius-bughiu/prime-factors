@@ -2153,3 +2153,6 @@ import PrimeFactors.CubicHasseRandomPeak
 import PrimeFactors.CubicHasseNodalDegree
 import PrimeFactors.CubicHasseNodalDegreeTerminal
 import PrimeFactors.CubicHasseNodalAnchor
+import PrimeFactors.CubicHasseNodalOrderMenu
+import PrimeFactors.CubicHasseNodalOrderMenuScaled
+import PrimeFactors.CubicHasseNodalOrderMenuReadings
