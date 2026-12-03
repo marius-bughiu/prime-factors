@@ -2098,3 +2098,6 @@ import PrimeFactors.CubicHasseTrinomialSeries
 import PrimeFactors.CubicHasseTrinomialBlocks
 import PrimeFactors.CubicHasseTrinomialMixed
 import PrimeFactors.CubicHasseTrinomialControl
+import PrimeFactors.CubicHasseSupport
+import PrimeFactors.CubicHassePublicSupport
+import PrimeFactors.CubicHasseOffsetSupport

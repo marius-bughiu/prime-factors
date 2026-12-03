@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For the mixed cubic polynomial at 209 the only nonzero translation coefficients are 132 at exponent 38 and 198 at exponent 95. Both exponents already reveal 19 by gcd. More generally, nearby lower-order coefficient probes can only survive when a short interval of indices contains a nonunit. [Exact support and limits of probing individual indices](which-translation-exponents-can-carry-a-factor.md)
+
 A short trinomial recurrence describes one translated cubic reading. Even after 32,015 genuine values on 64,367, its equations modulo the product permit 337 possible answers. The true answer is zero at both primes. [Exact range, control and missing input](what-the-trinomial-recurrence-forgets.md)
 
 For the same mixed cubic family, varying the unit constant at shift one guarantees at least seven successful readings in every nine choices on average over the full unit set, rising to eight in nine in the favorable prime order. At 3,953 every unit works. Each reading still requires a coefficient at the product index. [Exact degree and CRT count](how-often-a-unit-twist-preserves-the-cubic-coefficient.md)

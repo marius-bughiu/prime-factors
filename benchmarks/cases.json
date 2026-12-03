@@ -1,5 +1,15 @@
 [
   {
+    "id": "sparse-translated-coefficient-support-1643",
+    "description": "Exactly the translation exponents 62, 155 and 248 survive for the cubic X³+1 at the mixed product 1,643",
+    "n": "1643",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["31", "53"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "trinomial-zero-at-both-primes-64367",
     "description": "The exact generalized trinomial vanishes modulo 64,367, even though its selected primes lie in opposite classes modulo three",
     "n": "64367",

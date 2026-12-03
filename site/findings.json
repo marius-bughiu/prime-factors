@@ -1,5 +1,31 @@
 [
   {
+    "id": "public-translation-coefficient-support",
+    "category": "limits",
+    "title": "Every useful central-coefficient index already shares a prime with the product",
+    "impact": "For 209, only the exponents 38 and 95 survive. Their coefficients expose 11, and their indices already expose 19.",
+    "scope": "For any polynomial, a positive index coprime to the odd public input gives zero in the central translation. In the mixed cubic family the first nonzero index is exactly twice the prime congruent to one modulo three.",
+    "detail": "At 1,643 the complete list contains three indices. For an order s places below the central order, every surviving index between s and N has a proper divisor among the gcds of its last s+1 positions with N.",
+    "sources": [
+      {
+        "label": "Complete support and examples",
+        "href": "discoveries/which-translation-exponents-can-carry-a-factor.md"
+      },
+      {
+        "label": "Exact progression",
+        "href": "PrimeFactors/CubicHassePublicSupport.lean"
+      },
+      {
+        "label": "Lower-order probes",
+        "href": "PrimeFactors/CubicHasseOffsetSupport.lean"
+      },
+      {
+        "label": "Independent public expansions",
+        "href": "tests/test_cubic_hasse_public_support.py"
+      }
+    ]
+  },
+  {
     "id": "trinomial-recurrence-block-ambiguity",
     "category": "limits",
     "title": "A short recurrence leaves a full prime's worth of possible answers",
