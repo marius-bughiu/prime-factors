@@ -1,5 +1,27 @@
 [
   {
+    "id": "cubic-regular-to-singular-probability",
+    "category": "limits",
+    "title": "A change to zero in the cubic discriminant is observable but exceptionally rare",
+    "impact": "At 77 the product test changes from a nonzero Jacobi sign to zero on 86 coefficient pairs. At full width the average probability is below 2⁻²⁰²⁸.",
+    "scope": "Uniform eligible 2,048-bit product, followed by uniform coefficient pairs on either the entire plane or its initially regular part. The event involves one input.",
+    "detail": "At 77 exactly 44 changes begin with a positive sign and 42 with a negative sign. Each extra singular input starts as an irreducible cubic at the exceptional prime and maps to a triple root.",
+    "sources": [
+      {
+        "label": "Observed sign changes and counts",
+        "href": "discoveries/how-often-cubic-powering-creates-a-repeated-root.md"
+      },
+      {
+        "label": "CRT identity and signs",
+        "href": "PrimeFactors/CubicPowerRamificationProduct.lean"
+      },
+      {
+        "label": "Population proof",
+        "href": "PrimeFactors/CubicPowerRamificationPopulation.lean"
+      }
+    ]
+  },
+  {
     "id": "observation-cubic-opposite-orientation-rate",
     "category": "limits",
     "title": "A gcd formula counts the stationary rows with opposite signs at the two primes",

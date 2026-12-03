@@ -1,5 +1,15 @@
 [
   {
+    "id": "regular-to-singular-cubic-103861",
+    "description": "Selected exceptional prime pair with 366 local regular inputs acquiring a repeated root",
+    "n": "103861",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["283", "367"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "stationary-cubic-orientation-count-2479",
     "description": "Selected prime pair with 60 opposite-sign rows among 169 regular stationary pairs",
     "n": "2479",

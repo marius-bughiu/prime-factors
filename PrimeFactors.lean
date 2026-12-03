@@ -2071,3 +2071,6 @@ import PrimeFactors.CubicStationaryTranspositionSeeds
 import PrimeFactors.CubicStationaryTransposition
 import PrimeFactors.CubicStationaryTranspositionCRT
 import PrimeFactors.CubicStationaryOrientationCount
+import PrimeFactors.CubicPowerRamification
+import PrimeFactors.CubicPowerRamificationProduct
+import PrimeFactors.CubicPowerRamificationPopulation

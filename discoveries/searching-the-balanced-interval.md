@@ -22,6 +22,8 @@ At $209=11\cdot19$ exactly 36 of the 81 regular stationary coefficient pairs giv
 
 A signed multiplier from one companion-matrix power distinguishes the roots’ orientations on some regular stationary rows. The selected coefficients $(2,-15)$ give 120 at 187, hence opposite signs at 11 and 17. [Signed discriminant identity and checks](the-signed-multiplier-of-a-cubic-discriminant.md)
 
+A regular cubic input can acquire a repeated root detectable by a single change of Jacobi sign to zero. At 77 exactly 86 rows show the change. The full-width average probability is below $2^{-2028}$. [Exact local and global counts](how-often-cubic-powering-creates-a-repeated-root.md)
+
 For any fixed eligible full-width product, a uniformly drawn pair of distinct cubic inputs collides with probability at most $2^{-3071}$. On one random product, even $2^{64}$ independent input draws have probability below $2^{-3950}$ of exhibiting a genuine collision. [Exact fiber counts and sampling law](how-often-two-different-cubic-inputs-have-the-same-output.md)
 
 At a smaller prime $p$ with partner $p<q<2p$ dividing $p^2+p+1$, the cubic power map attains a fraction strictly between $2/3-1/(6p)$ and $2/3$ of the local outputs. Every missing row is irreducible. [Images and individual preimages](where-the-cubic-power-map-loses-a-third-of-the-plane.md)
