@@ -1,5 +1,15 @@
 [
   {
+    "id": "uniform-lucas-norm-2173",
+    "description": "Ordinary midpoint baseline for a member of the twelve-bit uniform Lucas norm census with five passing choices",
+    "n": "2173",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["41", "53"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "two-grid-sums-563539",
     "description": "Ordinary midpoint baseline for the two measured grids giving two integer sum candidates",
     "n": "563539",

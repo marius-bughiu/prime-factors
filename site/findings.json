@@ -1,5 +1,57 @@
 [
   {
+    "id": "exact-lucas-passing-norms",
+    "category": "formulas",
+    "title": "Four gcds give the exact number of passing Lucas norms at every fixed unit trace",
+    "impact": "Exactly 581 out of 36,603 valid norms pass on 37,399. The fraction is one in 63 for every trace coprime to this product.",
+    "scope": "Products of two distinct odd primes. The count uses both primes separately. A local formula also counts roots at every positive index, including repeated characteristic roots.",
+    "detail": "Each choice of the two discriminant signs contributes the square of half their common signed-neighbor gcd minus one. Both public admissibility checks are included. Direct recurrence checks cover all norm choices on 15 small products.",
+    "sources": [
+      {
+        "label": "Formulas and worked fractions",
+        "href": "discoveries/how-many-lucas-norms-pass-at-a-fixed-trace.md"
+      },
+      {
+        "label": "Exact product count",
+        "href": "PrimeFactors/UniformLucasNormExact.lean"
+      },
+      {
+        "label": "Every local index",
+        "href": "PrimeFactors/LucasNormAllIndices.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_lucas_norm_exact_count.py"
+      }
+    ]
+  },
+  {
+    "id": "uniform-lucas-norm-whole-mean",
+    "category": "limits",
+    "title": "A uniformly sampled valid Lucas norm passes with mean probability below 2⁻⁹⁹⁷",
+    "impact": "The bound applies even when the unit trace is chosen after seeing each eligible 2,048-bit product.",
+    "scope": "Choose the product uniformly, then choose a norm uniformly after the two public gcd checks. The same bound holds when drawing from all units. Distributions concentrating on selected norms are outside this statement.",
+    "detail": "Halving each signed neighbor gives four sums of gcd squares over a box of side 2¹⁰²³. The proof counts actual prime products, including every automatic zero in the specified distribution.",
+    "sources": [
+      {
+        "label": "Sampling law and proof",
+        "href": "discoveries/how-many-lucas-norms-pass-at-a-fixed-trace.md"
+      },
+      {
+        "label": "Mean bounds",
+        "href": "PrimeFactors/UniformLucasNormPopulation.lean"
+      },
+      {
+        "label": "Degree and nonvanishing",
+        "href": "PrimeFactors/LucasNormPolynomial.lean"
+      },
+      {
+        "label": "Population denominator",
+        "href": "PrimeFactors/ChebyshevPrimeSample.lean"
+      }
+    ]
+  },
+  {
     "id": "two-first-third-words-two-integer-sums",
     "category": "gains",
     "title": "Two supplied grid words narrow the actual prime sum to two integers",

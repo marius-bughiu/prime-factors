@@ -1979,3 +1979,9 @@ import PrimeFactors.PairedGridWordMultiplicity
 import PrimeFactors.PairedGridWordPopulation
 import PrimeFactors.FirstThirdTranscriptCapacity
 import PrimeFactors.PairedGridSignedSums
+import PrimeFactors.LucasNormPolynomial
+import PrimeFactors.LucasNormExactCount
+import PrimeFactors.LucasNormAllIndices
+import PrimeFactors.UniformLucasNormCount
+import PrimeFactors.UniformLucasNormExact
+import PrimeFactors.UniformLucasNormPopulation
