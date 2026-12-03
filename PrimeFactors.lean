@@ -2143,3 +2143,7 @@ import PrimeFactors.CubicHasseParametricCurvesSplit
 import PrimeFactors.CubicHasseParametricCurvesLegendre
 import PrimeFactors.CubicHasseTrinomialPrecision
 import PrimeFactors.CubicHasseTrinomialPrecisionScaling
+import PrimeFactors.CubicHasseGeneralPeak
+import PrimeFactors.CubicHasseDegreeGap
+import PrimeFactors.CubicHasseDegreeGapDecoder
+import PrimeFactors.CubicHasseDegreeGapMeasurement

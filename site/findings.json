@@ -1,5 +1,35 @@
 [
   {
+    "id": "arbitrary-cubic-three-candidate-inverse",
+    "category": "formulas",
+    "title": "A measured cubic order gives at most three candidate prime factors",
+    "impact": "For 703 the last nonzero difference has order 9. That order and the product give candidates 19, 33 and 21. The top difference itself is 323, whose gcd gives 19.",
+    "scope": "For two distinct balanced odd primes and any integer cubic of degree three at each prime, provided the translated word is nonzero. The direct full-width measurement exceeds 2^1022 shifts.",
+    "detail": "A carry can move the degree at most one position below its cap. When both local degrees tie, 24N+1 is a square. Both possible signs of the weighted gap occur on small products.",
+    "sources": [
+      {
+        "label": "Explanation and cost",
+        "href": "discoveries/how-a-general-cubic-order-identifies-a-prime.md"
+      },
+      {
+        "label": "Measured order",
+        "href": "PrimeFactors/CubicHasseGeneralPeak.lean"
+      },
+      {
+        "label": "Sharp degree bound",
+        "href": "PrimeFactors/CubicHasseDegreeGap.lean"
+      },
+      {
+        "label": "Three-candidate inverse and square test",
+        "href": "PrimeFactors/CubicHasseDegreeGapMeasurement.lean"
+      },
+      {
+        "label": "Examples",
+        "href": "tests/test_cubic_hasse_degree_gap.py"
+      }
+    ]
+  },
+  {
     "id": "trinomial-factorial-precision",
     "category": "limits",
     "title": "Clearing a recurrence denominator can erase both prime residues",

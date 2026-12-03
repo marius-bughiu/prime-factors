@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For any cubic with degree-three reductions, a finite measured order gives at most three candidates for a factor. At 703 the last nonzero difference is 323, whose gcd gives 19. Equal finite degrees at both primes force $24N+1$ to be a square. [Local degree proof, candidate formulas, examples and cost](how-a-general-cubic-order-identifies-a-prime.md)
+
 Clearing the denominator in the trinomial recurrence loses both prime residues at ordinary precision. If the smaller prime is $p$, the first coordinate in a factorial-scaled observation requires precision exponent $(p+1)/2$. [Exact counts, sharper block bounds and small controls](which-trinomial-digits-survive-factorial-scaling.md)
 
 A low-degree parameterization can concentrate smooth curves only so far. Under the stated prime-field estimates a uniformly sampled parameter succeeds with probability below $d/2^{501}$ for a nonconstant degree-$d$ family admitting at least half the parameters at each full-width prime. Every Legendre choice misses at $61\cdot89$. [Population proof and complete-miss examples](can-a-one-parameter-curve-family-make-hasse-zeros-common.md)
