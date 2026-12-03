@@ -1,5 +1,31 @@
 [
   {
+    "id": "two-true-central-trinomial-anchors",
+    "category": "cases",
+    "title": "A second trinomial reading can recover the other prime after a zero",
+    "impact": "At 64,367 the first reading is zero. The second is 4,718 and gives gcd 337. At the unbalanced product 3,089,771 both vanish.",
+    "scope": "Among 348,864 balanced mixed pairs below 15,000, the second reading was nonzero in all 56 first-reading failures. Obtaining the readings at full size remains open.",
+    "detail": "Lean proves the simultaneous vanishing criterion, the shape of the resulting zero window and exclusion of joint zeros at prime gaps up to 26. The finite census leaves the general balanced case open.",
+    "sources": [
+      {
+        "label": "Proof, conditions and census",
+        "href": "discoveries/when-both-central-trinomial-readings-vanish.md"
+      },
+      {
+        "label": "Two-reading criterion",
+        "href": "PrimeFactors/CubicHasseTwoAnchors.lean"
+      },
+      {
+        "label": "Checked product examples",
+        "href": "PrimeFactors/CubicHasseTwoAnchorsControl.lean"
+      },
+      {
+        "label": "Independent bounded replay",
+        "href": "tests/test_cubic_hasse_two_anchors.py"
+      }
+    ]
+  },
+  {
     "id": "opposite-unit-cubic-twists",
     "category": "limits",
     "title": "Both opposite cubic choices can miss the factor on the same product",

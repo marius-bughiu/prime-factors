@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At 64,367 the central trinomial coefficient vanishes, but the next coefficient gives 4,718 and gcd 337. Both vanish at a verified unbalanced product. No joint zero appeared in 348,864 balanced mixed pairs below 15,000. [Exact criterion, controls and scope](when-both-central-trinomial-readings-vanish.md)
+
 The two fixed cubic constants $+1,-1$ can both miss on one mixed product, as they do at 3,105,671. Changing the constant to 2 then exposes 2,351. The negative choice always succeeds for factor gaps through 24 in the stated band, and can fail at gap 26. [Checked example, exact criterion and finite census](when-opposite-cubic-twists-both-vanish.md)
 
 Two genuine trinomial residues determine all the nearby residues in a window whose width is limited by the smaller prime. At 35 this predicts ten readings and fails on both sides at the next offset. The upstream cost is obtaining the two anchors themselves. [Window formulas and boundary tests](how-many-trinomial-readings-are-near-the-product.md)

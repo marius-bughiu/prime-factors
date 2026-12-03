@@ -1,5 +1,15 @@
 [
   {
+    "id": "unbalanced-double-trinomial-zero-3089771",
+    "description": "The two central trinomial residues both vanish on the selected unbalanced mixed pair 59 and 52,369",
+    "n": "3089771",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["59", "52369"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "both-opposite-cubic-twists-vanish-3105671",
     "description": "The two fixed signed twists both vanish on this mixed product, while the third fixed choice gives gcd 2,351",
     "n": "3105671",

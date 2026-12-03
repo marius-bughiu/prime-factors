@@ -2108,3 +2108,5 @@ import PrimeFactors.CubicHassePairedTwists
 import PrimeFactors.CubicHassePairedTwistsControl
 import PrimeFactors.CubicHassePairedTwistsGap
 import PrimeFactors.CubicHassePairedTwistsGapControl
+import PrimeFactors.CubicHasseTwoAnchors
+import PrimeFactors.CubicHasseTwoAnchorsControl
