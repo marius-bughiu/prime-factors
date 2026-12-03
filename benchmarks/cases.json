@@ -1,5 +1,15 @@
 [
   {
+    "id": "translated-cubic-window-2021",
+    "description": "Full starting-position census with the first coinciding branch at window length five",
+    "n": "2021",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["43", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "stationary-cubic-signed-index-3551",
     "description": "Selected regular stationary row with different local signs at 53 and 67",
     "n": "3551",

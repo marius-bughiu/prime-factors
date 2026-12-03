@@ -30,6 +30,8 @@ On the equal-coefficient diagonal, a single quadratic reading gives both cubic t
 
 For a supplied factorization, four local splitting types give an exact gcd formula for the number of cubic coefficient pairs that pass. At $33{,}127=157\cdot211$ the formula gives 625 passes, 361 of them squarefree. [Complete count](a-gcd-formula-for-the-complete-cubic-coefficient-plane.md)
 
+A window of $H$ consecutive trace-three discriminants detects a nonunit no more often than $2H$ consecutive ordinary gcd tests at a uniform starting residue. At full width the hit probability for $2^{40}$ cubic entries is below $2^{-981}$. [Exact window law and comparisons](how-often-a-shifted-cubic-row-hits.md)
+
 One coefficient row already suffices with its exact zero count. At trace three, the row contains $2(p+q)-4$ zeros, while its signed sum reduces to one public Jacobi symbol. At $83\cdot137$ the 436 zeros recover the sum 220. [Row theorem, example and work](what-a-fixed-cubic-discriminant-row-counts.md)
 
 A count of the zero cubic-discriminant signs, accurate to half the product, determines the exact sum of balanced primes. At 187 the true count is 4,666 and 187 consecutive count estimates all give 28. An ordinary uniform sample mean needs at least $2^{3069}$ draws at full width to meet the RMS precision target. [Decoder, assumptions and sampling cost](recovering-the-prime-sum-from-a-cubic-discriminant-count.md)

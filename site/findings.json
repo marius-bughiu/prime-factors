@@ -1,5 +1,27 @@
 [
   {
+    "id": "translated-cubic-window-cost",
+    "category": "limits",
+    "title": "A short run of cubic discriminants gives no advantage over consecutive gcd tests",
+    "impact": "At any window length H, testing 2H ordinary consecutive integers hits a nonunit at least as often as testing H entries of the trace-three cubic row.",
+    "scope": "Uniform starting residue at a fixed product of two distinct primes above three. This compares the same number of linear divisibility tests and counts nonunits, including the whole product.",
+    "detail": "At 2,021, five cubic sites miss from 1,258 starts. Ten ordinary sites miss from 1,221. At full width a cubic window of 2⁴⁰ sites has hit probability below 2⁻⁹⁸¹.",
+    "sources": [
+      {
+        "label": "Census and assumptions",
+        "href": "discoveries/how-often-a-shifted-cubic-row-hits.md"
+      },
+      {
+        "label": "All-width comparison",
+        "href": "PrimeFactors/CubicDiscriminantWindowBaseline.lean"
+      },
+      {
+        "label": "Exact variance",
+        "href": "PrimeFactors/CubicDiscriminantWindowCovariance.lean"
+      }
+    ]
+  },
+  {
     "id": "signed-cubic-discriminant-multiplier",
     "category": "cases",
     "title": "A signed cubic reading distinguishes two primes on a selected stationary row",
