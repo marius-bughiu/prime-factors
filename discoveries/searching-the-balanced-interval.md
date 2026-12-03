@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For each balanced prime pair some smooth curve distinguishes the primes, but a uniformly chosen smooth curve succeeds with probability below $2^{-503}$ on full-width inputs, using published class-number estimates. A list of 1,011 smooth curves fixed in advance still misses some genuine 2,048-bit product. [Uniform sampling and acquisition cost](how-often-a-random-short-curve-separates-two-primes.md) · [Fixed-list theorem](can-a-fixed-list-of-curves-cover-every-full-width-product.md)
+
 One quadratic CM model supplies an additional selection sign. Together with the nine rational fields it covers 1,023/1,024 of the admissible uniform residues. It distinguishes 463 from 631 where the nine others miss. The measurement requires two coordinates per shift. [Proof, direct example and remaining cost](one-quadratic-cm-model-distinguishes-more-primes.md)
 
 An odd low-bit word of the cubic difference order determines one additional bit of the prime. For 209, the order $5\bmod8$ forces $p\equiv11\pmod{16}$. Some even order words leave at most two classes at any width, while another branch at 36,863 has 64 candidates modulo 4,096. [Binary decoding and the cost of obtaining the word](which-prime-bits-a-binary-difference-order-determines.md)

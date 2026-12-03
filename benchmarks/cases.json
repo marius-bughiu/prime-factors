@@ -1,5 +1,15 @@
 [
   {
+    "id": "random-smooth-curve-population-1591",
+    "description": "Exactly 113 of 1,591 equally weighted local curve-label pairs distinguish the selected primes 37 and 43",
+    "n": "1591",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["37", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "quadratic-cm-adds-292153",
     "description": "The discriminant −15 quadratic CM model distinguishes 463 and 631 although the nine rational field choices all miss this product",
     "n": "292153",

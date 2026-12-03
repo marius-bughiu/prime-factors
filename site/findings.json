@@ -1,5 +1,53 @@
 [
   {
+    "id": "random-good-curves-rare-at-full-width",
+    "category": "limits",
+    "title": "A separating curve exists for every balanced pair, but uniform curve draws rarely find one",
+    "impact": "For each full-width 2,048-bit product in scope, one uniformly chosen smooth short curve succeeds with probability below 2⁻⁵⁰³ under the published class-number estimates.",
+    "scope": "Pairs of short Weierstrass coefficients are sampled uniformly conditional on good reduction at both primes. Rational supersingular curve labels determine the exact frequency.",
+    "detail": "At 1,591 the exact fraction is 113/1,591. At 269 times 509 the curve y²=x³+x+5 succeeds where all nine rational CM fields miss. Computing its content still needs the translated readings.",
+    "sources": [
+      {
+        "label": "Exact rates, assumptions and cost",
+        "href": "discoveries/how-often-a-random-short-curve-separates-two-primes.md"
+      },
+      {
+        "label": "Full-width bound",
+        "href": "PrimeFactors/CubicHasseRandomCurvesBounds.lean"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/CubicHasseRandomCurvesPopulation.lean"
+      },
+      {
+        "label": "Checked curve",
+        "href": "PrimeFactors/CubicHasseRandomCurvesControl.lean"
+      }
+    ]
+  },
+  {
+    "id": "fixed-curve-list-misses-some-full-width-products",
+    "category": "limits",
+    "title": "A fixed list of 1,011 smooth curves misses some full-width product",
+    "impact": "Some two genuine 1,024-bit primes have identical local zero-status on every entry of any such list. Their product has 2,048 bits.",
+    "scope": "The curve list is fixed before the input is known. A second bound applies to 638 arbitrary models when bad reduction is recorded as a third state.",
+    "detail": "The finite pigeonhole argument uses an unconditional lower bound on the number of primes in the interval. Curves selected after inspecting the product can have different coverage.",
+    "sources": [
+      {
+        "label": "Scope and counting argument",
+        "href": "discoveries/can-a-fixed-list-of-curves-cover-every-full-width-product.md"
+      },
+      {
+        "label": "Finite list theorem",
+        "href": "PrimeFactors/CubicHasseRandomCurvesFixed.lean"
+      },
+      {
+        "label": "Prime supply",
+        "href": "PrimeFactors/SumResiduePrimePairs.lean"
+      }
+    ]
+  },
+  {
     "id": "quadratic-class-polynomial-extra-cm-sign",
     "category": "gains",
     "title": "A quadratic CM model distinguishes half the residue classes missed by nine fixed fields",
