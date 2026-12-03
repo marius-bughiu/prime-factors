@@ -1,0 +1,17 @@
+# When a translated cubic coefficient can vanish everywhere
+
+Let $f$ be a cubic over the field with $q$ elements, where $q$ is prime. For a second odd prime $p$, set $h=(p-1)/2$. For each translation $c$, consider the coefficient of degree $2h$ in $f(X+c)^h$. **If $p\ne q$, $p<2q$, and $f$ has distinct roots in its algebraic closure, some translation has a nonzero coefficient.** This includes cubics with no root in the base field and curves that are supersingular at $q$. [Proof including scalar extension](../PrimeFactors/CubicHasseTranslationObstruction.lean)
+
+A cubic with a double root and a distinct simple root always gives a surviving coefficient at the double root, after scalar extension if needed. A triple root makes the entire polynomial vanish precisely when $q$ divides $\binom{3h}{2h}$. Indeed, for $f(X)=a(X-u)^3$, the polynomial in the translation is $a^h\binom{3h}{2h}(c-u)^h$. When $p=q$, the translation polynomial is constant. For a smooth cubic in odd characteristic, its value is the classical Hasse invariant, which vanishes exactly for supersingular curves. [Coefficient identity](../PrimeFactors/CubicHasseCoefficient.lean) · [Deuring–Hasse criterion, Theorem 2.1](https://web.math.utk.edu/~finotti/papers/sspol.pdf)
+
+## Why the partner coefficient survives
+
+Translate one root to zero over the algebraic closure and write the cubic as $XG(X)$. Smoothness makes $G(0)\ne0$ and gives the quadratic $G$ a simple root. If the translation polynomial vanished identically, its constant and linear terms would give two consecutive zeros in $G^h$, at degrees $h$ and $h+1$. The linear term has multiplier $2h+1=p$, which is invertible in this field.
+
+Write $G^h=A+X^{h+2}B$, where $A$ contains the coefficients of degree below $h$. The differential operator $P\mapsto GP'-hG'P$ kills $G^h$. Its value on $A$ has degree at most $h$, and its value on the remaining terms is divisible by $X^{h+1}$. Thus it kills $A$ as well. At a simple root $z$ of $G$, factoring $A=(X-z)^mV$ with $V(z)\ne0$ gives $m=h$ in the field. But $A(0)=G(0)^h\ne0$ and $0\le m\le\deg A<h<q$, so this is impossible. The argument works for every integer $0<h<q$ with $q\nmid 2h+1$. [Middle-coefficient and partner theorems](../PrimeFactors/CubicHasseTranslationObstruction.lean)
+
+## How many translations can fail
+
+The existing binomial-carry degree bounds now apply to every smooth cubic. If $p<q$, at most $\lfloor q/3\rfloor$ of the $q$ translations give zero. If $q<p<2q$, at most $\lfloor 2q/3\rfloor$ give zero. Evaluating a reading still requires a coefficient of a polynomial raised to the indicated exponent. The time needed to acquire that coefficient from a public composite remains open. [Carry bounds](../PrimeFactors/HasseShiftDegree.lean) · [Composite coefficient identity](../PrimeFactors/CubicHasseCoefficient.lean)
+
+The bounded check evaluated translated coefficients directly for every short Weierstrass equation across 15 ordered index/field cases with $q=5,7,11,13$. All 1,632 smooth models and all 144 models with a double and simple root survived. Of the 15 triple-root models, seven vanished, exactly as the binomial test predicts. For $f=X^3-X$ in characteristic 7, index 7 gives seven zeros. Index 11 gives values $0,3,1,3,4,6,4$ in translation order. For $f=X^3$, index 11 in characteristic 13 gives thirteen zeros since $13\mid\binom{15}{10}=3003$. [Reproducible tests](../tests/test_cubic_hasse_translation_obstruction.py)

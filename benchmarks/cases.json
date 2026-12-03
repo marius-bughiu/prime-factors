@@ -1,5 +1,15 @@
 [
   {
+    "id": "translated-polynomial-content-1247",
+    "description": "The twenty-site public window and the integer polynomial content both select 43 on the cubic X³+X for 1,247",
+    "n": "1247",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["29", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "translated-sextic-hasse-reading-527",
     "description": "On this selected mixed product, the translated cubic coefficient at one is 289 modulo 527, giving gcd 17",
     "n": "527",

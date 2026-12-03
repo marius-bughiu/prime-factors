@@ -2087,3 +2087,6 @@ import PrimeFactors.CubicHasseSeparation
 import PrimeFactors.CubicHasseSextic
 import PrimeFactors.CubicHasseSexticCounts
 import PrimeFactors.CubicHasseFrobenius
+import PrimeFactors.CubicHasseTranslationObstruction
+import PrimeFactors.CubicHasseContent
+import PrimeFactors.CubicHasseContentExample

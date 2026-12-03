@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The primes dividing all translations of a smooth cubic are precisely those with zero local Hasse invariant. For the selected product 1,247, a public window of 20 shifts gives gcd 43. At 35, omitting the fourth reading can lose this distinction. [Proof, assumptions and cost](which-primes-divide-every-translated-cubic-reading.md)
+
 A translated coefficient of $X^3+1$ at 527 gives 289, whose gcd with 527 is 17. Thirty of the 31 possible shifts modulo 31 expose that factor. At 2,048 bits the literal coefficient sum at one is longer than $2^{2044}$ terms. [Mixed-prime identity, uniform success rates and acquisition cost](which-shifts-of-a-cubic-with-constant-term-reveal-a-factor.md)
 
 When three cubic roots are chosen in advance, their positions distinguish all six possible permutations at each prime. At 323 the two permutations differ on 576 of 864 stationary draws even though their signs agree on every draw. Two ordinary modular powers suffice for the global comparison. [Exact counts and the cost of choosing the roots](what-naming-the-three-cubic-roots-reveals.md)

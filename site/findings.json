@@ -1,5 +1,49 @@
 [
   {
+    "id": "smooth-cubic-window-gcd",
+    "category": "formulas",
+    "title": "A window of translations gives the exact common factor of all readings",
+    "impact": "For 1,247, twenty consecutive readings give gcd 43. At 35, one starting point requires all four readings guaranteed by the bound.",
+    "scope": "For a cubic smooth at both distinct balanced odd primes, any window of the proved length works. The length is about the square root of one third of the product.",
+    "detail": "A prime divides every reading exactly when its own Hasse invariant vanishes. The same divisors occur in the gcd of the integer coefficients. Computing the readings still carries a separate cost.",
+    "sources": [
+      {
+        "label": "Gcd classification and cost",
+        "href": "discoveries/which-primes-divide-every-translated-cubic-reading.md"
+      },
+      {
+        "label": "Window and coefficient theorem",
+        "href": "PrimeFactors/CubicHasseContent.lean"
+      },
+      {
+        "label": "Necessary fourth shift",
+        "href": "PrimeFactors/CubicHasseContentExample.lean"
+      }
+    ]
+  },
+  {
+    "id": "smooth-cubic-partner-polynomial-survives",
+    "category": "formulas",
+    "title": "Every smooth cubic has a surviving shift at a different balanced prime",
+    "impact": "The obstruction that could erase a prime's contribution at every translation cannot occur for a smooth cubic under the proved size condition.",
+    "scope": "The index prime and field prime are distinct and odd, with the index prime less than twice the field prime.",
+    "detail": "For degree three, complete vanishing is possible only for a triple root and an explicit binomial divisibility condition. A double root and a distinct simple root still admit a surviving shift.",
+    "sources": [
+      {
+        "label": "Classification and controls",
+        "href": "discoveries/when-a-translated-cubic-coefficient-can-vanish-everywhere.md"
+      },
+      {
+        "label": "Proof over the splitting field",
+        "href": "PrimeFactors/CubicHasseTranslationObstruction.lean"
+      },
+      {
+        "label": "Bounded replay",
+        "href": "tests/test_cubic_hasse_translation_obstruction.py"
+      }
+    ]
+  },
+  {
     "id": "translated-cubic-mixed-modulo-three",
     "category": "formulas",
     "title": "A translated cubic coefficient singles out one prime on many shifts",
