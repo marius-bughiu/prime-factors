@@ -1,5 +1,31 @@
 [
   {
+    "id": "variable-lucas-either-prime-population",
+    "category": "limits",
+    "title": "A Lucas test seldom matches even one prime across a bounded parameter range",
+    "impact": "For parameter magnitudes through 256, fewer than one in 2⁴⁷⁹ full-size products has any match at either prime. For any one fixed regular pair of magnitude at most four, the fraction is below one in 2⁴⁸⁸.",
+    "scope": "All distinct 1,024-bit prime pairs giving a 2,048-bit product. Parameters may be chosen after seeing the input. Singular and exact-zero families are excluded.",
+    "detail": "At 2,501 two parameter choices match opposite prime factors. In the 392-trial census, eight trials match only the smaller prime, four only the larger prime and six both. The theorem includes exactly-one matches, which yield a proper gcd.",
+    "sources": [
+      {
+        "label": "Table and worked arithmetic",
+        "href": "discoveries/how-often-one-prime-divides-a-lucas-test-term.md"
+      },
+      {
+        "label": "Local equivalence and shared tail",
+        "href": "PrimeFactors/VariableLucasLocalMenu.lean"
+      },
+      {
+        "label": "Bounds for signed parameters",
+        "href": "PrimeFactors/VariableLucasLocalPopulation.lean"
+      },
+      {
+        "label": "Bounded census",
+        "href": "tests/test_variable_lucas_local.py"
+      }
+    ]
+  },
+  {
     "id": "varying-lucas-sum-or-gap-controls",
     "category": "cases",
     "title": "Two public Lucas readings fix a sum or a gap on selected products",

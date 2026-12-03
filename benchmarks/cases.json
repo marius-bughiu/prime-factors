@@ -1,5 +1,15 @@
 [
   {
+    "id": "one-prime-lucas-2773",
+    "description": "Baseline for a six-bit prime pair where the norm −1 and trace 3 give a one-prime Lucas match",
+    "n": "2773",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["47", "59"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "lucas-readout-10084177",
     "description": "Ordinary midpoint baseline for a selected variable-parameter Lucas readout",
     "n": "10084177",
