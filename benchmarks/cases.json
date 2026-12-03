@@ -1,5 +1,15 @@
 [
   {
+    "id": "trinomial-zero-at-both-primes-64367",
+    "description": "The exact generalized trinomial vanishes modulo 64,367, even though its selected primes lie in opposite classes modulo three",
+    "n": "64367",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["191", "337"],
+    "remaining": [],
+    "fermat_steps": 11
+  },
+  {
     "id": "all-unit-cubic-twists-3953",
     "description": "The translated coefficient for every unit constant gives gcd 59 at the selected product 3,953",
     "n": "3953",

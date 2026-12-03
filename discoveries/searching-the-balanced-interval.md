@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A short trinomial recurrence describes one translated cubic reading. Even after 32,015 genuine values on 64,367, its equations modulo the product permit 337 possible answers. The true answer is zero at both primes. [Exact range, control and missing input](what-the-trinomial-recurrence-forgets.md)
+
 For the same mixed cubic family, varying the unit constant at shift one guarantees at least seven successful readings in every nine choices on average over the full unit set, rising to eight in nine in the favorable prime order. At 3,953 every unit works. Each reading still requires a coefficient at the product index. [Exact degree and CRT count](how-often-a-unit-twist-preserves-the-cubic-coefficient.md)
 
 The primes dividing all translations of a smooth cubic are precisely those with zero local Hasse invariant. For the selected product 1,247, a public window of 20 shifts gives gcd 43. At 35, omitting the fourth reading can lose this distinction. [Proof, assumptions and cost](which-primes-divide-every-translated-cubic-reading.md)

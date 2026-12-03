@@ -1,5 +1,31 @@
 [
   {
+    "id": "trinomial-recurrence-block-ambiguity",
+    "category": "limits",
+    "title": "A short recurrence leaves a full prime's worth of possible answers",
+    "impact": "At 64,367, even 32,015 genuine starting values leave 337 possible target residues under the reduced recurrence. The actual residue is zero.",
+    "scope": "For a product pq in the mixed prime classes modulo three, the recurrence permits every multiple of p after the specified initial segment. One further block value modulo q fixes the target.",
+    "detail": "Lean checks the generating function, recurrence, local block freedoms, exact composite ambiguity and the zero example. A direct exact integer calculation independently evaluated the 86,643-bit target coefficient.",
+    "sources": [
+      {
+        "label": "Mathematics and work required",
+        "href": "discoveries/what-the-trinomial-recurrence-forgets.md"
+      },
+      {
+        "label": "Exact ambiguity",
+        "href": "PrimeFactors/CubicHasseTrinomialMixed.lean"
+      },
+      {
+        "label": "Checked counterexample",
+        "href": "PrimeFactors/CubicHasseTrinomialControl.lean"
+      },
+      {
+        "label": "Direct verification",
+        "href": "tests/test_cubic_hasse_trinomial.py"
+      }
+    ]
+  },
+  {
     "id": "varying-a-unit-cubic-constant",
     "category": "gains",
     "title": "Varying the cubic constant raises the guaranteed share of successful readings",

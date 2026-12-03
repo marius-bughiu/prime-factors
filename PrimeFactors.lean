@@ -2093,3 +2093,8 @@ import PrimeFactors.CubicHasseContentExample
 import PrimeFactors.CubicHasseUnitTwists
 import PrimeFactors.CubicHasseUnitTwistDegree
 import PrimeFactors.CubicHasseUnitTwistsCRT
+import PrimeFactors.CubicHasseTrinomial
+import PrimeFactors.CubicHasseTrinomialSeries
+import PrimeFactors.CubicHasseTrinomialBlocks
+import PrimeFactors.CubicHasseTrinomialMixed
+import PrimeFactors.CubicHasseTrinomialControl
