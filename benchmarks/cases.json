@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-peak-witness-155",
+    "description": "The column 124 chosen using the prime 5 realizes a second power of 5 at 155. Baseline verifies the prime factors separately.",
+    "n": "155",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "higher-degree-nodal-anchor-4819",
     "description": "The translated degree-four and degree-seven nodal polynomials give gcds 61 and 1 on the same input. Baseline verifies the prime factors separately.",
     "n": "4819",

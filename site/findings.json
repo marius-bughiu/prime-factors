@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-witness-for-maximum-valuation",
+    "category": "formulas",
+    "title": "A specified prime selects a Pascal column of maximum valuation",
+    "impact": "For 155 and the supplied prime 5, column 124 gives gcd 25 at second precision. No entry in this row is divisible by 125.",
+    "scope": "Lean formalization of Farhi’s theorem for every positive N and every prime p. The selected column uses p.",
+    "detail": "If pʲ ≤ N < pʲ⁺¹, column pʲ−1 attains exponent j−vₚ(N). On a product N=pq of distinct primes the highest exponent of p stays at most one exactly when q<p².",
+    "sources": [
+      {
+        "label": "Known theorem, attribution and calculation",
+        "href": "discoveries/which-pascal-column-attains-the-largest-prime-power.md"
+      },
+      {
+        "label": "Maximum and explicit witness",
+        "href": "PrimeFactors/PascalPeakWitness.lean"
+      },
+      {
+        "label": "1,650 prime-and-row checks",
+        "href": "tests/test_pascal_peak_witness.py"
+      }
+    ]
+  },
+  {
     "id": "higher-degree-nodal-anchor-gap-cost",
     "category": "limits",
     "title": "A higher-degree nodal reading detects a prime only below an exact gap",

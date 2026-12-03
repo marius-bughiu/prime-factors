@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Farhi’s maximum-valuation theorem identifies a column of Pascal row $N-1$ using a supplied prime. At 155, column 124 gives gcd 25 modulo the square. For distinct primes $N=pq$, all columns have $p$-valuation at most one exactly when $q<p^2$. [Formalization, explicit witness and cost](which-pascal-column-attains-the-largest-prime-power.md)
+
 One translation of the degree-$(m+1)$ nodal polynomial detects the smaller prime exactly when $(m-1)(q-p)<p$. At 4,819 the reading succeeds at $m=3$ and misses at $m=6$. Any success costs at least $p(q-p)$ direct binomial updates. [Gap theorem, Fermat comparison and full-width bound](when-a-higher-degree-nodal-reading-hits.md)
 
 Increasing the modulus to any positive power of the product leaves every Pascal-column gcd unchanged on balanced inputs. At 851, two columns split into different residues modulo the square while keeping gcd 23. [Valuations, wider threshold and counterexample](can-higher-precision-reveal-more-pascal-columns.md)
