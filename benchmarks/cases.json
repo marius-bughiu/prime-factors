@@ -1,5 +1,25 @@
 [
   {
+    "id": "cubic-permutation-direction-34948171",
+    "description": "Selected 26-bit control for a failure of cubic injectivity at the larger prime",
+    "n": "34948171",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["5749", "6079"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
+    "id": "cubic-permutation-direction-36638377",
+    "description": "Selected 26-bit control for a failure of cubic injectivity at the smaller prime",
+    "n": "36638377",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["5749", "6373"],
+    "remaining": [],
+    "fermat_steps": 9
+  },
+  {
     "id": "single-cubic-row-zero-count-11371",
     "description": "Two inert primes on the j-invariant-zero curve with 436 singular entries in the trace-three row",
     "n": "11371",

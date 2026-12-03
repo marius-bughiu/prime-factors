@@ -1,5 +1,31 @@
 [
   {
+    "id": "cubic-permutation-exceptional-population",
+    "category": "limits",
+    "title": "Almost every full-width product gives a different cubic output for every input pair",
+    "impact": "Fewer than one in 2¹⁰⁰⁶ eligible products admits even a single collision, across all possible choices of coefficient pairs.",
+    "scope": "Uniform distinct 1,024-bit prime pairs with a 2,048-bit product. The output is the ordered pair of cubic traces at the product index.",
+    "detail": "A collision occurs exactly when one prime divides the other prime squared plus itself plus one. Only one direction can hold in the balanced band. At 77 the map has 4,067 outputs from 5,929 pairs. The finite-field permutation criterion is classical.",
+    "sources": [
+      {
+        "label": "Proof and examples",
+        "href": "discoveries/when-cubic-powering-permutes-every-coefficient-pair.md"
+      },
+      {
+        "label": "CRT classification",
+        "href": "PrimeFactors/CubicPermutationFrequency.lean"
+      },
+      {
+        "label": "Finite population",
+        "href": "PrimeFactors/CubicCyclotomicPartners.lean"
+      },
+      {
+        "label": "Exhaustive controls",
+        "href": "tests/test_cubic_power_permutation.py"
+      }
+    ]
+  },
+  {
     "id": "single-cubic-discriminant-row",
     "category": "formulas",
     "title": "One row of cubic discriminants encodes the prime sum",
