@@ -1,5 +1,15 @@
 [
   {
+    "id": "quadratic-cm-adds-292153",
+    "description": "The discriminant −15 quadratic CM model distinguishes 463 and 631 although the nine rational field choices all miss this product",
+    "n": "292153",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["463", "631"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
     "id": "dyadic-gap-order-36863",
     "description": "The true difference order is two at 191 times 193, and the ordinary gap congruence permits exactly 64 words modulo 4,096",
     "n": "36863",

@@ -1,5 +1,35 @@
 [
   {
+    "id": "quadratic-class-polynomial-extra-cm-sign",
+    "category": "gains",
+    "title": "A quadratic CM model distinguishes half the residue classes missed by nine fixed fields",
+    "impact": "The added field distinguishes 463 from 631 on 292,153. Across admissible uniform residues the fraction covered rises from 511/512 to 1,023/1,024.",
+    "scope": "Each translated reading now has two integer coordinates. The method uses a monic quadratic algebra and explicit good-reduction hypotheses. The required public window still has about √(N/3) readings.",
+    "detail": "At 667 the direct gcd of both coordinates across 15 sites is 29. The selection step uses a quadratic character modulo five, and the measurements require no modular square root.",
+    "sources": [
+      {
+        "label": "Field, examples and acquisition cost",
+        "href": "discoveries/one-quadratic-cm-model-distinguishes-more-primes.md"
+      },
+      {
+        "label": "Field-extension Frobenius law",
+        "href": "PrimeFactors/CubicHasseQuadraticCMField.lean"
+      },
+      {
+        "label": "Coordinate content theorem",
+        "href": "PrimeFactors/CubicHasseQuadraticCM.lean"
+      },
+      {
+        "label": "Ten-model coverage",
+        "href": "PrimeFactors/CubicHasseQuadraticCMCoverage.lean"
+      },
+      {
+        "label": "Independent bounded controls",
+        "href": "tests/test_cubic_hasse_quadratic_cm.py"
+      }
+    ]
+  },
+  {
     "id": "binary-difference-order-words",
     "category": "gains",
     "title": "Some low order bits directly determine one extra prime bit",
