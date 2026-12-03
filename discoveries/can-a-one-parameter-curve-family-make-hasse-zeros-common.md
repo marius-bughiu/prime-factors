@@ -2,6 +2,8 @@
 
 The answer depends on how the parameter changes the curve. If its $j$-invariant is a nonconstant rational function of degree at most $d$ at both primes, a uniformly sampled good parameter has limited scope to favor supersingular curves. For a fixed product of two 1,024-bit primes, if at least half the parameters are admitted at each prime, the chance of a proper translated-grid gcd is **less than $d/2^{501}$**. A degree-six family therefore has success probability below $6/2^{501}$ under these conditions. A family with a constant $j$ can behave quite differently. [Finite fiber count](../PrimeFactors/CubicHasseParametricCurves.lean) · [Full-product probability and published analytic premises](../PrimeFactors/CubicHasseParametricCurvesPopulation.lean)
 
+The miss count here concerns the gcd across all translated readings. At 5,429 the last nonzero difference of one Legendre curve reveals 89 from the same measurements. [Independent calculation](how-often-a-random-cubic-order-survives.md)
+
 ## What is uniform?
 
 Suppose $N=pq$ with distinct primes $p,q>3$. The public input specifies the family. Choose one residue $t\bmod N$ uniformly subject to both of its reductions being admitted. The rules for admissibility may exclude singular curves, poles of a presentation, or additional parameter values separately at each prime. Write $G_p$ for the number of admitted parameters at $p$ and $H_p$ for the number whose Hasse invariant vanishes. Define $G_q,H_q$ in the same way. CRT gives exactly $G_pG_q$ choices, of which

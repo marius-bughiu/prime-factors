@@ -2,6 +2,8 @@
 
 A curve that distinguishes the two primes exists for every product of distinct primes greater than three. For example, the nine rational complex multiplication (CM) fields all miss $269\cdot509$, yet $y^2=x^3+x+5$ distinguishes its primes. At full size, random selection is a poor way to find such a curve. For **each fixed 2,048-bit product of two 1,024-bit primes**, a uniformly chosen smooth coefficient pair has probability **less than $2^{-503}$** of distinguishing them. The probability is over the curve coefficients. The bound also applies when the public product belongs to the class all nine CM fields miss. [Nine-field control](which-rational-cm-curves-distinguish-two-primes.md) · [Full-width bound and its published premises](../PrimeFactors/CubicHasseRandomCurvesBounds.lean)
 
+A second use of the same readings has a different success rate. At 91, taking their last nonzero difference reveals a prime on 6,480 of 6,552 curves, including many curves with ordinary reduction at both primes. [Comparison and full-width result](how-often-a-random-cubic-order-survives.md)
+
 ## What is sampled?
 
 Write $N=pq$. Choose $a,b$ uniformly modulo $N$, conditioned on $\gcd(4a^3+27b^2,N)=1$. This is the smoothness condition for $y^2=x^3+ax+b$ at both primes. At a prime $p$, define $h=(p-1)/2$ and take the coefficient of $X^{p-1}$ in $(X^3+aX+b)^h$ modulo $p$. Vanishing of this Hasse invariant characterizes a supersingular curve. Let $s_p$ count the supersingular $j$-values **in the prime field**. The exact chance of vanishing at just one of the two primes is

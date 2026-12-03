@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On the same 6,552 smooth curves at 91, the gcd across the readings found a factor for 1,296 curves and the last difference did so for 6,480. For a full-width uniform smooth draw the all-zero chance is below $2^{-1008}$ under the stated class-number estimates. [Measurement comparison, population proof and acquisition cost](how-often-a-random-cubic-order-survives.md)
+
 At the same reduced product remainder modulo 9,240, at least 960 different cubic order residues occur on 2,048-bit products under the stated unconditional prime estimate. The wide version allows every one of 483 order bits to vary jointly with 484 product bits fixed, under the stated Dirichlet GRH estimates. [Exact finite populations and examples](can-product-residues-predict-the-cubic-order.md)
 
 For any cubic with degree-three reductions, a finite measured order gives at most three candidates for a factor. At 703 the last nonzero difference is 323, whose gcd gives 19. Equal finite degrees at both primes force $24N+1$ to be a square. [Local degree proof, candidate formulas, examples and cost](how-a-general-cubic-order-identifies-a-prime.md)

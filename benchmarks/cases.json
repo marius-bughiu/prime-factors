@@ -1,5 +1,15 @@
 [
   {
+    "id": "random-smooth-cubic-peak-1829",
+    "description": "The local smooth samples at 31 and 59 have 3 and 6 supersingular labels. The all-zero word has probability 18/1829. Baseline verifies the prime factors separately.",
+    "n": "1829",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["31", "59"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "cubic-order-common-wheel-596951",
     "description": "Three balanced products share remainder 5591 modulo 9240. For 596951 the prime-index expansion gives order 443. Baseline verifies the prime factors separately.",
     "n": "596951",

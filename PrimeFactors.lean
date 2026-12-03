@@ -2149,3 +2149,4 @@ import PrimeFactors.CubicHasseDegreeGapDecoder
 import PrimeFactors.CubicHasseDegreeGapMeasurement
 import PrimeFactors.CubicHasseDegreeWheel
 import PrimeFactors.CubicHasseDegreeWideWords
+import PrimeFactors.CubicHasseRandomPeak

@@ -1,5 +1,27 @@
 [
   {
+    "id": "random-cubic-last-difference",
+    "category": "gains",
+    "title": "The last difference extracts a factor from many more of the same cubic tables",
+    "impact": "Across all 6,552 smooth coefficient pairs at 91, the last nonzero difference found a prime on 6,480 curves. The gcd across the same readings found a prime on 1,296.",
+    "scope": "For a uniformly chosen smooth curve at a balanced product of two 1,024-bit primes, the chance of no finite order is below 2^-1008 under the stated published prime-field estimates. The full translation table remains expensive.",
+    "detail": "The table vanishes exactly when both local invariants vanish. A finite order gives at most three candidate factors. At 5,429 a Legendre curve with ordinary reduction at both primes gives the factor 89.",
+    "sources": [
+      {
+        "label": "Full enumeration and cost",
+        "href": "discoveries/how-often-a-random-cubic-order-survives.md"
+      },
+      {
+        "label": "Population and decoding theorem",
+        "href": "PrimeFactors/CubicHasseRandomPeak.lean"
+      },
+      {
+        "label": "Direct composite-index tests",
+        "href": "tests/test_cubic_hasse_random_peak.py"
+      }
+    ]
+  },
+  {
     "id": "fixed-ending-many-cubic-orders",
     "category": "limits",
     "title": "A fixed product remainder allows many different measured orders",
