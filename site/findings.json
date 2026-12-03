@@ -1,5 +1,31 @@
 [
   {
+    "id": "three-candidates-from-residue-aligned-degree",
+    "category": "formulas",
+    "title": "A higher-degree coefficient reading leaves three factor candidates",
+    "impact": "At 4,891 a quartic gives order 4 and candidates 13, 67 and 96. Division confirms 67.",
+    "scope": "For distinct odd primes p < q < 2p, both known to be 1 modulo m ≥ 2. Requires a nonzero difference table and a polynomial of degree m+1 retaining that degree at both primes.",
+    "detail": "At 4,891 the measurement uses 33 readings and 528 subtractions. The same promises already leave just three direct trial divisors. A product equal to 1 modulo m alone does not supply the required information about each prime.",
+    "sources": [
+      {
+        "label": "Measurement, examples and cost",
+        "href": "discoveries/three-candidates-from-a-higher-degree-reading.md"
+      },
+      {
+        "label": "Recovery and trial-list bound",
+        "href": "PrimeFactors/ResidueAlignedDegreeRecovery.lean"
+      },
+      {
+        "label": "Sharp degree-loss bound",
+        "href": "PrimeFactors/DegreeCarryGap.lean"
+      },
+      {
+        "label": "Direct coefficient tests",
+        "href": "tests/test_residue_aligned_degree.py"
+      }
+    ]
+  },
+  {
     "id": "nodal-menu-184-orders",
     "category": "gains",
     "title": "A public list of 184 difference orders suffices in the nodal measurement model",

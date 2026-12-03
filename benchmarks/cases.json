@@ -1,5 +1,15 @@
 [
   {
+    "id": "residue-aligned-quartic-4891",
+    "description": "The fourth difference of 33 quartic coefficient readings is 67. The three candidates include that factor. Baseline verifies the prime factors separately.",
+    "n": "4891",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["67", "73"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "nodal-difference-menu-1891",
     "description": "The public order 10 produces a gcd of 31 at 1860 of 1891 starts. The scaled menu also contains the successful order 14. Baseline verifies the prime factors separately.",
     "n": "1891",

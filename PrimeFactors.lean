@@ -2156,3 +2156,7 @@ import PrimeFactors.CubicHasseNodalAnchor
 import PrimeFactors.CubicHasseNodalOrderMenu
 import PrimeFactors.CubicHasseNodalOrderMenuScaled
 import PrimeFactors.CubicHasseNodalOrderMenuReadings
+import PrimeFactors.DegreeCarryGap
+import PrimeFactors.ResidueAlignedDegreeDecoder
+import PrimeFactors.ResidueAlignedDegreeMeasurement
+import PrimeFactors.ResidueAlignedDegreeRecovery
