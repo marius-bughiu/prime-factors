@@ -1,5 +1,31 @@
 [
   {
+    "id": "trinomial-factorial-precision",
+    "category": "limits",
+    "title": "Clearing a recurrence denominator can erase both prime residues",
+    "impact": "For 77 the bare factorial becomes visible modulo 77^4. The scaled trinomial coefficient first becomes visible modulo 77^5.",
+    "scope": "For balanced distinct odd primes p < q < 2p, the proof counts all residues compatible with a factorial-scaled observation and unrestricted integer lifts. The recurrence lower bound concerns positive integer scalar normalizations with integral update coefficients.",
+    "detail": "The first recoverable coordinate needs precision exponent (p+1)/2. Both need (q+1)/2. A block supplied with two fresh unscaled states has a smaller, exactly quantified loss.",
+    "sources": [
+      {
+        "label": "Thresholds and examples",
+        "href": "discoveries/which-trinomial-digits-survive-factorial-scaling.md"
+      },
+      {
+        "label": "Compatible residue theorem",
+        "href": "PrimeFactors/CubicHasseTrinomialPrecision.lean"
+      },
+      {
+        "label": "Sharp block normalization",
+        "href": "PrimeFactors/CubicHasseTrinomialPrecisionScaling.lean"
+      },
+      {
+        "label": "Independent checks",
+        "href": "tests/test_cubic_hasse_trinomial_precision.py"
+      }
+    ]
+  },
+  {
     "id": "bounded-degree-uniform-curve-family",
     "category": "limits",
     "title": "A low-degree family rarely selects a separating curve at random",

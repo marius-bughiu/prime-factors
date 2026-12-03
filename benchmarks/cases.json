@@ -1,5 +1,15 @@
 [
   {
+    "id": "trinomial-factorial-precision-5063",
+    "description": "The unscaled central trinomial term is 3735 modulo 5063. Its zero digit modulo 83 can delay detection after factorial scaling. Baseline verifies the prime factors separately.",
+    "n": "5063",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["61", "83"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "split-legendre-total-miss-5429",
     "description": "Both primes are one modulo four. Every admissible Legendre parameter has nonzero Hasse invariant at both primes. Baseline certificate checks the factorization independently.",
     "n": "5429",
