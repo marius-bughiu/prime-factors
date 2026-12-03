@@ -1,5 +1,27 @@
 [
   {
+    "id": "complete-cubic-plane-gcd-count",
+    "category": "formulas",
+    "title": "A fixed number of gcds counts every simultaneous cubic pass",
+    "impact": "For 33,127 the formula predicts 625 passing coefficient pairs. Exactly 361 have distinct roots at both primes.",
+    "scope": "The formula takes the two distinct odd primes as inputs. It measures the success rate of the cubic test on a known factorization.",
+    "detail": "The proof counts distinct split, mixed, irreducible, and repeated-root cubics separately and combines the local counts. Direct recurrence checks reproduce the global count on four small products.",
+    "sources": [
+      {
+        "label": "Formula and counting argument",
+        "href": "discoveries/a-gcd-formula-for-the-complete-cubic-coefficient-plane.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/CubicCoefficientGcdFormula.lean"
+      },
+      {
+        "label": "Independent recurrence census",
+        "href": "tests/test_cubic_coefficient_gcd_formula.py"
+      }
+    ]
+  },
+  {
     "id": "pointwise-cubic-rare-high-family",
     "category": "limits",
     "title": "A signed square test identifies the products with the highest cubic pass rates",

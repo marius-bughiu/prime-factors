@@ -2032,3 +2032,7 @@ import PrimeFactors.CubicReciprocalRateCounts
 import PrimeFactors.CubicReciprocalRateGap
 import PrimeFactors.CubicReciprocalRateExamples
 import PrimeFactors.CubicReciprocalRateFrequency
+import PrimeFactors.CubicSplitCanonical
+import PrimeFactors.CubicMixedCanonical
+import PrimeFactors.CubicCanonicalPartition
+import PrimeFactors.CubicCoefficientGcdFormula

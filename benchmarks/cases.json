@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-four-part-count-33127",
+    "description": "Midpoint control for the cubic pass census at the known primes 157 and 211",
+    "n": "33127",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["157", "211"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "cubic-pointwise-1739",
     "description": "Small-field control for the two-sided stationary count at 37 and 47 outside the high signed-square family",
     "n": "1739",
