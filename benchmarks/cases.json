@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-distinct-collision-count-5917",
+    "description": "Selected exceptional pair with a checked baseline and an exact ordered collision count",
+    "n": "5917",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["61", "97"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "exceptional-cubic-image-13589",
     "description": "Selected prime pair with 7,627 attained cubic outputs out of 11,449 at the smaller prime",
     "n": "13589",

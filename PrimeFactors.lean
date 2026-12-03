@@ -2056,3 +2056,7 @@ import PrimeFactors.CubicPermutationFrequency
 import PrimeFactors.CubicPowerImageTorus
 import PrimeFactors.CubicPowerImage
 import PrimeFactors.CubicPowerImageFibers
+import PrimeFactors.CubicPowerCollision
+import PrimeFactors.CubicPowerCollisionCRT
+import PrimeFactors.CubicPowerCollisionPopulation
+import PrimeFactors.CubicPowerCollisionSampling

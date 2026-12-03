@@ -1,5 +1,27 @@
 [
   {
+    "id": "cubic-coefficient-collision-sampling",
+    "category": "limits",
+    "title": "Two random, different cubic inputs almost never produce the same output",
+    "impact": "Even 2⁶⁴ uniform input draws on one uniformly chosen full-width product have probability below 2⁻³⁹⁵⁰ of showing a collision between different inputs.",
+    "scope": "For each fixed eligible product a uniform ordered pair of distinct coefficient choices collides with probability at most 2⁻³⁰⁷¹. The bound applies to equality of both readings.",
+    "detail": "At 77 a complete census gives 12,642 ordered collisions among 5,929 possible inputs. Counting pairs in each output fiber explains why the loss of about a third of the local outputs on exceptional products is so difficult to see modulo the whole product.",
+    "sources": [
+      {
+        "label": "Counts and sampling assumptions",
+        "href": "discoveries/how-often-two-different-cubic-inputs-have-the-same-output.md"
+      },
+      {
+        "label": "CRT identity",
+        "href": "PrimeFactors/CubicPowerCollisionCRT.lean"
+      },
+      {
+        "label": "Sampling theorem",
+        "href": "PrimeFactors/CubicPowerCollisionSampling.lean"
+      }
+    ]
+  },
+  {
     "id": "exceptional-cubic-image-fibers",
     "category": "formulas",
     "title": "At an exceptional prime, the cubic map misses about one third of the coefficient pairs",
