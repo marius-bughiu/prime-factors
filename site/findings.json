@@ -1,5 +1,31 @@
 [
   {
+    "id": "sharp-lucas-square-certificate",
+    "category": "limits",
+    "title": "304 square misses certify a Lucas pass rate below one in 1,224 at full width",
+    "impact": "The same public square tests previously gave one in 289. The stronger bound is approached to 99.9975% by a selected smaller prime pair.",
+    "scope": "Distinct same-width 1,024-bit primes, positive k, with L=k+1 through 2³³⁸. Requires all public tests to miss. Integer-model sharpness does not assume infinitely many prime pairs.",
+    "detail": "The strongest remaining cofactor slope is L+1 to L. The other three gcd cells can be bounded tightly enough to prove a rate below 1/[4L(L+1)]. At a=9 the k=1 bound can fail, so the width condition matters.",
+    "sources": [
+      {
+        "label": "Sharpness, width and examples",
+        "href": "discoveries/how-close-a-lucas-square-certificate-comes-to-its-ceiling.md"
+      },
+      {
+        "label": "Rate theorem",
+        "href": "PrimeFactors/LucasSquareRateSharp.lean"
+      },
+      {
+        "label": "All square obstructions",
+        "href": "PrimeFactors/LucasSquareRateSharpObstructions.lean"
+      },
+      {
+        "label": "Consecutive slopes",
+        "href": "PrimeFactors/LucasSquareRateSharpFamily.lean"
+      }
+    ]
+  },
+  {
     "id": "zero-cubic-count-prime-sum",
     "category": "formulas",
     "title": "A cubic discriminant count accurate to half the product fixes the exact prime sum",

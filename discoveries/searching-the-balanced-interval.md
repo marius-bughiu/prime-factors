@@ -30,6 +30,8 @@ A uniformly chosen pair of cubic coefficients gives both central congruences mod
 
 At 11,663 two public cubic traces select opposite primes. If both traces match their initial values at the same prime, taking the partner power permutes the three cubic roots. Their orders then all divide one of two explicit integers. The example uses twins for which the elementary square test already succeeds. [Traces and costs](what-a-cubic-trace-at-the-product-reveals.md) · [Sharp order constraints](what-two-perrin-traces-determine-about-three-roots.md)
 
+At 1,024-bit prime width, the same 304 square tests at $k=16$ certify a whole-product Lucas pass rate below one in 1,224 whenever every test misses. A selected smaller prime pair satisfying the size premise reaches 99.9975% of this ceiling. [Width condition and sharpness](how-close-a-lucas-square-certificate-comes-to-its-ceiling.md)
+
 At a fixed pair of distinct 1,024-bit primes, the whole-product Lucas pass rate exceeds one quarter for twins and lies below one in 24 otherwise. Testing whether $N+1$ is a square recognizes the twins. A longer product-only square test can certify smaller upper bounds. At 620,021 it gives one in 289 before sampling any norm. [Pointwise gap](when-many-norms-pass-at-one-fixed-product.md) · [Finite square certificate](how-square-tests-bound-the-lucas-pass-rate-of-one-product.md)
 
 A uniformly drawn unit norm hits either prime with mean probability below $2^{-987}$. Across $2^{480}$ such draws the bound is $2^{-507}$. At any fixed product one can also count the exact four gcd outcomes at a second index among first-test passes. [Local mean](how-often-a-uniform-lucas-norm-hits-either-prime.md) · [Second-index count](how-many-passing-norms-survive-the-second-lucas-reading.md)

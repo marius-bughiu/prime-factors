@@ -2025,3 +2025,6 @@ import PrimeFactors.CubicSingleTwinSlope
 import PrimeFactors.CubicSingleTwinCount
 import PrimeFactors.CubicDiscriminantSum
 import PrimeFactors.CubicDiscriminantSampling
+import PrimeFactors.LucasSquareRateSharp
+import PrimeFactors.LucasSquareRateSharpObstructions
+import PrimeFactors.LucasSquareRateSharpFamily

@@ -1,5 +1,25 @@
 [
   {
+    "id": "near-sharp-lucas-rate-360885587",
+    "description": "Midpoint baseline for a selected prime pair approaching the sharp public Lucas pass-rate ceiling",
+    "n": "360885587",
+    "max_steps": 200,
+    "status": "complete",
+    "factors": ["16451", "21937"],
+    "remaining": [],
+    "fermat_steps": 198
+  },
+  {
+    "id": "near-sharp-lucas-rate-6700087963931",
+    "description": "Midpoint baseline for a selected prime pair approaching the sharp public Lucas pass-rate ceiling",
+    "n": "6700087963931",
+    "max_steps": 1060,
+    "status": "complete",
+    "factors": ["2515523", "2663497"],
+    "remaining": [],
+    "fermat_steps": 1058
+  },
+  {
     "id": "zero-cubic-count-187",
     "description": "Small-prime baseline for recovery from a cubic discriminant count with 93 rows of allowed error",
     "n": "187",
