@@ -1,5 +1,15 @@
 [
   {
+    "id": "higher-degree-nodal-anchor-4819",
+    "description": "The translated degree-four and degree-seven nodal polynomials give gcds 61 and 1 on the same input. Baseline verifies the prime factors separately.",
+    "n": "4819",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["61", "79"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-row-lift-851",
     "description": "Two columns with common residue 460 modulo 851 split modulo its square but keep gcd 23. Baseline verifies the prime factors separately.",
     "n": "851",

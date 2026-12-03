@@ -1,5 +1,27 @@
 [
   {
+    "id": "higher-degree-nodal-anchor-gap-cost",
+    "category": "limits",
+    "title": "A higher-degree nodal reading detects a prime only below an exact gap",
+    "impact": "At 4,819, degree four gives gcd 61. Raising the degree to seven gives gcd 1. Both primes satisfy both residue promises.",
+    "scope": "For N = pq with primes p < q < 2p and m ≥ 2 dividing N−1. One translation of Xᵐ(X+1) gives p precisely when (m−1)(q−p) < p.",
+    "detail": "Every successful direct binomial uses at least p(q−p) updates. When both primes are 1 modulo m and have 1,024 bits, it takes more than 2^1534 updates. This bounds the direct evaluation of this formula.",
+    "sources": [
+      {
+        "label": "Derivation, examples and Fermat comparison",
+        "href": "discoveries/when-a-higher-degree-nodal-reading-hits.md"
+      },
+      {
+        "label": "Coefficient and work bounds",
+        "href": "PrimeFactors/NodalDegreeAnchor.lean"
+      },
+      {
+        "label": "Independent polynomial and integer tests",
+        "href": "tests/test_nodal_degree_anchor.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-row-gcd-stable-at-all-powers",
     "category": "limits",
     "title": "Higher precision leaves every Pascal-column gcd unchanged",

@@ -2162,3 +2162,4 @@ import PrimeFactors.ResidueAlignedDegreeMeasurement
 import PrimeFactors.ResidueAlignedDegreeRecovery
 import PrimeFactors.NodalPascalSpectrum
 import PrimeFactors.NodalPascalLifts
+import PrimeFactors.NodalDegreeAnchor

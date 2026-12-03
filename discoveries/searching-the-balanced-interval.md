@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One translation of the degree-$(m+1)$ nodal polynomial detects the smaller prime exactly when $(m-1)(q-p)<p$. At 4,819 the reading succeeds at $m=3$ and misses at $m=6$. Any success costs at least $p(q-p)$ direct binomial updates. [Gap theorem, Fermat comparison and full-width bound](when-a-higher-degree-nodal-reading-hits.md)
+
 Increasing the modulus to any positive power of the product leaves every Pascal-column gcd unchanged on balanced inputs. At 851, two columns split into different residues modulo the square while keeping gcd 23. [Valuations, wider threshold and counterexample](can-higher-precision-reveal-more-pascal-columns.md)
 
 For every product of distinct primes $p<q<2p$, the entries of Pascal row $N-1$ that share a factor with $N=pq$ occupy exactly the columns from $N-p^2$ through $p^2-1$. At 17,363 their count is 1,455 and their common gcd with the product is 97. The midpoint needs 8,681 direct binomial updates, while the existing square-root-index formula returns 179 in 131. [Full-row proof and cost comparison](which-columns-of-the-product-pascal-row-share-a-factor.md)
