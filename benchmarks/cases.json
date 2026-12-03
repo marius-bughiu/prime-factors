@@ -1,5 +1,15 @@
 [
   {
+    "id": "nodal-cubic-measured-and-diagonal-1961",
+    "description": "The nodal cubic has order 21 at 1961. Its top difference yields 53. One public diagonal at half-index 22 yields 37. Baseline verifies the prime factors separately.",
+    "n": "1961",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["37", "53"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "random-smooth-cubic-peak-1829",
     "description": "The local smooth samples at 31 and 59 have 3 and 6 supersingular labels. The all-zero word has probability 18/1829. Baseline verifies the prime factors separately.",
     "n": "1829",

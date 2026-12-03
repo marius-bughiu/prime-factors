@@ -2150,3 +2150,6 @@ import PrimeFactors.CubicHasseDegreeGapMeasurement
 import PrimeFactors.CubicHasseDegreeWheel
 import PrimeFactors.CubicHasseDegreeWideWords
 import PrimeFactors.CubicHasseRandomPeak
+import PrimeFactors.CubicHasseNodalDegree
+import PrimeFactors.CubicHasseNodalDegreeTerminal
+import PrimeFactors.CubicHasseNodalAnchor

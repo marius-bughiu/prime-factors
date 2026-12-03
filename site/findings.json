@@ -1,5 +1,53 @@
 [
   {
+    "id": "nodal-degree-two-candidates",
+    "category": "formulas",
+    "title": "One fixed nodal cubic gives two factor candidates for every balanced pair",
+    "impact": "For 1,961 its last difference has order 21. The two candidates are 43 and 37. The last difference itself gives the other factor, 53, by gcd.",
+    "scope": "For distinct odd primes p < q < 2p. The direct full-order table for two 1,024-bit primes needs at least 2^1022+1 readings.",
+    "detail": "The two local degrees tie exactly when 2q=3p+1. In that case the order directly gives the smaller prime. A separate single-translation formula is cheaper to evaluate on the bounded example.",
+    "sources": [
+      {
+        "label": "Formula, examples and costs",
+        "href": "discoveries/the-difference-degree-of-a-nodal-cubic.md"
+      },
+      {
+        "label": "Degree proof",
+        "href": "PrimeFactors/CubicHasseNodalDegree.lean"
+      },
+      {
+        "label": "Terminal gcd",
+        "href": "PrimeFactors/CubicHasseNodalDegreeTerminal.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_cubic_hasse_nodal_degree.py"
+      }
+    ]
+  },
+  {
+    "id": "nodal-anchor-first-diagonal",
+    "category": "formulas",
+    "title": "A single nodal translation reveals the smaller prime at a public square-root index",
+    "impact": "At 1,961 the public choice gives row 44, column 22 of Pascal’s triangle. Its residue is 1,036 and its gcd is 37. The first successful diagonal uses column 19.",
+    "scope": "The first successful diagonal is (p+1)/2 for distinct odd primes p < q. The public square-root choice works whenever q ≤ 4p−4, including every balanced pair.",
+    "detail": "The earlier equal-width Pascal formula uses column 13 on the same input. The public diagonal explains the onset of divisibility and still takes roughly a square root of the product in scalar updates.",
+    "sources": [
+      {
+        "label": "Proof and cost comparison",
+        "href": "discoveries/one-translation-of-the-nodal-cubic.md"
+      },
+      {
+        "label": "Sharp indices and boundary failure",
+        "href": "PrimeFactors/CubicHasseNodalAnchor.lean"
+      },
+      {
+        "label": "Direct checks",
+        "href": "tests/test_cubic_hasse_nodal_anchor.py"
+      }
+    ]
+  },
+  {
     "id": "random-cubic-last-difference",
     "category": "gains",
     "title": "The last difference extracts a factor from many more of the same cubic tables",

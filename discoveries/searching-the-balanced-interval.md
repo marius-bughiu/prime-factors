@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For the fixed cubic $X^2(X+1)$, the last nonzero difference yields two candidates on every balanced pair. A single translation at $-1$ gives a simpler diagonal-binomial formula. At 1,961 the public square-root index yields 1,036 and gcd 37 in 22 updates. [Order proof](the-difference-degree-of-a-nodal-cubic.md) · [Single translation and exact first successful index](one-translation-of-the-nodal-cubic.md)
+
 On the same 6,552 smooth curves at 91, the gcd across the readings found a factor for 1,296 curves and the last difference did so for 6,480. For a full-width uniform smooth draw the all-zero chance is below $2^{-1008}$ under the stated class-number estimates. [Measurement comparison, population proof and acquisition cost](how-often-a-random-cubic-order-survives.md)
 
 At the same reduced product remainder modulo 9,240, at least 960 different cubic order residues occur on 2,048-bit products under the stated unconditional prime estimate. The wide version allows every one of 483 order bits to vary jointly with 484 product bits fixed, under the stated Dirichlet GRH estimates. [Exact finite populations and examples](can-product-residues-predict-the-cubic-order.md)
