@@ -2113,3 +2113,7 @@ import PrimeFactors.CubicHasseTwoAnchorsControl
 import PrimeFactors.CubicHasseDegreeDecoder
 import PrimeFactors.CubicHasseDegreeResidues
 import PrimeFactors.CubicHasseDegreeMeasurement
+import PrimeFactors.CubicHasseCMCoverage
+import PrimeFactors.CubicHasseCMCoverageCount
+import PrimeFactors.CubicHasseCMCoveragePopulation
+import PrimeFactors.CubicHasseCMCoverageFloor

@@ -1,5 +1,15 @@
 [
   {
+    "id": "all-nine-cm-fields-agree-136921",
+    "description": "The nine chosen rational CM models yield four common gcds of 1 and five of the whole product at 269 times 509",
+    "n": "136921",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["269", "509"],
+    "remaining": [],
+    "fermat_steps": 19
+  },
+  {
     "id": "translated-cubic-last-difference-2747",
     "description": "The observed difference order 20 gives three explicit candidates for 2,747, of which only 41 divides the product",
     "n": "2747",

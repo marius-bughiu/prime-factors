@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Nine rational CM fields give a cheap way to select which curve would distinguish the primes if its translated measurements were available. They cover exactly 511/512 of admissible uniform product residues. For a specified full-width prime population the miss fraction is between 1/513 and 1/240 under the stated prime estimates. [Exact coverage, full-width proof and acquisition cost](which-rational-cm-curves-distinguish-two-primes.md)
+
 The highest nonzero difference of a mixed cubic reading has an order that determines at most three candidate prime factors. At 2,747 the order 20 gives 41, 43 and 64. One supplied residue of the order yields at most five prime classes modulo a prime. [Finite measurement, partial information and costs](how-a-finite-difference-order-determines-the-primes.md)
 
 At 64,367 the central trinomial coefficient vanishes, but the next coefficient gives 4,718 and gcd 337. Both vanish at a verified unbalanced product. No joint zero appeared in 348,864 balanced mixed pairs below 15,000. [Exact criterion, controls and scope](when-both-central-trinomial-readings-vanish.md)

@@ -1,5 +1,35 @@
 [
   {
+    "id": "nine-cm-fields-content-selector",
+    "category": "formulas",
+    "title": "Nine cheap signs select where a cubic-content measurement would distinguish the primes",
+    "impact": "The nine fields cover exactly 511 of every 512 equally weighted admissible sign patterns. At 136,921 all nine miss.",
+    "scope": "For the specified 2,048-bit prime sampling interval, the miss fraction is between 1/513 and 1/240 using the stated published prime bounds. This concerns curve selection before acquiring the readings.",
+    "detail": "A product is missed exactly when its unit residue is a square modulo 16,488,700,536. Lean checks the finite counts and the transfer from explicit prime estimates. The CM reduction law is a classical input. The sufficient measurement grid still has about √(N/3) translations.",
+    "sources": [
+      {
+        "label": "Field choices, sources and cost",
+        "href": "discoveries/which-rational-cm-curves-distinguish-two-primes.md"
+      },
+      {
+        "label": "Content and sign equivalence",
+        "href": "PrimeFactors/CubicHasseCMCoverage.lean"
+      },
+      {
+        "label": "Finite residue populations",
+        "href": "PrimeFactors/CubicHasseCMCoverageCount.lean"
+      },
+      {
+        "label": "Full-width upper bound",
+        "href": "PrimeFactors/CubicHasseCMCoveragePopulation.lean"
+      },
+      {
+        "label": "Aggregate lower bound",
+        "href": "PrimeFactors/CubicHasseCMCoverageFloor.lean"
+      }
+    ]
+  },
+  {
     "id": "last-nonzero-cubic-difference-order",
     "category": "formulas",
     "title": "One difference order determines at most three candidates for the prime",
