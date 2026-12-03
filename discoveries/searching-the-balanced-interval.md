@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The two fixed cubic constants $+1,-1$ can both miss on one mixed product, as they do at 3,105,671. Changing the constant to 2 then exposes 2,351. The negative choice always succeeds for factor gaps through 24 in the stated band, and can fail at gap 26. [Checked example, exact criterion and finite census](when-opposite-cubic-twists-both-vanish.md)
+
 Two genuine trinomial residues determine all the nearby residues in a window whose width is limited by the smaller prime. At 35 this predicts ten readings and fails on both sides at the next offset. The upstream cost is obtaining the two anchors themselves. [Window formulas and boundary tests](how-many-trinomial-readings-are-near-the-product.md)
 
 For the mixed cubic polynomial at 209 the only nonzero translation coefficients are 132 at exponent 38 and 198 at exponent 95. Both exponents already reveal 19 by gcd. More generally, nearby lower-order coefficient probes can only survive when a short interval of indices contains a nonunit. [Exact support and limits of probing individual indices](which-translation-exponents-can-carry-a-factor.md)

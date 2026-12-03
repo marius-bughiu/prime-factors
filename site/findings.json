@@ -1,5 +1,31 @@
 [
   {
+    "id": "opposite-unit-cubic-twists",
+    "category": "limits",
+    "title": "Both opposite cubic choices can miss the factor on the same product",
+    "impact": "At 3,105,671, the readings at +1 and −1 both vanish. Changing the constant to 2 gives the factor 2,351.",
+    "scope": "This was the only double failure among 199,798 mixed pairs in the bounded census. The computation of a single coefficient is still expensive at full width.",
+    "detail": "The negative twist succeeds for every mixed pair in the proved band with gap at most 24. A gap of 26 already permits failure. A recurrence indexed by half the unknown gap characterizes the exceptions.",
+    "sources": [
+      {
+        "label": "Theorem, census and work required",
+        "href": "discoveries/when-opposite-cubic-twists-both-vanish.md"
+      },
+      {
+        "label": "Both failures and third success",
+        "href": "PrimeFactors/CubicHassePairedTwistsControl.lean"
+      },
+      {
+        "label": "First possible gap",
+        "href": "PrimeFactors/CubicHassePairedTwistsGapControl.lean"
+      },
+      {
+        "label": "Census replay",
+        "href": "experiments/cubic_paired_twists.py"
+      }
+    ]
+  },
+  {
     "id": "trinomial-window-product-and-center",
     "category": "limits",
     "title": "Two trinomial readings determine a whole window around the product",

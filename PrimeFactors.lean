@@ -2104,3 +2104,7 @@ import PrimeFactors.CubicHasseOffsetSupport
 import PrimeFactors.CubicHasseWindowReflection
 import PrimeFactors.CubicHasseWindowProduct
 import PrimeFactors.CubicHasseWindowNeighbor
+import PrimeFactors.CubicHassePairedTwists
+import PrimeFactors.CubicHassePairedTwistsControl
+import PrimeFactors.CubicHassePairedTwistsGap
+import PrimeFactors.CubicHassePairedTwistsGapControl
