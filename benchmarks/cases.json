@@ -1,5 +1,15 @@
 [
   {
+    "id": "nodal-pascal-spectrum-17363",
+    "description": "Columns 7954 through 9408 of Pascal row 17362 share the factor 97 with 17363. The independent baseline finds 97 by trial division and checks both prime factors.",
+    "n": "17363",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["97", "179"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "residue-aligned-quartic-4891",
     "description": "The fourth difference of 33 quartic coefficient readings is 67. The three candidates include that factor. Baseline verifies the prime factors separately.",
     "n": "4891",

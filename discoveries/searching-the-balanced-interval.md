@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For every product of distinct primes $p<q<2p$, the entries of Pascal row $N-1$ that share a factor with $N=pq$ occupy exactly the columns from $N-p^2$ through $p^2-1$. At 17,363 their count is 1,455 and their common gcd with the product is 97. The midpoint needs 8,681 direct binomial updates, while the existing square-root-index formula returns 179 in 131. [Full-row proof and cost comparison](which-columns-of-the-product-pascal-row-share-a-factor.md)
+
 If both primes are known to be 1 modulo $m$, a nonzero difference table for a polynomial of degree $m+1$ leaves three candidates. At 4,891 the quartic table gives 67 after 33 readings. Direct trial division with the same clue needs just three candidates there. [Recovery theorem, failures and cost](three-candidates-from-a-higher-degree-reading.md)
 
 In the nodal high-order-difference model, one weighted square check and at most 184 public orders suffice at full width. At least one order separates the factors on more than three quarters of starting positions after the square check misses. Computing those differences directly still takes square-root-sized tables. [Proof and direct counts at 1,891](how-many-difference-orders-separate-the-nodal-degrees.md)

@@ -2160,3 +2160,4 @@ import PrimeFactors.DegreeCarryGap
 import PrimeFactors.ResidueAlignedDegreeDecoder
 import PrimeFactors.ResidueAlignedDegreeMeasurement
 import PrimeFactors.ResidueAlignedDegreeRecovery
+import PrimeFactors.NodalPascalSpectrum

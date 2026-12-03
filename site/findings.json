@@ -1,5 +1,31 @@
 [
   {
+    "id": "pascal-row-factor-interval",
+    "category": "formulas",
+    "title": "The columns that share a prime factor form one exact interval",
+    "impact": "For 17,363, exactly 1,455 consecutive entries of Pascal row 17,362 have gcd 97 with the product. Every other entry has gcd 1.",
+    "scope": "For a product N of distinct primes p < q < 2p, columns N−p² through p²−1 have gcd p. Evaluating the midpoint directly costs about N/2 binomial updates.",
+    "detail": "The unknown smaller prime follows from a supplied count C as the square root of (N+C)/2. At 17,363 the midpoint needs 8,681 direct binomial updates. An earlier formula returns 179 in 131 updates using the residue at a different column.",
+    "sources": [
+      {
+        "label": "Interval, count and example",
+        "href": "discoveries/which-columns-of-the-product-pascal-row-share-a-factor.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/NodalPascalSpectrum.lean"
+      },
+      {
+        "label": "38,084 checked row entries",
+        "href": "tests/test_nodal_pascal_spectrum.py"
+      },
+      {
+        "label": "Independent factor certificate",
+        "href": "#nodal-pascal-spectrum-17363"
+      }
+    ]
+  },
+  {
     "id": "three-candidates-from-residue-aligned-degree",
     "category": "formulas",
     "title": "A higher-degree coefficient reading leaves three factor candidates",
