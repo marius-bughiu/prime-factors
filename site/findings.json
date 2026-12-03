@@ -1,5 +1,31 @@
 [
   {
+    "id": "varying-a-unit-cubic-constant",
+    "category": "gains",
+    "title": "Varying the cubic constant raises the guaranteed share of successful readings",
+    "impact": "At least eight ninths of unit choices expose the prime that is 2 modulo 3 when it is smaller. At 3,953, every unit works.",
+    "scope": "With the opposite prime ordering within a factor of two, the guarantee is seven ninths. Obtaining the coefficient at a chosen unit remains expensive.",
+    "detail": "At 209, exactly 10 of 180 choices fail. At 437, exactly 22 of 396 fail. Lean proves an exact degree formula and bounds its number of unit roots, then counts all lifts to the product.",
+    "sources": [
+      {
+        "label": "Counts and cost",
+        "href": "discoveries/how-often-a-unit-twist-preserves-the-cubic-coefficient.md"
+      },
+      {
+        "label": "Exact degree",
+        "href": "PrimeFactors/CubicHasseUnitTwistDegree.lean"
+      },
+      {
+        "label": "Product unit counts",
+        "href": "PrimeFactors/CubicHasseUnitTwistsCRT.lean"
+      },
+      {
+        "label": "Direct bounded examples",
+        "href": "tests/test_cubic_hasse_unit_twists.py"
+      }
+    ]
+  },
+  {
     "id": "smooth-cubic-window-gcd",
     "category": "formulas",
     "title": "A window of translations gives the exact common factor of all readings",

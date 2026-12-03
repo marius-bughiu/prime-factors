@@ -1,5 +1,15 @@
 [
   {
+    "id": "all-unit-cubic-twists-3953",
+    "description": "The translated coefficient for every unit constant gives gcd 59 at the selected product 3,953",
+    "n": "3953",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["59", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "translated-polynomial-content-1247",
     "description": "The twenty-site public window and the integer polynomial content both select 43 on the cubic X³+X for 1,247",
     "n": "1247",

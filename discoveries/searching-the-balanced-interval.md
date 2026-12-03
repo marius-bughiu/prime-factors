@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For the same mixed cubic family, varying the unit constant at shift one guarantees at least seven successful readings in every nine choices on average over the full unit set, rising to eight in nine in the favorable prime order. At 3,953 every unit works. Each reading still requires a coefficient at the product index. [Exact degree and CRT count](how-often-a-unit-twist-preserves-the-cubic-coefficient.md)
+
 The primes dividing all translations of a smooth cubic are precisely those with zero local Hasse invariant. For the selected product 1,247, a public window of 20 shifts gives gcd 43. At 35, omitting the fourth reading can lose this distinction. [Proof, assumptions and cost](which-primes-divide-every-translated-cubic-reading.md)
 
 A translated coefficient of $X^3+1$ at 527 gives 289, whose gcd with 527 is 17. Thirty of the 31 possible shifts modulo 31 expose that factor. At 2,048 bits the literal coefficient sum at one is longer than $2^{2044}$ terms. [Mixed-prime identity, uniform success rates and acquisition cost](which-shifts-of-a-cubic-with-constant-term-reveal-a-factor.md)

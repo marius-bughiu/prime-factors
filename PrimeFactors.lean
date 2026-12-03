@@ -2090,3 +2090,6 @@ import PrimeFactors.CubicHasseFrobenius
 import PrimeFactors.CubicHasseTranslationObstruction
 import PrimeFactors.CubicHasseContent
 import PrimeFactors.CubicHasseContentExample
+import PrimeFactors.CubicHasseUnitTwists
+import PrimeFactors.CubicHasseUnitTwistDegree
+import PrimeFactors.CubicHasseUnitTwistsCRT
