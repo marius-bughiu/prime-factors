@@ -2008,3 +2008,10 @@ import PrimeFactors.CubicRegularCoefficientCount
 import PrimeFactors.CubicCoefficientSampling
 import PrimeFactors.CubicCoefficientMeanBudget
 import PrimeFactors.CubicCoefficientPopulation
+import PrimeFactors.CubicFixedSpectra
+import PrimeFactors.CubicRootTransport
+import PrimeFactors.CubicReciprocalPopulation
+import PrimeFactors.CubicRepeatedFixedCount
+import PrimeFactors.CubicDiscriminantGate
+import PrimeFactors.CubicDiscriminantPopulation
+import PrimeFactors.CubicDiscriminantConditioning

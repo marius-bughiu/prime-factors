@@ -1,5 +1,57 @@
 [
   {
+    "id": "cubic-paired-match-square-numerator",
+    "category": "formulas",
+    "title": "The number of passing cubic coefficient pairs is always a perfect square",
+    "impact": "The smaller prime’s count at the partner exponent equals the larger prime’s count in reverse. The product has exactly the square of this count.",
+    "scope": "All distinct primes, including 2 and 3. The equality holds for all norm-one cubic coefficients and separately when requiring squarefreeness at both primes.",
+    "detail": "At 77 the two counts are 11 and 9 with the respective sampling rules. Exactly gcd(p−1,q−1) local matches involve repeated roots. Evaluating the local counts still requires prime information.",
+    "sources": [
+      {
+        "label": "Reciprocity and examples",
+        "href": "discoveries/why-cubic-central-traces-have-a-square-pass-count.md"
+      },
+      {
+        "label": "Change of field",
+        "href": "PrimeFactors/CubicRootTransport.lean"
+      },
+      {
+        "label": "Exact product probabilities",
+        "href": "PrimeFactors/CubicReciprocalPopulation.lean"
+      },
+      {
+        "label": "Repeated-root correction",
+        "href": "PrimeFactors/CubicRepeatedFixedCount.lean"
+      }
+    ]
+  },
+  {
+    "id": "cubic-discriminant-splitting-parity",
+    "category": "gains",
+    "title": "One public Jacobi symbol determines the parity of the two cubic splitting types",
+    "impact": "A negative sign certifies that exactly one prime has a linear times irreducible-quadratic splitting. There is exactly one more positive than negative coefficient pair.",
+    "scope": "Distinct odd primes, including 3. The sign labels the relationship between the reductions. It leaves the individual primes unidentified.",
+    "detail": "At 35 all 1,225 coefficient pairs give 452 positive, 451 negative and 322 zero signs. Conditioned on a positive or negative sign, the full-width mean whole-product trace pass probability stays below 2⁻⁹⁹⁸ or 2⁻⁹⁹⁷ respectively.",
+    "sources": [
+      {
+        "label": "Sign criterion and population",
+        "href": "discoveries/what-a-cubic-discriminant-reveals-at-the-public-product.md"
+      },
+      {
+        "label": "Frobenius and discriminant",
+        "href": "PrimeFactors/CubicDiscriminantGate.lean"
+      },
+      {
+        "label": "Exact sign counts",
+        "href": "PrimeFactors/CubicDiscriminantPopulation.lean"
+      },
+      {
+        "label": "Conditioned mean rates",
+        "href": "PrimeFactors/CubicDiscriminantConditioning.lean"
+      }
+    ]
+  },
+  {
     "id": "uniform-cubic-pair-mean",
     "category": "limits",
     "title": "Two uniformly chosen cubic coefficients rarely give a whole-product pass",

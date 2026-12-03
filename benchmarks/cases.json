@@ -1,5 +1,15 @@
 [
   {
+    "id": "reciprocal-cubic-small-characteristics-6",
+    "description": "Characteristic-two and characteristic-three control for a repeated cubic root and its one global passing pair",
+    "n": "6",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["2", "3"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "irreducible-twin-six-4334723",
     "description": "Midpoint baseline for the twin pair with six irreducible coefficient matches at its larger prime",
     "n": "4334723",
