@@ -1,5 +1,53 @@
 [
   {
+    "id": "cubic-central-readings-opposite-primes",
+    "category": "cases",
+    "title": "Two cubic readings select opposite primes of 11,663",
+    "impact": "The two central residues are 2,243 and 10,903. Subtracting their initial traces gives gcds 107 and 109 with the product.",
+    "scope": "A selected twin-prime example using coefficients −4 and 3. At 2,183 and 551 the classical Perrin readings show opposite effects when exchanging the two recurrences.",
+    "detail": "At any local prime the matrix trace and characteristic polynomial at the product index agree with the corresponding reading at the partner index. Acquiring one cubic reading takes logarithmically many modular matrix multiplications.",
+    "sources": [
+      {
+        "label": "Worked products and costs",
+        "href": "discoveries/what-a-cubic-trace-at-the-product-reveals.md"
+      },
+      {
+        "label": "Local-to-global proof",
+        "href": "PrimeFactors/MatrixPartnerTrace.lean"
+      },
+      {
+        "label": "Recurrences",
+        "href": "PrimeFactors/CubicPartnerReadings.lean"
+      },
+      {
+        "label": "Residue certificates",
+        "href": "PrimeFactors/CubicPartnerExamples.lean"
+      }
+    ]
+  },
+  {
+    "id": "two-cubic-readings-root-order",
+    "category": "formulas",
+    "title": "Two matching cubic traces give two sharp choices for the root orders",
+    "impact": "All three root orders divide q²−1, or all three divide q²+q+1. The least universal exponent is the lcm of these two numbers.",
+    "scope": "Norm-one cubic root triples including repeated roots. Matching both coefficients means the partner exponent permutes the multiset. The sharpness examples are separable and split.",
+    "detail": "For exponent 3, both an order-8 triple and an order-13 triple occur in the field of 313 elements. The order constraint requires a measured match.",
+    "sources": [
+      {
+        "label": "Order branches and assumptions",
+        "href": "discoveries/what-two-perrin-traces-determine-about-three-roots.md"
+      },
+      {
+        "label": "Proof for triples",
+        "href": "PrimeFactors/CubicRootPermutation.lean"
+      },
+      {
+        "label": "Sharpness",
+        "href": "PrimeFactors/CubicRootOrderSharpness.lean"
+      }
+    ]
+  },
+  {
     "id": "lucas-public-square-menu-rate",
     "category": "limits",
     "title": "A list of square tests can bound the Lucas pass rate before sampling",

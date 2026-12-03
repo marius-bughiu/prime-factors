@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+At 11,663 two public cubic traces select opposite primes. If both traces match their initial values at the same prime, taking the partner power permutes the three cubic roots. Their orders then all divide one of two explicit integers. The example uses twins for which the elementary square test already succeeds. [Traces and costs](what-a-cubic-trace-at-the-product-reveals.md) · [Sharp order constraints](what-two-perrin-traces-determine-about-three-roots.md)
+
 At a fixed pair of distinct 1,024-bit primes, the whole-product Lucas pass rate exceeds one quarter for twins and lies below one in 24 otherwise. Testing whether $N+1$ is a square recognizes the twins. A longer product-only square test can certify smaller upper bounds. At 620,021 it gives one in 289 before sampling any norm. [Pointwise gap](when-many-norms-pass-at-one-fixed-product.md) · [Finite square certificate](how-square-tests-bound-the-lucas-pass-rate-of-one-product.md)
 
 A uniformly drawn unit norm hits either prime with mean probability below $2^{-987}$. Across $2^{480}$ such draws the bound is $2^{-507}$. At any fixed product one can also count the exact four gcd outcomes at a second index among first-test passes. [Local mean](how-often-a-uniform-lucas-norm-hits-either-prime.md) · [Second-index count](how-many-passing-norms-survive-the-second-lucas-reading.md)

@@ -1993,3 +1993,8 @@ import PrimeFactors.LucasNeighborConcentration
 import PrimeFactors.LucasNeighborRateGap
 import PrimeFactors.LucasRateSquareTests
 import PrimeFactors.LucasRateSquareMenu
+import PrimeFactors.MatrixPartnerTrace
+import PrimeFactors.CubicPartnerReadings
+import PrimeFactors.CubicRootPermutation
+import PrimeFactors.CubicRootOrderSharpness
+import PrimeFactors.CubicPartnerExamples
