@@ -9,7 +9,10 @@ namespace PrimeFactors.IntegerLaneWindowWork
 
 open Polynomial Finset Function fwdDiff
 
-private theorem next_coeff {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h : ℚ) :
+section
+variable {R : Type*} [CommRing R]
+
+private theorem next_coeff {P : R[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h : R) :
     (taylor h P-P).coeff i = (i+1:ℕ)*h*P.coeff (i+1) := by
   have small : (hasseDeriv i P).natDegree<2 := by
     have := natDegree_hasseDeriv_le P i
@@ -18,7 +21,7 @@ private theorem next_coeff {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h 
   simp [sum_range_succ,hasseDeriv_coeff,Nat.add_comm,Nat.choose_succ_self_right]
   ring
 
-private theorem next_degree {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h : ℚ) :
+private theorem next_degree {P : R[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h : R) :
     (taylor h P-P).natDegree ≤ i := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
@@ -26,7 +29,7 @@ private theorem next_degree {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i+1) (h
 
 /-- The top difference measures precisely the leading coefficient at the
 chosen stride. The bound on the degree also permits lower-degree polynomials. -/
-theorem top_difference {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i) (a h : ℚ) :
+theorem top_difference {P : R[X]} {i : ℕ} (hd : P.natDegree ≤ i) (a h : R) :
     (fwdDiff h)^[i] (fun x => P.eval x) a = i.factorial*h^i*P.coeff i := by
   induction i generalizing P with
   | zero =>
@@ -41,6 +44,8 @@ theorem top_difference {P : ℚ[X]} {i : ℕ} (hd : P.natDegree ≤ i) (a h : �
     rw [e,ih (next_degree hd h),next_coeff hd, Nat.factorial_succ, pow_succ]
     push_cast
     ring
+
+end
 
 private theorem integer_diff (i : ℕ) (a h : ℚ) (F : ℚ → ℚ)
     (integers : ∀ j ≤ i, ∃ z : ℤ, F (a+j*h)=z) :

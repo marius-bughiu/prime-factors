@@ -1,5 +1,15 @@
 [
   {
+    "id": "translated-cubic-last-difference-2747",
+    "description": "The observed difference order 20 gives three explicit candidates for 2,747, of which only 41 divides the product",
+    "n": "2747",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["41", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "unbalanced-double-trinomial-zero-3089771",
     "description": "The two central trinomial residues both vanish on the selected unbalanced mixed pair 59 and 52,369",
     "n": "3089771",

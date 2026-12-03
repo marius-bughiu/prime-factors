@@ -2110,3 +2110,6 @@ import PrimeFactors.CubicHassePairedTwistsGap
 import PrimeFactors.CubicHassePairedTwistsGapControl
 import PrimeFactors.CubicHasseTwoAnchors
 import PrimeFactors.CubicHasseTwoAnchorsControl
+import PrimeFactors.CubicHasseDegreeDecoder
+import PrimeFactors.CubicHasseDegreeResidues
+import PrimeFactors.CubicHasseDegreeMeasurement

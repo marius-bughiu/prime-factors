@@ -1,5 +1,31 @@
 [
   {
+    "id": "last-nonzero-cubic-difference-order",
+    "category": "formulas",
+    "title": "One difference order determines at most three candidates for the prime",
+    "impact": "The order 20 gives 41, 43 and 64 for 2,747. Only 41 divides it. Even the order modulo 17 leaves just three possible prime residues in this example.",
+    "scope": "For a mixed cubic pair in the stated band, the order is defined by a finite table of translations. The proven window has about √(N/3) readings and the individual readings are expensive.",
+    "detail": "Each of the three inverse branches occurs on a checked product. At any prime modulus, one supplied order residue leaves at most five prime classes. The proof gives no cheap source for the order itself.",
+    "sources": [
+      {
+        "label": "Order, decoder and acquisition cost",
+        "href": "discoveries/how-a-finite-difference-order-determines-the-primes.md"
+      },
+      {
+        "label": "Finite public measurement",
+        "href": "PrimeFactors/CubicHasseDegreeMeasurement.lean"
+      },
+      {
+        "label": "Three exact candidates",
+        "href": "PrimeFactors/CubicHasseDegreeDecoder.lean"
+      },
+      {
+        "label": "Partial-residue bound",
+        "href": "PrimeFactors/CubicHasseDegreeResidues.lean"
+      }
+    ]
+  },
+  {
     "id": "two-true-central-trinomial-anchors",
     "category": "cases",
     "title": "A second trinomial reading can recover the other prime after a zero",
