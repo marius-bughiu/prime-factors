@@ -1,5 +1,31 @@
 [
   {
+    "id": "degree-thirteen-sharp-sign-approximation",
+    "category": "gains",
+    "title": "A first-third comparison needs only seven positive odd frequencies",
+    "impact": "Testing coefficients of magnitude at most 13 can guarantee a first-third disagreement even when a relation of magnitude 15 already exists.",
+    "scope": "Two supplied candidate rows at a prime width above 50 with no signed odd relation through 13. Degree 13 is minimal for the particular continuous sign-error bound proved here.",
+    "detail": "At width 211 the example differs at 35 of 71 first-third sites. Six exact positive quadrature weights show why the corresponding method at degree 11 falls below the required mean.",
+    "sources": [
+      {
+        "label": "Threshold and arithmetic control",
+        "href": "discoveries/thirteen-odd-frequencies-and-the-limit-at-eleven.md"
+      },
+      {
+        "label": "Grid distance proof",
+        "href": "PrimeFactors/OddGridDegreeThirteen.lean"
+      },
+      {
+        "label": "Degree-eleven obstruction",
+        "href": "PrimeFactors/OddGridDegreeElevenLimit.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_odd_grid_degree_thirteen.py"
+      }
+    ]
+  },
+  {
     "id": "first-third-true-prime-endings-population",
     "category": "gains",
     "title": "The first third identifies both endings for almost all full-size prime products",

@@ -1955,3 +1955,6 @@ import PrimeFactors.NormalizedRowExceptionBudget
 import PrimeFactors.OddGridFirstThirdExceptions
 import PrimeFactors.OddGridSplitReadings
 import PrimeFactors.OddGridFirstThirdPopulation
+import PrimeFactors.OddGridThirteenCertificate
+import PrimeFactors.OddGridDegreeThirteen
+import PrimeFactors.OddGridDegreeElevenLimit
