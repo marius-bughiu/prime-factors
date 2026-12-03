@@ -2117,3 +2117,5 @@ import PrimeFactors.CubicHasseCMCoverage
 import PrimeFactors.CubicHasseCMCoverageCount
 import PrimeFactors.CubicHasseCMCoveragePopulation
 import PrimeFactors.CubicHasseCMCoverageFloor
+import PrimeFactors.CubicHasseDegreeBits
+import PrimeFactors.CubicHasseDegreeBitWindows

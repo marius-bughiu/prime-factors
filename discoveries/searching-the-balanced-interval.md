@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+An odd low-bit word of the cubic difference order determines one additional bit of the prime. For 209, the order $5\bmod8$ forces $p\equiv11\pmod{16}$. Some even order words leave at most two classes at any width, while another branch at 36,863 has 64 candidates modulo 4,096. [Binary decoding and the cost of obtaining the word](which-prime-bits-a-binary-difference-order-determines.md)
+
 Nine rational CM fields give a cheap way to select which curve would distinguish the primes if its translated measurements were available. They cover exactly 511/512 of admissible uniform product residues. For a specified full-width prime population the miss fraction is between 1/513 and 1/240 under the stated prime estimates. [Exact coverage, full-width proof and acquisition cost](which-rational-cm-curves-distinguish-two-primes.md)
 
 The highest nonzero difference of a mixed cubic reading has an order that determines at most three candidate prime factors. At 2,747 the order 20 gives 41, 43 and 64. One supplied residue of the order yields at most five prime classes modulo a prime. [Finite measurement, partial information and costs](how-a-finite-difference-order-determines-the-primes.md)

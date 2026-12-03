@@ -1,5 +1,31 @@
 [
   {
+    "id": "binary-difference-order-words",
+    "category": "gains",
+    "title": "Some low order bits directly determine one extra prime bit",
+    "impact": "For 209, the order residue 5 modulo 8 forces the prime to be 11 modulo 16. At 1,643 an even order word leaves two choices modulo 256.",
+    "scope": "The order bits are supplied. For even orders a public modulo-four test can rule out one branch. In the remaining ordinary gap branch the number of binary candidates can grow.",
+    "detail": "At 36,863 the actual ordinary-gap congruence has exactly 64 solutions modulo 4,096. A surviving weighted quadratic has one odd root at each width, computable one bit at a time.",
+    "sources": [
+      {
+        "label": "Bit classes, examples and cost",
+        "href": "discoveries/which-prime-bits-a-binary-difference-order-determines.md"
+      },
+      {
+        "label": "Odd quadratic lift",
+        "href": "PrimeFactors/CubicHasseDegreeBits.lean"
+      },
+      {
+        "label": "Precision and singular branch",
+        "href": "PrimeFactors/CubicHasseDegreeBitWindows.lean"
+      },
+      {
+        "label": "Independent binary controls",
+        "href": "tests/test_cubic_hasse_degree_bits.py"
+      }
+    ]
+  },
+  {
     "id": "nine-cm-fields-content-selector",
     "category": "formulas",
     "title": "Nine cheap signs select where a cubic-content measurement would distinguish the primes",
