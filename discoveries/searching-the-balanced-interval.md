@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At the same reduced product remainder modulo 9,240, at least 960 different cubic order residues occur on 2,048-bit products under the stated unconditional prime estimate. The wide version allows every one of 483 order bits to vary jointly with 484 product bits fixed, under the stated Dirichlet GRH estimates. [Exact finite populations and examples](can-product-residues-predict-the-cubic-order.md)
+
 For any cubic with degree-three reductions, a finite measured order gives at most three candidates for a factor. At 703 the last nonzero difference is 323, whose gcd gives 19. Equal finite degrees at both primes force $24N+1$ to be a square. [Local degree proof, candidate formulas, examples and cost](how-a-general-cubic-order-identifies-a-prime.md)
 
 Clearing the denominator in the trinomial recurrence loses both prime residues at ordinary precision. If the smaller prime is $p$, the first coordinate in a factorial-scaled observation requires precision exponent $(p+1)/2$. [Exact counts, sharper block bounds and small controls](which-trinomial-digits-survive-factorial-scaling.md)

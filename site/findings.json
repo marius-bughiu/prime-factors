@@ -1,5 +1,31 @@
 [
   {
+    "id": "fixed-ending-many-cubic-orders",
+    "category": "limits",
+    "title": "A fixed product remainder allows many different measured orders",
+    "impact": "The products 596,951, 606,191 and 661,631 all leave remainder 5,591 modulo 9,240. Their orders are 443, 413 and 440.",
+    "scope": "For each eligible remainder at least 960 different order residues occur on genuine 2,048-bit products, using a published unconditional prime estimate. The 483-bit extension uses Dirichlet GRH estimates.",
+    "detail": "At every odd 484-bit product ending the conditional count exceeds 2^1052 products for each possible 483-bit order ending. This constrains predictors that use only those digits of the product.",
+    "sources": [
+      {
+        "label": "Three examples and proof assumptions",
+        "href": "discoveries/can-product-residues-predict-the-cubic-order.md"
+      },
+      {
+        "label": "960 residue classes",
+        "href": "PrimeFactors/CubicHasseDegreeWheel.lean"
+      },
+      {
+        "label": "483-bit population theorem",
+        "href": "PrimeFactors/CubicHasseDegreeWideWords.lean"
+      },
+      {
+        "label": "Small exhaustive check",
+        "href": "tests/test_cubic_hasse_degree_wheel.py"
+      }
+    ]
+  },
+  {
     "id": "arbitrary-cubic-three-candidate-inverse",
     "category": "formulas",
     "title": "A measured cubic order gives at most three candidate prime factors",

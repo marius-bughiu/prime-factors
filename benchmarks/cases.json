@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-order-common-wheel-596951",
+    "description": "Three balanced products share remainder 5591 modulo 9240. For 596951 the prime-index expansion gives order 443. Baseline verifies the prime factors separately.",
+    "n": "596951",
+    "max_steps": 120,
+    "status": "complete",
+    "factors": ["673", "887"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "general-cubic-measured-order-703",
     "description": "The cubic X^3-X^2+X+2 yields local degrees 1 and 9 at 19 and 37. The measured ninth difference is 323 and recovers 19 by gcd. The baseline separately checks the factors.",
     "n": "703",
