@@ -1958,3 +1958,7 @@ import PrimeFactors.OddGridFirstThirdPopulation
 import PrimeFactors.OddGridThirteenCertificate
 import PrimeFactors.OddGridDegreeThirteen
 import PrimeFactors.OddGridDegreeElevenLimit
+import PrimeFactors.BilinearProductProjection
+import PrimeFactors.BilinearProductSlices
+import PrimeFactors.ShortOddProductProjection
+import PrimeFactors.OddGridFirstThirdQuartics

@@ -1,5 +1,31 @@
 [
   {
+    "id": "first-third-raw-ending-quartic-catalog",
+    "category": "formulas",
+    "title": "A public catalog of quartics contains every ambiguous first ending",
+    "impact": "Each nonzero quartic allows at most four first endings at fixed public product. Modulo 29 one pair of supplied relations attains all four.",
+    "scope": "First-third ties between inequivalent equal-product rows at a prime width above 1,250. The catalog depends on the width. The individual polynomial generally depends on which two relations witness the tie.",
+    "detail": "Integer coefficient magnitudes are bounded by 390,625, 1,171,875 and 390,625 before inserting the public product. The literal ordered construction considers 208,827,064,576 pairs before removing repetitions. For a singular projection a separate square test can eliminate both apparent solutions.",
+    "sources": [
+      {
+        "label": "Formula, examples and work",
+        "href": "discoveries/which-first-endings-pass-two-short-relations.md"
+      },
+      {
+        "label": "Catalog coverage",
+        "href": "PrimeFactors/OddGridFirstThirdQuartics.lean"
+      },
+      {
+        "label": "Exact singular slice",
+        "href": "PrimeFactors/BilinearProductSlices.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_bilinear_product_projection.py"
+      }
+    ]
+  },
+  {
     "id": "degree-thirteen-sharp-sign-approximation",
     "category": "gains",
     "title": "A first-third comparison needs only seven positive odd frequencies",
