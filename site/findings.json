@@ -1,5 +1,31 @@
 [
   {
+    "id": "exceptional-cubic-image-fibers",
+    "category": "formulas",
+    "title": "At an exceptional prime, the cubic map misses about one third of the coefficient pairs",
+    "impact": "For the local map at 47 with exponent 61, exactly 740 of the 2,209 outputs are missing. Twelve outputs each have 61 inputs.",
+    "scope": "The formula takes the local prime and its partner exponent. The near-two-thirds attainable fraction assumes p < q < 2p and q divides p²+p+1.",
+    "detail": "Every missing output is irreducible. The triple-root output (3,3) has 21 inputs at 47. The total specializes Küçüksakallı’s finite-field result, and Lean verifies the number of inputs for each individual output type.",
+    "sources": [
+      {
+        "label": "Formula, examples and source",
+        "href": "discoveries/where-the-cubic-power-map-loses-a-third-of-the-plane.md"
+      },
+      {
+        "label": "Image and relative size",
+        "href": "PrimeFactors/CubicPowerImage.lean"
+      },
+      {
+        "label": "Individual fibers",
+        "href": "PrimeFactors/CubicPowerImageFibers.lean"
+      },
+      {
+        "label": "Independent replay",
+        "href": "tests/test_cubic_power_image.py"
+      }
+    ]
+  },
+  {
     "id": "cubic-permutation-exceptional-population",
     "category": "limits",
     "title": "Almost every full-width product gives a different cubic output for every input pair",

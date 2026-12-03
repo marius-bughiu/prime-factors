@@ -1,0 +1,18 @@
+# Where the cubic power map loses a third of the plane
+
+For \(p=47\), raising the roots of a cubic to the 61st power leaves just 1,469 of the 2,209 coefficient pairs attainable. Each of the 740 missing pairs describes an irreducible cubic. The output \((3,3)\), which describes \((X-1)^3\), has 21 different inputs. The same counting rule holds for every pair of primes \(p,q\) with \(q>3\), \(q\mid p^2+p+1\) and \(q\nmid p^2-1\). [Lean image theorem](../PrimeFactors/CubicPowerImage.lean) · [Lean preimage counts](../PrimeFactors/CubicPowerImageFibers.lean)
+
+A pair \((r,s)\) stands for \(X^3-rX^2+sX-1\) over the field with \(p\) elements. The power map returns the coefficients for the three powered roots, counting repetitions. Its first coordinate is the sequence starting at \(3,r,r^2-2s\) with recurrence \(g_{j+3}=r g_{j+2}-s g_{j+1}+g_j\), evaluated at \(j=q\). The second uses the same recurrence with \(r,s\) interchanged. This is the \(A_2\) bivariate Chebyshev map. Küçüksakallı gave a general value-set formula for this map. The count below specializes Theorem 4.2 of that paper and also tracks the number of inputs for each individual output. [Küçüksakallı, *Value sets of bivariate Chebyshev maps over finite fields*](https://arxiv.org/abs/1507.00487) · [Recurrence and root identity](../PrimeFactors/CubicPowerPermutation.lean)
+
+Put \(M=p^2+p+1\) and \(d=M/q\). The number of missing coefficient pairs is exactly \((M-d)/3\).
+
+| Output cubic | Number of input coefficient pairs |
+|---|---:|
+| Irreducible, with a root \(x\) satisfying \(x^d=1\) | \(q\) |
+| Any other irreducible cubic | \(0\) |
+| Reducible, with a triple root | \((q+2)/3\) |
+| Any other reducible cubic | \(1\) |
+
+An irreducible row represents the three conjugate roots \(x,x^p,x^{p^2}\). Their product is one, so \(x^M=1\). Raising this cyclic group of order \(M\) to its \(q\)th power gives the subgroup of order \(d\), with \(q\) preimages per element. A surviving irreducible cubic therefore has \(3q\) root preimages, in groups of three conjugates. All reducible rows admit a unique reducible preimage because their roots have orders dividing \(p^2-1\). An irreducible input can also land on a reducible output if its three powered roots become the same field element. At each such triple root, the \(q-1\) other root preimages give \((q-1)/3\) additional irreducible rows. [Norm-one group count](../PrimeFactors/CubicPowerImageTorus.lean) · [Reducible root orders](../PrimeFactors/CubicPowerPermutationReducible.lean) · [Preimage proofs](../PrimeFactors/CubicPowerImageFibers.lean)
+
+For \(p<q<2p\), the attained fraction is strictly between \(2/3-1/(6p)\) and \(2/3\). At $p=107$ with exponent $q=127$, the formula gives 7,627 attained outputs among 11,449. The classroom example has 1,456 singleton outputs, twelve outputs with 61 preimages, and the one triple-root output with 21. The replay evaluates the recurrence on every input and independently classifies each target using field roots and polynomial reduction. It also checks \((3,13)\), \((7,19)\) and \((67,7)\), covering characteristic three, multiple triple-root outputs and a repeated factor \(q^2\mid M\). This whole-plane check takes \(p^2\) recurrence evaluations in each coordinate, each with a number of updates linear in \(q\). The count describes a map over a specified field and exponent. Applying it at an unknown prime factor of a public product requires identifying the local field or obtaining equivalent information separately. [Relative bound](../PrimeFactors/CubicPowerImage.lean) · [Whole-plane replay](../tests/test_cubic_power_image.py)

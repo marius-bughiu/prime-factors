@@ -2053,3 +2053,6 @@ import PrimeFactors.CubicPowerPermutationReducible
 import PrimeFactors.CubicPowerPermutationProduct
 import PrimeFactors.CubicCyclotomicPartners
 import PrimeFactors.CubicPermutationFrequency
+import PrimeFactors.CubicPowerImageTorus
+import PrimeFactors.CubicPowerImage
+import PrimeFactors.CubicPowerImageFibers
