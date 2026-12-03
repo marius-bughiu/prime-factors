@@ -1,5 +1,15 @@
 [
   {
+    "id": "distinct-ordered-cubic-permutations-989",
+    "description": "Of 1,440 stationary ordered draws at the selected primes 23 and 43, 1,200 give different root permutations and 720 give opposite parities",
+    "n": "989",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["23", "43"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "coincident-elliptic-cubic-readings-1333",
     "description": "The two rational complex-multiplication traces both give −32 at the selected split primes 31 and 43",
     "n": "1333",

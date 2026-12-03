@@ -2079,3 +2079,5 @@ import PrimeFactors.CubicDiscriminantElliptic
 import PrimeFactors.CubicDiscriminantEllipticCM
 import PrimeFactors.CubicDiscriminantEllipticIntegral
 import PrimeFactors.CubicDiscriminantEllipticThird
+import PrimeFactors.CubicOrderedSplit
+import PrimeFactors.CubicOrderedSplitCRT

@@ -1,5 +1,31 @@
 [
   {
+    "id": "ordered-cubic-roots-see-permutation-disagreement",
+    "category": "gains",
+    "title": "Three named roots detect disagreements that a sign misses",
+    "impact": "At 323, the two primes permute the supplied roots differently on 576 of 864 stationary ordered draws. Every one of those draws has matching signs.",
+    "scope": "Both roots are chosen as units and the third is forced. The result counts all six root labels for distinct roots at each prime. The comparison uses two ordinary modular powers.",
+    "detail": "At 989, the labels differ on 1,200 of 1,440 stationary draws, including 480 with the same parity. Across all initially distinct ordered draws the denominator is 690,480.",
+    "sources": [
+      {
+        "label": "Counts and acquisition cost",
+        "href": "discoveries/what-naming-the-three-cubic-roots-reveals.md"
+      },
+      {
+        "label": "Ordered root proof",
+        "href": "PrimeFactors/CubicOrderedSplit.lean"
+      },
+      {
+        "label": "Product theorem",
+        "href": "PrimeFactors/CubicOrderedSplitCRT.lean"
+      },
+      {
+        "label": "Direct powers on selected examples",
+        "href": "tests/test_cubic_ordered_split.py"
+      }
+    ]
+  },
+  {
     "id": "two-cm-cubic-traces-one-reading",
     "category": "limits",
     "title": "The two rational CM choices in the cubic discriminant family give identical readings",
