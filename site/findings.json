@@ -1,5 +1,35 @@
 [
   {
+    "id": "repeated-class-polynomial-roots",
+    "category": "formulas",
+    "title": "A repeated root can hide a prime from the coordinate gcd",
+    "impact": "At 221 the nine pairs of coordinates give gcd 1. Squaring each reading inside its quadratic ring gives gcd 13.",
+    "scope": "For a monic polynomial of degree d, taking d-th powers accounts for every root multiplicity. Interpreting the result as a CM selector also uses smooth reductions and the stated CM vanishing law.",
+    "detail": "In the example, the root 5 occurs twice modulo 13. Squaring kills the residual term at that repeated root while preserving a nonzero coordinate modulo 17. The full-width window still exceeds 2^1022 shifts.",
+    "sources": [
+      {
+        "label": "Calculation and assumptions",
+        "href": "discoveries/when-a-class-polynomial-has-repeated-roots.md"
+      },
+      {
+        "label": "Power and divisibility proof",
+        "href": "PrimeFactors/CubicHasseClassPolynomial.lean"
+      },
+      {
+        "label": "Selection theorem",
+        "href": "PrimeFactors/CubicHasseClassPolynomialContent.lean"
+      },
+      {
+        "label": "Smoothness check",
+        "href": "PrimeFactors/CubicHasseClassPolynomialModel.lean"
+      },
+      {
+        "label": "Independent examples",
+        "href": "tests/test_cubic_hasse_class_polynomial.py"
+      }
+    ]
+  },
+  {
     "id": "boolean-cubic-reading-exact-period-and-query-cost",
     "category": "limits",
     "title": "A zero-only cubic reading keeps the hidden period and loses the short difference table",

@@ -2132,3 +2132,6 @@ import PrimeFactors.CubicHasseRandomCurvesFixed
 import PrimeFactors.CubicHasseBooleanDifferences
 import PrimeFactors.CubicHasseBooleanMask
 import PrimeFactors.CubicHasseHiddenUnitQueries
+import PrimeFactors.CubicHasseClassPolynomial
+import PrimeFactors.CubicHasseClassPolynomialContent
+import PrimeFactors.CubicHasseClassPolynomialModel

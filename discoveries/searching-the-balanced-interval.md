@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At 221, squaring each of nine readings in a quadratic ring changes the coordinate gcd from 1 to 13. The same correction works in any positive degree using that degree as the exponent. [Why repeated roots matter and what the correction costs](when-a-class-polynomial-has-repeated-roots.md)
+
 Keeping only whether a mixed cubic reading is zero preserves the split prime as its least period. Its Boolean difference table can continue indefinitely modulo the other prime. At 209, knowing only these bits for a hidden cubic constant takes exactly six queries to distinguish one zero residue from four. [Observation model, exact query counts and cost](what-a-boolean-cubic-reading-can-measure.md)
 
 For each balanced prime pair some smooth curve distinguishes the primes, but a uniformly chosen smooth curve succeeds with probability below $2^{-503}$ on full-width inputs, using published class-number estimates. A list of 1,011 smooth curves fixed in advance still misses some genuine 2,048-bit product. [Uniform sampling and acquisition cost](how-often-a-random-short-curve-separates-two-primes.md) · [Fixed-list theorem](can-a-fixed-list-of-curves-cover-every-full-width-product.md)

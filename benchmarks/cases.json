@@ -1,5 +1,15 @@
 [
   {
+    "id": "class-polynomial-rank-three-2627",
+    "description": "The rank-three class equation of discriminant -23 has opposite local Hasse outcomes at 37 and 71. The baseline separately verifies the factors.",
+    "n": "2627",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["37", "71"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "ten-hidden-cubic-orbits-341",
     "description": "The zero-only model at the selected primes 11 and 31 has one singleton and ten possible three-site orbits",
     "n": "341",
