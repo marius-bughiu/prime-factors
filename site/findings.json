@@ -1,5 +1,31 @@
 [
   {
+    "id": "signed-cubic-discriminant-multiplier",
+    "category": "cases",
+    "title": "A signed cubic reading distinguishes two primes on a selected stationary row",
+    "impact": "The coefficients (2, −15) return to themselves at 187. Their signed multiplier is 120, which equals −1 modulo 11 and +1 modulo 17.",
+    "scope": "The multiplier is computable from the product and coefficient pair. The example uses a specially selected regular stationary pair. Obtaining such a pair at full width remains open.",
+    "detail": "One companion-matrix power gives the multiplier. Its square is the change in discriminant, and on a regular stationary row its local signs record whether the powered roots undergo an odd or even permutation.",
+    "sources": [
+      {
+        "label": "Calculation and limits",
+        "href": "discoveries/the-signed-multiplier-of-a-cubic-discriminant.md"
+      },
+      {
+        "label": "Integral identity",
+        "href": "PrimeFactors/CubicDiscriminantMultiplier.lean"
+      },
+      {
+        "label": "Signed proof and checked example",
+        "href": "PrimeFactors/CubicDiscriminantOrientation.lean"
+      },
+      {
+        "label": "Regression controls",
+        "href": "tests/test_cubic_discriminant_multiplier.py"
+      }
+    ]
+  },
+  {
     "id": "cubic-coefficient-collision-sampling",
     "category": "limits",
     "title": "Two random, different cubic inputs almost never produce the same output",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "stationary-cubic-signed-index-3551",
+    "description": "Selected regular stationary row with different local signs at 53 and 67",
+    "n": "3551",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["53", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "cubic-distinct-collision-count-5917",
     "description": "Selected exceptional pair with a checked baseline and an exact ordered collision count",
     "n": "5917",

@@ -2060,3 +2060,5 @@ import PrimeFactors.CubicPowerCollision
 import PrimeFactors.CubicPowerCollisionCRT
 import PrimeFactors.CubicPowerCollisionPopulation
 import PrimeFactors.CubicPowerCollisionSampling
+import PrimeFactors.CubicDiscriminantMultiplier
+import PrimeFactors.CubicDiscriminantOrientation
