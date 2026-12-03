@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+At $209=11\cdot19$ exactly 36 of the 81 regular stationary coefficient pairs give opposite signed multipliers. With a uniform full-width product and uniform coefficients, the probability of such a row is below $2^{-2022}$. [Exact count and population proof](how-many-stationary-cubics-exchange-two-roots.md)
+
 A signed multiplier from one companion-matrix power distinguishes the roots’ orientations on some regular stationary rows. The selected coefficients $(2,-15)$ give 120 at 187, hence opposite signs at 11 and 17. [Signed discriminant identity and checks](the-signed-multiplier-of-a-cubic-discriminant.md)
 
 For any fixed eligible full-width product, a uniformly drawn pair of distinct cubic inputs collides with probability at most $2^{-3071}$. On one random product, even $2^{64}$ independent input draws have probability below $2^{-3950}$ of exhibiting a genuine collision. [Exact fiber counts and sampling law](how-often-two-different-cubic-inputs-have-the-same-output.md)

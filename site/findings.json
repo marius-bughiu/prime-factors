@@ -1,5 +1,27 @@
 [
   {
+    "id": "observation-cubic-opposite-orientation-rate",
+    "category": "limits",
+    "title": "A gcd formula counts the stationary rows with opposite signs at the two primes",
+    "impact": "At 209, exactly 36 of the 81 regular stationary coefficient pairs give a nontrivial signed reading. On random full-width inputs the chance per uniformly chosen pair is below 2⁻²⁰²².",
+    "scope": "The finite-width probability draws an eligible 2,048-bit product uniformly, then draws both coefficients uniformly over all residues. The exact count at one product uses both primes.",
+    "detail": "If H local rows are regular and stationary and T of them exchange two roots, the observable signed multiplier is different from both global signs on exactly 2T(H−T) rows. At 2,479 this gives 60 rows.",
+    "sources": [
+      {
+        "label": "Formula and examples",
+        "href": "discoveries/how-many-stationary-cubics-exchange-two-roots.md"
+      },
+      {
+        "label": "Transposition census",
+        "href": "PrimeFactors/CubicStationaryTransposition.lean"
+      },
+      {
+        "label": "Link to the actual signed reading",
+        "href": "PrimeFactors/CubicStationaryOrientationCount.lean"
+      }
+    ]
+  },
+  {
     "id": "translated-cubic-window-cost",
     "category": "limits",
     "title": "A short run of cubic discriminants gives no advantage over consecutive gcd tests",

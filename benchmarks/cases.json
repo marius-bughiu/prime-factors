@@ -1,5 +1,15 @@
 [
   {
+    "id": "stationary-cubic-orientation-count-2479",
+    "description": "Selected prime pair with 60 opposite-sign rows among 169 regular stationary pairs",
+    "n": "2479",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["37", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "translated-cubic-window-2021",
     "description": "Full starting-position census with the first coinciding branch at window length five",
     "n": "2021",
