@@ -1,5 +1,31 @@
 [
   {
+    "id": "exact-split-cubic-permutation-count",
+    "category": "formulas",
+    "title": "Three gcds count every split cubic preserved by the partner power",
+    "impact": "At prime 113 and exponent 137 the earlier ceiling allowed 61 cubics. Exactly 13 pass, with seven fixed pointwise, four transpositions and two three-cycles.",
+    "scope": "Distinct norm-one root triples in any finite cyclic group and any positive exponent. Using the gcd formula at a prime requires that local modulus.",
+    "detail": "Each moved root and its powered image determine the third root. Counting each two-cycle twice and each three-cycle three times gives the exact number.",
+    "sources": [
+      {
+        "label": "Count and census",
+        "href": "discoveries/exactly-how-many-split-cubics-preserve-both-traces.md"
+      },
+      {
+        "label": "Fixed root contribution",
+        "href": "PrimeFactors/CubicSplitExactFixed.lean"
+      },
+      {
+        "label": "Exact cycle witnesses",
+        "href": "PrimeFactors/CubicSplitExactOrbits.lean"
+      },
+      {
+        "label": "Three-gcd theorem",
+        "href": "PrimeFactors/CubicSplitExactCount.lean"
+      }
+    ]
+  },
+  {
     "id": "cubic-paired-match-square-numerator",
     "category": "formulas",
     "title": "The number of passing cubic coefficient pairs is always a perfect square",

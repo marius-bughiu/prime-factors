@@ -18,6 +18,8 @@ For $2^{480}$ independent uniform unit draws, raising every draw to $N-1$ gives 
 
 On two selected inputs, changing the Lucas parameters gives the sum 6,482 for 10,084,177 and the gap 102 for 37,399 using two public readings each. A preliminary square test alone leaves six sums and four gaps. [Arithmetic, uniqueness and evaluation costs](when-changing-the-lucas-parameters-restricts-the-sum-or-gap.md)
 
+For a completely split, squarefree cubic, three gcds at the specified local prime count all partner-power matches exactly. At prime 113 and exponent 137 there are thirteen, where the previous bound allowed 61. [Exact count and three cycle types](exactly-how-many-split-cubics-preserve-both-traces.md)
+
 At every product of two distinct primes the number of cubic coefficient pairs that pass both central traces is a perfect square. Swapping the primes preserves the local count even in characteristics two and three. For odd primes, a single public Jacobi symbol distinguishes equal from opposite mixed-splitting status. [Reciprocity](why-cubic-central-traces-have-a-square-pass-count.md) · [The public splitting sign](what-a-cubic-discriminant-reveals-at-the-public-product.md)
 
 A uniformly chosen pair of cubic coefficients gives both central congruences modulo the product with mean probability below $2^{-999}$ over eligible full-size inputs. The bound also holds when conditioning on distinct roots at both primes. At 77 there are 121 unrestricted matches among 5,929 pairs. [Actual readings and population](how-often-two-uniform-cubic-coefficients-pass.md) · [Irreducible count](how-often-an-irreducible-cubic-permutes-its-roots.md) · [Split and mixed counts](how-many-split-and-mixed-cubics-preserve-their-roots.md)

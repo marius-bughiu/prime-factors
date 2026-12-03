@@ -2015,3 +2015,6 @@ import PrimeFactors.CubicRepeatedFixedCount
 import PrimeFactors.CubicDiscriminantGate
 import PrimeFactors.CubicDiscriminantPopulation
 import PrimeFactors.CubicDiscriminantConditioning
+import PrimeFactors.CubicSplitExactFixed
+import PrimeFactors.CubicSplitExactOrbits
+import PrimeFactors.CubicSplitExactCount
