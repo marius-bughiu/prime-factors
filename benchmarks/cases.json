@@ -1,5 +1,15 @@
 [
   {
+    "id": "doubling-pascal-probes-803",
+    "description": "The balanced search cap 267 misses on 11 times 73. Doubling and bisection find column 33 after 12 menu decisions, and the raw probe at 64 already contains 11.",
+    "n": "803",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "73"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "random-divisor-signs-36503",
     "description": "Across 256 bounded multipliers, four public Jacobi tests on the nine prime candidates for 36,503 keep 173 alone on 168 multipliers. Direct Fermat verification uses one step.",
     "n": "36503",

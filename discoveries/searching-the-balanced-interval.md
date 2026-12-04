@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $803=11\cdot73$, all four Pascal tests miss at the balanced search cap 267. Doubling from one brackets the first hit at 33 between 32 and 64. The proof covers every ratio of distinct primes and counts the decisions needed to locate the transition. [Doubling bound and actual probes](how-doubling-brackets-the-first-pascal-hit.md)
+
 For a fixed product of two 1,024-bit primes, three public random multipliers give a sign predicate with probability at most $2^{-171}$ of also accepting a false prime of that width, using the published complete character-sum bound. It still needs a candidate. On the smaller example 188 Jacobi checks compared with 78 direct remainder tests. [Probability and measured work](how-many-prime-candidates-pass-random-multiplier-signs.md)
 
 Across all prime ratios, no fixed multiple of the smaller prime guarantees a mixed fractional Dedekind collision, even after checking every starting numerator. The construction permits arbitrarily large smaller primes. On $205=5\cdot41$ the first mixed gap is 30. [Unbounded delay and balance assumption](how-long-can-a-mixed-dedekind-collision-take.md)

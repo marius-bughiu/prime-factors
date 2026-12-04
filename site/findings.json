@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-doubling-any-ratio",
+    "category": "formulas",
+    "title": "Doubling finds the first Pascal transition at every prime ratio",
+    "impact": "The probes stop below the square of the smaller prime, where bisection can recover a column whose gcd gives that prime.",
+    "scope": "The scale budget B must be smaller than the smaller prime. Each yes/no decision can require 2B binomial gcds at a very large column.",
+    "detail": "At 803 the old cap of 267 misses. Doubling brackets column 33 between 32 and 64, and the full bisection uses 12 decisions.",
+    "sources": [
+      {
+        "label": "Search and cost on 803",
+        "href": "discoveries/how-doubling-brackets-the-first-pascal-hit.md"
+      },
+      {
+        "label": "Lean bracketing theorem",
+        "href": "PrimeFactors/PascalDoublingSearch.lean"
+      },
+      {
+        "label": "Direct checks",
+        "href": "tests/test_pascal_doubling_search.py"
+      }
+    ]
+  },
+  {
     "id": "random-divisor-sign-uniqueness",
     "category": "limits",
     "title": "Three random multipliers usually isolate the true primes among candidate primes",

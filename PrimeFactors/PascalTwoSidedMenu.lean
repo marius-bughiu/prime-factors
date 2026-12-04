@@ -110,13 +110,11 @@ private theorem local_hit {p q a k : ℕ} (hp : p.Prime) (live : 0<a*q%p) (short
     have := Nat.mul_le_mul_left p (show p-a*q%p≤a*q%p by omega)
     omega
 
-/-- Throughout the public range, every larger-prime threshold is preceded
-by a smaller-prime threshold in this same menu. -/
-theorem observed {p q B k : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) (band : q<2*p)
-    (budget : 0<B) (small : B<p) (valid : k≤cap (p*q) B) :
+/-- Below the smaller prime's square, every larger-prime threshold is
+preceded by a smaller-prime threshold at some scale in the same menu. -/
+theorem observed_below_square {p q B k : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q)
+    (small : B<p) (sp : k<p^2) :
     seen (p*q) B k ↔ ∃ a : ℕ, 0<a ∧ a≤B ∧ p*near p (a*q)≤k := by
-  have range := (index_cap hp.pos lt band budget).1
-  have sp := valid.trans_lt range
   have sq := sp.trans (Nat.pow_lt_pow_left lt (by decide : 2≠0))
   have before : k<p*q := sp.trans_le (by simpa only [pow_two] using Nat.mul_le_mul_left p lt.le)
   constructor
@@ -141,6 +139,12 @@ theorem observed {p q B k : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) (band 
     rw [shares hp hq,shares hp hq]
     have hit := (local_hit hp (residue_positive hp hq lt.ne ap (ab.trans_lt small)) sp).mpr h
     tauto
+
+/-- The public cap lies in this monotone interval for balanced inputs. -/
+theorem observed {p q B k : ℕ} (hp : p.Prime) (hq : q.Prime) (lt : p<q) (band : q<2*p)
+    (budget : 0<B) (small : B<p) (valid : k≤cap (p*q) B) :
+    seen (p*q) B k ↔ ∃ a : ℕ, 0<a ∧ a≤B ∧ p*near p (a*q)≤k :=
+  observed_below_square hp hq lt small (valid.trans_lt (index_cap hp.pos lt band budget).1)
 
 /-- The first positive answer is a nonzero multiple of p below pq, so its
 index alone has gcd p with N, without obtaining the actual Pascal entry. -/

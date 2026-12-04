@@ -2197,3 +2197,4 @@ import PrimeFactors.PascalFixedLaneSearch
 import PrimeFactors.DedekindLagCounts
 import PrimeFactors.DedekindLagAvoidance
 import PrimeFactors.DivisorSignMultiplierRuns
+import PrimeFactors.PascalDoublingSearch
