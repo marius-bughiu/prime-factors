@@ -2371,3 +2371,4 @@ import PrimeFactors.PascalReadingCurve
 import PrimeFactors.PascalReadingValueSet
 import PrimeFactors.PascalNativeDivisibility
 import PrimeFactors.BinarySplitAllScales
+import PrimeFactors.PascalReadingPrimePowers

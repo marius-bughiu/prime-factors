@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-prime-power-image-lifts",
+    "category": "formulas",
+    "title": "At a smooth odd prime, only the first binomial digit filters possible readings",
+    "impact": "Every allowed first digit admits every higher digit. At the singular parameter one label can force further digits.",
+    "scope": "Odd primes above three, with the smaller and larger factor residues allowed to be any units. The parameter is 2N modulo the observation prime.",
+    "detail": "At 40,913 the exceptional label leaves just 49, 174 and 549 modulo 625; the actual doubled reading is 49. An elementary lifting proof treats all precisions, and classifies the partially ramified cases with valuations one and two.",
+    "sources": [
+      {
+        "label": "Digit counts and data",
+        "href": "discoveries/which-pascal-readings-lift-to-all-prime-powers.md"
+      },
+      {
+        "label": "Lifting theorems",
+        "href": "PrimeFactors/PascalReadingPrimePowers.lean"
+      },
+      {
+        "label": "Small factor certificate",
+        "href": "proofs/fourth-binomial-digit-40913.lean"
+      }
+    ]
+  },
+  {
     "id": "all-integer-scale-gap-bound",
     "category": "limits",
     "title": "Trying every divisor of N+1 still covers fewer than one in 2⁴⁸⁵ eligible pairs",

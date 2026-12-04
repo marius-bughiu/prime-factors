@@ -1,5 +1,15 @@
 [
   {
+    "id": "fourth-binomial-digit-40913",
+    "description": "The singular residue class modulo 5 leaves exactly three exceptional readings modulo 625. The actual doubled reading is 49.",
+    "n": "40913",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["163", "251"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "integer-scale-split-136992161",
     "description": "The only successful scales among the divisors of N+1 are 93 and 186. The ordinary factor benchmark takes 665 Fermat midpoints.",
     "n": "136992161",
