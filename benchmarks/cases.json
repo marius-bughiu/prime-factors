@@ -1,5 +1,15 @@
 [
   {
+    "id": "affine-cubic-root-coefficients-121477",
+    "description": "The selected coefficients 21 and 12 produce norms 331 and 367, exposing both primes of 121,477. The supplied reference root is 2,285. Independent Fermat certification checks one midpoint.",
+    "n": "121477",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["331", "367"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "cubic-norm-rows-530683",
     "description": "Two distinct positive norm representations yield gcds 883 and 601. The four primitive cubic residue choices give the same split classification. Ordinary Fermat certification checks fourteen midpoints.",
     "n": "530683",

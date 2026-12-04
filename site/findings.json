@@ -1,5 +1,31 @@
 [
   {
+    "id": "cubic-root-polynomial-coefficient-norms",
+    "category": "formulas",
+    "title": "A separating cubic-root formula can give away the factors in its coefficients",
+    "impact": "For a unit slope, two integer norms computed from the coefficients alone return both primes. At 121,477 the coefficients 21 and 12 give 331 and 367. Finding coefficients with the required local behavior remains the hard step.",
+    "scope": "A supplied primitive cubic reference and a polynomial whose output agrees with it at just one factor. The coefficient gcd shortcut requires the affine slope and 3 to be coprime to the product. A separate height bound applies to any proper gcd of P(r)−r.",
+    "detail": "Group powers of the root by their exponent modulo three to reduce any integer polynomial to a+br. For balanced 1,024-bit primes, a proper gcd requires the reduced coefficient height to exceed 2^510 and the sum of absolute original coefficients to exceed 2^511. These bounds measure coefficient sizes, not arithmetic runtime.",
+    "sources": [
+      {
+        "label": "Coefficient formula, exceptions and examples",
+        "href": "discoveries/when-a-polynomial-in-one-cubic-root-can-reveal-the-other.md"
+      },
+      {
+        "label": "Lean gcd classification",
+        "href": "PrimeFactors/AffineCubicRootNorms.lean"
+      },
+      {
+        "label": "Polynomial coefficient lower bound",
+        "href": "PrimeFactors/CubicRootPolynomialHeight.lean"
+      },
+      {
+        "label": "Fermat certificate control",
+        "href": "#affine-cubic-root-coefficients-121477"
+      }
+    ]
+  },
+  {
     "id": "two-eisenstein-norm-representations",
     "category": "formulas",
     "title": "Two ordered norm representations give both factors by gcd",

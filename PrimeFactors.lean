@@ -2258,3 +2258,5 @@ import PrimeFactors.ResidualPartnerCapacity
 import PrimeFactors.SparseGcdPopulation
 import PrimeFactors.CubicBaseClassPopulation
 import PrimeFactors.EisensteinNormSplit
+import PrimeFactors.AffineCubicRootNorms
+import PrimeFactors.CubicRootPolynomialHeight

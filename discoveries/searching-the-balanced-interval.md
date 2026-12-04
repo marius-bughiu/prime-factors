@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 121,477 the coefficients of a proposed cubic-root transformation give both primes directly, 331 and 367. Any polynomial producing a proper same-root gcd at full width needs large reduced coefficients, whatever its degree. [Coefficient norms, constant exception and height bound](when-a-polynomial-in-one-cubic-root-can-reveal-the-other.md)
+
 Given one cubic root, exactly half of the admissible classes for a second base split the product. Among all sign-negative, padding-compatible classes, the splitting fraction is only $2/((p-1)(q-1))$. Two distinct positive representations of the same Eisenstein norm also recover the primes, but reaching the second by testing coordinates in order already takes more than $2^{511}$ tests on a 2,048-bit input. [Fixed-auxiliary classes](how-often-a-second-cubic-base-separates.md) · [Two norm representations](when-two-eisenstein-norm-representations-give-the-factors.md)
 
 Subtracting partial products of already known bits cuts the two sparse 2,048-bit searches from 495 and 951 divisions to 93 and 123. The new checks count how many positions remain for the partner. [Full work comparison and completeness conditions](when-known-factor-bits-remove-false-candidates.md)
