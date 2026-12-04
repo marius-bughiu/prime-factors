@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-lane-trial-products",
+    "category": "gains",
+    "title": "A product of candidate divisors computes the adjacent Pascal reading exactly",
+    "impact": "The arithmetic evaluator gives the smaller prime directly on a positive query and avoids visiting the Pascal columns.",
+    "scope": "For odd p < q < 2p with a stated smaller-prime interval. A supplied long square ending can leave only one candidate. Starting from the product alone can still require a constant fraction of the interval.",
+    "detail": "At 34,717, four queries take 25 modular product terms versus 8,138 Pascal column visits. Ordinary odd trial division takes nine trials and Fermat takes five square tests.",
+    "sources": [
+      {
+        "label": "Full cost and matched baselines",
+        "href": "discoveries/evaluating-an-adjacent-pascal-parity-by-trial-products.md"
+      },
+      {
+        "label": "Executable Lean evaluator and correctness proof",
+        "href": "PrimeFactors/PascalLaneEqualityBatch.lean"
+      },
+      {
+        "label": "Roots, parities and operation counts",
+        "href": "tests/test_pascal_lane_equality_batch.py"
+      }
+    ]
+  },
+  {
     "id": "prime-remainder-character-slope",
     "category": "limits",
     "title": "A character of the input leaves the RH progression sum unchanged",

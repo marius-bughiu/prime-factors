@@ -2202,3 +2202,4 @@ import PrimeFactors.PascalMenuProperGcd
 import PrimeFactors.DedekindBalancedLagAvoidance
 import PrimeFactors.BalancedLagCharacterRuns
 import PrimeFactors.PrimeRemainderCharacterSlope
+import PrimeFactors.PascalLaneEqualityBatch

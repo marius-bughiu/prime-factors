@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $34717=149\cdot233$, products of 25 candidates recover the smaller prime and reproduce four exact Pascal readings that cost 8,138 column visits to read directly. Ordinary odd trial division wins on the same input with nine divisions. [Executable evaluator, proof and comparison](evaluating-an-adjacent-pascal-parity-by-trial-products.md)
+
 On the class one modulo $N$, the input’s own Jacobi character is identically one. It leaves even the nonzero terms of the compact RH proof’s progression sum unchanged. Two supplied centered remainders would instead reveal the totient, and the precision needed to distinguish two candidate values is sharp. [Exact formulas and cost of public counts](can-a-semiprime-character-change-the-rh-prime-sum.md)
 
 Finite coloring and the least quadratic nonresidue prove the sign-pattern input to the equal-width obstruction. The combined theorem now depends externally only on the classical prime-pair result for admissible linear forms. [Elementary proof, original attribution and examples](why-the-quadratic-sign-runs-need-no-analytic-estimate.md)

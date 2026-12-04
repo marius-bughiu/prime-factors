@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-lane-trial-products-34717",
+    "description": "Four trial batches reproduce the adjacent-lane readings for 34,717 and find 149 after 25 candidate terms, compared with 8,138 direct Pascal columns and nine ordinary odd trials.",
+    "n": "34717",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["149", "233"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "prime-remainder-twist-28907",
     "description": "The Jacobi character of 28,907 adds no information on class one modulo the product, even at the first positive reciprocal-weight term. Two independently supplied centered observations would determine the totient 28,560.",
     "n": "28907",
