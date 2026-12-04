@@ -1,5 +1,15 @@
 [
   {
+    "id": "three-binary-groups-563879",
+    "description": "Reserving +3 from the original ordinary bits exposes three disjoint groups, while each signed unit needs at least one split.",
+    "n": "563879",
+    "max_steps": 30,
+    "status": "complete",
+    "factors": ["569", "991"],
+    "remaining": [],
+    "fermat_steps": 30
+  },
+  {
     "id": "binary-split-rank-39319039",
     "description": "The largest allowed zero-split residual recovers a constructed 26-bit product on the first square test. A forward full-dyadic scan finds it on test 33.",
     "n": "39319039",

@@ -1,5 +1,31 @@
 [
   {
+    "id": "small-multipliers-expose-additional-binary-factor-relations",
+    "category": "gains",
+    "title": "A reserve of three can expose both primes when either unit needs splits",
+    "impact": "The signed-three search split 563,879 in seven square roots including setup. On the same input it needed 25 without the split filter, and matched Fermat used 17.",
+    "scope": "Public signed multipliers, an interval from the promise p < q < 2p and a low binary carry budget. The example uses three groups already present in the ordinary bits.",
+    "detail": "At eight square roots on 2,472 small products, signed three recovered 52 products missed by signed one. Overall it recovered 67 versus 419 for signed one. The full positive-reserve setup cost is proved exactly.",
+    "sources": [
+      {
+        "label": "Formula, setup and comparison",
+        "href": "discoveries/when-a-small-multiplier-exposes-a-different-factor-relation.md"
+      },
+      {
+        "label": "Lean relation and three-group cost",
+        "href": "PrimeFactors/BinarySplitMultiplier.lean"
+      },
+      {
+        "label": "All small controls",
+        "href": "experiments/binary_split_multipliers.py"
+      },
+      {
+        "label": "Verified factors of 563,879",
+        "href": "proofs/three-binary-groups-563879.lean"
+      }
+    ]
+  },
+  {
     "id": "a-zero-split-factor-sum-can-have-an-818-bit-rank",
     "category": "cases",
     "title": "Reversing the search order finds a constructed 2,048-bit split on its first trial",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Public reserves of two or three give different weighted sums of the unknown primes. On 563,879 the reserve of three costs zero original splits, and a two-sign search took seven square roots. The unit searches recovered more inputs overall at the same cap. [When a different multiplier helps](when-a-small-multiplier-exposes-a-different-factor-relation.md)
+
 On one constructed 2,048-bit product, the zero-split square which recovers the factors has an 818-bit increasing rank. Starting at the upper bound implied by the two factor widths gives the correct residual on the first trial. The same rule succeeded on four of 435 small comparison cases. [Candidate counts and both search directions](how-search-direction-changes-the-zero-split-rank.md)
 
 Either of two disjoint portions of one binomial remainder determines the larger prime. On a 2,048-bit product of two 1,024-bit primes, the upper 1,024 bits take one square root to decode or the lower 1,022 bits take nine modular updates. Obtaining either portion efficiently remains open. [Both formulas, costs and examples](what-either-half-of-one-pascal-remainder-reveals.md)

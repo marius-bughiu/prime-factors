@@ -2352,3 +2352,4 @@ import PrimeFactors.BinarySplitGap
 import PrimeFactors.FactorSumPascalCoefficient
 import PrimeFactors.PascalResidueSuffix
 import PrimeFactors.BinarySplitRankBlock
+import PrimeFactors.BinarySplitMultiplier
