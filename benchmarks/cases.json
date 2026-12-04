@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-bounded-weights-3139",
+    "description": "A three-valued schedule deliberately changes at index 42 and returns its surplus at 43. The linear discrepancy becomes 73 at length 43 on 3139=43·73.",
+    "n": "3139",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["43", "73"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "two-sided-pascal-menu-3763",
     "description": "A four-scale two-sided Pascal search first hits column 53 instead of 954 on a product selected for the relation 3·71−4·53=1. Ordinary Fermat succeeds on its first test.",
     "n": "3763",

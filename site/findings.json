@@ -1,5 +1,27 @@
 [
   {
+    "id": "bounded-pascal-weight-classification",
+    "category": "limits",
+    "title": "Only weights that settle to a balanced constant tail work at every length",
+    "impact": "The classification rules out every nonconstant periodic or two-valued schedule for this universal Pascal identity.",
+    "scope": "Integer weights confined to a bounded range. The same positive multiplier must work for every positive row parameter, every prefix length and every integer polynomial.",
+    "detail": "A three-valued schedule deliberately selecting index 43 has least multiplier 43. Its discrepancies on 3,139 are 0, 73 and 73 at lengths 42 through 44. Choosing this schedule already singles out the divisor 43.",
+    "sources": [
+      {
+        "label": "Classification and example",
+        "href": "discoveries/which-bounded-pascal-weights-work-at-every-length.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PascalBoundedWeights.lean"
+      },
+      {
+        "label": "Independent finite controls",
+        "href": "tests/test_pascal_bounded_weights.py"
+      }
+    ]
+  },
+  {
     "id": "two-sided-pascal-menu",
     "category": "formulas",
     "title": "Several Pascal rows shorten the first factor-revealing column",
