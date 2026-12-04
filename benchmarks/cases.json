@@ -1,5 +1,15 @@
 [
   {
+    "id": "raw-radix-two-kinds-12819979",
+    "description": "Width seven gives factor 3,851 after clipping a negative discriminant; width eight gives the same factor using an exact square. The independent Fermat certificate needs ten midpoints.",
+    "n": "12819979",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["3329", "3851"],
+    "remaining": [],
+    "fermat_steps": 10
+  },
+  {
     "id": "guarded-radix-counterexample-567191",
     "description": "The unguarded gcd happens to split 567,191 at radix 64 despite a negative discriminant. Across all 1,718 eligible ten-bit prime pairs, 25 pass the square test and 32 split if the gcd is retained after failed checks. Ordinary Fermat certification takes 27 midpoints.",
     "n": "567191",

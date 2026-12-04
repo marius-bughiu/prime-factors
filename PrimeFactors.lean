@@ -2232,3 +2232,8 @@ import PrimeFactors.CarryFreeRadixWindow
 import PrimeFactors.CarryFreeRadixPopulation
 import PrimeFactors.ReducibleRadixQuadratic
 import PrimeFactors.GuardedRadixPopulation
+import PrimeFactors.RadixDiscriminantRemainder
+import PrimeFactors.RawRadixAcceptance
+import PrimeFactors.ClippedRadixCarry
+import PrimeFactors.ClippedRadixPopulation
+import PrimeFactors.RawRadixPopulation

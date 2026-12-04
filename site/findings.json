@@ -1,5 +1,31 @@
 [
   {
+    "id": "raw-radix-reader-full-population",
+    "category": "limits",
+    "title": "Keeping the gcd after a failed square test still succeeds on fewer than one in 2⁴⁸⁴ full-width pairs",
+    "impact": "The bound accounts for every binary radix and all seven extra successes from the ten-bit census. Inexact nonnegative square roots add no successes for balanced factors in range.",
+    "scope": "Uniformly selected distinct 1,024-bit primes with 2,048-bit product. Negative discriminants are replaced with zero, square roots are rounded down, and the gcd is retained at every width.",
+    "detail": "A nonnegative remainder smaller than either factor forces the square to be exact. A negative discriminant leaves at most one odd partner per fixed divisor, radix and partner quotient. The two events overlap on one of 19,546 twelve-bit pairs.",
+    "sources": [
+      {
+        "label": "Full-width bound and two small censuses",
+        "href": "discoveries/how-often-the-raw-radix-reader-can-return-a-factor.md"
+      },
+      {
+        "label": "Complete Lean population statement",
+        "href": "PrimeFactors/RawRadixPopulation.lean"
+      },
+      {
+        "label": "Counting the extra successes",
+        "href": "discoveries/how-often-can-clipping-the-radix-discriminant-help.md"
+      },
+      {
+        "label": "Independent checks of both types",
+        "href": "tests/test_raw_radix_acceptance.py"
+      }
+    ]
+  },
+  {
     "id": "square-guard-exact-prime-pair-coverage",
     "category": "limits",
     "title": "The public perfect-square check recognizes exactly the factor pairs with carry-free digits",
