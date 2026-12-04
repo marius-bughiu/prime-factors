@@ -2318,3 +2318,6 @@ import PrimeFactors.SignedMaskEncoding
 import PrimeFactors.SignedMaskPopulation
 import PrimeFactors.SignedSliceHitPopulation
 import PrimeFactors.SignedAdaptiveMaskPopulation
+import PrimeFactors.SignedMaskRunCount
+import PrimeFactors.SignedWeightedMaskPopulation
+import PrimeFactors.SignedScaledMaskPopulation

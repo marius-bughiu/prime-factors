@@ -1,5 +1,49 @@
 [
   {
+    "id": "weighted-signed-mask-population",
+    "category": "limits",
+    "title": "Subtracting digit groups can reveal new primes, but a fixed ternary rule rarely splits",
+    "impact": "A prespecified signed weight at every position covers fewer than one in 2^114 eligible products. Up to four coefficient values give an upper bound of 2^−78, and eight give 2^−25.",
+    "scope": "Canonical signed digits of uniformly sampled balanced 2,048-bit semiprimes. For four or eight values the coefficient diameter is below 2^1020.",
+    "detail": "Subtracting a constant multiple of N eliminates its most frequent lower coefficient. Nonadjacency limits the remaining digit patterns. In 43,039 a weighted sum finds 193 even though every unweighted subset misses.",
+    "sources": [
+      {
+        "label": "Integer weight proof",
+        "href": "PrimeFactors/SignedWeightedMaskPopulation.lean"
+      },
+      {
+        "label": "Sharp run-count bound",
+        "href": "PrimeFactors/SignedMaskRunCount.lean"
+      },
+      {
+        "label": "Finite controls",
+        "href": "experiments/signed_weighted_masks.py"
+      }
+    ]
+  },
+  {
+    "id": "million-scaled-signed-interval-population",
+    "category": "limits",
+    "title": "A million multipliers and all cyclic intervals still cover fewer than one pair in 2^118",
+    "impact": "The bound includes all multipliers through 1,048,576, all positive strides, all cyclic intervals, and adaptive choices among them. One prescribed mask per multiplier lowers the bound to 2^−149.",
+    "scope": "Uniform distinct 1,024-bit prime pairs conditioned on a 2,048-bit product. Read canonical signed digits of kN and take the gcd with N.",
+    "detail": "At 10,807 no subset of the original digits yields a proper gcd; a single group of 15N yields 101. In the small census eight odd multipliers split 76 products versus 13 for k=1.",
+    "sources": [
+      {
+        "label": "Variable cutoff and all multipliers",
+        "href": "PrimeFactors/SignedScaledMaskPopulation.lean"
+      },
+      {
+        "label": "Explanation and finite data",
+        "href": "discoveries/why-weighting-signed-digits-and-trying-public-multiples-still-misses.md"
+      },
+      {
+        "label": "Small comparison",
+        "href": "experiments/signed_weighted_masks.py"
+      }
+    ]
+  },
+  {
     "id": "universal-signed-mask-periods",
     "category": "formulas",
     "title": "Which masks preserve a factor under every signed-digit shift?",
