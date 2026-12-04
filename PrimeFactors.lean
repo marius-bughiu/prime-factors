@@ -2246,3 +2246,5 @@ import PrimeFactors.NearMultipleResidueCount
 import PrimeFactors.BelowRadixWindowPopulation
 import PrimeFactors.AboveRadixWindowPopulation
 import PrimeFactors.UnrestrictedRadixNeighborhood
+import PrimeFactors.CubicPrimePowerIsolation
+import PrimeFactors.CubicBaseAgreement

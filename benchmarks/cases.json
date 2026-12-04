@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-order-tie-132931",
+    "description": "The supplied prime 631 has order three modulo both factors, so neither of its signed-power gcds separates them. Independent Fermat certification checks six midpoints.",
+    "n": "132931",
+    "max_steps": 6,
+    "status": "complete",
+    "factors": ["307", "433"],
+    "remaining": [],
+    "fermat_steps": 6
+  },
+  {
     "id": "radix-outside-window-607027",
     "description": "A signed offset of minus four at radix 128 exposes 947 one below the digit interval. Every in-range candidate within four misses. Ordinary Fermat certification checks fifteen midpoints.",
     "n": "607027",

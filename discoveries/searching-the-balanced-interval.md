@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 2,257, the only nonzero term of a finite prime sum from the RH proof can give a base with the same order at both factors. Its signed powers miss for every exponent. A second supplied base reveals 37 and 61. [Exact sum, two-base criterion and acquisition cost](when-a-prime-power-in-the-rh-sum-fails-to-separate.md)
+
 Moving the candidate outside its digit interval uncovers 947 on 607,027. Even allowing every signed change up to $2^{128}$ at every binary width, fewer than one in $2^{303}$ full-width prime pairs gives a proper gcd. [Unrestricted theorem and exact small counts](how-often-nearby-radix-values-split.md)
 
 On 530,263, moving a rounded digit up by one finds 919. Even if every digit within $2^{128}$ of the rounded choice is tried at every binary width, fewer than one in $2^{303}$ eligible full-width prime pairs splits while the digit stays within its observed range. [Forced companion digit and population bound](how-often-nearby-rounded-radix-values-can-split.md)

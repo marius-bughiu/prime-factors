@@ -1,5 +1,31 @@
 [
   {
+    "id": "class-one-prime-power-common-order",
+    "category": "limits",
+    "title": "A prime-power term in the RH sum can have the same order at both factors",
+    "impact": "Even identifying the only contributing base does not guarantee a factor from any of its signed powers. A second supplied cubic root gives both factors when it agrees with the first at exactly one prime.",
+    "scope": "Finite class-one prime-power sum at the selected modulus 2,257. The arbitrary finite-cutoff theorem selects an auxiliary prime after the cutoff. The concrete computation uses 383.",
+    "detail": "At endpoint 103,824 the sole contribution comes from 47³. Its base has order three modulo both 37 and 61. The second supplied base 30,181 gives gcds 61 and 37. The proof identifies the precise agreement condition; finding the second base is a separate problem.",
+    "sources": [
+      {
+        "label": "Exact finite sum and acquisition cost",
+        "href": "discoveries/when-a-prime-power-in-the-rh-sum-fails-to-separate.md"
+      },
+      {
+        "label": "Lean isolation theorem",
+        "href": "PrimeFactors/CubicPrimePowerIsolation.lean"
+      },
+      {
+        "label": "Two-base classification",
+        "href": "PrimeFactors/CubicBaseAgreement.lean"
+      },
+      {
+        "label": "Independent small control",
+        "href": "#cubic-order-tie-132931"
+      }
+    ]
+  },
+  {
     "id": "signed-radix-window-full-population",
     "category": "limits",
     "title": "Trying every nearby integer still finds fewer than one in 2³⁰³ full-width pairs",
