@@ -1,5 +1,49 @@
 [
   {
+    "id": "three-bit-complement-divisor",
+    "category": "limits",
+    "title": "A 1,024-bit prime cannot sit exactly three set bits below a power of two",
+    "impact": "The explicit divisor rules out every three-bit gap. Just 1,022 candidate integers remain when allowing up to three gap bits.",
+    "scope": "The divisor proof applies at every power-of-two bit width of at least four. The frequency bound uses sorted pairs of distinct 1,024-bit primes conditioned on a 2,048-bit product.",
+    "detail": "Every surviving prime is 2^1024−1−2^i for 1≤i≤1022. Even one such factor occurs in fewer than one in 2^997 eligible pairs. For both factors the bound is one in 2^2002. The 13-bit example shows why the width restriction matters.",
+    "sources": [
+      {
+        "label": "Explicit divisor and frequencies",
+        "href": "discoveries/what-the-low-product-bits-reveal-about-sparse-complements.md"
+      },
+      {
+        "label": "Lean classification",
+        "href": "PrimeFactors/ThreeBitComplementObstruction.lean"
+      },
+      {
+        "label": "General gap-weight population",
+        "href": "PrimeFactors/SparseComplementPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "truncated-complement-bits",
+    "category": "formulas",
+    "title": "The low product bits restrict both gaps below a power of two",
+    "impact": "When the gaps have few set bits, whole groups of candidate positions can be eliminated from both factors using the public product alone.",
+    "scope": "Equal-width odd factors. If the gaps contribute at most T raw bit pairs and the low product has c set bits, then at most c(T−c+1)+max(T−c−1,0) bit positions survive when c≤T.",
+    "detail": "At 56,792,347 the low 13 bits and nine-term budget rule out gap position five on both sides. A separate 3×3 example attains the strict cutoff allowance. Finding the actual factors still requires choosing among surviving positions.",
+    "sources": [
+      {
+        "label": "Derivation and examples",
+        "href": "discoveries/what-the-low-product-bits-reveal-about-sparse-complements.md"
+      },
+      {
+        "label": "Carry proof",
+        "href": "PrimeFactors/TruncatedBinaryCarryPositions.lean"
+      },
+      {
+        "label": "Certified small product",
+        "href": "#truncated-complement-bits-56792347"
+      }
+    ]
+  },
+  {
     "id": "fixed-rational-cubic-root-support",
     "category": "limits",
     "title": "A fixed rational formula can produce a separating second cubic root on only finitely many products",

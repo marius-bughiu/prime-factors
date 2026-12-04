@@ -1,5 +1,15 @@
 [
   {
+    "id": "truncated-complement-bits-56792347",
+    "description": "The low 13 product bits leave seven visible set bits. A nine-term product excludes complement bit position five on both sides. Independent Fermat certification checks ten midpoints.",
+    "n": "56792347",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["7159", "7933"],
+    "remaining": [],
+    "fermat_steps": 10
+  },
+  {
     "id": "fractional-cubic-root-support-86881",
     "description": "The fixed recipe (17+3r)/(3+r) sends root 80,416 to root 32,217 at 86,881. The two fixed coefficient norms are 307 and 283. Ordinary Fermat certification checks one midpoint.",
     "n": "86881",

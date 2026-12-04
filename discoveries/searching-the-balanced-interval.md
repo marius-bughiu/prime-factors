@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The low product bits restrict the positions in both gaps below a power of two. At width 1,024 an explicit divisor also rules out every three-bit gap for a prime, leaving only 1,022 integer candidates with at most three gap bits. [Truncated carries and forced divisors](what-the-low-product-bits-reveal-about-sparse-complements.md)
+
 Any fixed ratio of integer polynomials in the product and a supplied cubic root can produce a separating second root only when the input divides a fixed positive integer. The coefficient norms for one example are 307 and 283. [Fixed support, trillion-formula count and one-sided exception](why-a-fixed-rational-formula-has-finite-cubic-split-support.md)
 
 On 121,477 the coefficients of a proposed cubic-root transformation give both primes directly, 331 and 367. Any polynomial producing a proper same-root gcd at full width needs large reduced coefficients, whatever its degree. [Coefficient norms, constant exception and height bound](when-a-polynomial-in-one-cubic-root-can-reveal-the-other.md)

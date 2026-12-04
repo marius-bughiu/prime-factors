@@ -2263,3 +2263,6 @@ import PrimeFactors.CubicRootPolynomialHeight
 import PrimeFactors.CubicRationalFormulaSupport
 import PrimeFactors.CubicProductFormula
 import PrimeFactors.CubicFormulaMenuPopulation
+import PrimeFactors.TruncatedBinaryCarryPositions
+import PrimeFactors.SparseComplementPopulation
+import PrimeFactors.ThreeBitComplementObstruction
