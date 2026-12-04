@@ -1,5 +1,49 @@
 [
   {
+    "id": "invert-the-low-bits-of-a-pascal-remainder",
+    "category": "formulas",
+    "title": "The lower 1,022 bits of the same remainder also determine the larger prime",
+    "impact": "Each k-bit suffix of the supplied remainder specifies k bits of half the odd larger prime. Nine masked Newton updates suffice when the larger prime has 1,024 bits.",
+    "scope": "The suffix is read after reduction of the binomial modulo N. Low bits taken before this division gave the wrong factor on 317 of 330 small controls.",
+    "detail": "A cubic with odd slope permutes the residues at every power of two. At 9,017 the five low bits encode 28; two updates give the unknown middle bits of the larger prime, 127.",
+    "sources": [
+      {
+        "label": "Decoder and information required",
+        "href": "discoveries/what-either-half-of-one-pascal-remainder-reveals.md"
+      },
+      {
+        "label": "Kernel-checked congruence and nine updates",
+        "href": "PrimeFactors/PascalResidueSuffix.lean"
+      },
+      {
+        "label": "Bounded experimental checks",
+        "href": "experiments/pascal_residue_suffix.py"
+      }
+    ]
+  },
+  {
+    "id": "upper-half-of-the-second-pascal-remainder",
+    "category": "formulas",
+    "title": "The upper half of one Pascal remainder determines the larger prime",
+    "impact": "For distinct 1,024-bit primes with a 2,048-bit product, the upper 1,024 bits of the specified remainder recover the larger prime with one integer square root and a parity correction.",
+    "scope": "The coefficient is in row N−1 at twice the integer square root of the product. Obtaining the observed bits from the product alone remains open.",
+    "detail": "At 9,017, rounding the remainder 7,804 down to 7,680 still recovers 127. The finite controls checked all 56,706 permitted raw roundings; 43 of 186 half-width examples needed the parity correction.",
+    "sources": [
+      {
+        "label": "Formula, examples and acquisition cost",
+        "href": "discoveries/what-either-half-of-one-pascal-remainder-reveals.md"
+      },
+      {
+        "label": "Unconditional Lucas and rounding proof",
+        "href": "PrimeFactors/FactorSumPascalCoefficient.lean"
+      },
+      {
+        "label": "Certificate for 9,017",
+        "href": "proofs/half-pascal-remainder-9017.lean"
+      }
+    ]
+  },
+  {
     "id": "which-products-admit-a-low-split-sum-or-gap",
     "category": "limits",
     "title": "A second binary construction exposes the gap, with limited full-width coverage",

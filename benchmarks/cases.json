@@ -1,5 +1,15 @@
 [
   {
+    "id": "half-pascal-remainder-9017",
+    "description": "The upper and lower portions of the reduced Pascal entry 7804 each recover the larger prime 127 in a bounded example.",
+    "n": "9017",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["71", "127"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "binary-split-gap-544189",
     "description": "The negative-unit residual exposes the gap without any splits. A bounded gap search and two Fermat baselines count the cost of finding it.",
     "n": "544189",

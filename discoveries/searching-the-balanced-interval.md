@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Either of two disjoint portions of one binomial remainder determines the larger prime. On a 2,048-bit product of two 1,024-bit primes, the upper 1,024 bits take one square root to decode or the lower 1,022 bits take nine modular updates. Obtaining either portion efficiently remains open. [Both formulas, costs and examples](what-either-half-of-one-pascal-remainder-reveals.md)
+
 Reserving a negative unit gives a complete square certificate from the factor gap. It adds 391 zero-split successes among 1,718 eligible ten-bit prime pairs. At full width fewer than one pair in $2^{184}$ succeeds with either sign at zero splits. [Sum and gap coverage, including twin primes](what-the-binary-factor-gap-adds-to-the-factor-sum.md)
 
 The primes 3, 5 and 7 rule out about 77.14% of ordered digit assignments on every eligible product below $2^{2048}$ with at least 672 occupied signed digits. Fixed larger wheels can discard an arbitrarily high fraction on sufficiently long words, while always retaining exponentially many assignments. [How many square tests a fixed wheel removes](what-a-105-wheel-removes-from-the-digit-square-search.md)
