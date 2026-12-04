@@ -110,7 +110,7 @@ private theorem cover : hits⊆allCells ∪ gapEight := by
     change (X+(p-X),X+(p-X)+8)=(p,q)
     rw [show X+(p-X)=p by omega,eight]
 
-private def capacity := X+∑ k∈range 1024,width k*height k
+private noncomputable def capacity := X+∑ k∈range 1024,width k*height k
 
 theorem count : hits.card≤capacity := by
   have per (k : ℕ) : (cell k).card≤width k*height k := by
