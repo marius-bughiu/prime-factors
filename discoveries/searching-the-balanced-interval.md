@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On any product of two distinct primes one exact count of the coprime entries in the first half of Pascal row $N-1$ determines a prime. At 629 the two counts are 76 and 238, and the latter gives 17. A direct count still visits half the row. [Proof, arbitrary-ratio examples and cost](how-a-count-of-pascal-columns-reveals-a-prime.md)
+
 For two 1,024-bit primes, no nonzero base-product digit of any signed Pascal-column difference through column 169 gives a factor. At 2,911 the third digit can succeed, and the same public columns miss on 2,747. [Dependence on the carry and the size bound](which-factors-can-appear-in-higher-pascal-digits.md)
 
 At 130,890,433, knowing both primes are 1 modulo 64 leaves one possible sum. Its discriminant gives 9,601 and 13,633. The same residue lane needs 24 trial divisions on this input, and only one on a matched control. [Public interval, clue and comparison](when-a-common-remainder-determines-the-sum.md)

@@ -1,0 +1,15 @@
+# How a count of Pascal columns reveals a prime
+
+For $629=17\cdot37$, consider the first 314 entries of Pascal row 628, starting at column zero. Exactly 76 entries are coprime to 629. The remaining 238 have a common factor with it. Taking the gcd of these two counts separately with 629 gives 1 and **17**. With the shorter prefix of 60 entries the roles switch. The counts are 51 and 9, whose gcds with 629 are 17 and 1. [Exact integer controls](../tests/test_pascal_valuation_blocks.py)
+
+For any distinct primes $p<q$ with product $N$, take $L=\lfloor N/2\rfloor$. Suppose the only measurement supplied is an exact count $C$ of entries coprime to $N$ in columns $0,\ldots,L-1$ of row $N-1$. At least one of $\gcd(C,N)$ and $\gcd(L-C,N)$ equals $p$. This works at every factor ratio. It also works on any shorter prefix containing both types of entry. [Half-row and mixed-prefix theorems](../PrimeFactors/PascalValuationBlocks.lean)
+
+To see what the count preserves, write $v_p(x)$ for the exponent of $p$ in $x$. At every valid column $k$,
+
+$$v_p\binom{pq-1}{k}=v_p\binom{q-1}{\lfloor k/p\rfloor}.$$
+
+Each column of row $q-1$ supplies the same valuation to $p$ consecutive columns of the product row. The larger prime $q$ divides none of its entries. A prefix can truncate at most one block, so at least one of its two counts is a multiple of $p$. In a mixed prefix both counts are positive and smaller than $N$. The first nonunit occurs at $p(q\bmod p)$, strictly before column $\lfloor N/2\rfloor$. On the complete row, every nonempty proper group of valuation classes also has a count whose gcd with $N$ equals $p$. For example, on $111=3\cdot37$, the counts for valuations 0, 1, 2 and 3 are 12, 15, 48 and 36. Classical work gives a general matrix formula for valuation counts when the radix prime is specified. The decoder here takes a count defined solely by coprimality with the product. [Block proof](../PrimeFactors/PascalValuationBlocks.lean) · [Rowland’s generalization of Fine’s theorem](https://arxiv.org/abs/1704.05872)
+
+For $q=ap+r<p^2$ with $0<r<p$, a column shares a factor with $N$ exactly when $\lfloor k/p\rfloor\bmod p\ge r$. There are $a$ intervals of length $p(p-r)$. For 629 they are columns 51–288 and 340–577, inclusive, for a total of 476 hits. This extends the single-interval description for $q<2p$. [Earlier balanced result](which-columns-of-the-product-pascal-row-share-a-factor.md) · [Stripe counts and endpoints](../tests/test_pascal_valuation_blocks.py)
+
+Obtaining the count by visiting each entry requires 314 coprimality checks at 629, or at least $2^{2046}$ on a 2,048-bit input using the half-row endpoint. If individual gcds are available, the one at column 51 already gives 17. The earlier square-root-index formula returns 37 after adding one to the residue at column 25. On 177 prime pairs the independent test examined 53,440 columns and all 49,921 mixed prefixes. [Bounded tests](../tests/test_pascal_valuation_blocks.py) · [Square-root-index formula](pascal-readout.md)

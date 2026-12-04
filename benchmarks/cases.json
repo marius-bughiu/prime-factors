@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-prefix-unit-count-629",
+    "description": "The first 314 columns of row 628 have 76 units and 238 nonunits; the latter count gives gcd 17. Baseline verifies the prime factors separately.",
+    "n": "629",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["17", "37"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-third-digit-carry-2911",
     "description": "A product-dependent carry gives third digit 82 with gcd 41. The same columns on the matched input 2747 have third-digit gcd 1. Baseline verifies the prime factors separately.",
     "n": "2911",

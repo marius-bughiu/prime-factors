@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-prefix-unit-count",
+    "category": "formulas",
+    "title": "One count of coprime entries in half a Pascal row determines a prime",
+    "impact": "For 629 the first 314 entries include 76 coprime entries and 238 others. The two counts give gcds 1 and 17.",
+    "scope": "For any product N of two distinct primes. Requires the exact count of entries coprime to N in the first floor(N/2) columns of row N−1.",
+    "detail": "At least one of the two counts is a positive multiple of the smaller prime and is less than N. Directly visiting this half-row for a 2,048-bit input costs at least 2²⁰⁴⁶ column visits.",
+    "sources": [
+      {
+        "label": "Count, examples and acquisition cost",
+        "href": "discoveries/how-a-count-of-pascal-columns-reveals-a-prime.md"
+      },
+      {
+        "label": "Prefix and valuation proofs",
+        "href": "PrimeFactors/PascalValuationBlocks.lean"
+      },
+      {
+        "label": "53,440 independently checked columns",
+        "href": "tests/test_pascal_valuation_blocks.py"
+      }
+    ]
+  },
+  {
     "id": "higher-pascal-digit-carry-limit",
     "category": "limits",
     "title": "Reading more digits cannot expose a prime in the first 169 columns",
