@@ -2223,3 +2223,4 @@ import PrimeFactors.ChebyshevPublicPowerEnvelope
 import PrimeFactors.ChebyshevPairedSeedComparison
 import PrimeFactors.OptimalShiftedPowerMultiplier
 import PrimeFactors.SharedMultiplierMenu
+import PrimeFactors.InitialPowerMultiplierMenu

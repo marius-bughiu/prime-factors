@@ -1,5 +1,27 @@
 [
   {
+    "id": "first-power-multiplier-and-tail-count",
+    "category": "formulas",
+    "title": "The smaller of two distinct local orders is the first multiplier that separates them",
+    "impact": "The formula predicts exactly how many bases stay unresolved through any positive cutoff. Six consecutive multipliers split 923 for 836 of its 840 units.",
+    "scope": "A common starting base, all positive multipliers up to a public cutoff, and two cyclic images of coprime sizes. Predicting the first success for an individual base uses its hidden local orders.",
+    "detail": "A pair stays unresolved if both local orders exceed the cutoff or if both powered coordinates are already the identity. Counting the first group needs only the two order distributions; the second group persists for every multiplier.",
+    "sources": [
+      {
+        "label": "Formula and progression through six multipliers",
+        "href": "discoveries/which-multiplier-first-separates-two-orders.md"
+      },
+      {
+        "label": "Least multiplier and failure count in Lean",
+        "href": "PrimeFactors/InitialPowerMultiplierMenu.lean"
+      },
+      {
+        "label": "Small finite-group census",
+        "href": "tests/test_initial_power_multiplier_menu.py"
+      }
+    ]
+  },
+  {
     "id": "shared-base-two-exponent-coverage",
     "category": "formulas",
     "title": "Two multipliers cover every powered pair except the simultaneous identity in a coprime family",

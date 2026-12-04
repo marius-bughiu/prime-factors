@@ -1,5 +1,15 @@
 [
   {
+    "id": "initial-power-multiplier-menu-923",
+    "description": "Across the six positive exponent multipliers, 836 of 840 unit bases split 923. The four remaining bases reach the identity at both primes and fail at every multiplier.",
+    "n": "923",
+    "max_steps": 5,
+    "status": "complete",
+    "factors": ["13", "71"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "shared-three-five-menu-19729",
     "description": "On this 3-to-5 example, testing multipliers one and three on the same base raises the proper-factor count from 15,552 to 18,144 among 19,440 units. Ordinary Fermat search uses five midpoints.",
     "n": "19729",

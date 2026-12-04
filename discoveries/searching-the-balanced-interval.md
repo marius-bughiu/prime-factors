@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 923, the initial six multipliers split the product on 836 of 840 unit bases. The other four fail for every multiplier. When the local orders differ, the first separating multiplier is their minimum. [First success and exact unresolved population](which-multiplier-first-separates-two-orders.md)
+
 On 19,729, testing the first and third powers on the same base recovers a factor on 18,144 of 19,440 units. The general theorem identifies the two entries giving maximum coverage when a reduced period is supplied, and measures the exact loss from removing a nested intermediate test. [Shared-base menus](when-a-shared-base-benefits-from-two-nested-multipliers.md)
 
 On 38,989, changing the exponent multiplier from one to seven raises the proper-factor success rate from 7,128 to 36,288 of the 38,556 unit bases. The general formula identifies every best multiplier once the two reduced prime periods are known. [Maximum and its hidden input](when-a-fixed-exponent-multiplier-is-optimal.md)
