@@ -2181,3 +2181,4 @@ import PrimeFactors.PascalBoundedWeights
 import PrimeFactors.PascalReducedDenominator
 import PrimeFactors.PascalDenominatorChebyshev
 import PrimeFactors.PascalMaskDenominator
+import PrimeFactors.DedekindScoreFibers

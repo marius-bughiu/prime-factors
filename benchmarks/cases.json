@@ -1,5 +1,15 @@
 [
   {
+    "id": "dedekind-score-fibers-403",
+    "description": "On 403 the Euclidean scores at numerators 28 and 41 agree, while scores at 121 and 134 differ by 168 despite coinciding fractional parts. Both pairs attain spacing 13.",
+    "n": "403",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["13", "31"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-cyclic-mask-791",
     "description": "The 791 actual binomial columns form nine unit blocks of seven entries. Integer polynomial division gives shortest rational recurrence order 785; taking a direct gcd at column seven already finds 7.",
     "n": "791",

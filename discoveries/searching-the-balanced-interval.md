@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $403=13\cdot31$, two gaps of 13 give different outcomes for Dedekind scores. Numerators 28 and 41 give the same value, whereas 121 and 134 agree only in the fractional part. At every gap strictly smaller than the smaller prime, equal fractional parts force the two numerators to be inverses modulo the product. [Exact spacing and class sizes](how-close-can-equal-dedekind-scores-be.md)
+
 For every pair of distinct primes $p<q$, the binary unit decisions in the periodic Pascal row of $N=pq$ have shortest rational linear recurrence order $N-p+1$. The order determines $p$ but spans almost the whole row. On 791 the order is 785, while a direct gcd reveals 7 at column seven. [Exact recurrence order](how-long-a-recurrence-the-pascal-unit-mask-needs.md)
 
 The explicit Chebyshev estimate verified with the November RH proof puts the canonical three-digit Pascal cutoff between 436 and 505 for two 1,024-bit prime factors. Exact arithmetic gives 465 for that bound. The logarithm of its denominator is a sum of Chebyshev function values at public arguments. [RH estimate and exact cutoffs](what-schoenfeld-predicts-about-pascal-digit-heights.md)

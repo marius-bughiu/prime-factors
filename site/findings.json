@@ -1,5 +1,27 @@
 [
   {
+    "id": "dedekind-fractional-score-spacing",
+    "category": "limits",
+    "title": "Two nearby Dedekind scores can agree only at an inverse pair",
+    "impact": "For a product pq, any matching fractional scores at numerators less than p apart are inverses modulo the product. All admissible positive numerators through the smaller prime have distinct fractional scores.",
+    "scope": "Unit numerators evaluated at the same modulus. The 1-, 2- and 4-member fractional classes apply to distinct odd primes. Equal whole scores can impose a stricter condition.",
+    "detail": "At 403=13·31, the scores at 28 and 41 agree exactly. Those at 121 and 134 have equal fractional parts and differ by 168. Both gaps equal 13, which shows the strict spacing bound is sharp.",
+    "sources": [
+      {
+        "label": "Spacing and comparison",
+        "href": "discoveries/how-close-can-equal-dedekind-scores-be.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/DedekindScoreFibers.lean"
+      },
+      {
+        "label": "Direct sawtooth sums",
+        "href": "tests/test_dedekind_score_fibers.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-cyclic-unit-mask-order",
     "category": "limits",
     "title": "A rational recurrence for the Pascal unit decisions needs almost the full row",
