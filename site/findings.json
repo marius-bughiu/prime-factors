@@ -1,5 +1,27 @@
 [
   {
+    "id": "dedekind-mixed-collision-lag",
+    "category": "formulas",
+    "title": "A quadratic residue determines which Dedekind score gaps have mixed matches",
+    "impact": "The exact number of mixed matches at a fixed gap is zero, p−3 or twice p−3 when p divides the gap and q does not.",
+    "scope": "Fractional parts of normalized Dedekind scores modulo a product of distinct odd primes. Starting positions are counted cyclically, excluding equal arguments and global inverses.",
+    "detail": "At 9,563 the first such gap is 438, six times the smaller prime. Of 140 fractional matches there, 48 also have equal whole scores. Once the lag is supplied, taking its gcd with the product already reveals a factor.",
+    "sources": [
+      {
+        "label": "Count formula and first-gap examples",
+        "href": "discoveries/which-dedekind-score-gaps-can-reveal-a-factor.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/DedekindLagCounts.lean"
+      },
+      {
+        "label": "Exact score census",
+        "href": "tests/test_dedekind_lag_counts.py"
+      }
+    ]
+  },
+  {
     "id": "single-width-pascal-lane-search",
     "category": "gains",
     "title": "Holding the Pascal lane width fixed cuts the number of columns read",

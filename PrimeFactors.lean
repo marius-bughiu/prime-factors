@@ -2194,3 +2194,4 @@ import PrimeFactors.DivisorSignPlateau
 import PrimeFactors.PascalLaneParity
 import PrimeFactors.MaskedPrimeErrorSlope
 import PrimeFactors.PascalFixedLaneSearch
+import PrimeFactors.DedekindLagCounts

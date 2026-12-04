@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $9563=73\cdot131$ the first nontrivial Dedekind fractional-score gap is 438. There are 140 mixed matches at that lag, with 48 matching the whole score. For each permissible lag the mixed count depends on a single quadratic residue at the other prime. [Fixed-lag formula](which-dedekind-score-gaps-can-reveal-a-factor.md)
+
 On $4717=53\cdot89$, five parities measured at the same width 256 recover the smaller prime’s square ending using 92 column visits. Increasing the width at each stage required 1,144 visits. The new schedule uses $w-3$ single-lane measurements, all at width $2^w$. [Fixed-width algorithm and direct comparison](reading-a-factor-square-at-one-pascal-lane-width.md)
 
 On $6767=67\cdot101$, the reciprocal weight from the shorter RH proof, combined with a product-specific coprimality filter, yields $\log(101)/128$ or $\log(67)/128$ according to a public choice of auxiliary prime. The upstream estimate does not give the filtered readings. [Finite identity, pinned sources and required accuracy](what-two-masked-prime-sums-reveal.md)
