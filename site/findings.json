@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-suffix-near-uniform",
+    "category": "limits",
+    "title": "In two prime intervals, guessing a trailing binomial bit is close to a coin toss",
+    "impact": "The chance of a correct single-bit guess is at most 50% plus 1/229, or about 50.44%. The chance of guessing the whole 256-bit word is at most (115/114)² times 2⁻²⁵⁶.",
+    "scope": "Uniformly sampled prime pairs in the displayed boxes, conditional on their shared outer data and the explicit Dirichlet GRH endpoint estimates.",
+    "detail": "At a fixed odd product ending, each binomial ending specifies exactly one pair of prime residue classes. The count of each class stays close to the same logarithmic-integral estimate. Predictors with access to the middle product bits are outside the bound.",
+    "sources": [
+      {
+        "label": "Frequency derivation and census",
+        "href": "discoveries/how-uniform-the-reduced-pascal-suffix-is-in-two-prime-boxes.md"
+      },
+      {
+        "label": "Lean bias bound",
+        "href": "PrimeFactors/PascalSuffixBias.lean"
+      },
+      {
+        "label": "Finite example",
+        "href": "proofs/binomial-suffix-frequency-84197.lean"
+      }
+    ]
+  },
+  {
     "id": "unconditional-opposite-pascal-endings",
     "category": "cases",
     "title": "Two 2,048-bit products flip every one of 256 binomial bits",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "binomial-suffix-frequency-84197",
+    "description": "The sole all-ones three-bit reading in the small prefix-bias note's 20-pair conditional sample.",
+    "n": "84197",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["269", "313"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "shared-binomial-prefix-803701",
     "description": "A 20-bit product in the exhaustive shared-prefix control, with an all-zero three-bit binomial ending.",
     "n": "803701",
