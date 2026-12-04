@@ -207,7 +207,9 @@ CHECKS = (
                proof='intermediate-menu-exclusion'),
     experiment('intermediate_private_shift_receipt', '--check', lean=True, proof='intermediate-private-shift',
                data=('research/certified-control.json', 'benchmarks/unit-quartic.json')),
-    experiment('full_width_totient_divisor', '--check', data=RESEARCH, lean=True),
+    experiment('full_width_totient_divisor', '--check', lean=True, data=(
+            'benchmarks/grouped-norm.json', 'benchmarks/reduced-orders.json',
+            'research/certified-control.json', 'research/three-target-limits.json')),
     experiment('fixed_window_digit_packing', '--check', data=(
         'research/fixed-window-digit-packing.json', 'benchmarks/intermediate-totient-rows.json',
         'benchmarks/fixed-window-digit-packing.json')),
@@ -346,6 +348,22 @@ REVIEWED_GENERATORS = {
         },
         'output_sha256': {},
         'roots': ('PrimeFactors/SiftedDivisorWindow.lean', 'PrimeFactors/WeightDivisorSector.lean'),
+    },
+    # This command checks a disposable build/ proof, with no Pages artifact.
+    experiment('full_width_totient_divisor', '--check', lean=True, data=(
+            'benchmarks/grouped-norm.json', 'benchmarks/reduced-orders.json',
+            'research/certified-control.json', 'research/three-target-limits.json')): {
+        'driver_sha256': 'b30ff3d3f30493dff041413c6f401a2edfa9d1d116d994131817c7aaffd02790',
+        'fixtures': {
+            'benchmarks/grouped-norm.json': '542a1231157c0b9a58e15e96d0ee6387c7fe2269928c4d7de05055af746b7d79',
+            'benchmarks/reduced-orders.json': 'e9dca8eeb509662a5fd26887aaf5a9ac1ea99d629141de2f5e3fa654291e986b',
+            'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925',
+            'research/three-target-limits.json': 'f6e75fd1e0d63bbca77e5173071e0ef867de517f2485cdbad36c54c4d2ccdf37',
+        },
+        'output_sha256': {},
+        'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/CyclotomicDigitPeriod.lean',
+                  'PrimeFactors/CyclotomicRadixLift.lean', 'PrimeFactors/FixedBaseSignature.lean',
+                  'PrimeFactors/PartialOrder.lean', 'PrimeFactors/UniversalSumStride.lean'),
     },
     experiment('negative_menu_control', '--check', data=('research/negative-menu-control.json',), lean=True): {
         'driver_sha256': '4d1e329b011c9445dcbda69a1579921ce1abb5f4ffa2e6d01b81fd833a2fbd3b',

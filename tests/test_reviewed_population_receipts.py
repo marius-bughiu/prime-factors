@@ -15,6 +15,7 @@ from unittest.mock import patch
 TARGETS = {
     'transposed-blocks': 'PrimeFactors.Generated.factorization',
     'certified_control': 'PrimeFactors.Generated.control_checks',
+    'full_width_totient_divisor': 'PrimeFactors.FullWidthTotientDivisor.checked_results',
     'rectangular_winner_receipt': 'PrimeFactors.RectangularWinners.checked',
     'trace_population_receipt': 'PrimeFactors.Generated.TracePopulation.counts',
     'intermediate_menu_receipt': 'PrimeFactors.GeneratedIntermediateMenu.checked',
@@ -94,6 +95,13 @@ class ReviewedPopulationReceipts(unittest.TestCase):
                 with self.subTest(name=check.name):
                     observed = report[check.name]
                     self.assertEqual(observed['reads'], sorted(check.data))
+                    if check.name == 'full_width_totient_divisor':
+                        proof = 'build/FullWidthTotientDivisor.lean'
+                        self.assertEqual(observed['checked'], {proof: TARGETS[check.name]})
+                        self.assertEqual(recipe['output_sha256'], {})
+                        imports = v.benchmark_state.project_imports((root/proof).read_text())
+                        self.assertEqual(imports, set(recipe['roots']))
+                        continue
                     if check.name == 'certified_control':
                         [certificate] = recipe['roots']
                         self.assertEqual(observed['checked'], {certificate: TARGETS[check.name]})
