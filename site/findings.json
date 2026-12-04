@@ -1,5 +1,27 @@
 [
   {
+    "id": "lifted-class-one-common-cubic-base",
+    "category": "limits",
+    "title": "Even the lifted RH progression can repeat one uninformative base",
+    "impact": "For any finite cutoff an allowed auxiliary prime can make every nonzero term come from one base. However many such powers are observed, their signed-power gcds yield no proper factor.",
+    "scope": "The actual lifted modulus 18,480 × 2,257 and the prescribed auxiliary-prime residue. The auxiliary prime is chosen after the cutoff. The result gives no frequency or waiting time for a fixed choice.",
+    "detail": "The prime 164,675,281 has order three at both 37 and 61. Its cube first appears at progression index 107,066,033,509,940,589. An explicit smaller auxiliary prime also sees other bases. A second arithmetic example uses 2,914,117.",
+    "sources": [
+      {
+        "label": "Construction, quantifiers and examples",
+        "href": "discoveries/when-the-lifted-rh-progression-repeats-one-base.md"
+      },
+      {
+        "label": "Lifted Lean theorem",
+        "href": "PrimeFactors/LiftedCubicPrimePowerIsolation.lean"
+      },
+      {
+        "label": "Verified second example",
+        "href": "#lifted-class-cubic-base-2914117"
+      }
+    ]
+  },
+  {
     "id": "class-one-prime-power-common-order",
     "category": "limits",
     "title": "A prime-power term in the RH sum can have the same order at both factors",

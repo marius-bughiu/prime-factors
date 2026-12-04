@@ -2248,3 +2248,4 @@ import PrimeFactors.AboveRadixWindowPopulation
 import PrimeFactors.UnrestrictedRadixNeighborhood
 import PrimeFactors.CubicPrimePowerIsolation
 import PrimeFactors.CubicBaseAgreement
+import PrimeFactors.LiftedCubicPrimePowerIsolation

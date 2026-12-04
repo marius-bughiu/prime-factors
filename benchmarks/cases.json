@@ -1,5 +1,15 @@
 [
   {
+    "id": "lifted-class-cubic-base-2914117",
+    "description": "The selected prime 164,675,281 has order three at 1,399 and 2,083 and its cube contributes in the lifted class-one progression for an explicit auxiliary prime. Ordinary Fermat certification checks 34 midpoints.",
+    "n": "2914117",
+    "max_steps": 34,
+    "status": "complete",
+    "factors": ["1399", "2083"],
+    "remaining": [],
+    "fermat_steps": 34
+  },
+  {
     "id": "cubic-order-tie-132931",
     "description": "The supplied prime 631 has order three modulo both factors, so neither of its signed-power gcds separates them. Independent Fermat certification checks six midpoints.",
     "n": "132931",

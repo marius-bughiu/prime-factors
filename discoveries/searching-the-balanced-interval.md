@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The same failure can persist for arbitrarily many contributions in the lifted progression actually used in the compact GRH proof. With the auxiliary prime chosen after the cutoff, every contributing power can have the same base and identical local orders. [Compatible parameters and finite obstruction](when-the-lifted-rh-progression-repeats-one-base.md)
+
 On 2,257, the only nonzero term of a finite prime sum from the RH proof can give a base with the same order at both factors. Its signed powers miss for every exponent. A second supplied base reveals 37 and 61. [Exact sum, two-base criterion and acquisition cost](when-a-prime-power-in-the-rh-sum-fails-to-separate.md)
 
 Moving the candidate outside its digit interval uncovers 947 on 607,027. Even allowing every signed change up to $2^{128}$ at every binary width, fewer than one in $2^{303}$ full-width prime pairs gives a proper gcd. [Unrestricted theorem and exact small counts](how-often-nearby-radix-values-split.md)
