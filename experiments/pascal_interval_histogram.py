@@ -41,7 +41,13 @@ def histograms(n):
     """All five complete label histograms from N alone, on sqrt(N) < z < sqrt(2N)."""
     if n < 1:
         raise ValueError("the interval requires a positive integer")
-    lo, hi = isqrt(n), isqrt(2*n-1)
+    return histograms_between(n, isqrt(n), isqrt(2*n-1))
+
+
+def histograms_between(n, lo, hi):
+    """Count each reading among eligible integers lo < z <= hi."""
+    if not 0 <= lo <= hi:
+        raise ValueError("expected ordered nonnegative endpoints")
     rows, strides = table()
     periods = {}
     for m in strides:

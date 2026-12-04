@@ -1,5 +1,31 @@
 [
   {
+    "id": "pascal-width-fermat-floor",
+    "category": "limits",
+    "title": "If the first square test fails, even five exact residues leave at least 2⁴⁸⁸ candidates",
+    "impact": "The bound survives using the full information that both unknown primes have 1,024 bits. One supplied small-prime reading leaves at least 2⁵⁰⁵ odd, wheel-coprime candidate integers.",
+    "scope": "Every 2,048-bit product of two distinct 1,024-bit primes after an unsuccessful first Fermat midpoint. Integer search-space counts, with no prime-distribution assumption. Other factoring algorithms can use additional information.",
+    "detail": "At 43,139 = 179 × 241, using the eight-bit cap changes the selected modulus from 31 to 29. With the actual reading, one candidate survives instead of three. The first two square tests miss and the third finds the factors.",
+    "sources": [
+      {
+        "label": "The width-aware bound",
+        "href": "discoveries/how-a-failed-fermat-trial-limits-the-width-cap.md"
+      },
+      {
+        "label": "Fermat and candidate-count proofs",
+        "href": "PrimeFactors/PascalWidthFermatFloor.lean"
+      },
+      {
+        "label": "Capped and uncapped interval comparison",
+        "href": "experiments/pascal_width_cap.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-width-cap-43139.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-interval-survivor-floor",
     "category": "limits",
     "title": "One local reading always leaves more than 2¹⁰¹⁵ integers in the full balanced interval",

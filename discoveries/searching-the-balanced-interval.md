@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+If just the first Fermat midpoint fails, one local reading still leaves at least 2⁵⁰⁵ odd candidates even after enforcing both 1,024-bit widths. Even all five exact factor residues leave 2⁴⁸⁸. [How a failed Fermat trial limits the width cap](how-a-failed-fermat-trial-limits-the-width-cap.md).
+
 On every eligible 2,048-bit input even all five true local residues leave at least 2⁹⁹⁸ integer candidates in the interval coming from the factor ratio. A known common width can lower the endpoint. [How many integers must a Pascal reading leave?](how-many-integers-a-pascal-reading-must-leave.md)
 
 Estimating the magnitude of the original binomial can leave every reduced remainder possible even after its first 10³¹¹ bits are known. The exact universal threshold is an interval of D·N integers when a native remainder modulo D coprime to N is also supplied. [How precise a binomial magnitude must be](how-precise-a-binomial-magnitude-must-be.md).
