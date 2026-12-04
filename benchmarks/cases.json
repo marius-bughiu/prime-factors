@@ -1,5 +1,27 @@
 [
   {
+    "id": "unreduced-pascal-collision-second",
+    "description": "Second half of the 124-bit collision. Its canonical even-index remainder is even despite identical raw valuations at both selected indices.",
+    "n": "21267647932519968321774626031404056579",
+    "max_steps": 1,
+    "certificate_trial_limit": 1000000,
+    "status": "complete",
+    "factors": ["4611686018314141693", "4611686018532245503"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
+    "id": "unreduced-pascal-collision-first",
+    "description": "First half of a 124-bit pair with equal public integer roots and Kummer valuations. Its canonical even-index Pascal residue is odd.",
+    "n": "21267647932519968321758370852052664323",
+    "max_steps": 1,
+    "certificate_trial_limit": 1000000,
+    "status": "complete",
+    "factors": ["4611686018255421439", "4611686018590965757"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "three-binary-groups-563879",
     "description": "Reserving +3 from the original ordinary bits exposes three disjoint groups, while each signed unit needs at least one split.",
     "n": "563879",

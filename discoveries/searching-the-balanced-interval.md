@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Low bits of the unreduced binomial cannot in general supply even the first required bit of its remainder. Lean constructs examples at every width, and two 124-bit examples even share both public indices and both exact carry counts. [Unreduced and reduced observations](why-the-original-binomial-bits-can-miss-the-reduced-pascal-bit.md)
+
 Public reserves of two or three give different weighted sums of the unknown primes. On 563,879 the reserve of three costs zero original splits, and a two-sign search took seven square roots. The unit searches recovered more inputs overall at the same cap. [When a different multiplier helps](when-a-small-multiplier-exposes-a-different-factor-relation.md)
 
 On one constructed 2,048-bit product, the zero-split square which recovers the factors has an 818-bit increasing rank. Starting at the upper bound implied by the two factor widths gives the correct residual on the first trial. The same rule succeeded on four of 435 small comparison cases. [Candidate counts and both search directions](how-search-direction-changes-the-zero-split-rank.md)

@@ -1,5 +1,31 @@
 [
   {
+    "id": "unreduced-dyadic-binomial-bits-can-miss-the-reduced-parity",
+    "category": "limits",
+    "title": "Arbitrarily many trailing zeros can conceal the Pascal remainder’s first bit",
+    "impact": "For every width w, two arbitrarily large balanced products can agree modulo 2^(w+7) and have two unreduced entries divisible by 2^w, yet their canonical remainders give different factor bits.",
+    "scope": "A collision of specified arithmetic measurements. The products themselves are distinct. The infinite construction uses neighboring primes in selected residue classes.",
+    "detail": "A pair of 124-bit controls also shares the entire integer square root and exact carry counts 60 and 61. The canonical reading at the even index is odd on one and even on the other.",
+    "sources": [
+      {
+        "label": "Collision statement and scope",
+        "href": "discoveries/why-the-original-binomial-bits-can-miss-the-reduced-pascal-bit.md"
+      },
+      {
+        "label": "Lean proof at every precision",
+        "href": "PrimeFactors/PascalRawSignature.lean"
+      },
+      {
+        "label": "Verified first factorization",
+        "href": "proofs/unreduced-pascal-collision-first.lean"
+      },
+      {
+        "label": "Verified second factorization",
+        "href": "proofs/unreduced-pascal-collision-second.lean"
+      }
+    ]
+  },
+  {
     "id": "small-multipliers-expose-additional-binary-factor-relations",
     "category": "gains",
     "title": "A reserve of three can expose both primes when either unit needs splits",

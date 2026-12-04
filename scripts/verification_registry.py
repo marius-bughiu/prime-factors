@@ -130,6 +130,7 @@ CHECKS = (
     experiment('binary_split_gap', data=()),
     experiment('factor_sum_pascal_coefficient', data=()),
     experiment('pascal_residue_suffix', data=()),
+    experiment('pascal_raw_collision', '--verify', data=(), lean=True),
     experiment('binary_split_multipliers', data=()),
     Check('binary-split-rank-block', ('python3', '-m', 'experiments.binary_split_rank_block', '--check'),
           ('benchmarks/signed-trinomial-products.json', 'benchmarks/sparse-complement-positions.json'),
