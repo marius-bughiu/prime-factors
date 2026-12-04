@@ -1,5 +1,27 @@
 [
   {
+    "id": "divisor-sign-finite-plateau",
+    "category": "limits",
+    "title": "Independent divisor signs can accept every candidate in the actual interval",
+    "impact": "For any explicitly listed odd candidates, k sign tests can accept them all while only one in 2^k invertible classes passes over a full period.",
+    "scope": "Constructed pairwise coprime moduli whose sizes and construction cost depend on the supplied list. The result does not predict the behavior of an untailored choice on a particular product.",
+    "detail": "At 10,947,763, twelve plain tests keep eight of 317 odd candidates and one of 78 primes. Twelve tailored tests keep all 317 candidates and all 78 primes. Building the latter family explicitly reads the entire list.",
+    "sources": [
+      {
+        "label": "Construction and measured interval",
+        "href": "discoveries/when-every-divisor-candidate-passes-independent-sign-tests.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/DivisorSignPlateau.lean"
+      },
+      {
+        "label": "Direct candidate counts",
+        "href": "tests/test_divisor_sign_plateau.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-binary-mask-exact-gcd",
     "category": "formulas",
     "title": "A gcd on the packed Pascal mask gives the smaller prime as a bit length",

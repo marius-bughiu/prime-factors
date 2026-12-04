@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $10{,}947{,}763$, twelve plain Jacobi divisor tests kept eight of 317 odd candidates. Twelve tests tailored to the same list kept all 317, even though only one in $2^{12}$ invertible residue classes passes over their full period. The construction works on any explicitly listed finite set. [Complete-period density versus actual candidates](when-every-divisor-candidate-passes-independent-sign-tests.md)
+
 On $517=11\cdot47$, the packed binary Pascal unit mask has gcd $2047=2^{11}-1$ with $2^{517}-1$. The formula gives the smaller prime from the gcd’s bit length at every ratio. The full packed word has $N$ bits; every modulus with at most 1,024 bits misses this gcd when the smaller prime has 1,024 bits. [Packed integer and exact cost](what-a-packed-pascal-mask-reveals.md)
 
 For balanced primes $p<q<2p$, the finite part of the integer quotient formed from all rotations of the Pascal unit mask has order $2(q-p)$. Knowing that one integer gives the factor gap. The integer quotient is proved for every ratio, and a direct construction needs all $N$ mask entries. [Integer decomposition and measured small examples](what-integer-information-the-pascal-mask-retains.md)
