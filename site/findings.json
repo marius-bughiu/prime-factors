@@ -1,5 +1,31 @@
 [
   {
+    "id": "signed-factor-exponents-from-balanced-blocks",
+    "category": "formulas",
+    "title": "A bounded list of offsets determines all sparse factor positions",
+    "impact": "For factor weights k and l, fixing one units digit bounds the exponent arrays by [2kl(2kl−1)]^(2kl), at every bit width. The public signed-digit count rules out any weight pair whose product is too small.",
+    "scope": "Two factors with specified counts of distinct signed binary powers. The bound can be enormous, and the true balanced blocks are unknown.",
+    "detail": "A 3-by-4-digit experiment recovered two primes sharing a cancelled position. It tried 173 equation systems and 511 signed products. All 224 positions at the correct leading powers passed the guessed-equation test.",
+    "sources": [
+      {
+        "label": "Explanation and measured costs",
+        "href": "discoveries/what-cancelling-signed-digits-can-reveal-about-the-exponents.md"
+      },
+      {
+        "label": "Product-only count",
+        "href": "PrimeFactors/SignedSparseProductBudget.lean"
+      },
+      {
+        "label": "Uniqueness for genuine blocks",
+        "href": "PrimeFactors/SignedSparseExponentConstraints.lean"
+      },
+      {
+        "label": "Small-input experiment",
+        "href": "experiments/signed_sparse_exponent_system.py"
+      }
+    ]
+  },
+  {
     "id": "disjoint-signed-digits-valuation-reader",
     "category": "formulas",
     "title": "The product residual reveals successive disjoint signed positions",

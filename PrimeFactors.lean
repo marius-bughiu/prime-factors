@@ -2302,3 +2302,9 @@ import PrimeFactors.SignedTrinomialCenters
 import PrimeFactors.SignedTrinomialMenu
 import PrimeFactors.DisjointSignedDigitSearch
 import PrimeFactors.SignedFourDigitWindow
+import PrimeFactors.SignedBinaryWeight
+import PrimeFactors.SignedPowerClusters
+import PrimeFactors.SignedSparseRigidity
+import PrimeFactors.SignedSparseExponentConstraints
+import PrimeFactors.SignedSparseCodeBound
+import PrimeFactors.SignedSparseProductBudget

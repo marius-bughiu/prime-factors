@@ -115,6 +115,7 @@ CHECKS = (
     experiment('sieve_slope_obstruction', data=()),
     experiment('sieve_direction_nonresidues', data=()),
     experiment('sieve_worst_error', data=()),
+    experiment('signed_sparse_exponent_system', data=()),
     Check('signed-trinomial-factors', ('python3', '-m', 'experiments.signed_trinomial_factors'),
           ('benchmarks/signed-trinomial-products.json',), True,
           ('signed-trinomial-first-2048.lean', 'signed-trinomial-second-2048.lean',

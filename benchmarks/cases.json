@@ -1,5 +1,15 @@
 [
   {
+    "id": "cancelled-signed-position-8475913",
+    "description": "The two factors have opposite digits at position five, absent from the signed product.",
+    "n": "8475913",
+    "max_steps": 166,
+    "status": "complete",
+    "factors": ["2081", "4073"],
+    "remaining": [],
+    "fermat_steps": 166
+  },
+  {
     "id": "shared-signed-position-window-10999297",
     "description": "The four-digit reader genuinely needs the interior common-position search on this finite example.",
     "n": "10999297",
