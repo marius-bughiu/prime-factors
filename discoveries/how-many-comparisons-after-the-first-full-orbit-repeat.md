@@ -1,0 +1,16 @@
+# How many comparisons remain after the first full orbit repeat?
+
+For $2537$, start at 6 and repeatedly square and subtract 2 modulo the product. After 12 steps, the value 1,154 repeats its value at step 2. This first complete repeat says the common orbit has tail 2 and period 10. Only three comparisons are required in the worst case once that information is known. In this example their gcds are 1, **43**, and **59**. The orbit and all three comparisons use only the product and seed. [Direct history and arithmetic](../tests/test_orbit_global_repeat.py)
+
+More generally, suppose the first equal pair in the full orbit is at positions $m$ and $m+L$. The two local sequences then have maximum tail $m$ and least common multiple of their periods $L$. If their shapes differ, some pair of times repeats at exactly one prime. Its difference gives a proper divisor by a gcd. A schedule which knows $m,L$ detects every such shape disagreement with exactly
+$$
+\omega(L)+\mathbf{1}_{m>0}
+$$
+individual comparisons in the worst case, where $\omega$ counts the distinct prime divisors. Every comparison uses values available by time $m+L$. The acquisition cost includes generating the orbit through its first complete repeat, locating its earlier equal value, and obtaining the distinct prime divisors of $L$. The theorem gives no general bound putting that repeat in reach. [Global repeat and sufficient schedule](../PrimeFactors/OrbitGlobalRepeat.lean) · [Matching necessity](../PrimeFactors/OrbitRepeatLowerBound.lean)
+
+1. If $m>0$, compare positions $m-1$ and $m-1+L$. Both local periods divide $L$. This pair therefore detects unequal local tails.
+2. For each prime $r\mid L$, compare $m$ and $m+L/r$. A smaller local period divides at least one such quotient. The two local periods cannot both divide that quotient because their least common multiple is $L$. These comparisons detect unequal periods. Testing a period after removing one prime divisor is the standard order-test principle. [Menezes, van Oorschot and Vanstone, Chapter 4](https://cacr.uwaterloo.ca/hac/about/chap4.pdf)
+
+The count is optimal for comparison-only schedules conditional on $m,L$. To detect the rival pair of periods $L/r$ and $L$ with equal tails $m$, one needs a comparison of lag $d$ with $L/r\mid d$ but $L\nmid d$. Such a lag has $L/\gcd(L,d)=r$, so the same comparison cannot cover a different prime. When $m>0$, the rival tails $m-1,m$ with both periods $L$ require a comparison starting exactly at $m-1$ with lag divisible by $L$. This costs one additional comparison. For $m=0,L=1$, every compatible shape is the same and zero comparisons suffice. [Lower bound and exact cardinality](../PrimeFactors/OrbitRepeatLowerBound.lean)
+
+On 2,537, removing the prime 2 or 5 from the period 10 gives lags 5 and 2. Comparing step 2 to steps 7 and 4 gives 43 and 59 respectively. If the first complete repeat has not yet been reached, this schedule cannot use its period. In that case the earlier fixed-horizon theorem can still preserve splits already present among the observed pairs. [Fixed-horizon result and its different information requirement](how-many-pairs-to-compare-in-a-repeating-orbit.md) · [Exhaustive bounded tests](../tests/test_orbit_global_repeat.py)

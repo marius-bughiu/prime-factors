@@ -2206,3 +2206,5 @@ import PrimeFactors.PascalLaneEqualityBatch
 import PrimeFactors.DedekindLagWindow
 import PrimeFactors.OrbitShapeSchedule
 import PrimeFactors.ChebyshevOrbitShapeRealization
+import PrimeFactors.OrbitGlobalRepeat
+import PrimeFactors.OrbitRepeatLowerBound

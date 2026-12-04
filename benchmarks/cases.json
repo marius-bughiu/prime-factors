@@ -1,5 +1,15 @@
 [
   {
+    "id": "first-full-orbit-repeat-2537",
+    "description": "The full orbit of 6 first repeats at step 12, giving tail 2 and period 10. Comparisons indexed by that period produce gcds 1, 43 and 59.",
+    "n": "2537",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["43", "59"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "chebyshev-local-shapes-74951",
     "description": "The common seed 27,888 has tail 4 and period 2 at 241 and tail 1 and period 5 at 311 under x²−2. Both primes were chosen for the control.",
     "n": "74951",

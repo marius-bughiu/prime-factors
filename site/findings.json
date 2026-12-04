@@ -1,5 +1,31 @@
 [
   {
+    "id": "optimal-after-full-orbit-repeat",
+    "category": "gains",
+    "title": "A full orbit repeat reduces the remaining comparisons to one per prime in its period",
+    "impact": "The exact comparison budget is the number of distinct prime divisors of the observed period, plus one if the common orbit has a positive tail.",
+    "scope": "Conditional on having observed the first complete modular repeat and obtaining the prime divisors of its period. Optimal among individual comparison menus for all compatible local shapes. The first repeat itself can be expensive.",
+    "detail": "At 2,537 the value at position 2 repeats at position 12, giving a period of 10. Its prime divisors 2 and 5 give two probe differences with gcds 43 and 59.",
+    "sources": [
+      {
+        "label": "Schedule, observables and acquisition costs",
+        "href": "discoveries/how-many-comparisons-after-the-first-full-orbit-repeat.md"
+      },
+      {
+        "label": "Lean sufficiency and first-repeat proof",
+        "href": "PrimeFactors/OrbitGlobalRepeat.lean"
+      },
+      {
+        "label": "Lean matching lower bound",
+        "href": "PrimeFactors/OrbitRepeatLowerBound.lean"
+      },
+      {
+        "label": "Exhaustive small tests and actual orbit",
+        "href": "tests/test_orbit_global_repeat.py"
+      }
+    ]
+  },
+  {
     "id": "chebyshev-realizes-paired-orbit-shapes",
     "category": "cases",
     "title": "One Chebyshev seed can realize any two prescribed local orbit shapes",
