@@ -2195,3 +2195,4 @@ import PrimeFactors.PascalLaneParity
 import PrimeFactors.MaskedPrimeErrorSlope
 import PrimeFactors.PascalFixedLaneSearch
 import PrimeFactors.DedekindLagCounts
+import PrimeFactors.DedekindLagAvoidance

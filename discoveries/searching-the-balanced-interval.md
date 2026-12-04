@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Across all prime ratios, no fixed multiple of the smaller prime guarantees a mixed fractional Dedekind collision, even after checking every starting numerator. The construction permits arbitrarily large smaller primes. On $205=5\cdot41$ the first mixed gap is 30. [Unbounded delay and balance assumption](how-long-can-a-mixed-dedekind-collision-take.md)
+
 On $9563=73\cdot131$ the first nontrivial Dedekind fractional-score gap is 438. There are 140 mixed matches at that lag, with 48 matching the whole score. For each permissible lag the mixed count depends on a single quadratic residue at the other prime. [Fixed-lag formula](which-dedekind-score-gaps-can-reveal-a-factor.md)
 
 On $4717=53\cdot89$, five parities measured at the same width 256 recover the smaller prime’s square ending using 92 column visits. Increasing the width at each stage required 1,144 visits. The new schedule uses $w-3$ single-lane measurements, all at width $2^w$. [Fixed-width algorithm and direct comparison](reading-a-factor-square-at-one-pascal-lane-width.md)

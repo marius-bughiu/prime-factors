@@ -1,5 +1,27 @@
 [
   {
+    "id": "dedekind-mixed-gaps-unbounded",
+    "category": "limits",
+    "title": "A mixed Dedekind collision can be delayed beyond any fixed multiple of the smaller prime",
+    "impact": "For every K there are semiprimes with arbitrarily large smaller prime p and no mixed fractional collision at any cyclic distance through Kp.",
+    "scope": "A construction over all prime ratios. It chooses the larger prime above Kp and leaves the equal-bit-length question open. Every starting position is included.",
+    "detail": "At 205 the first mixed gap is 30, six times the smaller prime. At 19,633 a deliberately selected pair realizes the two prime progression conditions that rule out lag 29.",
+    "sources": [
+      {
+        "label": "Construction and its balance limitation",
+        "href": "discoveries/how-long-can-a-mixed-dedekind-collision-take.md"
+      },
+      {
+        "label": "Lean existence theorem",
+        "href": "PrimeFactors/DedekindLagAvoidance.lean"
+      },
+      {
+        "label": "Independent score and congruence checks",
+        "href": "tests/test_dedekind_lag_avoidance.py"
+      }
+    ]
+  },
+  {
     "id": "dedekind-mixed-collision-lag",
     "category": "formulas",
     "title": "A quadratic residue determines which Dedekind score gaps have mixed matches",

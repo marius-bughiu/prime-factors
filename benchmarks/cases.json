@@ -1,5 +1,15 @@
 [
   {
+    "id": "dedekind-lag-avoidance-19633",
+    "description": "A chosen pair 29·677 realizes the two prime progression conditions for one obstructed gap. The discriminant at lag 29 is a quadratic nonresidue at 677.",
+    "n": "19633",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["29", "677"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "dedekind-mixed-lag-9563",
     "description": "The shortest mixed fractional Dedekind collision on the chosen balanced product 73·131 occurs at cyclic lag 438. There are 140 matching starts and 48 whole-score matches at that lag.",
     "n": "9563",
