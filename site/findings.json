@@ -1,5 +1,27 @@
 [
   {
+    "id": "prime-remainder-character-slope",
+    "category": "limits",
+    "title": "A character of the input leaves the RH progression sum unchanged",
+    "impact": "On the class one modulo N, twisting by any Dirichlet character modulo N changes no term. The dependence on the totient in a centered reading has an exact precision requirement.",
+    "scope": "The finite identities and required accuracy hold independently of RH. The published explicit prime-count estimate used for the error-bar comparison assumes Dirichlet GRH. The upstream proof supplies no centered measurements for this input.",
+    "detail": "At 28,907 the first contributing prime is 1,445,351. The twist still gives the original sum there. Two independently measured remainders would instead recover the true totient 28,560.",
+    "sources": [
+      {
+        "label": "Pinned upstream formula and precision comparison",
+        "href": "discoveries/can-a-semiprime-character-change-the-rh-prime-sum.md"
+      },
+      {
+        "label": "Lean identities and tolerance bound",
+        "href": "PrimeFactors/PrimeRemainderCharacterSlope.lean"
+      },
+      {
+        "label": "Finite sum at the first contributing prime",
+        "href": "tests/test_prime_remainder_character_slope.py"
+      }
+    ]
+  },
+  {
     "id": "balanced-lag-character-runs",
     "category": "limits",
     "title": "Lean proves the quadratic sign patterns needed to delay a score match",

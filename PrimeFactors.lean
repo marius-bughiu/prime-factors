@@ -2201,3 +2201,4 @@ import PrimeFactors.PascalDoublingSearch
 import PrimeFactors.PascalMenuProperGcd
 import PrimeFactors.DedekindBalancedLagAvoidance
 import PrimeFactors.BalancedLagCharacterRuns
+import PrimeFactors.PrimeRemainderCharacterSlope

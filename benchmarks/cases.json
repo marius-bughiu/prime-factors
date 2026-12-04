@@ -1,5 +1,15 @@
 [
   {
+    "id": "prime-remainder-twist-28907",
+    "description": "The Jacobi character of 28,907 adds no information on class one modulo the product, even at the first positive reciprocal-weight term. Two independently supplied centered observations would determine the totient 28,560.",
+    "n": "28907",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["137", "211"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
     "id": "balanced-character-runs-5609",
     "description": "The factors of 5,609 have least nonresidues 7 and 3. They illustrate the two branches of the elementary run proof for length three. Their first mixed fractional-score gap is 142.",
     "n": "5609",
