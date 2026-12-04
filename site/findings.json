@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-weight-prefix-criterion",
+    "category": "formulas",
+    "title": "A divisibility test classifies all weights that reduce a prefix to one endpoint",
+    "impact": "Through length 9 the alternating weights need a universal multiplier of 315. A multiplier of 105 fails on a constructed row at length 9.",
+    "scope": "For arbitrary integer weights, integer polynomials and every positive row parameter. At each length k, the scaled total of its first k weights must be divisible by k.",
+    "detail": "At the smaller prime p the discrepancy for the identity polynomial is q times the accumulated weight. A fixed period-three choice returns 67 at index 43 on 2,881 and zero at index 41 on 2,747. Those example indices use the factors.",
+    "sources": [
+      {
+        "label": "Criterion, artificial row and controls",
+        "href": "discoveries/which-weights-collapse-every-pascal-prefix.md"
+      },
+      {
+        "label": "Necessary and sufficient condition",
+        "href": "PrimeFactors/PascalWeightCriterion.lean"
+      },
+      {
+        "label": "Independent finite weight checks",
+        "href": "tests/test_pascal_weight_criterion.py"
+      }
+    ]
+  },
+  {
     "id": "polynomial-pascal-mask-encoding",
     "category": "limits",
     "title": "A polynomial that labels every coprime Pascal entry already encodes a prime",

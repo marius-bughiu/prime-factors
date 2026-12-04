@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A weighted polynomial prefix reduces universally to its endpoint precisely when each prefix length divides its scaled weight total. Alternating signs through length 9 need multiplier 315. [Characterization and first-prime controls](which-weights-collapse-every-pascal-prefix.md)
+
 Giving all unit Pascal entries one polynomial label and all nonunits another is possible modulo $N=pq$ exactly when the larger prime divides the label difference. Any distinct labels already encode that prime. [Classification, square precision and controls](can-a-polynomial-encode-the-pascal-unit-count.md)
 
 On two 1,024-bit primes the first three digits of every signed Pascal difference through column 465 have no proper factor as their gcd with the product. For the first four digits the bound reaches column 385. [Precision-dependent limits and an eighth-digit control](how-far-the-first-pascal-digits-can-reach.md)

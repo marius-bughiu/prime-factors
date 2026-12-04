@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-weight-criterion-2881",
+    "description": "A period-three weight has total 1 at the supplied first-prime index 43, giving discrepancy 67. The same schedule returns zero at 41 on 2747. Baseline verifies the prime factors separately.",
+    "n": "2881",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["43", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-mask-polynomial-2279",
     "description": "The adjacent signed Pascal columns 429 and 430 have different unit status but equal residues modulo 53. Labels 1 and 54 already share 53 in their difference. Baseline verifies the prime factors separately.",
     "n": "2279",
