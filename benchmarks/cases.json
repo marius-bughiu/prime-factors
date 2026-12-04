@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-survivor-choice-6161",
+    "description": "The choice that minimizes the expected surviving fraction chooses 29, leaving one class among 28 candidates after the measured binomial residue.",
+    "n": "6161",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["61", "101"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "five-prime-choice-5723",
     "description": "A choice of modulus 29 singles out the larger factor's residue. Compare the outcomes modulo 17 and 31.",
     "n": "5723",

@@ -1,5 +1,35 @@
 [
   {
+    "id": "pascal-survivor-choice",
+    "category": "gains",
+    "title": "Choosing a reading to shrink the factor search leaves 2,351 of 33,739 candidates",
+    "impact": "Across 1,027 bounded products, scoring the actual factor interval kept 2,351 candidate integers after one supplied reading. Always using 31 kept 2,500. Choosing the best chance of a single residue kept 2,978.",
+    "scope": "Measured on all prime pairs with 31 < p ≤ 251 and p < q < 2p. In uniform residue classes, a simpler rule based only on the product residues leaves 6.2593% on average. Its transfer to two specified full-width prime boxes uses explicit prime-count estimates.",
+    "detail": "Lean proves the mean candidate count from the sizes of equal-reading groups, including the singular case. At 6,161 the residue-based rule selects 29 and leaves one class in 28. Obtaining the actual binomial reading cheaply from the product remains open.",
+    "sources": [
+      {
+        "label": "Search comparison",
+        "href": "discoveries/which-pascal-reading-leaves-the-smallest-factor-search.md"
+      },
+      {
+        "label": "Mean survivor count",
+        "href": "PrimeFactors/PascalReadingSurvivors.lean"
+      },
+      {
+        "label": "Full-width prime candidate transfer",
+        "href": "PrimeFactors/PascalMenuPrimeCandidates.lean"
+      },
+      {
+        "label": "Exact comparison",
+        "href": "experiments/pascal_survivor_choice.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-survivor-choice-6161.lean"
+      }
+    ]
+  },
+  {
     "id": "five-prime-choice-rate",
     "category": "gains",
     "title": "Choosing the observation prime raises one-read local success from 50.39% to 63.04%",

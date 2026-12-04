@@ -2380,3 +2380,5 @@ import PrimeFactors.PascalFiveFixedChoice
 import PrimeFactors.PascalReadingScoreTable
 import PrimeFactors.PascalMenuPrimePopulation
 import PrimeFactors.PascalFiveChoiceRate
+import PrimeFactors.PascalReadingSurvivors
+import PrimeFactors.PascalMenuPrimeCandidates

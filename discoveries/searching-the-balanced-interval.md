@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 1,027 small semiprimes, choosing a binomial reading to reduce the remaining search leaves 2,351 candidates, compared with 2,500 for the best fixed prime. A second-moment identity prices each ambiguity by the number of possibilities it leaves. [Which Pascal reading leaves the smallest factor search?](which-pascal-reading-leaves-the-smallest-factor-search.md)
+
 Given one reduced binomial reading at a small prime of our choice, the product-dependent rule identifies one factor residue in 63.04% of uniform cases. The best fixed choice reaches 50.39%. The same comparison transfers conditionally to two specified prime intervals. [Choosing one of five binomial readings](choosing-one-of-five-binomial-readings.md).
 
 Across all product classes modulo a prime ℓ above three, exactly (ℓ²−1)/3 local product-and-label pairs are impossible. The other three fiber counts and the frequencies seen by actual unit inputs are exact as well. [Histogram and independent CRT check](how-many-pascal-labels-have-each-number-of-roots.md)
