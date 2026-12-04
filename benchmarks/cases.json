@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-interval-histogram-13439",
+    "description": "Exact counts in the public interval select prime 29 before the supplied reading isolates 151.",
+    "n": "13439",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["89", "151"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-survivor-choice-6161",
     "description": "The choice that minimizes the expected surviving fraction chooses 29, leaving one class among 28 candidates after the measured binomial residue.",
     "n": "6161",

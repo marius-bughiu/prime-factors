@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two square roots and 62 endpoint divisions suffice to compute the five candidate histograms without scanning the balanced interval. The full-width example uses only the product to price each possible outcome. The actual bin still requires a reading. [Counting Pascal candidates without scanning the interval](counting-pascal-candidates-without-scanning-the-interval.md)
+
 On 1,027 small semiprimes, choosing a binomial reading to reduce the remaining search leaves 2,351 candidates, compared with 2,500 for the best fixed prime. A second-moment identity prices each ambiguity by the number of possibilities it leaves. [Which Pascal reading leaves the smallest factor search?](which-pascal-reading-leaves-the-smallest-factor-search.md)
 
 Given one reduced binomial reading at a small prime of our choice, the product-dependent rule identifies one factor residue in 63.04% of uniform cases. The best fixed choice reaches 50.39%. The same comparison transfers conditionally to two specified prime intervals. [Choosing one of five binomial readings](choosing-one-of-five-binomial-readings.md).

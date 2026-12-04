@@ -2382,3 +2382,4 @@ import PrimeFactors.PascalMenuPrimePopulation
 import PrimeFactors.PascalFiveChoiceRate
 import PrimeFactors.PascalReadingSurvivors
 import PrimeFactors.PascalMenuPrimeCandidates
+import PrimeFactors.PascalIntervalHistogram

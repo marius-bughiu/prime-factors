@@ -1,0 +1,19 @@
+# Counting Pascal candidates without scanning the interval
+
+For the menu 17, 19, 23, 29 and 31, the public product determines exactly how many possible larger factors predict each reading. All five histograms take **62 endpoint divisions** and **1,824 signed progression counts**, even when the candidate interval has a 1,023-bit length. Once the actual reading is available, a single bin gives the exact remaining count. [Implementation and reproducible controls](../experiments/pascal_interval_histogram.py)
+
+## Counting a residue class
+
+Suppose N = pq with odd primes p < q < 2p, coprime to the menu. The possible larger factors here are all odd integers z in √N < z < √(2N) coprime to the five primes. Composite candidates stay in the count. Write lo = ⌊√N⌋ and hi = ⌊√(2N − 1)⌋, so the integer interval is (lo, hi].
+
+Fix a menu prime ℓ and a nonzero residue x mod ℓ. Of the two residues above x modulo 2ℓ, exactly one, r, is odd. For each of the 16 subsets of the four other primes, take their product d. The odd candidates divisible by d in this class have one representative y modulo m = 2ℓd, with y = d · (r/d mod 2ℓ). Their count is ⌊(hi − y)/m⌋ − ⌊(lo − y)/m⌋. Add this count for even-sized subsets and subtract it for odd-sized subsets. Lean proves the inclusion–exclusion count for arbitrary positive exclusion divisors. [Floor-count theorem](../PrimeFactors/PascalIntervalHistogram.lean)
+
+Across the five primes there are 114 nonzero residues, each with 16 terms. The stride m is twice the product of a nonempty subset of the menu, so the 80 prime/subset combinations share only 31 strides. Store the quotient and remainder of each endpoint by each stride. The 1,824 terms then need two comparisons apiece and signed additions. Computing the endpoints also costs two integer square roots. The driver precomputes the small CRT representatives and inverses once. For each input it reduces the product parameter at five primes, maps the 114 residue counts into 119 label bins, then sums their squares to score each option. The operation counts stay fixed for this menu while the integer lengths grow with N.
+
+## Independent checks
+
+For all 1,027 bounded prime pairs in the companion census, direct enumeration agrees on **all 122,213 bin counts**, including zero and unobserved bins. Each product chooses the prime minimizing the sum of squared bin sizes before computing its reading. With the actual readings, 2,351 of 33,739 starting integers remain, and 381 products have just one candidate. [Census, model and comparison policies](which-pascal-reading-leaves-the-smallest-factor-search.md)
+
+For **13,439 = 89 × 151**, the public interval (115, 163] contains 18 eligible integers. The squared-bin totals for the five primes are 40, 34, 32, 24 and 28, so the rule chooses 29. The canonical Pascal reading is 11,086. Its bin modulo 29 contains only 151. Modulo 31 the same reading leaves 123, 151 and 163. Ordinary Fermat reaches the factors in five midpoint tests.
+
+For a reproducible 2,048-bit control, the driver takes only the public N from the existing synthetic case `sparse-product-positions-2048`. The interval has about 5.585 × 10³⁰⁷ integers. About 2.225 × 10³⁰⁷ are odd and coprime to the menu, and an independent count by divisibility agrees with the total of every histogram. The predicted mean fractions of candidates left, in menu order, are 11.7188%, 9.8765%, 8.2645%, 7.6531% and **7.3333%**. The rule therefore chooses 31. This is a prediction under a uniform starting integer. Identifying the occupied bin still requires the canonical Pascal reading modulo 31, which this full-width control does not obtain. Running `python3 -m experiments.pascal_interval_histogram` checks the digest of every full-width bin. [Public product fixture](../benchmarks/sparse-product-positions.json) · [Histogram driver](../experiments/pascal_interval_histogram.py)

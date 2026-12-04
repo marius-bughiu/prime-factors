@@ -1,5 +1,31 @@
 [
   {
+    "id": "pascal-public-interval-histogram",
+    "category": "gains",
+    "title": "62 endpoint divisions count every possible outcome of five local readings",
+    "impact": "The product alone gives exact counts for all 119 possible labels across five primes. A short inclusion-exclusion calculation replaces scanning every integer in the balanced factor interval.",
+    "scope": "Exact for the odd candidates coprime to 17, 19, 23, 29 and 31. The fixed menu also costs two square roots, small modular operations, 1,824 signed counts and the work of scoring the bins.",
+    "detail": "Direct interval enumeration agrees on 122,213 bin counts. A synthetic 2,048-bit control chooses 31 from the product alone. Identifying which bin contains the factor still requires the actual reading. At 13,439 that reading leaves just 151.",
+    "sources": [
+      {
+        "label": "Methods, costs and examples",
+        "href": "discoveries/counting-pascal-candidates-without-scanning-the-interval.md"
+      },
+      {
+        "label": "Lean counting identity",
+        "href": "PrimeFactors/PascalIntervalHistogram.lean"
+      },
+      {
+        "label": "Bounded and full-width checks",
+        "href": "experiments/pascal_interval_histogram.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-interval-histogram-13439.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-survivor-choice",
     "category": "gains",
     "title": "Choosing a reading to shrink the factor search leaves 2,351 of 33,739 candidates",
