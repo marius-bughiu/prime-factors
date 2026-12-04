@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a cross of two existing synthetic 1,024-bit primes, the largest dyadic scale misses while the seventh signed square test at smaller scales succeeds. All dyadic scales in both orientations still cover fewer than one in 2^989 eligible full-width pairs. [Full-width control and proof](when-smaller-dyadic-coefficient-squares-split.md)
+
 The public one-square coefficient test that succeeds on a deliberately constructed 2,048-bit family succeeds on fewer than one in 2^991 eligible prime pairs overall. Testing either rounded output for a gcd adds only the prime gap eight. [Exact characterization and population count](how-often-the-public-coefficient-square-splits.md)
 
 On two specified prime intervals, a predictor seeing the fixed outer data guesses any one of the low binomial bits with probability at most 50.44%, assuming the explicit prime-count estimates. Every guess list has almost the uniform probability. [Sampling model and proof](how-uniform-the-reduced-pascal-suffix-is-in-two-prime-boxes.md)

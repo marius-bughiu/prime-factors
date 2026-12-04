@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-subscale-141304831",
+    "description": "Only the strict dyadic subscale 128 splits this bounded product; ordinary Fermat tests 529 midpoints.",
+    "n": "141304831",
+    "max_steps": 1000,
+    "status": "complete",
+    "factors": ["8831", "16001"],
+    "remaining": [],
+    "fermat_steps": 529
+  },
+  {
     "id": "rounded-scale-gap-eight-557993",
     "description": "The rounded, nonsquare dyadic coefficient has a proper gcd when two primes differ by eight.",
     "n": "557993",

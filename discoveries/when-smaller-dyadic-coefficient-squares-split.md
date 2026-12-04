@@ -1,0 +1,26 @@
+# When smaller dyadic coefficient squares split a product
+
+On a deliberately constructed 2,048-bit product, the largest power of two dividing $N+1$ misses in both orientations. Trying smaller powers finds the two certified primes on the **seventh square test**. For a uniformly chosen pair of distinct 1,024-bit primes with 2,048-bit product, even trying every power and both orientations succeeds on **fewer than one pair in $2^{989}$**. The earlier single-scale bound also covered gcds taken after failing the square check. This result counts exact squares that return the two factors. [Lean classification and population proof](../PrimeFactors/BinarySplitSignedScales.lean) · [Single-scale result](how-often-the-public-coefficient-square-splits.md)
+
+## Which scales work
+
+Given a power of two $b$ dividing $N+1$, set $g=(N+1)/b$. The signed offsets are the two representatives of $-g$ modulo $b$ strictly between $-b$ and $b$, with zero counted once. For each offset $x$, take the integer square root of $D=x^2+4(g+x)/b$. An exact root $w$ proposes a plus-one factor $P=b(w+x)/2+1$ and a minus-one factor $Q=b(w-x)/2-1$. Check the pair is nontrivial and multiplies to $N$. Either prime can occupy the plus-one position.
+
+For a fixed orientation, the test returns $(P,Q)$ precisely when $b$ divides both $P-1$ and $Q+1$ and $|P-Q-2|<b^2$. The dividing condition sets an upper endpoint on the exponent of $b$. The gap condition sets a lower endpoint. All the intermediate powers work. Doubling a successful scale therefore requires only that the two shifted factors remain divisible. If the last successful scale in this orientation is smaller than the public maximum, both heads $(P-1)/b$ and $(Q+1)/b$ must be odd. Their even difference explains how the maximal scale can miss. [Equivalence and doubling theorem](../PrimeFactors/BinarySplitSignedScales.lean)
+
+Suppose $2^K$ is the largest power of two dividing $N+1$. When $b^2$ divides $N+1$, the sole offset is zero and only twins can result. A single square test of $N+1$ handles all twins. For every other hit at $b=2^k$, the exponent satisfies $K/2<k\le\min(K,1023)$ at the stated factor width. That leaves at most 512 scales, hence at most **1,024 normalized square tests plus the twin test**. For the same offset a direct test of the signed gap uses $4N+(bx+2)^2=b^2D$ and takes the same number of square tests on larger operands. [Exponent bound and gap identity](../PrimeFactors/BinarySplitSignedScales.lean)
+
+## Controls and prevalence
+
+The 2,048-bit control crosses two primes previously proved in separate synthetic fixtures. We selected the cross for its smaller-scale success. The search starts with the frozen product alone, tries descending exponents and the negative offset first, and checks its answers against those records afterwards. The maximum exponent is 519. Exactly the exponents 511 through 516 work. The first hit at 516 has a 1,018-bit square-root operand, compared with 2,050 bits for its equivalent signed-gap test. The complete non-twin range has 520 tests. Starting with the twin check raises the first-hit count from seven to eight. Ordinary Fermat needs a 1,018-bit **number of midpoints** on this product. Run `python3 -m experiments.binary_split_signed_scales --check` to recreate the checked certificate. [Experiment](../experiments/binary_split_signed_scales.py) · [First source prime](../benchmarks/weighted-crowding.json) · [Second source prime](../benchmarks/sparse-complement-positions.json) · [Crossed certificate](https://marius-bughiu.github.io/prime-factors/proofs/binary-split-signed-subscale-2048.lean)
+
+The smaller control 141,304,831 = 8,831 × 16,001 works only at $b=128$, with $x=56$ and $D=194^2$. Both candidates at the largest scale 1,024 miss. Ordinary Fermat takes 529 midpoints. We chose this case as the largest Fermat count among non-twin strict-subscale successes in the complete 14-bit census. The table counts every pair of distinct primes at each listed factor width whose product has twice that width. [Independent census](../experiments/binary_split_signed_scales.py)
+
+| Factor bits | Eligible pairs | Largest scale, positive or zero offset | Largest scale, both signs | All scales, positive or zero offset | All scales, both signs | Additional non-twins over largest scale, both signs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 148 | 13 | 21 | 18 | 25 | 1 |
+| 10 | 1,718 | 47 | 77 | 69 | 112 | 33 |
+| 12 | 19,546 | 142 | 248 | 212 | 365 | 102 |
+| 14 | 228,713 | 730 | 1,355 | 1,012 | 1,873 | 491 |
+
+For the full-width bound, write $X=2^{1023}$ and count the possible heads of $P=Ab+1$, $Q=Cb-1$. At fixed $A$, the partner has at most $\min(2b,X/b)$ choices. For $k\le510$ the gap and product width also force $P\ge5X/4$, leaving at most $3X/(4b)$ choices for $A$. The remaining scales permit at most $X/b$. Sorting each resulting pair includes both orientations. Summing the resulting upper bounds gives fewer than $770X$ possible pairs. The unconditional lower bound on the number of eligible prime pairs yields the fraction above. [Counting proof](../PrimeFactors/BinarySplitSignedScales.lean) · [Eligible prime-pair denominator](../PrimeFactors/ChebyshevPrimeSample.lean)

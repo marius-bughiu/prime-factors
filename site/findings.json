@@ -1,5 +1,31 @@
 [
   {
+    "id": "signed-coefficient-subscales",
+    "category": "gains",
+    "title": "A smaller dyadic scale splits a constructed full-width product on square test seven",
+    "impact": "The largest scale misses in both orientations. Testing smaller scales recovers the factors using only the public product.",
+    "scope": "A cross of two previously certified synthetic primes. Even scanning all dyadic scales and both signs succeeds on fewer than one in 2^989 eligible full-width prime pairs.",
+    "detail": "At most 1,024 normalized square tests plus a twin-prime test cover the entire dyadic search. At 14 bits it found 1,873 of 228,713 eligible pairs, including 491 non-twin successes missed by testing both signs only at the largest scale.",
+    "sources": [
+      {
+        "label": "Full-width example and scope",
+        "href": "discoveries/when-smaller-dyadic-coefficient-squares-split.md"
+      },
+      {
+        "label": "Classification and count",
+        "href": "PrimeFactors/BinarySplitSignedScales.lean"
+      },
+      {
+        "label": "Bounded and full-width replay",
+        "href": "experiments/binary_split_signed_scales.py"
+      },
+      {
+        "label": "Synthetic 2,048-bit certificate",
+        "href": "proofs/binary-split-signed-subscale-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "single-scale-coefficient-square-frequency",
     "category": "limits",
     "title": "The one-square binary test succeeds on fewer than one in 2⁹⁹¹ eligible pairs",
