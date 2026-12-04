@@ -2205,3 +2205,4 @@ import PrimeFactors.PrimeRemainderCharacterSlope
 import PrimeFactors.PascalLaneEqualityBatch
 import PrimeFactors.DedekindLagWindow
 import PrimeFactors.OrbitShapeSchedule
+import PrimeFactors.ChebyshevOrbitShapeRealization

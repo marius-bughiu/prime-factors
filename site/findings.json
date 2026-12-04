@@ -1,5 +1,27 @@
 [
   {
+    "id": "chebyshev-realizes-paired-orbit-shapes",
+    "category": "cases",
+    "title": "One Chebyshev seed can realize any two prescribed local orbit shapes",
+    "impact": "For arbitrarily large chosen primes, a single integer seed can have any prescribed pair of tail lengths and positive periods at the two primes.",
+    "scope": "The theorem chooses both primes and seed and gives no fixed prime widths or factor ratio. It uses the classical finite-field trace description and primes congruent to one.",
+    "detail": "At 74,951 the common seed 27,888 gives tail 4 and period 2 at 241, and tail 1 and period 5 at 311. Both infinite repeat patterns have checked proofs.",
+    "sources": [
+      {
+        "label": "Construction, primary source and bounded control",
+        "href": "discoveries/which-chebyshev-tail-and-period-pairs-can-occur.md"
+      },
+      {
+        "label": "Simultaneous realization in Lean",
+        "href": "PrimeFactors/ChebyshevOrbitShapeRealization.lean"
+      },
+      {
+        "label": "Local traces and concrete orbits",
+        "href": "tests/test_chebyshev_orbit_shape_realization.py"
+      }
+    ]
+  },
+  {
     "id": "optimal-finite-orbit-comparison-schedule",
     "category": "gains",
     "title": "A smallest fixed schedule preserves every observable orbit disagreement",

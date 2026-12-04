@@ -1,5 +1,15 @@
 [
   {
+    "id": "chebyshev-local-shapes-74951",
+    "description": "The common seed 27,888 has tail 4 and period 2 at 241 and tail 1 and period 5 at 311 under x²−2. Both primes were chosen for the control.",
+    "n": "74951",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["241", "311"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "orbit-comparison-schedule-2623",
     "description": "The orbit of 6 under x²−2 modulo 2,623 has local tails 2 and 1 and common period 5. Positions 1 and 6 give the factor 61, but positive-index doubled comparisons miss it forever.",
     "n": "2623",
