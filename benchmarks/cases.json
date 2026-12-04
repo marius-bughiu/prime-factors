@@ -1,5 +1,15 @@
 [
   {
+    "id": "degenerate-sieve-slope-903042877286993",
+    "description": "Balanced control whose two true classes have the same degenerate nearest row at modulus 1547.",
+    "n": "903042877286993",
+    "max_steps": 26,
+    "status": "complete",
+    "factors": ["30011801", "30089593"],
+    "remaining": [],
+    "fermat_steps": 26
+  },
+  {
     "id": "equal-powers-recovery-15998379937",
     "description": "The modular powers agree on the whole product at index 118. The integer weight equation gives total 1,299,910 and square root 299,880, recovering both primes. Independent Fermat verification uses 3,507 midpoints.",
     "n": "15998379937",

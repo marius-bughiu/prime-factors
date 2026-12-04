@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On one true remainder class of a 50-bit product, imposing a usable quadratic sieve increases the best contiguous table from 11 entries to 625 after filtering. Lean checks the optimum over all eligible rows and their translations. [When a sieve increases the table](when-a-quadratic-sieve-increases-the-table.md)
+
 On a predeclared 255-product cohort, a vertex-sieved power-sharing policy saved 14.53% of the complete scan’s modular multiplications. All 255 factorizations have one kernel-checked certificate, including four sieve-eligible inputs recovered through global equalities. [Sieved CRT powers and exact collisions](combining-vertex-sieving-with-shared-collision-powers.md)
 
 CRT sign choices let several lanes share the powers used in modular collision search. On a complete finite control the saving was 1.63%, and a population theorem puts more than 2^139 distinct coefficient pairs in any full such cover at a 410-bit modulus. [Shared powers and remaining work](how-sign-related-lanes-can-share-modular-powers.md)

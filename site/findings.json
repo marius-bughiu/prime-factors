@@ -1,5 +1,31 @@
 [
   {
+    "id": "quadratic-sieve-minimum-625",
+    "category": "limits",
+    "title": "Forcing a usable sieve can turn 11 table entries into 625",
+    "impact": "The shortest row keeps all 11 entries. Every row that can sieve modulo seven keeps at least 625 on the same class, and one attains 625.",
+    "scope": "One true factor class of a 50-bit balanced product, modulus 1547, leading coefficient at most 39, contiguous tables and one sieve prime.",
+    "detail": "A general congruence bounds the size of usable rows. Lean checks the exact surviving indices, all translations and the 628-entry lower bound for every other usable coefficient pair.",
+    "sources": [
+      {
+        "label": "Calculation and comparison",
+        "href": "discoveries/when-a-quadratic-sieve-increases-the-table.md"
+      },
+      {
+        "label": "Lean minimum survivor proof",
+        "href": "PrimeFactors/SieveSlopeResidueCount.lean"
+      },
+      {
+        "label": "General coefficient bound",
+        "href": "PrimeFactors/DegenerateSieveSlope.lean"
+      },
+      {
+        "label": "Finite census",
+        "href": "experiments/sieve_slope_obstruction.py"
+      }
+    ]
+  },
+  {
     "id": "equal-power-exact-quadratic-recovery",
     "category": "formulas",
     "title": "A whole-product power collision can still yield the prime factors through its exact integer label",
