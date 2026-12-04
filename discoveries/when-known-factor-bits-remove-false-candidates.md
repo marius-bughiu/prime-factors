@@ -1,0 +1,24 @@
+# When known factor bits remove false candidates
+
+On two constructed 2,048-bit products, subtracting contributions from known factor bits reduced the divisions needed to reach a factor from **495 to 93** and from **951 to 123**. The rule reads only the product. Its coverage assumes two odd factors of the same width, at least one with two to four set bits, and at most eight carries across their binary multiplication. [Original examples and factor certificates](../benchmarks/sparse-product-positions.json) · [Earlier search and population bounds](which-factor-bits-can-disappear-in-binary-carries.md)
+
+Let $h=\lceil\operatorname{bitlength}(N)/2\rceil-1$ and let $s$ count the ones in $N$. For each proposed factor weight $a=2,3,4$, the partner can have at most $\lfloor(s+8)/a\rfloor$ bits under the carry budget. Write $T=a\lfloor(s+8)/a\rfloor$. If $U,V$ are already fixed bit positions in the two factors, remove their known product from $N$ to obtain $R$. Exactly $k=|U||V|$ original terms have been removed, counted with their multiplicities. At most $T-k$ terms remain. Reject a negative $R$ or one with more than $T-k$ ones. Each remaining term must start within $T-k-\operatorname{popcount}(R)$ positions below an occupied bit of $R$, including that bit itself. Call this set of possible starting positions $L$. [Residual support proof](../PrimeFactors/ResidualBinaryCarryPositions.lean)
+
+Initially $U=V=\{0,h\}$. Retain an interior position $j$ from the original search only when both $j$ and $j+h$ lie in $L$, because it pairs with both endpoints of the other factor. These surviving positions are possible for either factor. Next try the least interior bit $i$ of the proposed factor, add it to $U$, and recompute $R,L$. If $a=4$, a later bit $j>i$ must satisfy the same two endpoint tests against the new $L$. At $a=3$, fixing $i$ completes the proposed factor.
+
+The partner gives another necessary check. Each of its remaining bits $j$ must come from the initial positions and satisfy $i'+j\in L$ for **every** $i'\in U$. If $m$ distinct positions survive, the partner can have at most $2+m$ ones. Reject the prefix whenever $\operatorname{popcount}(R)+k>a(2+m)$. This also applies at $a=2$, when the endpoints already complete the proposed factor. At weights three and four the check runs after fixing $i$. Surviving complete words undergo ordinary division, with the quotient's width and weight checked on an exact division. [Partner capacity proof](../PrimeFactors/ResidualPartnerCapacity.lean)
+
+| Filters applied | First product, divisions to hit / full list | Second product, divisions to hit / full list |
+|---|---:|---:|
+| Original product support | 495 / 631 | 951 / 981 |
+| Subtract endpoints | 301 / 379 | 569 / 586 |
+| Also subtract the first interior bit | 110 / 132 | 229 / 240 |
+| Also count possible partner bits | **93 / 111** | **123 / 130** |
+
+The final row takes $1+11+81$ and $1+6+116$ divisions, respectively, trying the weights in order and interior positions lexicographically. Preparing those trials entails an endpoint calculation for each weight, **41 and 52** tentative first-bit residual checks, and **25 and 40** partner-capacity checks before the hits. The latter counts include the endpoints-only check at weight two. The independent census forms each residual mask using at most nine shifts and counts set bits in intersections of shifted masks. The certificate replay enumerates the corresponding positions directly. The table counts divisions separately from this preparatory work. [Independent census](../tests/test_residual_binary_carries.py) · [Certificate replay search](../experiments/residual_sparse_product.py)
+
+In a local CPython 3.9.6 run on arm64, median search time on the first input fell from 0.991 ms to 0.517 ms and on the second from 1.837 ms to 0.897 ms. Each implementation was warmed once, then timed in seven batches of 100 searches per input. The measurements end at the factor split and exclude certificate verification. [Original implementation](../experiments/sparse_product_positions.py) · [Residual implementation](../experiments/residual_sparse_product.py)
+
+For the smaller $8{,}951{,}681=2689\times3329$, the original search reaches 2689 on division 52 of 56. Adding the first-bit check reaches it on division 19 of 23, and counting partner bits reaches it on division 10 of 14. Ordinary Fermat factorization takes 18 midpoint tests, including the square. [Small control and exhaustive coverage through seven bits](../tests/test_residual_binary_carries.py)
+
+Switching from direct divisibility to a gcd gives exactly the same successful candidates in this balanced-width menu, even if the carry budget is unrestricted. A positive candidate smaller than twice either prime can only be divisible by that prime when it equals the prime. [Same-width gcd proof and population bound](../PrimeFactors/SparseGcdPopulation.lean)

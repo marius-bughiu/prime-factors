@@ -17,8 +17,21 @@
       "trials": 135
     },
     "expected_product_only": {
-      "trials_by_weight": [1, 35, 459],
+      "trials_by_weight": [
+        1,
+        35,
+        459
+      ],
       "trials": 495
+    },
+    "expected_residual": {
+      "trials_by_weight": [
+        1,
+        11,
+        81
+      ],
+      "prefix_checks": 41,
+      "partner_checks": 25
     }
   },
   {
@@ -39,8 +52,21 @@
       "trials": 916
     },
     "expected_product_only": {
-      "trials_by_weight": [1, 34, 916],
+      "trials_by_weight": [
+        1,
+        34,
+        916
+      ],
       "trials": 951
+    },
+    "expected_residual": {
+      "trials_by_weight": [
+        1,
+        6,
+        116
+      ],
+      "prefix_checks": 52,
+      "partner_checks": 40
     }
   }
 ]

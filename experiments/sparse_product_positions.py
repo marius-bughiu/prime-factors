@@ -5,6 +5,7 @@ from itertools import combinations
 from math import comb, gcd
 from pathlib import Path
 
+from experiments.residual_sparse_product import search_product as search_residual
 from scripts.factor import render_certificate, verify_file
 
 
@@ -75,12 +76,16 @@ def check_case(case):
     fixed_factors = fixed.pop("factor"), fixed.pop("cofactor")
     if None in fixed_factors or sorted(fixed_factors) != factors or fixed != case["expected_product_only"]:
         raise ValueError(f"{case['id']}: fixed-rule split or measurements differ: {fixed}")
+    residual = search_residual(n)
+    residual_factors = residual.pop("factor"), residual.pop("cofactor")
+    if None in residual_factors or sorted(residual_factors) != factors or residual != case["expected_residual"]:
+        raise ValueError(f"{case['id']}: residual search or measurements differ: {residual}")
     source = render_certificate(n, factors)
     proof = PROOF_DIR / f"{case['id']}.lean"
     proof.parent.mkdir(parents=True, exist_ok=True)
     proof.write_text(source)
     verify_file(proof)
-    print(f"{case['id']}: width={case['width']}, {result}, product-only {fixed}, checked {proof.name}")
+    print(f"{case['id']}: width={case['width']}, {result}, product-only {fixed}, residual {residual}, checked {proof.name}")
 
 
 def main():

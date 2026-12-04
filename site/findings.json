@@ -1,5 +1,39 @@
 [
   {
+    "id": "residual-binary-carry-position-filter",
+    "category": "gains",
+    "title": "Known factor bits reduce the two sparse searches to 93 and 123 divisions",
+    "impact": "The same product-only search found the primes after 93 and 123 candidate divisions, down from 495 and 951. It performs extra checks on binary positions before each division.",
+    "scope": "Two deliberately sparse 2,048-bit examples. The search tries factors with two to four set bits at balanced width and permits eight carries. Counts measure divisions and preparatory checks separately.",
+    "detail": "Subtracting known partial products lets each tentative bit predict where the partner can still have ones. The first example required 41 prefix and 25 partner-capacity checks, and the second required 52 and 40. Replacing division with a gcd cannot add hits at the common factor width.",
+    "sources": [
+      {
+        "label": "Full comparison and work accounting",
+        "href": "discoveries/when-known-factor-bits-remove-false-candidates.md"
+      },
+      {
+        "label": "Proof of partner capacity",
+        "href": "PrimeFactors/ResidualPartnerCapacity.lean"
+      },
+      {
+        "label": "Same-width gcd proof",
+        "href": "PrimeFactors/SparseGcdPopulation.lean"
+      },
+      {
+        "label": "First full-width certificate",
+        "href": "proofs/sparse-product-positions-2048.lean"
+      },
+      {
+        "label": "Second full-width certificate",
+        "href": "proofs/sparse-product-separated-2048.lean"
+      },
+      {
+        "label": "Independent small control",
+        "href": "#residual-carry-8951681"
+      }
+    ]
+  },
+  {
     "id": "sparse-carry-bits-two-certified-products",
     "category": "gains",
     "title": "A product-only digit rule factors two sparse 2,048-bit examples",

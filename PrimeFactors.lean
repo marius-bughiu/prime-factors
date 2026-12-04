@@ -2253,3 +2253,6 @@ import PrimeFactors.BinaryCarryLocalization
 import PrimeFactors.SparseProductPositions
 import PrimeFactors.PublicSparseCarryMenu
 import PrimeFactors.SparseFactorWeightPopulation
+import PrimeFactors.ResidualBinaryCarryPositions
+import PrimeFactors.ResidualPartnerCapacity
+import PrimeFactors.SparseGcdPopulation

@@ -1,5 +1,15 @@
 [
   {
+    "id": "residual-carry-8951681",
+    "description": "Subtracting the partial products of known bits and counting partner positions reduces the sparse-bit search from 52 candidate divisions to ten. Independent Fermat certification checks eighteen midpoints.",
+    "n": "8951681",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["2689", "3329"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
     "id": "lifted-class-cubic-base-2914117",
     "description": "The selected prime 164,675,281 has order three at 1,399 and 2,083 and its cube contributes in the lifted class-one progression for an explicit auxiliary prime. Ordinary Fermat certification checks 34 midpoints.",
     "n": "2914117",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Subtracting partial products of already known bits cuts the two sparse 2,048-bit searches from 495 and 951 divisions to 93 and 123. The new checks count how many positions remain for the partner. [Full work comparison and completeness conditions](when-known-factor-bits-remove-false-candidates.md)
+
 Given only each product, the same binary search identified factors of two constructed 2,048-bit numbers after 495 and 951 candidate divisions. A carry can move an original contribution up at most one place per lost set bit. Few carries and a sparse factor therefore give a short list of possible positions. [Two checked examples, comparison methods and rarity of the promise](which-factor-bits-can-disappear-in-binary-carries.md)
 
 The same failure can persist for arbitrarily many contributions in the lifted progression actually used in the compact GRH proof. With the auxiliary prime chosen after the cutoff, every contributing power can have the same base and identical local orders. [Compatible parameters and finite obstruction](when-the-lifted-rh-progression-repeats-one-base.md)
