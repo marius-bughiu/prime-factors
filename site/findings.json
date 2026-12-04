@@ -1,5 +1,31 @@
 [
   {
+    "id": "fixed-rational-cubic-root-support",
+    "category": "limits",
+    "title": "A fixed rational formula can produce a separating second cubic root on only finitely many products",
+    "impact": "Every successful product divides one positive integer determined solely by the formula. Even a trillion fixed recipes with both coefficient norms below 2^5115 cover fewer than one in 2^1977 eligible pairs.",
+    "scope": "Ratios of fixed integer polynomials in the product and a supplied cubic root, with an invertible denominator and an output that is also a cubic root. Success requires different local orientations. A single gcd with a nonroot output has a different scope.",
+    "detail": "At 86,881, the recipe (17+3r)/(3+r) has support norms 307 and 283 and yields those prime factors. Powers of the product disappear modulo the input. Powers of the reference root group into three exponent classes. Either zero norm forces the same orientation throughout.",
+    "sources": [
+      {
+        "label": "Finite support, countercontrol and menu size",
+        "href": "discoveries/why-a-fixed-rational-formula-has-finite-cubic-split-support.md"
+      },
+      {
+        "label": "Bivariate rational theorem",
+        "href": "PrimeFactors/CubicProductFormula.lean"
+      },
+      {
+        "label": "Population proof",
+        "href": "PrimeFactors/CubicFormulaMenuPopulation.lean"
+      },
+      {
+        "label": "Verified example",
+        "href": "#fractional-cubic-root-support-86881"
+      }
+    ]
+  },
+  {
     "id": "cubic-root-polynomial-coefficient-norms",
     "category": "formulas",
     "title": "A separating cubic-root formula can give away the factors in its coefficients",

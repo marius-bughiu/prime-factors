@@ -1,5 +1,15 @@
 [
   {
+    "id": "fractional-cubic-root-support-86881",
+    "description": "The fixed recipe (17+3r)/(3+r) sends root 80,416 to root 32,217 at 86,881. The two fixed coefficient norms are 307 and 283. Ordinary Fermat certification checks one midpoint.",
+    "n": "86881",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["283", "307"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "affine-cubic-root-coefficients-121477",
     "description": "The selected coefficients 21 and 12 produce norms 331 and 367, exposing both primes of 121,477. The supplied reference root is 2,285. Independent Fermat certification checks one midpoint.",
     "n": "121477",

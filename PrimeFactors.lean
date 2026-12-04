@@ -2260,3 +2260,6 @@ import PrimeFactors.CubicBaseClassPopulation
 import PrimeFactors.EisensteinNormSplit
 import PrimeFactors.AffineCubicRootNorms
 import PrimeFactors.CubicRootPolynomialHeight
+import PrimeFactors.CubicRationalFormulaSupport
+import PrimeFactors.CubicProductFormula
+import PrimeFactors.CubicFormulaMenuPopulation
