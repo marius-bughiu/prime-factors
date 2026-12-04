@@ -1,5 +1,27 @@
 [
   {
+    "id": "dedekind-balanced-lag-avoidance",
+    "category": "limits",
+    "title": "Even equal-width primes can delay the first useful Dedekind score match arbitrarily far",
+    "impact": "For every fixed K, some arbitrarily large same-width primes admit no mixed fractional match through distance K times the smaller prime, across all starting positions.",
+    "scope": "Lean checks the deduction from published results on runs of Legendre signs and prime clusters in admissible linear forms. The construction gives bounded prime gaps and does not specify a particular 1,024-bit pair.",
+    "detail": "At 27,029 the first match occurs five times the smaller prime away. A selected pair of 34-bit primes demonstrates the construction and splits at the first Fermat midpoint.",
+    "sources": [
+      {
+        "label": "Construction, primary sources and scope",
+        "href": "discoveries/why-balanced-primes-can-avoid-short-dedekind-collisions.md"
+      },
+      {
+        "label": "Lean theorem with explicit external inputs",
+        "href": "PrimeFactors/DedekindBalancedLagAvoidance.lean"
+      },
+      {
+        "label": "Direct scores and three-form check",
+        "href": "tests/test_dedekind_balanced_lag_avoidance.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-first-nonunit-gcd",
     "category": "gains",
     "title": "Reading the falling Pascal entry first recovers the smaller prime at a positive probe",
@@ -70,7 +92,7 @@
     "category": "limits",
     "title": "A mixed Dedekind collision can be delayed beyond any fixed multiple of the smaller prime",
     "impact": "For every K there are semiprimes with arbitrarily large smaller prime p and no mixed fractional collision at any cyclic distance through Kp.",
-    "scope": "A construction over all prime ratios. It chooses the larger prime above Kp and leaves the equal-bit-length question open. Every starting position is included.",
+    "scope": "A construction over all prime ratios. This Dirichlet construction chooses the larger prime above Kp. The equal-width result uses a separate prime-cluster theorem. Every starting position is included.",
     "detail": "At 205 the first mixed gap is 30, six times the smaller prime. At 19,633 a deliberately selected pair realizes the two prime progression conditions that rule out lag 29.",
     "sources": [
       {

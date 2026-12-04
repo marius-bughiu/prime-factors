@@ -1,5 +1,15 @@
 [
   {
+    "id": "balanced-dedekind-lag-247900078292066953021",
+    "description": "Two selected 34-bit primes in three linear forms give nonsquare lag discriminants in both directions. The factors differ by 60, and Fermat's first midpoint splits their product.",
+    "n": "247900078292066953021",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["15744842881", "15744842941"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "ordered-pascal-probe-3337",
     "description": "The first positive power-of-two probe with one scale has gcds 47 and 3,337, in that order. The falling coefficient gives the smaller prime at once.",
     "n": "3337",

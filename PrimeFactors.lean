@@ -2199,3 +2199,4 @@ import PrimeFactors.DedekindLagAvoidance
 import PrimeFactors.DivisorSignMultiplierRuns
 import PrimeFactors.PascalDoublingSearch
 import PrimeFactors.PascalMenuProperGcd
+import PrimeFactors.DedekindBalancedLagAvoidance
