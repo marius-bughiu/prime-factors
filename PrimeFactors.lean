@@ -2361,3 +2361,4 @@ import PrimeFactors.BinarySplitDeficitScale
 import PrimeFactors.PascalResidueMixed
 import PrimeFactors.PrincipalMidpointPrecision
 import PrimeFactors.PascalOddPrimeRoots
+import PrimeFactors.PascalPrefixPopulation

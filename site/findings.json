@@ -1,5 +1,53 @@
 [
   {
+    "id": "unconditional-opposite-pascal-endings",
+    "category": "cases",
+    "title": "Two 2,048-bit products flip every one of 256 binomial bits",
+    "impact": "The products agree in their first 245 and last 260 bits. One reduced binomial ends in 256 zeros, the other in 256 ones.",
+    "scope": "Two deliberately constructed prime pairs with independently verified factorizations. Their binomials also share a 246-bit prefix.",
+    "detail": "The examples establish that this outer data alone cannot determine any one of the 256 trailing bits. Their middle product bits differ. The certificate uses no assumption about primes in progressions.",
+    "sources": [
+      {
+        "label": "What the examples fix",
+        "href": "discoveries/which-binomial-endings-survive-a-fixed-product-prefix.md"
+      },
+      {
+        "label": "Certified construction",
+        "href": "experiments/pascal_opposite_endings.py"
+      },
+      {
+        "label": "Joint full-width proof",
+        "href": "proofs/pascal-opposite-endings-2048.lean"
+      }
+    ]
+  },
+  {
+    "id": "full-width-pascal-prefix-population",
+    "category": "limits",
+    "title": "Every 256-bit binomial ending survives the same outer product data",
+    "impact": "Even after fixing 222 leading bits of both numbers and 257 trailing bits of the product, every possible 256-bit binomial ending occurs.",
+    "scope": "More than 2^1068 distinct semiprimes per ending in the specified intervals, assuming the stated Dirichlet GRH endpoint estimates.",
+    "detail": "A dyadic permutation chooses two compatible prime classes. The interval estimates give more than 2^534 primes in each class. An unconditional 20-bit census realizes all eight three-bit endings.",
+    "sources": [
+      {
+        "label": "Count and assumptions",
+        "href": "discoveries/which-binomial-endings-survive-a-fixed-product-prefix.md"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/PascalPrefixPopulation.lean"
+      },
+      {
+        "label": "Finite census",
+        "href": "experiments/pascal_prefix_population.py"
+      },
+      {
+        "label": "Small factor certificate",
+        "href": "proofs/shared-binomial-prefix-803701.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-odd-prime-root-gate",
     "category": "formulas",
     "title": "When a second binomial digit singles out the larger prime’s residue",
