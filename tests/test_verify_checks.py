@@ -1,4 +1,5 @@
 from contextlib import redirect_stdout
+from dataclasses import replace
 from importlib import import_module
 from io import StringIO
 import json
@@ -159,7 +160,7 @@ class VerifyChecksTests(unittest.TestCase):
         recipe = verify_checks.REVIEWED_GENERATORS[check]
         for fixture in check.data:
             self.put(fixture, json.dumps({'proof_sha256': 'a' * 64}))
-        entry = self.put(f'experiments/{name}.py', 'from experiments import driver\n')
+        entry = self.put(check.command[2].replace('.', '/') + '.py', 'from experiments import driver\n')
         for root in recipe['roots']:
             self.put(root, 'import PrimeFactors.Theorem\n')
         sources = verify_checks.local_imports(self.root, entry)
@@ -265,14 +266,20 @@ class VerifyChecksTests(unittest.TestCase):
         new = verify_checks.digest(new_source.encode())
         engine_data = experiment('driver', '--check', data=('scripts/verify_checks.py',))
         published = self.reviewed_recipe('jacobi_scale_valuations')
-        old_keys = [self.key(c) for c in (self.check, engine_data, published)]
-        with patch.object(verify_checks, 'COMPATIBLE_PLANNER', (new, old)):
+        previous_source = '# planner that introduced output pins'
+        previous = verify_checks.digest(previous_source.encode())
+        with patch.object(verify_checks, 'COMPATIBLE_PLANNER', (new, previous, old)):
+            unpinned_key = self.key()
+            planner.write_text(previous_source)
+            keys = [self.key(c) for c in (self.check, engine_data, published)]
+            self.assertEqual(keys[0], unpinned_key)
             planner.write_text(new_source)
-            self.assertEqual(self.key(), old_keys[0])
-            self.assertNotEqual(self.key(engine_data), old_keys[1])
-            self.assertNotEqual(self.key(published), old_keys[2])
+            self.assertEqual(self.key(), keys[0])
+            self.assertNotEqual(self.key(engine_data), keys[1])
+            self.assertEqual(self.key(published), keys[2])
             planner.write_text(new_source + ' other change')
-            self.assertNotEqual(self.key(), old_keys[0])
+            self.assertNotEqual(self.key(), keys[0])
+            self.assertNotEqual(self.key(published), keys[2])
 
     def test_pinned_scale_generators_emit_exact_reviewed_proofs_and_imports(self):
         actual = verify_checks.ROOT
@@ -348,7 +355,12 @@ class VerifyChecksTests(unittest.TestCase):
                         other.write_text(other.read_text() + '-- unrelated change\n')
                         self.assertNotEqual(self.key(variant), key)
 
-                assert_broad(experiment(name, '--different', data=check.data, lean=True))
+                changed = replace(check, command=(*check.command, '--different'))
+                if 'output_sha256' in verify_checks.REVIEWED_GENERATORS[check]:
+                    with self.assertRaises(verify_checks.UntrackedProcess):
+                        self.key(changed)
+                else:
+                    assert_broad(changed)
                 for fixture in check.data:
                     path = self.root/fixture
                     contents = path.read_bytes()

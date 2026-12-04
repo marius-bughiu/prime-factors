@@ -105,7 +105,8 @@ CHECKS = (
         'research/many-character-windows.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('split_prime_receipt', lean=True, data=(
         'research/split-prime-panel.json', 'benchmarks/reciprocal-anchors.json')),
-    experiment('affine_prime_signs', data=RESEARCH, lean=True),
+    experiment('affine_prime_signs', lean=True, data=(
+        'research/affine-prime-signs.json', 'research/split-prime-holdout.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('projected_wheel_receipt', '--check', data=(
         'research/many-character-windows.json', 'benchmarks/controls/ProjectedWheelPrivate.lean')),
     Check('projected-wheel-lean', ('lake', 'env', 'lean', 'benchmarks/controls/ProjectedWheelPrivate.lean'),
@@ -113,7 +114,8 @@ CHECKS = (
     experiment('three_target_limits', lean=True, data=(
         'research/three-target-limits.json', 'research/certified-control.json')),
     experiment('negative_menu_control', '--check', data=('research/negative-menu-control.json',), lean=True),
-    experiment('divisor_weight_sectors', '--check', data=RESEARCH, lean=True),
+    experiment('divisor_weight_sectors', '--check', lean=True, data=(
+        'benchmarks/sifted-divisor-window.json', 'research/divisor-weight-sectors.json')),
     experiment('rectangular_winner_receipt', lean=True, proof='rectangular-exact', data=(
         'research/certified-control.json', 'benchmarks/unit-quartic.json',
         'research/rectangular-multiplier-products.json', 'research/rectangular-winning-rows.json')),
@@ -216,6 +218,53 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    # These four drivers have fixed data and kernel targets. Empty output pins
+    # mean the check publishes no Pages proof and changed inputs run uncached.
+    Check('transposed-blocks', ('python3', '-m', 'experiments.transposed_block_receipt'),
+          ('benchmarks/transposed-blocks.json',), True, ('transposed-blocks-2048.lean',)): {
+        'driver_sha256': 'b9130017698e80a16ad6e1df155f20af9b11368175a06c76b5944d13d215d55f',
+        'fixtures': {
+            'benchmarks/transposed-blocks.json': '14f64ba2d4927f4f414f822fdf2fe4113b120264e5c65e0eb28a79833a518c4b',
+        },
+        'output_sha256': {
+            'transposed-blocks-2048.lean': '87c325004bfe22f44653adf695fd289135e79f9aa6f2377233e29f2564fe30ff',
+        },
+        'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/PartialOrder.lean'),
+    },
+    experiment('certified_control', '--verify', lean=True, data=(
+            'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
+            'benchmarks/quartic-factor-lanes.json')): {
+        'driver_sha256': 'f4149f93b80acfd85d893e2f03c63ef2fb62611ef23b191e709c3b27a1cd1878',
+        'fixtures': {
+            'benchmarks/controls/PocklingtonControl.lean': '151ac0b45d320bb8c34c634c428ab22e6c02e99c06cb3fa30dfc9364c99ada0b',
+            'benchmarks/quartic-factor-lanes.json': 'c8af06f80961cb27a8dbc002e5631425ef22bf048d54ab2310c12ee04b74a911',
+            'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925',
+        },
+        'output_sha256': {},
+        'roots': ('benchmarks/controls/PocklingtonControl.lean',),
+    },
+    experiment('affine_prime_signs', lean=True, data=(
+            'research/affine-prime-signs.json', 'research/split-prime-holdout.json',
+            'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '260b0e49bc16f8906be10e860d30dfc781c3e3b442f82457c63dd485a222ee77',
+        'fixtures': {
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+            'research/affine-prime-signs.json': 'c17c5d7444ab814d8d5a6444ad5f02cb0c187bbb3c4dca1a45bf39f50ce9fc6f',
+            'research/split-prime-holdout.json': 'e795e42460e244e769b2204024d25f169550c2b513e2b42f900dafbf831596c9',
+        },
+        'output_sha256': {},
+        'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/Pratt.lean'),
+    },
+    experiment('divisor_weight_sectors', '--check', lean=True, data=(
+            'benchmarks/sifted-divisor-window.json', 'research/divisor-weight-sectors.json')): {
+        'driver_sha256': '4487f4e20ed893204693bf7cb6f35a8dc91fc556060eaec53a23a49699abb71d',
+        'fixtures': {
+            'benchmarks/sifted-divisor-window.json': 'b444533f30a95f5d9bc0d371500db586683cbda9d17334a86ff803c7b60a345d',
+            'research/divisor-weight-sectors.json': '8325fad9fc6e44d626a793854923e03031069d1d2f2abdd8d94cde3e97f2755c',
+        },
+        'output_sha256': {},
+        'roots': ('PrimeFactors/SiftedDivisorWindow.lean', 'PrimeFactors/WeightDivisorSector.lean'),
+    },
     experiment('negative_menu_control', '--check', data=('research/negative-menu-control.json',), lean=True): {
         'driver_sha256': '4d1e329b011c9445dcbda69a1579921ce1abb5f4ffa2e6d01b81fd833a2fbd3b',
         'fixtures': {
@@ -372,10 +421,10 @@ REVIEWED_GENERATORS = {
 }
 
 
-# The first planner adds cache-boundary checks only for the new output-pinned
-# recipes. All other receipts keep the prior keys when the planner itself is
-# solely a verifier dependency. Unknown future planner bytes match neither.
+# Exact byte identities for the invocation guard, its predecessor with published
+# output pins, and the earlier unpinned planner. Unrecognized revisions recheck.
 COMPATIBLE_PLANNER = (
+    "d9208379b53d32a907209d6ce240847facb8db69845331d7c1d8e8490909a2a4",
     "a2740744555f7fa5950c7bf7a1daa259a16783b671471ddbf7747aee2e4181e9",
     "f8de19a93369b7308490dd7230042b3c272a54fcd1a8952415a4cd17364c6199",
 )

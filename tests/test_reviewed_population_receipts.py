@@ -1,4 +1,4 @@
-"""Check the real input files and generated Lean bytes of four published receipts."""
+"""Check real input files and verified Lean bytes for reviewed generators."""
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -13,6 +13,8 @@ from unittest.mock import patch
 
 
 TARGETS = {
+    'transposed-blocks': 'PrimeFactors.Generated.factorization',
+    'certified_control': 'PrimeFactors.Generated.control_checks',
     'rectangular_winner_receipt': 'PrimeFactors.RectangularWinners.checked',
     'trace_population_receipt': 'PrimeFactors.Generated.TracePopulation.counts',
     'intermediate_menu_receipt': 'PrimeFactors.GeneratedIntermediateMenu.checked',
@@ -40,10 +42,11 @@ def capture_drivers(root, commands):
     for name, command in commands.items():
         reads.clear()
         verified = {}
-        def capture(path, theorem):
-            if path.parent != root/'build/site/proofs' or path.name in verified:
-                raise AssertionError(f'unexpected or repeated proof {path}')
-            verified[path.name] = theorem
+        def capture(path, theorem='PrimeFactors.Generated.factorization'):
+            relative = path.relative_to(root).as_posix()
+            if relative in verified:
+                raise AssertionError(f'repeated proof {path}')
+            verified[relative] = theorem
         with patch.object(factor, 'verify_file', capture), redirect_stdout(StringIO()):
             sys.argv = [name, *command[3:]]
             runpy.run_module(command[2], run_name='__main__')
@@ -91,7 +94,13 @@ class ReviewedPopulationReceipts(unittest.TestCase):
                 with self.subTest(name=check.name):
                     observed = report[check.name]
                     self.assertEqual(observed['reads'], sorted(check.data))
-                    self.assertEqual(observed['checked'], dict.fromkeys(check.outputs, TARGETS[check.name]))
+                    if check.name == 'certified_control':
+                        [certificate] = recipe['roots']
+                        self.assertEqual(observed['checked'], {certificate: TARGETS[check.name]})
+                        self.assertEqual(v.digest((root/certificate).read_bytes()), recipe['fixtures'][certificate])
+                        continue
+                    self.assertEqual(observed['checked'],
+                                     {f'build/site/proofs/{name}': TARGETS[check.name] for name in check.outputs})
                     roots = set()
                     for name in check.outputs:
                         data = (root/'build/site/proofs'/name).read_bytes()

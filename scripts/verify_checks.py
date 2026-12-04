@@ -178,6 +178,11 @@ class Inputs:
 
     def fingerprint(self, check, environment):
         root = self.root
+        recipe = REVIEWED_GENERATORS.get(check)
+        if recipe is None and any(c.name == check.name and 'output_sha256' in review
+                                  for c, review in REVIEWED_GENERATORS.items()):
+            # A different invocation may read a fixture outside the approved inputs.
+            raise UntrackedProcess(f'{check.name} has an unreviewed invocation')
         files = {root/p for p in PINS}
         if check.name == 'unit-tests':
             # Tests invoke subprocesses, discover new files and read many parts of the checkout.
@@ -201,16 +206,19 @@ class Inputs:
         # A command's expanded specification includes every setting it takes from the
         # registry. Registering a separate receipt does not change this specification.
         specification = (check.name, check.command, check.data, check.lean, check.outputs,
-                         REVIEWED_GENERATORS.get(check))
+                         recipe)
         planner = root/'scripts/verify_checks.py'
         rows = self.entries(files | {planner})
-        # For receipts whose behavior the reviewed revision did not change, keep
-        # their original planner identity. A check reading the planner as data
-        # always uses its actual bytes, as does any later planner revision.
-        if planner not in files and not (REVIEWED_GENERATORS.get(check) or {}).get('output_sha256'):
-            current, previous = COMPATIBLE_PLANNER
-            rows = [(name, previous if name == 'scripts/verify_checks.py' and sha == current else sha)
-                    for name, sha in rows]
+        # The newest planner only refused previously unreviewed invocations. Its
+        # surviving checks retain their old planner identity. The previous revision
+        # also preserved older identities for checks without published output pins.
+        if planner not in files:
+            current, previous, unpinned = COMPATIBLE_PLANNER
+            raw = self.hashes[planner]
+            effective = previous if raw == current else raw
+            if effective == previous and not (recipe or {}).get('output_sha256'):
+                effective = unpinned
+            rows = [(name, effective if name == 'scripts/verify_checks.py' else sha) for name, sha in rows]
         return digest(canonical([SCHEMA, specification, environment, rows]))
 
 
