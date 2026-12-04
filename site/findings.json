@@ -1,5 +1,31 @@
 [
   {
+    "id": "which-products-admit-a-low-split-sum-or-gap",
+    "category": "limits",
+    "title": "A second binary construction exposes the gap, with limited full-width coverage",
+    "impact": "The gap alone adds 391 successes among 1,718 small prime pairs at zero splits. At full width, fewer than one in 2^184 eligible pairs succeeds with either the sum or the gap at zero splits.",
+    "scope": "Distinct odd primes. The population bound samples two 1,024-bit primes conditioned on a 2,048-bit product and includes the extra orientation available at all twin pairs.",
+    "detail": "At 544,189 the gap needs zero splits and the sum needs five. Searching the gap menu still took 58 square tests compared with 15 for parity-aware Fermat. At 128 splits the combined full-width success bound is 2^-53.",
+    "sources": [
+      {
+        "label": "Construction, comparison and population",
+        "href": "discoveries/what-the-binary-factor-gap-adds-to-the-factor-sum.md"
+      },
+      {
+        "label": "Lean proof including twin primes",
+        "href": "PrimeFactors/BinarySplitGap.lean"
+      },
+      {
+        "label": "Bounded population and operation counts",
+        "href": "experiments/binary_split_gap.py"
+      },
+      {
+        "label": "Verified factors of 544,189",
+        "href": "proofs/binary-split-gap-544189.lean"
+      }
+    ]
+  },
+  {
     "id": "fixed-wheels-retain-exponentially-many-square-candidates",
     "category": "limits",
     "title": "Every fixed modular sieve still passes exponentially many digit assignments",

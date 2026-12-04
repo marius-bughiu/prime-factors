@@ -2348,3 +2348,4 @@ import PrimeFactors.BinarySplitSquare
 import PrimeFactors.BinarySplitSquarePopulation
 import PrimeFactors.SignedBandWheelLimit
 import PrimeFactors.SignedBandWheelSpacing
+import PrimeFactors.BinarySplitGap

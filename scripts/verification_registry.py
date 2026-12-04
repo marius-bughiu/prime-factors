@@ -127,6 +127,7 @@ CHECKS = (
     experiment('signed_band_residue_mixing', data=()),
     experiment('signed_band_wheel_limit', data=()),
     experiment('signed_band_wheel_spacing', data=()),
+    experiment('binary_split_gap', data=()),
     experiment('binary_split_square', data=('benchmarks/signed-trinomial-products.json',
                'benchmarks/equal-six-budget.json'), lean=True),
     Check('signed-band-quadratic', ('python3', '-m', 'experiments.signed_band_quadratic'),
