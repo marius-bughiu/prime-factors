@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For two 1,024-bit primes, no nonzero base-product digit of any signed Pascal-column difference through column 169 gives a factor. At 2,911 the third digit can succeed, and the same public columns miss on 2,747. [Dependence on the carry and the size bound](which-factors-can-appear-in-higher-pascal-digits.md)
+
 At 130,890,433, knowing both primes are 1 modulo 64 leaves one possible sum. Its discriminant gives 9,601 and 13,633. The same residue lane needs 24 trial divisions on this input, and only one on a matched control. [Public interval, clue and comparison](when-a-common-remainder-determines-the-sum.md)
 
 On uniformly selected distinct 1,024-bit primes conditioned on a 2,048-bit product, fewer than one pair in $2^{922}$ can give a nontrivial gcd through any first-lift comparison in the first $2^{30}$ Pascal columns. [Conditional sample and exact small census](how-often-can-early-pascal-digits-split-a-product.md)

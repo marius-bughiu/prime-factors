@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-third-digit-carry-2911",
+    "description": "A product-dependent carry gives third digit 82 with gcd 41. The same columns on the matched input 2747 have third-digit gcd 1. Baseline verifies the prime factors separately.",
+    "n": "2911",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["41", "71"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "known-residue-sum-window-130890433",
     "description": "The common residue 1 modulo 64 selects the single sum 23234; its discriminant is 4032 squared. Baseline verifies the prime factors separately.",
     "n": "130890433",

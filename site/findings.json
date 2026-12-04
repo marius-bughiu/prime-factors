@@ -1,5 +1,27 @@
 [
   {
+    "id": "higher-pascal-digit-carry-limit",
+    "category": "limits",
+    "title": "Reading more digits cannot expose a prime in the first 169 columns",
+    "impact": "For two 1,024-bit primes, every nonzero digit of every signed Pascal-column difference through column 169 is coprime to the product, at any precision.",
+    "scope": "For ordinary base-N digits of the integer difference between signed binomial coefficients in row N−1. A carry depending on the product affects each higher digit.",
+    "detail": "At 2,911 the third digit of the difference from columns 3 to 6 is 82, giving gcd 41. At 2,747 the same digit gives gcd 1. In both cases the carry follows from the product modulo 720.",
+    "sources": [
+      {
+        "label": "Carry calculation and limits",
+        "href": "discoveries/which-factors-can-appear-in-higher-pascal-digits.md"
+      },
+      {
+        "label": "Arbitrary-precision proof",
+        "href": "PrimeFactors/PascalHigherDigits.lean"
+      },
+      {
+        "label": "Independent digit controls",
+        "href": "tests/test_pascal_higher_digits.py"
+      }
+    ]
+  },
+  {
     "id": "known-residue-one-sum-window",
     "category": "gains",
     "title": "A supplied common remainder can leave one factor sum to check",

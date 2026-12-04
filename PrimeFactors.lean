@@ -2168,3 +2168,4 @@ import PrimeFactors.PascalHarmonicLifts
 import PrimeFactors.HarmonicIntervalPopulation
 import PrimeFactors.HarmonicEligiblePopulation
 import PrimeFactors.ResidueAlignedSumWindow
+import PrimeFactors.PascalHigherDigits
