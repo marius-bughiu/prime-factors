@@ -2277,3 +2277,6 @@ import PrimeFactors.ProjectedCollisionRowBound
 import PrimeFactors.SmallModulusCollisionRows
 import PrimeFactors.ProjectedResidualOrdering
 import PrimeFactors.BoundedSlopeMinimum
+import PrimeFactors.CollisionInterceptSigns
+import PrimeFactors.CollisionInterceptWindow
+import PrimeFactors.ProjectedSlopeMenuPopulation

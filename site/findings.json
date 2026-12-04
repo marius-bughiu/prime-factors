@@ -1,5 +1,53 @@
 [
   {
+    "id": "projected-slope-bounded-pair-population",
+    "category": "limits",
+    "title": "Covering every lane at a 410-bit modulus still requires more than 2^139 distinct coefficient pairs",
+    "impact": "Sharing rows across equal square classes leaves more than 2^344 distinct rational slopes. Even different slopes that reuse the same bounded coefficient pair cannot reduce a complete cover below 2^139 pairs.",
+    "scope": "Any odd 410-bit modulus m coprime to the public product, all unit factor-remainder classes, and a positive leading coefficient at most the integer square root of m. The theorem concerns this enumeration strategy.",
+    "detail": "One selected pair covers at most gcd(a,m) slopes. For an odd prime modulus and a cap below m, a one-per-slope selection has exactly (m−1)/2 distinct outputs.",
+    "sources": [
+      {
+        "label": "Population and what the counts mean",
+        "href": "discoveries/how-sign-related-lanes-can-share-modular-powers.md"
+      },
+      {
+        "label": "Lean full-width bounds",
+        "href": "PrimeFactors/ProjectedSlopeMenuPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "signed-crt-collision-exponents",
+    "category": "gains",
+    "title": "Sign-related candidate classes can share the powers used in a collision search",
+    "impact": "On 16,000,580,003, signed CRT reduced giant generation from 963 to 311 modular operations. Both product-only searches found the primes. Across the complete scan the saving was 549 of 33,708 operations, about 1.63%.",
+    "scope": "Groups of unit remainders with the same square, tested on a squarefree modulus of 105. The proof tracks the necessary baby-index shift. Complete-search timing favored different methods in two runs.",
+    "detail": "At lane 11 the signed exponent gives gcd one at the old index and 160,001 at the translated index. A centered-component theorem bounds the extension by half the number of components rounded up at each end, under explicit size conditions.",
+    "sources": [
+      {
+        "label": "Full cost accounting and scope",
+        "href": "discoveries/how-sign-related-lanes-can-share-modular-powers.md"
+      },
+      {
+        "label": "CRT sign and gcd proof",
+        "href": "PrimeFactors/CollisionInterceptSigns.lean"
+      },
+      {
+        "label": "Window bound",
+        "href": "PrimeFactors/CollisionInterceptWindow.lean"
+      },
+      {
+        "label": "Independent shift example",
+        "href": "#signed-intercept-translation-25283"
+      },
+      {
+        "label": "Verified prime factors",
+        "href": "#projected-collision-row-16000580003"
+      }
+    ]
+  },
+  {
     "id": "quadratic-collision-row-weights",
     "category": "formulas",
     "title": "Two integer weights capture the factor information in a quadratic collision row",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-intercept-translation-25283",
+    "description": "At modulus 21, the signed CRT intercept differs from the centered one by −441. The signed giant misses at baby index −1 and recovers 131 at −2. Ordinary Fermat certification checks three midpoints.",
+    "n": "25283",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["131", "193"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "projected-collision-row-16000580003",
     "description": "Across all 100 unit classes modulo 101, smaller-modulus approximations match the full bounded residual minima. Class 13 and baby index ten give factor 100,003 by a modular-power gcd. Independent Fermat verification uses 3,509 midpoints.",
     "n": "16000580003",
