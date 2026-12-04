@@ -2266,3 +2266,5 @@ import PrimeFactors.CubicFormulaMenuPopulation
 import PrimeFactors.TruncatedBinaryCarryPositions
 import PrimeFactors.SparseComplementPopulation
 import PrimeFactors.ThreeBitComplementObstruction
+import PrimeFactors.TracePrimeCertificate
+import PrimeFactors.MixedTracePrimeCertificate

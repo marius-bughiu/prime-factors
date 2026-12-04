@@ -101,6 +101,10 @@ CHECKS = (
     Check('sparse-product-positions', ('python3', '-m', 'experiments.sparse_product_positions'),
           ('benchmarks/sparse-product-positions.json',), True,
           ('sparse-product-positions-2048.lean', 'sparse-product-separated-2048.lean')),
+    Check('sparse-complement-positions', ('python3', '-m', 'experiments.sparse_complement_receipt'),
+          ('benchmarks/sparse-complement-positions.json',), True,
+          ('sparse-complement-low-198.lean', 'sparse-complement-low-2048.lean',
+           'sparse-complement-mixed-2048.lean', 'sparse-complement-hidden-2048.lean')),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),

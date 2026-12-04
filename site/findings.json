@@ -1,5 +1,61 @@
 [
   {
+    "id": "dense-prime-sparse-gap-controls",
+    "category": "gains",
+    "title": "Low product bits split three constructed 2,048-bit products with dense prime factors",
+    "impact": "The same search found factors after 18,300, 9,314 and 13,328 divisions. Each prime has 1,021 set bits. The last example defeats both simpler sum tests and loses a true gap bit to a carry.",
+    "scope": "Equal-width factors with at most four set bits in each gap below the next power of two. This constructed family covers less than one in 2^1967 eligible random prime pairs.",
+    "detail": "Without the carry constraint there are 177,911,294 odd gap candidates of these weights at width 1,024. The high-exponent control also splits immediately from a sum formula. An independent 198-bit hidden-position control takes 41 divisions.",
+    "sources": [
+      {
+        "label": "Examples and comparisons",
+        "href": "discoveries/when-dense-prime-factors-have-sparse-gaps.md"
+      },
+      {
+        "label": "198-bit proof",
+        "href": "proofs/sparse-complement-low-198.lean"
+      },
+      {
+        "label": "High-exponent proof",
+        "href": "proofs/sparse-complement-low-2048.lean"
+      },
+      {
+        "label": "Mixed-exponent proof",
+        "href": "proofs/sparse-complement-mixed-2048.lean"
+      },
+      {
+        "label": "Hidden-position proof",
+        "href": "proofs/sparse-complement-hidden-2048.lean"
+      }
+    ]
+  },
+  {
+    "id": "mixed-trace-prime-certificate",
+    "category": "formulas",
+    "title": "Two modular trace checks certify a prime when a power of two alone is too small",
+    "impact": "A mixed order with auxiliary prime 2^31−1 certifies two constructed 1,024-bit divisors. Lean checks the auxiliary prime, the modular computations and the full factorization.",
+    "scope": "Primality verification for a proposed odd integer with a suitable seed, prime multiplier and strict size bound. Factor discovery uses a separate method.",
+    "detail": "Both local order conditions refer to one unit at each possible prime divisor. At 57 the half-order trace equation passes while a gcd of three excludes the certificate. At nine the pure trace test demonstrates why the size inequality must be strict.",
+    "sources": [
+      {
+        "label": "Primality argument and examples",
+        "href": "discoveries/when-dense-prime-factors-have-sparse-gaps.md"
+      },
+      {
+        "label": "Power-of-two certificate",
+        "href": "PrimeFactors/TracePrimeCertificate.lean"
+      },
+      {
+        "label": "Mixed-order certificate",
+        "href": "PrimeFactors/MixedTracePrimeCertificate.lean"
+      },
+      {
+        "label": "Checked full-width proof",
+        "href": "proofs/sparse-complement-hidden-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "three-bit-complement-divisor",
     "category": "limits",
     "title": "A 1,024-bit prime cannot sit exactly three set bits below a power of two",

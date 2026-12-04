@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The same low-bit test splits three constructed 2,048-bit products whose prime factors each have 1,021 set bits. On one product both simple sum tests fail and a true gap bit is lost to a carry. [Dense primes with sparse gaps](when-dense-prime-factors-have-sparse-gaps.md)
+
 The low product bits restrict the positions in both gaps below a power of two. At width 1,024 an explicit divisor also rules out every three-bit gap for a prime, leaving only 1,022 integer candidates with at most three gap bits. [Truncated carries and forced divisors](what-the-low-product-bits-reveal-about-sparse-complements.md)
 
 Any fixed ratio of integer polynomials in the product and a supplied cubic root can produce a separating second root only when the input divides a fixed positive integer. The coefficient norms for one example are 307 and 283. [Fixed support, trillion-formula count and one-sided exception](why-a-fixed-rational-formula-has-finite-cubic-split-support.md)
