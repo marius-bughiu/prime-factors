@@ -172,7 +172,7 @@ def census():
     print('10-bit complete panel:', dict(counts))
 
 
-def check_certificate(n, factors):
+def check_certificate(n, factors, *, output=PROOF):
     """Join independently generated predecessor- and successor-order prime proofs."""
     if len(factors) != 2 or factors[0] * factors[1] != n:
         raise ValueError('Expected two factors of the synthetic product')
@@ -195,12 +195,12 @@ def check_certificate(n, factors):
              f'  apply ExactFactorization.cons (n := 1) prime_{factors[1]}\n'
              '  exact exactFactorization_nil\n\n#print axioms factorization\nend PrimeFactors.Generated\n')
     with TemporaryDirectory() as work:
-        temporary = Path(work) / PROOF.name
+        temporary = Path(work) / output.name
         temporary.write_text(proof)
         verify_file(temporary)
-    PROOF.parent.mkdir(parents=True, exist_ok=True)
-    PROOF.write_text(proof)
-    print('Kernel-checked', PROOF.name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(proof)
+    print('Kernel-checked', output.name)
 
 
 def main():

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+An explicit family guarantees that the greatest zero-split residual succeeds. On a freshly constructed 2,048-bit example, reading a binary scale directly from the product reduced the square-root operand from 2,008 bits to 86. The normalized formula also explains other hits in the same model. [Family theorem, stronger comparison and new factor certificate](when-the-top-zero-split-residual-is-guaranteed.md)
+
 One integer square root of the product gives the first normalized bit of the new Pascal remainder. Other rational thresholds equal a factor-ratio comparison with a small correction detectable at a single weighted midpoint. [Which digits can be measured directly](which-pascal-remainder-thresholds-are-cheap-to-check.md)
 
 At a public point on the imaginary axis, opposite character signs turn the omitted Euler factors into a sine of the log gap. A reading accurate to $2^{-1033}$ suffices to recover the exact even gap at 2,048 bits. A full-period evaluation remains expensive. [Formula, independent numerical control and source of the character bound](reading-a-factor-gap-at-one-public-frequency.md)

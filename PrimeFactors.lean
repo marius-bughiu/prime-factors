@@ -2356,3 +2356,5 @@ import PrimeFactors.BinarySplitMultiplier
 import PrimeFactors.PascalRawSignature
 import PrimeFactors.OppositeEulerBoundary
 import PrimeFactors.PascalRatioThreshold
+import PrimeFactors.BinarySplitDeficitFamily
+import PrimeFactors.BinarySplitDeficitScale

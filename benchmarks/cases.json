@@ -1,5 +1,15 @@
 [
   {
+    "id": "deficit-family-224132351",
+    "description": "A bounded member of the coefficient family exposing a top zero-split residual; ordinary consecutive Fermat takes five midpoint tests.",
+    "n": "224132351",
+    "max_steps": 5,
+    "status": "complete",
+    "factors": ["14591", "15361"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "pascal-three-halves-correction-3431",
     "description": "The three-halves public midpoint detects the positive oriented correction of five for factors 47 and 73.",
     "n": "3431",

@@ -1,5 +1,35 @@
 [
   {
+    "id": "when-the-top-binary-guess-is-guaranteed-and-a-cheaper-readout",
+    "category": "gains",
+    "title": "A public scale reduces a constructed 2,048-bit split to an 86-bit square root",
+    "impact": "The greatest zero-split guess and a normalized coefficient formula both split a freshly constructed full-width product in one square test. Their square-root operands have 2,008 and 86 bits respectively.",
+    "scope": "A specified family with factors near opposite unit residues at a binary scale. Selection deliberately chose coefficients satisfying the bit and endpoint conditions, then certified the two primes.",
+    "detail": "The proof covers every top-submask success in the specified model by either the first descending Fermat trial or the normalized formula. On 2,353 small products on matching grids, the normalized formula found 1,552 including all 58 top-submask successes.",
+    "sources": [
+      {
+        "label": "Family, scale formula and measured comparison",
+        "href": "discoveries/when-the-top-zero-split-residual-is-guaranteed.md"
+      },
+      {
+        "label": "Lean theorem for the family",
+        "href": "PrimeFactors/BinarySplitDeficitFamily.lean"
+      },
+      {
+        "label": "Proof of the stronger comparison",
+        "href": "PrimeFactors/BinarySplitDeficitScale.lean"
+      },
+      {
+        "label": "Independent 2,048-bit factor certificate",
+        "href": "proofs/binary-split-deficit-family-2048.lean"
+      },
+      {
+        "label": "Fixture construction and experiment",
+        "href": "experiments/binary_split_deficit_family.py"
+      }
+    ]
+  },
+  {
     "id": "first-normalized-pascal-bit-with-one-public-square-root",
     "category": "gains",
     "title": "One public square root gives the first normalized Pascal bit",
