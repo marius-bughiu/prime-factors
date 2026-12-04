@@ -1,5 +1,15 @@
 [
   {
+    "id": "exact-subset-denominator-259435433",
+    "description": "The 45 pair-product denominators through 10 have lcm 151200. The isolated quadratic numerator has the deliberately selected prime factor 16103. Baseline verifies the prime factors separately.",
+    "n": "259435433",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["16103", "16111"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "pascal-prefix-moments-943",
     "description": "The scalar mask count gives 23 while ordinary polynomial moments match their endpoints. Weight 22 gives a discrepancy of 41; its denominator already shares 23 with the product. Baseline verifies the prime factors separately.",
     "n": "943",

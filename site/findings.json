@@ -1,5 +1,27 @@
 [
   {
+    "id": "optimal-pascal-subset-denominator",
+    "category": "formulas",
+    "title": "One exact denominator clears every product of distinct reciprocals",
+    "impact": "For 45 pair products through 10 the least common denominator is 151,200. At two 1,024-bit primes the sharper denominator excludes the isolated quadratic coefficient through column 466.",
+    "scope": "For the products of up to r distinct reciprocals with denominators from 1 to v. The numerical size exclusion concerns one symmetric coefficient, before the product-dependent carry.",
+    "detail": "The denominator is the product over j from 1 to r of lcm(1,…,floor(v/j)). A separate maximizing subset may realize each prime’s exponent. At 259,435,433 the numerator was chosen to share the already known prime 16,103.",
+    "sources": [
+      {
+        "label": "Exact denominator and numerical thresholds",
+        "href": "discoveries/the-exact-denominator-for-distinct-pascal-terms.md"
+      },
+      {
+        "label": "Divisibility and minimality",
+        "href": "PrimeFactors/PascalSubsetDenominator.lean"
+      },
+      {
+        "label": "Independent integer controls",
+        "href": "tests/test_pascal_subset_denominator.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-prefix-moment-collapse",
     "category": "limits",
     "title": "A polynomial sum of signed Pascal entries reduces to one endpoint",

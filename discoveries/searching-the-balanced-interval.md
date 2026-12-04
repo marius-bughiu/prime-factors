@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The least denominator for products of up to $r$ distinct reciprocals through $1/v$ is the product of the interval lcms through $\lfloor v/j\rfloor$ for $1\le j\le r$. At $v=10$ it is 151,200 for pair products. [Valuations, minimality and size exclusion](the-exact-denominator-for-distinct-pascal-terms.md)
+
 Summing any integer polynomial of signed Pascal entries modulo the product is determined by the prefix endpoint alone. Binomial weights obey the same rule until a weight denominator shares a factor with the product. [Exact identity and comparison with unit counts at 943](which-pascal-prefix-sums-collapse-to-one-column.md)
 
 On any product of two distinct primes one exact count of the coprime entries in the first half of Pascal row $N-1$ determines a prime. At 629 the two counts are 76 and 238, and the latter gives 17. A direct count still visits half the row. [Proof, arbitrary-ratio examples and cost](how-a-count-of-pascal-columns-reveals-a-prime.md)
