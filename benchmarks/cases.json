@@ -1,5 +1,15 @@
 [
   {
+    "id": "optimal-shifted-exponent-38989",
+    "description": "At 38,989 the exponent multiplier seven succeeds on 36,288 of 38,556 units, compared with 7,128 at one. The independent ordinary Fermat search uses 20 midpoints.",
+    "n": "38989",
+    "max_steps": 20,
+    "status": "complete",
+    "factors": ["127", "307"],
+    "remaining": [],
+    "fermat_steps": 20
+  },
+  {
     "id": "chebyshev-mixed-branches-23701",
     "description": "Across all 23,701 seeds, the six distinct quadratic and cubic branch labels through depth two give a proper factor for 1,856 seeds. The ordinary certificate uses two Fermat midpoints.",
     "n": "23701",

@@ -1,5 +1,27 @@
 [
   {
+    "id": "optimal-single-shifted-multiplier",
+    "category": "formulas",
+    "title": "The best single exponent multiplier can be identified from the reduced prime periods",
+    "impact": "The formula predicts the chance of a proper gcd for every fixed multiplier. On 38,989, the best multiplier raises it from about 18.5% to 94.1%.",
+    "scope": "An arbitrary product of two distinct primes and a uniformly chosen unit base. Identifying the least optimal multiplier from the theorem requires the unknown factors.",
+    "detail": "If the reduced periods are r<s, the maximum is 1−1/s. The maximizing multipliers are exactly the multiples of r coprime to s. Two small prime products require incompatible parity for an optimal multiplier.",
+    "sources": [
+      {
+        "label": "Explanation and measured outcomes",
+        "href": "discoveries/when-a-fixed-exponent-multiplier-is-optimal.md"
+      },
+      {
+        "label": "Maximum and all attaining multipliers",
+        "href": "PrimeFactors/OptimalShiftedPowerMultiplier.lean"
+      },
+      {
+        "label": "Exhaustive small-prime checks",
+        "href": "tests/test_optimal_shifted_power_multiplier.py"
+      }
+    ]
+  },
+  {
     "id": "public-power-four-fifths-full-width",
     "category": "cases",
     "title": "One modular power finds a factor on a chosen 2,048-bit example",
