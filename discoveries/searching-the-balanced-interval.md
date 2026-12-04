@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a different, deliberately constructed 2,048-bit product, trying an entire interval of exponent multipliers on one uniform unit base gives less than a one-in-$2^{1009}$ chance of a factor. Two certified 1,011-bit prime divisors protect the same two subgroups throughout the search. [Bound through multiplier $2^{1010}$](how-often-a-whole-interval-of-exponent-multipliers-can-split.md)
+
 On 923, the initial six multipliers split the product on 836 of 840 unit bases. The other four fail for every multiplier. When the local orders differ, the first separating multiplier is their minimum. [First success and exact unresolved population](which-multiplier-first-separates-two-orders.md)
 
 On 19,729, testing the first and third powers on the same base recovers a factor on 18,144 of 19,440 units. The general theorem identifies the two entries giving maximum coverage when a reduced period is supplied, and measures the exact loss from removing a nested intermediate test. [Shared-base menus](when-a-shared-base-benefits-from-two-nested-multipliers.md)

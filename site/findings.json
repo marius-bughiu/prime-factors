@@ -1,5 +1,31 @@
 [
   {
+    "id": "bounded-power-menu-rare-full-width",
+    "category": "limits",
+    "title": "Even every multiplier through 2¹⁰¹⁰ rarely reveals a factor on a chosen 2,048-bit input",
+    "impact": "The chance that any of these modular-power tests reveals a prime on a single uniform unit base is below one in 2¹⁰⁰⁹, including when later choices depend on earlier outcomes.",
+    "scope": "A constructed product of two certified 1,024-bit primes, the exponent (N−1)k, and one uniform unit base. The bound covers every positive k through 2^1010 and applies to this test family.",
+    "detail": "Testing just 513 and 569 gives exactly the same successful bases as the full interval on this constructed input. Each prime predecessor contains a different protected 1,011-bit prime divisor. For the small comparison input, four multipliers split 404 of 1,848 bases.",
+    "sources": [
+      {
+        "label": "Full-width obstruction and smaller comparison",
+        "href": "discoveries/how-often-a-whole-interval-of-exponent-multipliers-can-split.md"
+      },
+      {
+        "label": "Bound on the original unit bases",
+        "href": "PrimeFactors/BoundedMultiplierFullWidth.lean"
+      },
+      {
+        "label": "Prime certificates for the constructed inputs",
+        "href": "PrimeFactors/BoundedMultiplierPrimeControl.lean"
+      },
+      {
+        "label": "Independent arithmetic and exhaustive small census",
+        "href": "tests/test_bounded_multiplier_prime_control.py"
+      }
+    ]
+  },
+  {
     "id": "first-power-multiplier-and-tail-count",
     "category": "formulas",
     "title": "The smaller of two distinct local orders is the first multiplier that separates them",

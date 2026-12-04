@@ -2224,3 +2224,6 @@ import PrimeFactors.ChebyshevPairedSeedComparison
 import PrimeFactors.OptimalShiftedPowerMultiplier
 import PrimeFactors.SharedMultiplierMenu
 import PrimeFactors.InitialPowerMultiplierMenu
+import PrimeFactors.ShiftedPowerMenuCeiling
+import PrimeFactors.BoundedMultiplierPrimeControl
+import PrimeFactors.BoundedMultiplierFullWidth
