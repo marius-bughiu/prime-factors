@@ -1,5 +1,53 @@
 [
   {
+    "id": "six-slopes-for-worst-usable-error",
+    "category": "formulas",
+    "title": "At most six candidates can predict the worst usable approximation",
+    "impact": "Three candidate slopes gave an exact maximum of 9,749 on a control with 15,009 public slopes. All slopes were checked independently.",
+    "scope": "Requires the smallest signed square-class representative E, a coefficient cap K at least 14, and the explicit size and separation conditions on E, K and the companion modulus T.",
+    "detail": "Farey neighbors supply a usable fallback. At the maximum, a local congruence selects the last eligible coefficient. Two smaller controls fail the sufficient conditions and are reported separately.",
+    "sources": [
+      {
+        "label": "Worst-error theorem",
+        "href": "PrimeFactors/ShortSieveWorstError.lean"
+      },
+      {
+        "label": "Finite controls",
+        "href": "experiments/sieve_worst_error.py"
+      },
+      {
+        "label": "Explanation and conditions",
+        "href": "discoveries/why-a-large-modulus-cannot-make-every-short-row-usable.md"
+      }
+    ]
+  },
+  {
+    "id": "full-width-modulus-forces-degenerate-sieve-rows",
+    "category": "limits",
+    "title": "A 410-bit modulus cannot make every shortest row usable at seven",
+    "impact": "The explicit coset bound forces at least 2,581,048 distinct classes with a degenerate optimum. Every seven-usable row there has projected error greater than 2^405.",
+    "scope": "Odd modulus 7T of 410 bits, 7 coprime to T, product a unit modulo T, square-root coefficient cap. The local general result takes an analytic estimate as a premise.",
+    "detail": "At prime T, Treviño’s unconditional paper estimate yields at least 2^41 distinct classes. Direct certificates for two selected 2,048-bit inputs establish the gap on one public class each without an analytic assumption. The factor classes remain unknown.",
+    "sources": [
+      {
+        "label": "Full derivation and external proof scope",
+        "href": "discoveries/why-a-large-modulus-cannot-make-every-short-row-usable.md"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/ScaledCosetPopulation.lean"
+      },
+      {
+        "label": "2,048-bit example with e = 1",
+        "href": "proofs/forced-coset-one-2048.lean"
+      },
+      {
+        "label": "2,048-bit example with e = 2",
+        "href": "proofs/forced-coset-two-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "three-prime-row-specific-collision-search",
     "category": "gains",
     "title": "Three local residue tests cut complete batch work on 255 products",

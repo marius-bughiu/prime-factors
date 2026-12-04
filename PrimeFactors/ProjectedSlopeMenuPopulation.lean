@@ -29,7 +29,8 @@ theorem prime_budget {m : ℕ} (mp : 0<m) (odd : Odd m) (hi : m<2^410) :
     ins,card_insert_of_not_mem two,count] at h
   omega
 
-private theorem torsion_budget {m : ℕ} (mp : 0<m) (odd : Odd m) (hi : m<2^410) :
+/-- An odd modulus below `2^410` has at most `2^62` square roots of one. -/
+theorem torsion_budget {m : ℕ} (mp : 0<m) (odd : Odd m) (hi : m<2^410) :
     Nat.card (Roots m)≤2^62 := by
   have two : 2∉m.primeFactors := fun h => (by obtain ⟨z,hz⟩ := odd; omega : ¬2∣m) (Nat.dvd_of_mem_primeFactors h)
   calc

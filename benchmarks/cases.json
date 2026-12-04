@@ -1,5 +1,15 @@
 [
   {
+    "id": "coset-lane-obstruction-15993579793",
+    "description": "A unit class of the 34-bit control has unique shortest pair (7,35); the least usable error on that class is 8692.",
+    "n": "15993579793",
+    "max_steps": 3502,
+    "status": "complete",
+    "factors": ["100003", "159931"],
+    "remaining": [],
+    "fermat_steps": 3502
+  },
+  {
     "id": "joint-residue-affine-lane-16009780279",
     "description": "A true class with an affine image at seven and a 42-of-105 joint image at three, five and seven.",
     "n": "16009780279",
