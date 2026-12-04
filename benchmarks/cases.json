@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-companion-pair-205",
+    "description": "The same square 36 squared splits 205 and its reflected partner 301 into two disjoint pairs of primes.",
+    "n": "205",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["5", "41"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "paired-euler-frequency-prefix-15857",
     "description": "The levels 101 times 157 and 101 times 163 have identical principal-character coefficients through 156 but different first Euler boundary heights.",
     "n": "15857",

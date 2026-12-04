@@ -122,6 +122,7 @@ CHECKS = (
     experiment('euler_boundary_frequencies', data=()),
     experiment('signed_band_residue_sieve', data=()),
     experiment('signed_band_fermat', data=()),
+    experiment('signed_band_companion', data=()),
     Check('signed-band-quadratic', ('python3', '-m', 'experiments.signed_band_quadratic'),
           ('benchmarks/signed-band-quadratic.json',), True, ('signed-band-quadratic-2048.lean',)),
     Check('crossed-signed-groups', ('python3', '-m', 'experiments.crossed_signed_groups'),

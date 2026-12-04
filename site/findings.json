@@ -1,5 +1,49 @@
 [
   {
+    "id": "unrestricted-position-square-weight-bounds",
+    "category": "limits",
+    "title": "Allowing any 128 selected positions still rarely gives a square",
+    "impact": "Fewer than one in 2^657 eligible full-width inputs admits a square using at most 128 occupied positions between the two groups. At 224 positions the bound is one in 2^163.",
+    "scope": "The positions, signs and group choices may depend on the entire product. The remainder is unrestricted and there is no stride or interval promise.",
+    "detail": "For 256 selected positions the bound remains below one in 2^19. Counting possible pairs of group values uses nonadjacency, followed by the divisor bound for the positive integers that can share a square at each fixed pair of values.",
+    "sources": [
+      {
+        "label": "Derivation",
+        "href": "discoveries/why-a-square-in-one-product-also-splits-its-sign-flipped-companion.md"
+      },
+      {
+        "label": "Lean population bound",
+        "href": "PrimeFactors/SignedBandWeightPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "sign-flipped-companion-square-splits",
+    "category": "formulas",
+    "title": "One square splits the original number and a second number made from its digits",
+    "impact": "The same square gives 5 and 41 from 205, and 7 and 43 from 301. A prime companion excludes an entire remainder before guessing any digit groups.",
+    "scope": "For any input at least six and any disjoint nonzero groups, reverse the signs of the remaining digits and take the absolute value. The discriminant stays exactly the same.",
+    "detail": "Balanced products also require two companion divisors in explicit size intervals. Screening small cofactors preserved all 406 hits in a finite census and cut discriminant roots from 183,664 to 101,110. The cost of the cofactor checks made this small-input run slower.",
+    "sources": [
+      {
+        "label": "Symmetry and costs",
+        "href": "discoveries/why-a-square-in-one-product-also-splits-its-sign-flipped-companion.md"
+      },
+      {
+        "label": "Simultaneous factor proof",
+        "href": "PrimeFactors/SignedBandCompanion.lean"
+      },
+      {
+        "label": "Balanced divisor condition",
+        "href": "PrimeFactors/SignedBandCompanionDivisors.lean"
+      },
+      {
+        "label": "Finite census",
+        "href": "experiments/signed_band_companion.py"
+      }
+    ]
+  },
+  {
     "id": "joint-precision-of-euler-boundary-frequencies",
     "category": "limits",
     "title": "A second Euler zero barely changes the precision needed for balanced factors",

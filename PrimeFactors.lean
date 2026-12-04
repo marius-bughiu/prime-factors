@@ -2338,3 +2338,6 @@ import PrimeFactors.SignedBandFermatPopulation
 import PrimeFactors.SignedBandFermat
 import PrimeFactors.SignedBandFermatSearch
 import PrimeFactors.EulerBoundaryFrequencies
+import PrimeFactors.SignedBandCompanion
+import PrimeFactors.SignedBandCompanionDivisors
+import PrimeFactors.SignedBandWeightPopulation

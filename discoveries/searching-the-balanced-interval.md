@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Flipping the signs of all remaining digits produces a [companion integer](why-a-square-in-one-product-also-splits-its-sign-flipped-companion.md) with the same square test. A single square splits both 205 and 301 into disjoint prime pairs. Companion factor bounds can exclude entire choices of remainder.
+
 A [second missing Euler zero](how-much-a-second-euler-zero-improves-factor-precision.md) improves full-width factor resolution by less than 0.196% when the two candidates have the same product. The spacing tolerates a common clock offset. Obtaining the necessary heights remains open.
 
 When two groups [use all the digits](recovering-the-only-possible-square-when-all-digits-are-used.md), the only possible square exposes the Fermat midpoint and half-gap. A decreasing-cap search used 24 integer square roots on 9,875,401. A full-width count bounds all such successes below one in 2^299 eligible products.
