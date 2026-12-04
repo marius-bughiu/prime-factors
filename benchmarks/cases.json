@@ -1,5 +1,15 @@
 [
   {
+    "id": "gaussian-conductor-early-rounding-3149",
+    "description": "The first Fermat midpoint splits this product while the early Gaussian L-value gives a circle count off by 112.",
+    "n": "3149",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["47", "67"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "crossed-signed-groups-45649",
     "description": "The earlier unprotected singleton example splits when the odd part from one group is combined with the signed power from another.",
     "n": "45649",

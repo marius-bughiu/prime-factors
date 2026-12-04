@@ -1,5 +1,27 @@
 [
   {
+    "id": "gaussian-conductor-ratio-and-cutoff",
+    "category": "formulas",
+    "title": "A Gaussian L-value ratio gives the exact factor sum or gap",
+    "impact": "Precision better than 8/N determines a modular circle count and then the factors. The direct prime correction has no signal before the smaller factor; early rounding only succeeds at gaps 2 or 6.",
+    "scope": "All distinct odd primes. Lean proves the analytic identity unconditionally from pinned Mathlib. The Gaussian order class number interpretation is external. No cheap evaluation at the required precision is known here.",
+    "detail": "Of 1,378 small prime pairs, 46 rounded correctly; all were already solved at Fermat’s first midpoint. Another 207 first-midpoint pairs failed this rounding.",
+    "sources": [
+      {
+        "label": "Exact identity, cost and sources",
+        "href": "discoveries/what-the-gaussian-character-at-level-four-times-the-product-reveals.md"
+      },
+      {
+        "label": "L-values, finite prefix and rounding proof",
+        "href": "PrimeFactors/GaussianConductorReading.lean"
+      },
+      {
+        "label": "Independent finite controls",
+        "href": "experiments/gaussian_conductor_reading.py"
+      }
+    ]
+  },
+  {
     "id": "crossed-signed-digit-groups",
     "category": "gains",
     "title": "Two groups recover both primes on a product missed by every cyclic interval",

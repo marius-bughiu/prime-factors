@@ -118,6 +118,7 @@ CHECKS = (
     experiment('signed_sparse_exponent_system', data=()),
     experiment('signed_mask_scope', data=()),
     experiment('signed_weighted_masks', data=()),
+    experiment('gaussian_conductor_reading', data=()),
     Check('crossed-signed-groups', ('python3', '-m', 'experiments.crossed_signed_groups'),
           ('benchmarks/crossed-signed-groups.json',), True,
           ('crossed-signed-exceptional-2048.lean', 'crossed-signed-colliding-2048.lean')),
