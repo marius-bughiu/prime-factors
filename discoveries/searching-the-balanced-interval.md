@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Given only each product, the same binary search identified factors of two constructed 2,048-bit numbers after 495 and 951 candidate divisions. A carry can move an original contribution up at most one place per lost set bit. Few carries and a sparse factor therefore give a short list of possible positions. [Two checked examples, comparison methods and rarity of the promise](which-factor-bits-can-disappear-in-binary-carries.md)
+
 The same failure can persist for arbitrarily many contributions in the lifted progression actually used in the compact GRH proof. With the auxiliary prime chosen after the cutoff, every contributing power can have the same base and identical local orders. [Compatible parameters and finite obstruction](when-the-lifted-rh-progression-repeats-one-base.md)
 
 On 2,257, the only nonzero term of a finite prime sum from the RH proof can give a base with the same order at both factors. Its signed powers miss for every exponent. A second supplied base reveals 37 and 61. [Exact sum, two-base criterion and acquisition cost](when-a-prime-power-in-the-rh-sum-fails-to-separate.md)

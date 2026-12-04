@@ -2249,3 +2249,7 @@ import PrimeFactors.UnrestrictedRadixNeighborhood
 import PrimeFactors.CubicPrimePowerIsolation
 import PrimeFactors.CubicBaseAgreement
 import PrimeFactors.LiftedCubicPrimePowerIsolation
+import PrimeFactors.BinaryCarryLocalization
+import PrimeFactors.SparseProductPositions
+import PrimeFactors.PublicSparseCarryMenu
+import PrimeFactors.SparseFactorWeightPopulation

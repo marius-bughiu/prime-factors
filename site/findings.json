@@ -1,5 +1,53 @@
 [
   {
+    "id": "sparse-carry-bits-two-certified-products",
+    "category": "gains",
+    "title": "A product-only digit rule factors two sparse 2,048-bit examples",
+    "impact": "The same rule identified a factor after 495 candidate divisions on the first input and 951 on the second. Lean certified all four 1,024-bit primes and both products.",
+    "scope": "Two deliberately constructed, coprime products. The fixed rule infers a balanced width, tries factors with two to four set bits and permits eight carries. The multiplication of the chosen primes satisfies these conditions.",
+    "detail": "A carry can move an original contribution up by at most one position. This bounds the possible bit positions of each factor. A separate sum calculation solves the first example in one square test. On the second, its correct sum is over 52 billion steps beyond its first guess.",
+    "sources": [
+      {
+        "label": "Rule, scope and both examples",
+        "href": "discoveries/which-factor-bits-can-disappear-in-binary-carries.md"
+      },
+      {
+        "label": "Product-only Lean theorem",
+        "href": "PrimeFactors/PublicSparseCarryMenu.lean"
+      },
+      {
+        "label": "First factorization certificate",
+        "href": "proofs/sparse-product-positions-2048.lean"
+      },
+      {
+        "label": "Second factorization certificate",
+        "href": "proofs/sparse-product-separated-2048.lean"
+      },
+      {
+        "label": "Rounded-radix comparison on second input",
+        "href": "#rounded-radix-on-separated-sparse-bits-2048"
+      }
+    ]
+  },
+  {
+    "id": "sparse-direct-divisor-coverage",
+    "category": "limits",
+    "title": "All four-bit direct-divisor searches together still cover fewer than one in 2⁹⁸⁰ pairs",
+    "impact": "The rarity bound includes every carry budget and every proper divisor the menu actually tests. Raising the budget cannot recover a prime whose binary representation is absent from the menu.",
+    "scope": "Uniform distinct 1,024-bit primes whose product has 2,048 bits. Each direct candidate has at most four set bits. The two selected four-by-five and four-by-eight classes have stronger bounds.",
+    "detail": "There are at most 522,754 odd 1,024-bit integers with at most four occupied binary positions. The other prime may be arbitrarily dense. Restricting its weight to at most five or eight gives respective bounds below one pair in 2^1975 and 2^1952.",
+    "sources": [
+      {
+        "label": "Lean population theorem",
+        "href": "PrimeFactors/SparseFactorWeightPopulation.lean"
+      },
+      {
+        "label": "Counts and comparison with the successful examples",
+        "href": "discoveries/which-factor-bits-can-disappear-in-binary-carries.md"
+      }
+    ]
+  },
+  {
     "id": "lifted-class-one-common-cubic-base",
     "category": "limits",
     "title": "Even the lifted RH progression can repeat one uninformative base",

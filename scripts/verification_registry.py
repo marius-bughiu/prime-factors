@@ -98,6 +98,9 @@ CHECKS = (
                data=('benchmarks/inverse-cyclotomic-measurements.json',)),
     Check('transposed-blocks', ('python3', '-m', 'experiments.transposed_block_receipt'),
           ('benchmarks/transposed-blocks.json',), True, ('transposed-blocks-2048.lean',)),
+    Check('sparse-product-positions', ('python3', '-m', 'experiments.sparse_product_positions'),
+          ('benchmarks/sparse-product-positions.json',), True,
+          ('sparse-product-positions-2048.lean', 'sparse-product-separated-2048.lean')),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),
