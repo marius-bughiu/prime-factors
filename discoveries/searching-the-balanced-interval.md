@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For a fixed product of two 1,024-bit primes, three public random multipliers give a sign predicate with probability at most $2^{-171}$ of also accepting a false prime of that width, using the published complete character-sum bound. It still needs a candidate. On the smaller example 188 Jacobi checks compared with 78 direct remainder tests. [Probability and measured work](how-many-prime-candidates-pass-random-multiplier-signs.md)
+
 Across all prime ratios, no fixed multiple of the smaller prime guarantees a mixed fractional Dedekind collision, even after checking every starting numerator. The construction permits arbitrarily large smaller primes. On $205=5\cdot41$ the first mixed gap is 30. [Unbounded delay and balance assumption](how-long-can-a-mixed-dedekind-collision-take.md)
 
 On $9563=73\cdot131$ the first nontrivial Dedekind fractional-score gap is 438. There are 140 mixed matches at that lag, with 48 matching the whole score. For each permissible lag the mixed count depends on a single quadratic residue at the other prime. [Fixed-lag formula](which-dedekind-score-gaps-can-reveal-a-factor.md)

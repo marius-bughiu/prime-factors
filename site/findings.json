@@ -1,5 +1,27 @@
 [
   {
+    "id": "random-divisor-sign-uniqueness",
+    "category": "limits",
+    "title": "Three random multipliers usually isolate the true primes among candidate primes",
+    "impact": "For a fixed product of two 1,024-bit primes, the probability of admitting any other prime of that width is at most 2^−171.",
+    "scope": "Three independent uniform draws from 1 through 2^1024 and 400 Jacobi signs per draw. Lean takes the published complete character-sum bound as an explicit input. The guarantee concerns primes; composite candidates may pass.",
+    "detail": "At 10,947,763, one small schedule took 188 Jacobi evaluations to screen 78 listed primes. Direct division took 78 remainders. Isolating a prime after testing every candidate gives no way to jump to its position.",
+    "sources": [
+      {
+        "label": "Probability, premises and operations",
+        "href": "discoveries/how-many-prime-candidates-pass-random-multiplier-signs.md"
+      },
+      {
+        "label": "Lean counting argument",
+        "href": "PrimeFactors/DivisorSignMultiplierRuns.lean"
+      },
+      {
+        "label": "Exact multiplier census",
+        "href": "tests/test_divisor_sign_multiplier_runs.py"
+      }
+    ]
+  },
+  {
     "id": "dedekind-mixed-gaps-unbounded",
     "category": "limits",
     "title": "A mixed Dedekind collision can be delayed beyond any fixed multiple of the smaller prime",

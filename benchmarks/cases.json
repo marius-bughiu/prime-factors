@@ -1,5 +1,15 @@
 [
   {
+    "id": "random-divisor-signs-36503",
+    "description": "Across 256 bounded multipliers, four public Jacobi tests on the nine prime candidates for 36,503 keep 173 alone on 168 multipliers. Direct Fermat verification uses one step.",
+    "n": "36503",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["173", "211"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "dedekind-lag-avoidance-19633",
     "description": "A chosen pair 29·677 realizes the two prime progression conditions for one obstructed gap. The discriminant at lag 29 is a quadratic nonresidue at 677.",
     "n": "19633",
