@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At 130,890,433, knowing both primes are 1 modulo 64 leaves one possible sum. Its discriminant gives 9,601 and 13,633. The same residue lane needs 24 trial divisions on this input, and only one on a matched control. [Public interval, clue and comparison](when-a-common-remainder-determines-the-sum.md)
+
 On uniformly selected distinct 1,024-bit primes conditioned on a 2,048-bit product, fewer than one pair in $2^{922}$ can give a nontrivial gcd through any first-lift comparison in the first $2^{30}$ Pascal columns. [Conditional sample and exact small census](how-often-can-early-pascal-digits-split-a-product.md)
 
 A second Pascal digit before the smaller prime tests the numerator of an ordinary harmonic sum. Columns 1 and 7 reveal 223 on 47,053 and give gcd 1 on 47,897. Across all pairs through column $2^{30}$ fewer than $2^{86}$ distinct 1,024-bit primes can occur. [Lift identity, finite population and size cutoff](what-a-second-pascal-digit-reveals.md)

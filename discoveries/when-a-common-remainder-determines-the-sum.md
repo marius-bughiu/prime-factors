@@ -1,0 +1,17 @@
+# When a common remainder determines the sum
+
+At $130{,}890{,}433$, suppose both primes are 1 modulo 64 and the larger is less than twice the smaller. The possible factor sums lie between 22,882 and 24,269 inclusive. Only **23,234** has the required remainder 2 modulo $64^2$. Its discriminant is $23{,}234^2-4N=16{,}257{,}024=4{,}032^2$, giving $9{,}601$ and $13{,}633$. Directly scanning the 52 admissible trial divisors upwards reaches 9,601 at trial 24. The control at $183{,}119{,}873=9{,}601\cdot19{,}073$ deliberately shares the same smaller prime and modulus. [Checked public progression](../PrimeFactors/ResidueAlignedSumWindow.lean) · [Integer controls](../tests/test_residue_aligned_sum_window.py)
+
+For $N=pq$ with $p<q<2p$, compute $L=1+\lfloor\sqrt{4N-1}\rfloor$ and $U=\lfloor\sqrt{\lfloor(9N-1)/2\rfloor}\rfloor$. The inequalities $4N\le(p+q)^2$ and $2(p+q)^2<9N$ put the sum in $[L,U]$. If $p=ma+1$ and $q=mb+1$, then $N+1-(p+q)=m^2ab$. The first candidate is $L+((N+1-L)\bmod m^2)$ and the rest are $m^2$ apart. At most $1+\lfloor(U-L)/m^2\rfloor$ discriminants need checking. If $U-L<m^2$, the first candidate must give the sum. For $N<2^{2048}$ the span is below $2^{1021}$, so a **supplied** $m\ge 2^{511}$ suffices for uniqueness. For odd primes and odd $m$, the same promise also supplies the modulus $2m$ because both predecessors are even. [Window and full-width guarantee](../PrimeFactors/ResidueAlignedSumWindow.lean)
+
+| Product and clue | Candidate sums | Odd trial divisors in the promised class | Ordinary Fermat midpoint checks | Translated readings for the earlier degree method |
+| --- | ---: | ---: | ---: | ---: |
+| $4{,}891$, $m=3$ | 1 | 3, factor on trial 3 | 1 | 33 |
+| $130{,}890{,}433$, $m=64$ | 1 | 52, factor on trial 24 | 177 | 253 |
+| $183{,}119{,}873$, $m=64$ | 1 | 62, factor on trial 1 | 805 | 300 |
+
+At 4,891 the only sum is 140. Ordinary Fermat search starts at 70 and succeeds immediately. At 183,119,873 the single sum is 28,674, whose discriminant is $9{,}472^2$. Ordinary Fermat search takes 804 increments from 13,533 to 14,337. Scanning the admissible trial divisors upwards begins with 9,601 and succeeds immediately. These are counts of different operations. The degree method also needs the coefficient at each translation, followed by its differences. [Baseline calculations](../tests/test_residue_aligned_sum_window.py) · [Higher-degree readings](three-candidates-from-a-higher-degree-reading.md)
+
+The shared factor residues are additional information. At $943=23\cdot41$ the product is 1 modulo 3 while both factors are 2 modulo 3. Applying the residue-1 rule nevertheless leaves a single candidate of 62, whose discriminant is 72. The true sum is 64. No step above finds a large common divisor of the two unknown predecessors from $N$ alone. [Failure controls](../tests/test_residue_aligned_sum_window.py)
+
+The square-modulus congruence and uniqueness in any short interval already appear in the repository. Dieulefait and Urroz’s Theorem 2.3 uses the same product expansion for a supplied $D=\gcd(p-1,q-1)$ under $D^2>p+q$. The balanced-window calculation needs only a common divisor whose square exceeds the **span** for its one-candidate guarantee. In the 183,119,873 example even the full gcd, 128, has square below the sum. [Earlier same-sign proof](../PrimeFactors/SameSignSumWindow.lean) · [Earlier shifted-product square divisors](what-four-square-divisors-reveal.md) · [Dieulefait and Urroz, Theorem 2.3](https://doi.org/10.1007/s11128-025-05008-w)

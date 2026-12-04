@@ -1,5 +1,15 @@
 [
   {
+    "id": "known-residue-sum-window-130890433",
+    "description": "The common residue 1 modulo 64 selects the single sum 23234; its discriminant is 4032 squared. Baseline verifies the prime factors separately.",
+    "n": "130890433",
+    "max_steps": 256,
+    "status": "complete",
+    "factors": ["9601", "13633"],
+    "remaining": [],
+    "fermat_steps": 177
+  },
+  {
     "id": "harmonic-conditioned-pairs-33017",
     "description": "The normalized signed comparison on columns 0 and 5 gives 548 and gcd 137. The same split follows from the public harmonic numerator. Baseline verifies the prime factors separately.",
     "n": "33017",

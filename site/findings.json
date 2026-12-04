@@ -1,5 +1,27 @@
 [
   {
+    "id": "known-residue-one-sum-window",
+    "category": "gains",
+    "title": "A supplied common remainder can leave one factor sum to check",
+    "impact": "For 130,890,433 one discriminant test recovers 9,601 and 13,633. Using the same clue, low-to-high trial division reaches 9,601 on its 24th test. Ordinary Fermat search uses 177 tests.",
+    "scope": "For balanced distinct factors both known to be 1 modulo a supplied m. A unique sum follows when the squared stride exceeds the width of the public sum interval.",
+    "detail": "At 4,891 the same clue used by the 33-reading quartic experiment already selects one sum. A matched comparison at 183,119,873 reaches the factor on the first direct trial. A product congruence alone does not establish the clue.",
+    "sources": [
+      {
+        "label": "Direct comparisons and earlier work",
+        "href": "discoveries/when-a-common-remainder-determines-the-sum.md"
+      },
+      {
+        "label": "Progression and full-width threshold",
+        "href": "PrimeFactors/ResidueAlignedSumWindow.lean"
+      },
+      {
+        "label": "Bounded controls and false clue",
+        "href": "tests/test_residue_aligned_sum_window.py"
+      }
+    ]
+  },
+  {
     "id": "harmonic-split-frequency-conditioned-products",
     "category": "limits",
     "title": "A billion early Pascal columns reach fewer than one pair in 2⁹²²",
