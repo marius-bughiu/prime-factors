@@ -1,5 +1,15 @@
 [
   {
+    "id": "neighboring-signed-slices-43621",
+    "description": "Two neighboring signed slices give 36 times 241 although no singleton slice at any stride yields a proper gcd.",
+    "n": "43621",
+    "max_steps": 3,
+    "status": "complete",
+    "factors": ["181", "241"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "cancelled-signed-position-8475913",
     "description": "The two factors have opposite digits at position five, absent from the signed product.",
     "n": "8475913",

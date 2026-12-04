@@ -2308,3 +2308,6 @@ import PrimeFactors.SignedSparseRigidity
 import PrimeFactors.SignedSparseExponentConstraints
 import PrimeFactors.SignedSparseCodeBound
 import PrimeFactors.SignedSparseProductBudget
+import PrimeFactors.SignedDigitResidueRead
+import PrimeFactors.SignedCarrySlices
+import PrimeFactors.SignedGridPrimePopulation

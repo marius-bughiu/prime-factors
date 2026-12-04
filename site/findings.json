@@ -1,5 +1,61 @@
 [
   {
+    "id": "carry-endpoints-consecutive-signed-groups",
+    "category": "formulas",
+    "title": "Two neighboring groups can reveal a factor that every single group misses",
+    "impact": "On a selected 2,048-bit product, the fifth gcd at stride four split the two primes. No individual group at any positive stride split this product.",
+    "scope": "A grid-supported prime with matching carry endpoints modulo that prime and a selected sum indivisible by its companion. One reused prime in the full-width example.",
+    "detail": "At 43,621 the two endpoint values differ by 48 times the factor. Across 4,042 distinct equal-width small prime pairs, stride four gave nine additional interval hits beyond 40 single-group hits.",
+    "sources": [
+      {
+        "label": "Carry endpoint theorem",
+        "href": "PrimeFactors/SignedCarrySlices.lean"
+      },
+      {
+        "label": "Full-width prime certificate",
+        "href": "proofs/signed-carry-interval-2048.lean"
+      },
+      {
+        "label": "Small prime certificate",
+        "href": "proofs/signed-carry-interval-small.lean"
+      },
+      {
+        "label": "Exact census and interval costs",
+        "href": "experiments/signed_carry_intervals.py"
+      }
+    ]
+  },
+  {
+    "id": "signed-factor-in-one-public-residue",
+    "category": "gains",
+    "title": "One division identifies a prime with 17 signed digits in a constructed product",
+    "impact": "The 17-by-20-digit product had 340 raw digit products and 92 public digits. A fixed stride scan read one prime directly after 1,380 digit additions and one trial division.",
+    "scope": "Two constructed 2,048-bit products. One prime lies on a digit grid and the companion has a protected exceptional digit. Fewer than one in 2^197 eligible pairs has either prime on any such grid.",
+    "detail": "The checked coefficient bound explains why carries spare the selected digit group. A smaller counterexample shows the failure of unprotected groups.",
+    "sources": [
+      {
+        "label": "Formula and scope",
+        "href": "discoveries/when-signed-digit-groups-reveal-a-prime.md"
+      },
+      {
+        "label": "Protected group theorem",
+        "href": "PrimeFactors/SignedDigitResidueRead.lean"
+      },
+      {
+        "label": "17-by-20-digit prime certificate",
+        "href": "proofs/signed-residue-grid-sixteen-2048.lean"
+      },
+      {
+        "label": "7-by-8-digit prime certificate",
+        "href": "proofs/signed-residue-grid-four-2048.lean"
+      },
+      {
+        "label": "Grid population bound",
+        "href": "PrimeFactors/SignedGridPrimePopulation.lean"
+      }
+    ]
+  },
+  {
     "id": "signed-factor-exponents-from-balanced-blocks",
     "category": "formulas",
     "title": "A bounded list of offsets determines all sparse factor positions",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two constructed 2,048-bit products reveal one prime as the odd part of a group of signed digits. Consecutive groups succeed on another product where every individual group misses at every stride. [Signed digit groups, carry endpoints and the frequency of the grid condition](when-signed-digit-groups-reveal-a-prime.md)
+
 An opposite digit in two factors can disappear entirely from their signed product. Grouping product terms into minimal zero sums gives width-independent linear equations for all factor exponents at fixed digit counts. The small experiment also shows why the correct groups are hard to find. [Cancelling signed digits and finite offset bounds](what-cancelling-signed-digits-can-reveal-about-the-exponents.md)
 
 Allowing four signed digits per factor still gives a product-only search with a bound linear in the width, even with overlapping positions. Two selected 2,048-bit products split with zero and 31 trial divisions, plus square-root tests. [Four-digit formula, certificates and disjoint six-digit control](reading-signed-positions-even-when-two-factors-share-a-digit.md)
