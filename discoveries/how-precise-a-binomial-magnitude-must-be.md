@@ -1,0 +1,19 @@
+# How precise must a binomial magnitude be to reveal a remainder?
+
+At $N=1{,}247=29\cdot43$, the public column $k=2\lfloor\sqrt N\rfloor$ is 70. The ordinary binomial $E=\binom{N-1}{k}$ has 385 bits, and its remainder modulo $N$ is 832. Suppose we receive the **first 371 bits of $E$**, its exact bit length, and its correct remainder of 4 modulo 7. Every remainder from 0 to 1,246 still occurs among integers consistent with all three observations. Lean checks the example directly. [Numerical proof](../PrimeFactors/PascalMagnitudeObservation.lean) · [Existing factor benchmark](../benchmarks/cases.json)
+
+## An exact interval threshold
+
+At $15{,}347=103\cdot149$, the ordinary coefficient has 1,814 bits and is congruent to 2 modulo 7. Removing its last 17 bits leaves a block of 131,072 integers, longer than $7\cdot15{,}347=107{,}429$. Every residue modulo the product survives, including the actual value 10,775. These values can be reproduced with `math.comb(15346, 2*math.isqrt(15347))`.
+
+Suppose a magnitude estimate supplies $W$ consecutive possible integers starting at $L$. We may also know $E\equiv r\pmod D$, where $D$ is coprime to $N$. **Every remainder modulo $N$ survives for every $L$ and $r$ exactly when $W\ge DN$.** Each consecutive block of $DN$ integers contains one representative of each pair of residues. Sharpness follows by starting at 1 and choosing $r=0$. When $W<DN$, the interval ends before the first positive multiple of both moduli. The model tests consistency with the reported interval and congruence. An algorithm using identities specific to the binomial has additional information. [Threshold and congruence proof](../PrimeFactors/PascalMagnitudeObservation.lean)
+
+For every 2,048-bit $N$, the coefficient satisfies
+$$2^{1022k}\le E\le2^{1025k}.$$
+These bounds use only the public integer square root. In the lower bound the $k$ factors of the falling factorial are large compared with $k!$. The upper bound uses $k^k/k!\le e^k$. An earlier materialization bound gave $E\ge2^k$. [New size bracket](../PrimeFactors/PascalMagnitudeObservation.lean) · [Earlier bound](../PrimeFactors/FactorSumPascalCoefficient.lean)
+
+Suppose $D\le2^d$. Even the exact top $b$ bits of $E$ leave **every** remainder possible whenever $b+2048+d\le1022k+1$. The unseen low bits span a full interval at least $DN$ integers wide. At the other end, $1025k+1$ significant bits suffice to specify $E$ exactly. Already $k\ge2^{1024}$, putting the first threshold above $1.8\times10^{311}$ bits when $D=1$. For the two previous controls, even a certified 98,133-bit native divisor changes the bit budget by only 98,133. Their prime factors exceed every prime dividing that divisor. [Prefix theorems](../PrimeFactors/PascalMagnitudeObservation.lean) · [Native divisor of the two controls](how-many-small-moduli-can-miss-a-binomial-ending.md)
+
+## What changes when the estimate gives a logarithm?
+
+Stirling’s expansion estimates a logarithm of the gamma function. A certified error interval on $\log E$ faces the same spacing issue. If the reported center happens to be $\log E$ and its stated absolute tolerance is at least $DN/E$, then **each remainder has a positive integer witness** consistent with the reading and the native class. The witnesses come from $[E,E+DN)$ using $\log(t/E)\le(t-E)/E$. Conversely, at any reported center, a common tolerance strictly below $1/[2(E+1)]$ admits only one positive integer when $E$ is consistent. These are precision requirements for interpreting that observation. The work required to obtain the reduced coefficient directly from $N$ remains open. [Logarithmic bounds in Lean](../PrimeFactors/PascalMagnitudeObservation.lean) · [NIST DLMF Stirling expansion and error bounds](https://dlmf.nist.gov/5.11) · [What the canonical remainder reveals](what-either-half-of-one-pascal-remainder-reveals.md)

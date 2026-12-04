@@ -1,5 +1,27 @@
 [
   {
+    "id": "binomial-magnitude-ambiguity",
+    "category": "limits",
+    "title": "Even the first 10³¹¹ bits of a full-width binomial can leave every remainder possible",
+    "impact": "The exact bit length and leading bits of the ordinary coefficient can leave a consecutive interval wide enough to realize every remainder modulo the product.",
+    "scope": "For the coefficient at the public index twice the integer square root of any 2,048-bit input. The limit applies to interval or log-magnitude observations, optionally accompanied by a native residue coprime to the input.",
+    "detail": "At 1,247 the leading 371 of 385 bits plus the exact residue 4 modulo 7 leave all 1,247 reduced remainders compatible with those observations. Algebraic identities for the coefficient can use information outside this observation model.",
+    "sources": [
+      {
+        "label": "Precision, sharp threshold and example",
+        "href": "discoveries/how-precise-a-binomial-magnitude-must-be.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PascalMagnitudeObservation.lean"
+      },
+      {
+        "label": "Additional factor certificate",
+        "href": "proofs/binomial-magnitude-15347.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-public-interval-histogram",
     "category": "gains",
     "title": "62 endpoint divisions count every possible outcome of five local readings",
