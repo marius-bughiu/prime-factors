@@ -1,5 +1,15 @@
 [
   {
+    "id": "shared-three-five-menu-19729",
+    "description": "On this 3-to-5 example, testing multipliers one and three on the same base raises the proper-factor count from 15,552 to 18,144 among 19,440 units. Ordinary Fermat search uses five midpoints.",
+    "n": "19729",
+    "max_steps": 5,
+    "status": "complete",
+    "factors": ["109", "181"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "optimal-shifted-exponent-38989",
     "description": "At 38,989 the exponent multiplier seven succeeds on 36,288 of 38,556 units, compared with 7,128 at one. The independent ordinary Fermat search uses 20 midpoints.",
     "n": "38989",

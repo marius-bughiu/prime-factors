@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 19,729, testing the first and third powers on the same base recovers a factor on 18,144 of 19,440 units. The general theorem identifies the two entries giving maximum coverage when a reduced period is supplied, and measures the exact loss from removing a nested intermediate test. [Shared-base menus](when-a-shared-base-benefits-from-two-nested-multipliers.md)
+
 On 38,989, changing the exponent multiplier from one to seven raises the proper-factor success rate from 7,128 to 36,288 of the 38,556 unit bases. The general formula identifies every best multiplier once the two reduced prime periods are known. [Maximum and its hidden input](when-a-fixed-exponent-multiplier-is-optimal.md)
 
 On a second constructed 2,048-bit product, starting a quadratic sequence at a random unit rarely gives a repeat in a trillion steps. Changing the seed using the public product lets exactly four out of five units recover the smaller prime in one comparison. This pair has a prescribed 3-to-5 ratio between the prime predecessors, which also yields a direct square-root formula. [Paired result and public base-2 example](when-a-public-seed-change-splits-a-full-width-example.md)

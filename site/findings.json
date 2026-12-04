@@ -1,5 +1,27 @@
 [
   {
+    "id": "shared-base-two-exponent-coverage",
+    "category": "formulas",
+    "title": "Two multipliers cover every powered pair except the simultaneous identity in a coprime family",
+    "impact": "When the smaller reduced prime period is supplied, at most two tests achieve the greatest coverage possible on that same base. On 19,729 they recover a factor for 18,144 of 19,440 units.",
+    "scope": "Uniform units on a product of distinct primes. The optimal two-entry choice uses a reduced period determined by the two factors. The improvement from four fifths to fourteen fifteenths applies to the 3-to-5 family.",
+    "detail": "A formula also counts the extra successes when a multiplier is inserted between adjacent entries in a divisibility chain, making it possible to prove that deleting an entry preserves every outcome.",
+    "sources": [
+      {
+        "label": "Explanation and two concrete counts",
+        "href": "discoveries/when-a-shared-base-benefits-from-two-nested-multipliers.md"
+      },
+      {
+        "label": "Counts and optimality in Lean",
+        "href": "PrimeFactors/SharedMultiplierMenu.lean"
+      },
+      {
+        "label": "Enumeration including 19,729",
+        "href": "tests/test_shared_multiplier_menu.py"
+      }
+    ]
+  },
+  {
     "id": "optimal-single-shifted-multiplier",
     "category": "formulas",
     "title": "The best single exponent multiplier can be identified from the reduced prime periods",
