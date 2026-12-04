@@ -9,6 +9,7 @@ from pathlib import Path
 
 from experiments.line_powers import search, trace_power
 from scripts.factor import certificate_witness
+from scripts.render_site import case_row
 
 
 FIXTURES = Path(__file__).resolve().parents[1] / "benchmarks" / "line-powers.json"
@@ -102,6 +103,15 @@ class ChebyshevPublicSeedFamilyTests(unittest.TestCase):
         upper = Fraction(union_cap, self.n)
         self.assertLess(upper, Fraction(1, 2**132))
         self.assertGreater(upper, Fraction(1, 2**133))
+
+    def test_pages_renders_the_full_size_exponent(self):
+        case = self.case
+        row = dict(case, method="line-powers", bits=self.n.bit_length(), verified=True,
+                   discovery_seconds=0.0, verification_seconds=0.0, wall_seconds=0.0,
+                   certificate="proofs/example.lean",
+                   line_powers={"exponent": case["exponent"], "max_seeds": case["max_seeds"],
+                                "work": case["work"]})
+        self.assertIn("Ordinary power at 3(N − 1)", case_row(row))
 
     def test_base_two_trace_and_one_power_search(self):
         n = self.n

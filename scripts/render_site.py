@@ -1567,7 +1567,8 @@ def case_row(result, repo=None):
         w = result['line_powers']
         tally = w['work']
         names = {'square-1': 'Dickson polynomial at N² − 1', 'minus': 'Dickson polynomial at N − 1',
-                 'plus': 'Dickson polynomial at N + 1', 'monomial-square-1': 'Ordinary power at N² − 1'}
+                 'plus': 'Dickson polynomial at N + 1', 'monomial-square-1': 'Ordinary power at N² − 1',
+                 'monomial-triple-minus': 'Ordinary power at 3(N − 1)'}
         count = (f'{names[w["exponent"]]} · {tally["labels"]:,} of {w["max_seeds"]:,} labels · '
                  f'{tally["gcds"]:,} gcds · {tally["ladder_steps"]:,} recurrence steps · '
                  f'{tally["modular_powers"]:,} ordinary powers')
