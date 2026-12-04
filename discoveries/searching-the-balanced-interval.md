@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The public one-square coefficient test that succeeds on a deliberately constructed 2,048-bit family succeeds on fewer than one in 2^991 eligible prime pairs overall. Testing either rounded output for a gcd adds only the prime gap eight. [Exact characterization and population count](how-often-the-public-coefficient-square-splits.md)
+
 On two specified prime intervals, a predictor seeing the fixed outer data guesses any one of the low binomial bits with probability at most 50.44%, assuming the explicit prime-count estimates. Every guess list has almost the uniform probability. [Sampling model and proof](how-uniform-the-reduced-pascal-suffix-is-in-two-prime-boxes.md)
 
 Two constructed 2,048-bit products share 245 leading and 260 trailing bits, while all 256 trailing binomial bits differ. The coefficient prefixes agree in 246 positions. A separate count under explicit progression estimates realizes every ending in the same prime intervals. [Full-width witnesses, finite census and conditional count](which-binomial-endings-survive-a-fixed-product-prefix.md)

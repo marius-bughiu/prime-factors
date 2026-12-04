@@ -141,6 +141,7 @@ CHECKS = (
     Check('pascal-raw-collision', ('python3', '-m', 'experiments.pascal_raw_collision', '--verify'),
           (), True, ('pascal-raw-collision-first-124.lean', 'pascal-raw-collision-second-124.lean')),
     experiment('binary_split_multipliers', data=()),
+    experiment('binary_split_scale_population', data=()),
     Check('binary-split-rank-block', ('python3', '-m', 'experiments.binary_split_rank_block', '--check'),
           ('benchmarks/signed-trinomial-products.json', 'benchmarks/sparse-complement-positions.json'),
           True, ('binary-split-rank-crossed-2048.lean',)),

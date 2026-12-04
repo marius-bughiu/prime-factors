@@ -2363,3 +2363,5 @@ import PrimeFactors.PrincipalMidpointPrecision
 import PrimeFactors.PascalOddPrimeRoots
 import PrimeFactors.PascalPrefixPopulation
 import PrimeFactors.PascalSuffixBias
+import PrimeFactors.BinarySplitScaleReadout
+import PrimeFactors.BinarySplitScalePopulation

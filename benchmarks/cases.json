@@ -1,5 +1,15 @@
 [
   {
+    "id": "rounded-scale-gap-eight-557993",
+    "description": "The rounded, nonsquare dyadic coefficient has a proper gcd when two primes differ by eight.",
+    "n": "557993",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["743", "751"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "binomial-suffix-frequency-84197",
     "description": "The sole all-ones three-bit reading in the small prefix-bias note's 20-pair conditional sample.",
     "n": "84197",

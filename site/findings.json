@@ -1,5 +1,31 @@
 [
   {
+    "id": "single-scale-coefficient-square-frequency",
+    "category": "limits",
+    "title": "The one-square binary test succeeds on fewer than one in 2⁹⁹¹ eligible pairs",
+    "impact": "The bound counts both exact-square successes and extra factors obtained by testing the rounded outputs for a gcd.",
+    "scope": "Uniformly sampled distinct 1,024-bit prime pairs with a 2,048-bit product. Unconditional and specific to the stated one-scale algorithm.",
+    "detail": "The only extra nonsquare successes have prime gap eight. At fourteen bits, exhaustive checks found 730 exact squares and 70 additional gap-eight hits among 228,713 eligible pairs. The special constructed family remains a guaranteed success.",
+    "sources": [
+      {
+        "label": "Classification and count",
+        "href": "discoveries/how-often-the-public-coefficient-square-splits.md"
+      },
+      {
+        "label": "Population proof",
+        "href": "PrimeFactors/BinarySplitScalePopulation.lean"
+      },
+      {
+        "label": "Census",
+        "href": "experiments/binary_split_scale_population.py"
+      },
+      {
+        "label": "Gap-eight certificate",
+        "href": "proofs/rounded-scale-gap-eight-557993.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-suffix-near-uniform",
     "category": "limits",
     "title": "In two prime intervals, guessing a trailing binomial bit is close to a coin toss",
