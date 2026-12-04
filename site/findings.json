@@ -1,10 +1,32 @@
 [
   {
+    "id": "balanced-lag-character-runs",
+    "category": "limits",
+    "title": "Lean proves the quadratic sign patterns needed to delay a score match",
+    "impact": "The obstruction for equal-width factors now needs just one external theorem, on prime pairs in admissible linear forms.",
+    "scope": "A formalization of a qualitative result due to Brauer. For every fixed length and sufficiently large prime modulus the requested sign occurs along any specified nonzero step. The construction does not bound how often the runs occur.",
+    "detail": "Modulo 43 the squares 13, 15 and 17 give the consecutive nonsquares 28, 29 and 30 after division by 2. At 71 the least nonresidue 7 gives the nonsquares 61, 62 and 63 by the other branch.",
+    "sources": [
+      {
+        "label": "Elementary argument and mathematical sources",
+        "href": "discoveries/why-the-quadratic-sign-runs-need-no-analytic-estimate.md"
+      },
+      {
+        "label": "Lean proof from finite coloring",
+        "href": "PrimeFactors/BalancedLagCharacterRuns.lean"
+      },
+      {
+        "label": "Checks at every nonzero step and sign seed",
+        "href": "tests/test_balanced_lag_character_runs.py"
+      }
+    ]
+  },
+  {
     "id": "dedekind-balanced-lag-avoidance",
     "category": "limits",
     "title": "Even equal-width primes can delay the first useful Dedekind score match arbitrarily far",
     "impact": "For every fixed K, some arbitrarily large same-width primes admit no mixed fractional match through distance K times the smaller prime, across all starting positions.",
-    "scope": "Lean checks the deduction from published results on runs of Legendre signs and prime clusters in admissible linear forms. The construction gives bounded prime gaps and does not specify a particular 1,024-bit pair.",
+    "scope": "Lean proves the required Legendre-sign runs. The prime-cluster theorem for admissible linear forms is an explicit external input. The construction gives bounded prime gaps and does not specify a particular 1,024-bit pair.",
     "detail": "At 27,029 the first match occurs five times the smaller prime away. A selected pair of 34-bit primes demonstrates the construction and splits at the first Fermat midpoint.",
     "sources": [
       {

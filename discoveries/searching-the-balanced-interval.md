@@ -1,6 +1,8 @@
 # Searching the balanced interval
 
-For every fixed $K$, some arbitrarily large same-width prime pairs have no useful fractional Dedekind match at any distance through $Kp$. Here $p$ is the smaller prime. These pairs have bounded gaps and eventually split on the first Fermat test. Lean checks the deduction from two published results on character sums and prime clusters. [Construction and exact examples](why-balanced-primes-can-avoid-short-dedekind-collisions.md)
+Finite coloring and the least quadratic nonresidue prove the sign-pattern input to the equal-width obstruction. The combined theorem now depends externally only on the classical prime-pair result for admissible linear forms. [Elementary proof, original attribution and examples](why-the-quadratic-sign-runs-need-no-analytic-estimate.md)
+
+For every fixed $K$, some arbitrarily large same-width prime pairs have no useful fractional Dedekind match at any distance through $Kp$. Here $p$ is the smaller prime. These pairs have bounded gaps and eventually split on the first Fermat test. The combined Lean proof takes the published prime-cluster theorem as its sole external mathematical input. [Construction and exact examples](why-balanced-primes-can-avoid-short-dedekind-collisions.md)
 
 At the first positive doubling probe, reading each scale in ascending order and its falling entry first guarantees that the first gcd above one equals the smaller prime. On 3,337 the two readings are 47 and 3,337. This saves the bisection when actual gcds are available. [Order, sharp endpoint and direct checks](which-pascal-gcd-to-read-at-a-positive-column.md)
 

@@ -26,7 +26,7 @@ For those two primes, reciprocity gives $(m_u/p)=(m_u/q)=-1$ since $m_u\equiv1\b
 
 ## What Lean checks
 
-The theorem `balanced` explicitly takes two hypotheses. `CharacterRuns` states existence of the required unit sign patterns at sufficiently large prime moduli, and `PrimePairs` states the prime-pair theorem for admissible common-coefficient linear forms. Peralta and Ford supply these two inputs at $J=50$. Lean verifies the deduction from them, including the CRT choices, admissibility, both lag directions, and the same-width conclusion. The smaller finite statement `exclude_lags` takes only the prime factors, their difference, and the nonsquare discriminants. [Theorem statements](../PrimeFactors/DedekindBalancedLagAvoidance.lean)
+The transfer theorem `balanced` takes two hypotheses. `CharacterRuns` asserts existence of the required unit sign patterns, and `PrimePairs` supplies two primes in admissible common-coefficient linear forms. Lean now also proves `CharacterRuns` from finite coloring and arithmetic. The combined theorem `balanced_of_prime_pairs` therefore has only the prime-pair theorem as an external input. Peralta’s estimate above remains a quantitative way to obtain the runs. The finite theorem `exclude_lags` just needs the prime factors, their difference, and the nonsquare discriminants. [Elementary proof and explicit sign runs](why-the-quadratic-sign-runs-need-no-analytic-estimate.md) · [Transfer statements](../PrimeFactors/DedekindBalancedLagAvoidance.lean)
 
 ## A three-form arithmetic check
 

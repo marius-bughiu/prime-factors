@@ -1,5 +1,15 @@
 [
   {
+    "id": "balanced-character-runs-5609",
+    "description": "The factors of 5,609 have least nonresidues 7 and 3. They illustrate the two branches of the elementary run proof for length three. Their first mixed fractional-score gap is 142.",
+    "n": "5609",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["71", "79"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "balanced-dedekind-lag-247900078292066953021",
     "description": "Two selected 34-bit primes in three linear forms give nonsquare lag discriminants in both directions. The factors differ by 60, and Fermat's first midpoint splits their product.",
     "n": "247900078292066953021",
