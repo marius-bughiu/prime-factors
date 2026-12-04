@@ -1,0 +1,19 @@
+# How many equations determine sparse factor positions?
+
+For two unknown odd factors with $k$ and $l$ nonzero signed binary digits, **$k+l-1$ linear equations suffice** once a units position is fixed. Lean constructs a finite family of equation systems from the product and promised digit counts. At least one system has the genuine exponents as its unique rational solution. This replaces the earlier search over labelled zero-sum partitions with a search over small sets of equations. Which equations work remains unknown. [Full-rank basis and coverage](../PrimeFactors/SignedSparseBasisBound.lean) · [Earlier partition bound](what-cancelling-signed-digits-can-reveal-about-the-exponents.md)
+
+Compute the signed expansion of the public product, with $s$ digits. Form $L=kl+s$ labelled occurrences from the factor multiplication and the known target digits. A label specifies two occurrences and a nonnegative difference in height. Consecutive occupied heights of a minimal zero-sum block differ by at most $g=\lfloor\log_2(L-1)\rfloor$. Thus there are $L^2(g+1)$ possible labels, including redundant ones. Once the first exponent is fixed, the true neighboring equations have zero kernel. Selecting a basis gives $k+l-1$ independent rows. The number of unordered systems to consider is at most $\binom{L^2(g+1)}{k+l-1}$. On an admitted input, $L\le2kl$. The total depends on the number of digits even if their positions are very large. Each solution still needs its signs, integrality, distinct positions, and an exact product check. [Equation construction](../PrimeFactors/SignedSparseBasisBound.lean)
+
+## What changes when some positions are known
+
+If known coordinates leave only $m$ free rational parameters, the true equations still span those $m$ directions. Lean proves that some $m$ public labels have exactly one solution after the known coordinates are substituted. For factors of weights three and four, label their units positions zero and try leading positions $u,v$ from the product width. Only three interior positions remain. Their equations therefore need three rows. The theorem covers unequal widths too, once the leading-position guesses are enumerated. [Restriction to known coordinates and the three-by-four theorem](../PrimeFactors/SignedSparseRestrictedBasis.lean)
+
+| Weights three and four | Upper bound on equation systems |
+| --- | ---: |
+| Fixed one units digit, all remaining coordinates unknown | 788,422,552,200,276,000 |
+| Both units and leading positions fixed, per leading-position pair | 3,977,165,760 |
+| Same restricted system at $8{,}475{,}913$, using its observed eight signed digits | 1,331,334,000 |
+
+The first two numbers use the uniform $L\le24$. The last uses $L=20$. These are counts of possible label subsets including redundant or inconsistent equations. They are distinct from the number of actual factor pairs and from the cost of the best observed search. [Public menu sizes](../PrimeFactors/SignedSparseRestrictedBasis.lean)
+
+On $8{,}475{,}913=2{,}081\cdot4{,}073$, identifying identical equations, restricting the right sides to the physical position range, and requiring independent normals leaves **152,876** systems at the correct leading pair and **9,980,483** across all 58 possible leading pairs. The fixed search order reaches the answer after 173 systems. The earlier census already found that all 224 feasible position triples at the correct tops survive some guessed independent system. On $14{,}023=37\cdot379$, the corresponding totals are 14,824 at the correct leading pair and 199,959 across all leading pairs. The hit needed 371 systems. These results establish coverage and the cost of one enumeration. They supply no shortcut for factors with unrestricted digit counts. [Runnable enumeration and operation counts](../experiments/signed_sparse_exponent_system.py)

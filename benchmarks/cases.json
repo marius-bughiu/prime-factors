@@ -1,5 +1,15 @@
 [
   {
+    "id": "unequal-signed-exponent-basis-14023",
+    "description": "The weight-three and weight-four primes have unequal leading positions; the exponent search tries eight top pairs.",
+    "n": "14023",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["37", "379"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "neighboring-signed-slices-43621",
     "description": "Two neighboring signed slices give 36 times 241 although no singleton slice at any stride yields a proper gcd.",
     "n": "43621",

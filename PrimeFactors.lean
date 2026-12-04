@@ -2311,3 +2311,5 @@ import PrimeFactors.SignedSparseProductBudget
 import PrimeFactors.SignedDigitResidueRead
 import PrimeFactors.SignedCarrySlices
 import PrimeFactors.SignedGridPrimePopulation
+import PrimeFactors.SignedSparseBasisBound
+import PrimeFactors.SignedSparseRestrictedBasis

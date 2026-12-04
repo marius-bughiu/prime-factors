@@ -1,5 +1,31 @@
 [
   {
+    "id": "independent-equations-for-sparse-factor-positions",
+    "category": "formulas",
+    "title": "One equation per free position suffices for sparse signed factors",
+    "impact": "For weights k and l, a product-only family contains k+l−1 equations determining every exponent. With both units and leading positions fixed, weights three and four need just three equations.",
+    "scope": "Promised signed-digit counts. The true equations must still be found among many candidates, and their solutions require exact product checks.",
+    "detail": "At 8,475,913 the complete restricted menu contained 9,980,483 distinct independent systems across all leading guesses. Recovery occurred on the 173rd system. This establishes no general speedup.",
+    "sources": [
+      {
+        "label": "Menu sizes and measurements",
+        "href": "discoveries/how-many-equations-determine-sparse-factor-positions.md"
+      },
+      {
+        "label": "Full-rank basis proof",
+        "href": "PrimeFactors/SignedSparseBasisBound.lean"
+      },
+      {
+        "label": "Known-coordinate proof",
+        "href": "PrimeFactors/SignedSparseRestrictedBasis.lean"
+      },
+      {
+        "label": "Finite search and census",
+        "href": "experiments/signed_sparse_exponent_system.py"
+      }
+    ]
+  },
+  {
     "id": "carry-endpoints-consecutive-signed-groups",
     "category": "formulas",
     "title": "Two neighboring groups can reveal a factor that every single group misses",

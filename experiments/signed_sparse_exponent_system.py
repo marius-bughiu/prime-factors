@@ -7,7 +7,7 @@ exponents. References to the example's factors occur only in post-run checks.
 
 from collections import Counter, defaultdict
 from itertools import combinations, product
-from math import comb, isqrt
+from math import comb, isqrt, prod
 
 from experiments.gap_coverage import primes_through
 from experiments.signed_trinomial_factors import signed_digits
@@ -183,6 +183,22 @@ def position_census(n, tops):
     return retained, total
 
 
+def system_census(n, correct_tops):
+    """Count every independent triple at every public leading-position guess."""
+    target = signed_digits(n)
+    gap = (12 + len(target) - 1).bit_length() - 1
+    total = at_correct_tops = 0
+    for u, v in top_pairs(n):
+        bounds = ((2, u - 2), (2, v - 4), (4, v - 2))
+        menu = equations(atoms((u, v), target), gap, bounds, Counter())
+        count = sum(prod(len(menu[row]) for row in normals)
+                    for normals, _, _ in bases(menu, Counter()))
+        if (u, v) == correct_tops:
+            at_correct_tops = count
+        total += count
+    return at_correct_tops, total
+
+
 def true_block_rank(n, p, q):
     """Post-run check using genuine balanced blocks, independent of the guessed basis."""
     lp, rq, target = map(signed_digits, (p, q, n))
@@ -235,8 +251,10 @@ def main():
     print(f"At the winning tops the rank test retains {retained}/{all_positions} position tuples. "
           f"Genuine zero blocks have sizes {blocks} and rank 3.")
     print(f"At most {counts['top_pairs']} × C({cap},3) independent systems before ordering and pruning.")
-    print(f"For fixed term count L, leaving all five exponents unknown gives a width-independent "
-          f"C({cap},5) basis bound. Each position tuple has 32 sign choices.")
+    at_tops, all_tops = system_census(n, tops)
+    assert (at_tops, all_tops) == (152876, 9980483)
+    print(f"The bounded public menu has {at_tops} independent systems at the correct tops, "
+          f"and {all_tops} across all top guesses. Each position tuple has 32 sign choices.")
     print(f"Direct weight-three trial {trials} divisions. Ordinary Fermat {fermat} midpoints.")
 
 
@@ -246,6 +264,7 @@ def controls():
     pair, tops, _, work = cold(14023)
     assert pair == (37, 379) and tops == (5, 9)
     assert (work["top_pairs_visited"], work["systems"], work["signed_products"]) == (8, 371, 2649)
+    assert system_census(14023, tops) == (14824, 199959)
     print("Unequal-width check: 14023 = 37 × 379 after 8 top pairs, 371 systems and 2649 signed products.")
 
     primes = primes_through(127)
