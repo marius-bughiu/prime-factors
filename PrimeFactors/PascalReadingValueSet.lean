@@ -31,12 +31,21 @@ private theorem triple {a x y z : F} (hx : x≠0) (sum : x+y+z=3) (product : x*y
   have f : partner a x w=(w-y)*(w-z) := by unfold partner; rw [pay]; linear_combination w*sum
   rw [f,mul_eq_zero,sub_eq_zero,sub_eq_zero]
 
-/-- In a nonempty smooth fiber a split cubic has three distinct roots,
-or one double and one simple root. Their contributions to the point count
-are respectively six and three; a singleton contributes zero. -/
-theorem local_count (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) (c : F) :
-    (∑ x∈inputs (a:F) c, (companions (a:F) x).card)=3*((inputs (a:F) c).card-1) := by
+/-- The extra contribution at a singular parameter comes from the
+single label whose cubic has one triple root. -/
+theorem local_count_corrected (a : Fˣ) (three : (3:F)≠0) (c : F) :
+    (∑ x∈inputs (a:F) c, (companions (a:F) x).card)=3*((inputs (a:F) c).card-1)+
+      (if (a:F)=1 ∧ c= -1 then 1 else 0) := by
   classical
+  by_cases singular : (a:F)=1 ∧ c= -1
+  · have one : reading (1:F) 1= -1 := by norm_num [reading]
+    have comp : companions (1:F) 1={1} := by
+      simpa only [insert_eq_of_mem (mem_singleton_self _)] using
+        triple (a:=(1:F)) (x:=1) (y:=1) (z:=1) one_ne_zero (by ring) (by ring)
+    have input := fiber_at (1:Fˣ) (x:=1) one_ne_zero
+    rw [Units.val_one,one,comp,insert_eq_of_mem (mem_singleton_self _)] at input
+    simp [singular.1,singular.2,input,comp]
+  rw [if_neg singular,Nat.add_zero]
   by_cases pos : (inputs (a:F) c).Nonempty
   · obtain ⟨x,hx⟩ := pos
     obtain ⟨mem,lab⟩ := mem_filter.mp hx
@@ -61,7 +70,8 @@ theorem local_count (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) (c : F) 
       · have xz : x≠z := by
           intro h
           have one : x=1 := by apply mul_left_cancel₀ three; linear_combination sum+xy+h
-          exact regular (by rw [←xy,←h,one] at product; simpa using product.symm)
+          have unit : (a:F)=1 := by rw [←xy,←h,one] at product; simpa using product.symm
+          exact singular ⟨unit,by rw [←lab,one,unit]; norm_num [reading]⟩
         rw [←xy] at cx cy cz ⊢
         simp [cx,cz,xz,Ne.symm xz]
       · by_cases xz : x=z
@@ -75,24 +85,32 @@ theorem local_count (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) (c : F) 
       simp [empty]
   · simp [not_nonempty_iff_eq_empty.mp pos]
 
-theorem excluded (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) :
-    3*(missing (a:F)).card=pointCount (a:F) := by
+theorem local_count (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) (c : F) :
+    (∑ x∈inputs (a:F) c, (companions (a:F) x).card)=3*((inputs (a:F) c).card-1) := by
+  simpa only [regular,false_and,if_false,Nat.add_zero] using local_count_corrected a three c
+
+theorem sum_units_domain (f : F → ℕ) : (∑ x:Fˣ,f x)=∑ x∈domain,f x := by
+  apply sum_bij (fun (x:Fˣ) _ => (x:F))
+  · intro x _; simp [domain,x.ne_zero]
+  · intro x _ y _ h; exact Units.ext h
+  · intro y hy
+    exact ⟨Units.mk0 y (mem_erase.mp hy).1,mem_univ _,rfl⟩
+  · intros; rfl
+
+theorem excluded_corrected (a : Fˣ) (three : (3:F)≠0) :
+    3*(missing (a:F)).card+(if (a:F)=1 then 1 else 0)=pointCount (a:F) := by
   classical
   let f := fun x:F => (companions (a:F) x).card
-  have reindex : (∑ x:Fˣ,f x)=∑ x∈domain,f x := by
-    apply sum_bij (fun (x:Fˣ) _ => (x:F))
-    · intro x _; simp [domain,x.ne_zero]
-    · intro x _ y _ h; exact Units.ext h
-    · intro y hy
-      exact ⟨Units.mk0 y (mem_erase.mp hy).1,mem_univ _,rfl⟩
-    · intros; rfl
   have maps : ∀ x∈(domain : Finset F), reading (a:F) x∈(univ : Finset F) := by simp
   have parts : (∑ c, ∑ x∈inputs (a:F) c,f x)=∑ x∈domain,f x := sum_fiberwise_of_maps_to maps f
   have total : (∑ c:F,(inputs (a:F) c).card)=(domain : Finset F).card :=
     (card_eq_sum_card_fiberwise maps).symm
-  have excess : (∑ x∈domain,f x)=3*∑ c:F,((inputs (a:F) c).card-1) := by
-    rw [←parts,mul_sum]
-    exact sum_congr rfl fun c _ => local_count a regular three c
+  have excess : (∑ x∈domain,f x)=3*∑ c:F,((inputs (a:F) c).card-1)+
+      (if (a:F)=1 then 1 else 0) := by
+    calc
+      _ = ∑ c:F,(3*((inputs (a:F) c).card-1)+(if (a:F)=1 ∧ c= -1 then 1 else 0)) := by
+        rw [←parts]; exact sum_congr rfl fun c _ => local_count_corrected a three c
+      _ = _ := by rw [sum_add_distrib,←mul_sum]; by_cases unit : (a:F)=1 <;> simp [unit]
   have per (c : F) : (inputs (a:F) c).card+(if c∈missing (a:F) then 1 else 0)
       = ((inputs (a:F) c).card-1)+1 := by
     simp only [missing,mem_filter,mem_univ,true_and,←card_eq_zero]
@@ -104,9 +122,13 @@ theorem excluded (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) :
   have size := card_erase_add_one (mem_univ (0:F))
   change (domain : Finset F).card+1=Fintype.card F at size
   rw [point_count]
-  change 3*(missing (a:F)).card=3+∑ x:Fˣ,f x
-  rw [reindex,excess]
+  change 3*(missing (a:F)).card+(if (a:F)=1 then 1 else 0)=3+∑ x:Fˣ,f x
+  rw [sum_units_domain,excess]
   omega
+
+theorem excluded (a : Fˣ) (regular : (a:F)≠1) (three : (3:F)≠0) :
+    3*(missing (a:F)).card=pointCount (a:F) := by
+  simpa only [if_neg regular,Nat.add_zero] using excluded_corrected a three
 
 /-- A one-point companion fiber forces a root of a fixed cubic. -/
 theorem branch_bound (a : Fˣ) (two : (2:F)≠0) : (branches (a:F)).card≤3 := by

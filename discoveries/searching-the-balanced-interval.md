@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Across all product classes modulo a prime ℓ above three, exactly (ℓ²−1)/3 local product-and-label pairs are impossible. The other three fiber counts and the frequencies seen by actual unit inputs are exact as well. [Histogram and independent CRT check](how-many-pascal-labels-have-each-number-of-roots.md)
+
 At ordinary odd primes the first binomial digit does all of the local filtering. Every higher digit above an attainable first digit occurs in the field model. At the exceptional prime 5 for 40,913 only three fourth-digit refinements of the exceptional branch survive. [All-precision proof and controls](which-pascal-readings-lift-to-all-prime-powers.md)
 
 Allowing all divisors of the neighbor N+1 as scales adds genuine hits, yet the complete method still covers fewer than one in 2^485 eligible full-width prime pairs. On 136,992,161 the only successful scales are 93 and 186. [Exact set and population proof](what-every-divisor-of-the-neighbor-can-recover.md)
