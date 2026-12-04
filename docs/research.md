@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+At a frequency determined by the product, the quotient of two Dirichlet L-functions gives a sine of the prime log gap. Opposite local signs give a sufficient error of $2^{-1033}$ at 2,048 bits. The quotient and precision proofs are unconditional once the character is specified. The least-prime interface controls the search for that character. Computing the reading is still expensive. [One public frequency and its acquisition cost](../discoveries/reading-a-factor-gap-at-one-public-frequency.md)
+
 Measuring the first two positive zero heights of the missing Euler factors gives the larger and smaller factor when $p<q<p^2$. The second observation increases tolerance to measurement error by less than 0.196% across competing 1,024-bit candidates with a fixed product. Arbitrarily long shared coefficient prefixes can accompany different first heights. [Precision theorem and limits on direct evaluation](../discoveries/how-much-a-second-euler-zero-improves-factor-precision.md)
 
 The cutoff lemmas in the formal LLS project motivated a check of the Gaussian character induced from level four to level $4N$. Its exact L-value ratio yields a factor sum or gap, unconditionally in the pinned Mathlib. Every weighted character prefix below the smaller prime agrees with the fixed character, and early rounding succeeds only for gaps two and six. [Proof, precision and upstream sources](../discoveries/what-the-gaussian-character-at-level-four-times-the-product-reveals.md)

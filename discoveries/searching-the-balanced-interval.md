@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At a public point on the imaginary axis, opposite character signs turn the omitted Euler factors into a sine of the log gap. A reading accurate to $2^{-1033}$ suffices to recover the exact even gap at 2,048 bits. A full-period evaluation remains expensive. [Formula, independent numerical control and source of the character bound](reading-a-factor-gap-at-one-public-frequency.md)
+
 Low bits of the unreduced binomial cannot in general supply even the first required bit of its remainder. Lean constructs examples at every width, and two 124-bit examples even share both public indices and both exact carry counts. [Unreduced and reduced observations](why-the-original-binomial-bits-can-miss-the-reduced-pascal-bit.md)
 
 Public reserves of two or three give different weighted sums of the unknown primes. On 563,879 the reserve of three costs zero original splits, and a two-sign search took seven square roots. The unit searches recovered more inputs overall at the same cap. [When a different multiplier helps](when-a-small-multiplier-exposes-a-different-factor-relation.md)

@@ -1,5 +1,15 @@
 [
   {
+    "id": "opposite-euler-frequency-10823",
+    "description": "A bounded analytic calculation reads the gap 58 between 79 and 137. The ordinary factorization control independently verifies the two primes.",
+    "n": "10823",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["79", "137"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "unreduced-pascal-collision-second",
     "description": "Second half of the 54-bit collision. Its canonical even-index remainder is even despite identical raw valuations at both selected indices.",
     "n": "18014396079813697",

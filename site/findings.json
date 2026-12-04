@@ -1,5 +1,31 @@
 [
   {
+    "id": "one-opposite-sign-euler-frequency-gives-the-gap",
+    "category": "formulas",
+    "title": "One public L-function frequency encodes the prime gap",
+    "impact": "A complex reading accurate to 2^-1033 suffices to distinguish the exact even prime gap at balanced 2,048-bit inputs. The earlier real Gaussian reading uses a sufficient error of 8/N.",
+    "scope": "A primitive real character with opposite signs at the two primes. Lean proves the quotient, conditioning and denominator nonvanishing. The GRH least-prime bound concerns choosing the character.",
+    "detail": "Reading the gap 58 at N=10,823 used 21,216 nonzero induced terms in the public numerical sum. Ordinary Fermat took four midpoints. Efficient acquisition at full width remains open.",
+    "sources": [
+      {
+        "label": "Formula, GRH connection and acquisition cost",
+        "href": "discoveries/reading-a-factor-gap-at-one-public-frequency.md"
+      },
+      {
+        "label": "Lean identity and precision",
+        "href": "PrimeFactors/OppositeEulerBoundary.lean"
+      },
+      {
+        "label": "Six public-input numerical controls",
+        "href": "experiments/opposite_euler_boundary.py"
+      },
+      {
+        "label": "Factor certificate for 10,823",
+        "href": "proofs/opposite-euler-frequency-10823.lean"
+      }
+    ]
+  },
+  {
     "id": "unreduced-dyadic-binomial-bits-can-miss-the-reduced-parity",
     "category": "limits",
     "title": "Arbitrarily many trailing zeros can conceal the Pascal remainder’s first bit",
