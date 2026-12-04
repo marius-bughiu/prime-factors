@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The [units-digit square and modular tests](which-signed-digit-square-candidates-survive-from-the-product-alone.md) give two product-only pruning results. The units case leaves at most 2^511 masks at full width. Modulo 15, every qualifying word with at least 672 occupied digits passes between 39.9% and 40.1% of all assignments.
+
 Flipping the signs of all remaining digits produces a [companion integer](why-a-square-in-one-product-also-splits-its-sign-flipped-companion.md) with the same square test. A single square splits both 205 and 301 into disjoint prime pairs. Companion factor bounds can exclude entire choices of remainder.
 
 A [second missing Euler zero](how-much-a-second-euler-zero-improves-factor-precision.md) improves full-width factor resolution by less than 0.196% when the two candidates have the same product. The spacing tolerates a common clock offset. Obtaining the necessary heights remains open.

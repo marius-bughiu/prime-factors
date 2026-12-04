@@ -2341,3 +2341,5 @@ import PrimeFactors.EulerBoundaryFrequencies
 import PrimeFactors.SignedBandCompanion
 import PrimeFactors.SignedBandCompanionDivisors
 import PrimeFactors.SignedBandWeightPopulation
+import PrimeFactors.SignedBandSingleton
+import PrimeFactors.SignedBandResidueMixing

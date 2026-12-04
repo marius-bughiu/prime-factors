@@ -1,5 +1,49 @@
 [
   {
+    "id": "uniform-sieve-rate-for-fixed-signed-words",
+    "category": "formulas",
+    "title": "Modulo 15 keeps almost exactly two fifths of every sufficiently long word's assignments",
+    "impact": "Between 39.9% and 40.1% survive when the input is coprime to 15 and the given word has at least 672 occupied digits, regardless of digit positions or signs.",
+    "scope": "Ordered three-way digit assignments, including empty groups. This counts modular survivors before an integer-square check.",
+    "detail": "At least 512 digits already force the interval 38.6%–41.4%. Lean proves an exponentially decreasing discrepancy from the full-grid rate at every fixed odd modulus greater than one.",
+    "sources": [
+      {
+        "label": "Statement and implications",
+        "href": "discoveries/which-signed-digit-square-candidates-survive-from-the-product-alone.md"
+      },
+      {
+        "label": "Fourier and fixed-word proof",
+        "href": "PrimeFactors/SignedBandResidueMixing.lean"
+      },
+      {
+        "label": "Independent histograms",
+        "href": "experiments/signed_band_residue_mixing.py"
+      }
+    ]
+  },
+  {
+    "id": "unit-digit-square-masks-in-the-low-half",
+    "category": "gains",
+    "title": "Fixing the units digit confines all free guesses to the low half",
+    "impact": "The complete units-digit search shrank from 290,080 integer roots to 8,894 across 2,472 small products. It kept all 294 witnesses on 286 products.",
+    "scope": "Distinct same-width prime factors above three. One observed group is the units digit. For 1,024-bit factors the remaining choices are bounded by 2^511.",
+    "detail": "At 542,077 the public menu checked eight masks and two roots against 33 ordinary Fermat midpoints. On all 286 successful inputs, exhaustive restricted enumeration used 1,810 roots against 859 Fermat midpoints.",
+    "sources": [
+      {
+        "label": "Derivation and examples",
+        "href": "discoveries/which-signed-digit-square-candidates-survive-from-the-product-alone.md"
+      },
+      {
+        "label": "Singleton and mask-count proof",
+        "href": "PrimeFactors/SignedBandSingleton.lean"
+      },
+      {
+        "label": "Bounded census",
+        "href": "experiments/signed_band_singleton.py"
+      }
+    ]
+  },
+  {
     "id": "unrestricted-position-square-weight-bounds",
     "category": "limits",
     "title": "Allowing any 128 selected positions still rarely gives a square",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "unit-group-542077",
+    "description": "The units digit and a residual of 1536 yield the sum 1538. Two integer roots on the restricted menu recover 547 and 991.",
+    "n": "542077",
+    "max_steps": 33,
+    "status": "complete",
+    "factors": ["547", "991"],
+    "remaining": [],
+    "fermat_steps": 33
+  },
+  {
     "id": "signed-companion-pair-205",
     "description": "The same square 36 squared splits 205 and its reflected partner 301 into two disjoint pairs of primes.",
     "n": "205",
