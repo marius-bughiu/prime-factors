@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For every pair of distinct primes $p<q$, the binary unit decisions in the periodic Pascal row of $N=pq$ have shortest rational linear recurrence order $N-p+1$. The order determines $p$ but spans almost the whole row. On 791 the order is 785, while a direct gcd reveals 7 at column seven. [Exact recurrence order](how-long-a-recurrence-the-pascal-unit-mask-needs.md)
+
 The explicit Chebyshev estimate verified with the November RH proof puts the canonical three-digit Pascal cutoff between 436 and 505 for two 1,024-bit prime factors. Exact arithmetic gives 465 for that bound. The logarithm of its denominator is a sum of Chebyshev function values at public arguments. [RH estimate and exact cutoffs](what-schoenfeld-predicts-about-pascal-digit-heights.md)
 
 For two 1,024-bit primes, the first three base-product digits of every signed Pascal difference through column 466 are zero or coprime to the product. A tighter coefficient bound gains one column. Denominator cancellation helps a smaller chosen example, where all 45 intervals through column nine satisfy the exclusion. [Denominator cancellation and the full-width cutoff](when-reciprocals-cancel-in-pascal-digits.md)

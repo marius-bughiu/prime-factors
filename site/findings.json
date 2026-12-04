@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-cyclic-unit-mask-order",
+    "category": "limits",
+    "title": "A rational recurrence for the Pascal unit decisions needs almost the full row",
+    "impact": "The shortest fixed linear recurrence has order N−p+1. If its order were supplied, subtracting it from N+1 would give the smaller prime p.",
+    "scope": "Products of any two distinct primes. The recurrence must describe every position of the periodically repeated binary mask using rational coefficients.",
+    "detail": "On 791=7·113 the shortest order is 785. Direct binomial gcds already find 7 at column seven. The order measures the history spanned by a rule and can be large even for a sparse rule.",
+    "sources": [
+      {
+        "label": "Proof and decoding cost",
+        "href": "discoveries/how-long-a-recurrence-the-pascal-unit-mask-needs.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/PascalMaskDenominator.lean"
+      },
+      {
+        "label": "Integer polynomial checks",
+        "href": "tests/test_pascal_mask_denominator.py"
+      }
+    ]
+  },
+  {
     "id": "schoenfeld-pascal-height-envelope",
     "category": "limits",
     "title": "The RH estimate bounds how far a Pascal digit exclusion reaches",

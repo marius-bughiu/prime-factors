@@ -2180,3 +2180,4 @@ import PrimeFactors.PascalTwoSidedMenu
 import PrimeFactors.PascalBoundedWeights
 import PrimeFactors.PascalReducedDenominator
 import PrimeFactors.PascalDenominatorChebyshev
+import PrimeFactors.PascalMaskDenominator
