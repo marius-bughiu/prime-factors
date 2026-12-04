@@ -2184,3 +2184,7 @@ import PrimeFactors.PascalMaskDenominator
 import PrimeFactors.DedekindScoreFibers
 import PrimeFactors.PascalMenuCoverage
 import PrimeFactors.MissingEulerLowZeros
+import PrimeFactors.PascalLucasBlockProduct
+import PrimeFactors.PascalCyclotomicUnits
+import PrimeFactors.PascalFieldDenominator
+import PrimeFactors.PascalMaskCharacteristics

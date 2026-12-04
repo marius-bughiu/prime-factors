@@ -1,5 +1,35 @@
 [
   {
+    "id": "pascal-mask-orders-every-field",
+    "category": "limits",
+    "title": "Binary arithmetic shortens the Pascal recurrence by at most one",
+    "impact": "The shortest exact cyclic order over any field is N−p or N−p+1. For equal-width primes, the binary order always equals N−p.",
+    "scope": "Products of distinct primes at all ratios. The distinction between the two orders is given by the prime-field characteristic and the base-p digits of q−1. Knowing the order would be an additional measurement.",
+    "detail": "At 2,041 the order is 2,028 modulo 13 and 2,029 modulo two or 157. Exact polynomial division checks the rule even when the characteristic divides the period. Evaluating a single gcd at index 13 already gives the factor in this selected example.",
+    "sources": [
+      {
+        "label": "Full statement and examples",
+        "href": "discoveries/does-binary-arithmetic-shorten-the-pascal-recurrence.md"
+      },
+      {
+        "label": "Orders over all fields",
+        "href": "PrimeFactors/PascalMaskCharacteristics.lean"
+      },
+      {
+        "label": "Lucas digit factorization",
+        "href": "PrimeFactors/PascalLucasBlockProduct.lean"
+      },
+      {
+        "label": "Integer cyclotomic inverses",
+        "href": "PrimeFactors/PascalCyclotomicUnits.lean"
+      },
+      {
+        "label": "Independent polynomial divisions",
+        "href": "tests/test_pascal_mask_characteristics.py"
+      }
+    ]
+  },
+  {
     "id": "first-missing-euler-zeros-alternate",
     "category": "limits",
     "title": "The first 2,047 Euler zero labels are fixed by the prime widths",
