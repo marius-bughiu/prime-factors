@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Trying every cyclic interval at every stride splits fewer than one in $2^{152}$ uniformly sampled eligible prime products. This bound includes incidental successes. The fixed-mask bound also permits arbitrary dependence on the upper signed word. [Scope of signed-digit gcd searches](why-reading-groups-of-signed-digits-rarely-factors-a-random-product.md)
+
 A product with sparse signed factors admits a full-rank system with only one linear equation per free exponent. The three-by-four-digit case reduces to triples of public equations once the leading positions are proposed. [Equation counts and finite examples](how-many-equations-determine-sparse-factor-positions.md)
 
 Two constructed 2,048-bit products reveal one prime as the odd part of a group of signed digits. Consecutive groups succeed on another product where every individual group misses at every stride. [Signed digit groups, carry endpoints and the frequency of the grid condition](when-signed-digit-groups-reveal-a-prime.md)

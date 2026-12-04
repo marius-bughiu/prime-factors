@@ -6,6 +6,8 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 On one constructed 2,048-bit example, summing selected signed binary digits of the product exposed a shifted copy of a 1,024-bit prime. The search used 1,380 digit additions and **one trial division**. The two primes had 17 and 20 signed digits. Fewer than one in $2^{197}$ eligible random prime pairs has the underlying digit-grid pattern. [How the digit group reveals the prime](discoveries/when-signed-digit-groups-reveal-a-prime.md)
 
+Trying every stride and every consecutive group of signed digits still splits **fewer than one in $2^{152}$** eligible random prime pairs, even counting accidental successes. [Why the full interval search rarely works](discoveries/why-reading-groups-of-signed-digits-rarely-factors-a-random-product.md)
+
 For equal-width factors with at most three signed digits each, Lean proves an upper bound of 20 candidate integers. Six divisions and two square-root checks split each of two constructed 2,048-bit products. [Three-digit formula, certificates and frequency](discoveries/six-divisions-on-two-2048-bit-signed-trinomial-products.md)
 
 One verified shortcut takes at most **53,067 trial divisions** when the gap between each prime and the next power of two has at most four ones in binary. It works at any common factor width. On three constructed 2,048-bit examples, a second check eliminated every candidate except the two primes before the first division. Fewer than one in $2^{1967}$ eligible random prime pairs has the required pattern. [Proof, examples and search costs](discoveries/how-two-product-residues-restrict-sparse-gaps.md)

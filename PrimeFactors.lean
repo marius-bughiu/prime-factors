@@ -2313,3 +2313,8 @@ import PrimeFactors.SignedCarrySlices
 import PrimeFactors.SignedGridPrimePopulation
 import PrimeFactors.SignedSparseBasisBound
 import PrimeFactors.SignedSparseRestrictedBasis
+import PrimeFactors.SignedDigitSubsetMask
+import PrimeFactors.SignedMaskEncoding
+import PrimeFactors.SignedMaskPopulation
+import PrimeFactors.SignedSliceHitPopulation
+import PrimeFactors.SignedAdaptiveMaskPopulation

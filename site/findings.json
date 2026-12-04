@@ -1,5 +1,57 @@
 [
   {
+    "id": "universal-signed-mask-periods",
+    "category": "formulas",
+    "title": "Which masks preserve a factor under every signed-digit shift?",
+    "impact": "Exactly 2^g masks at stride d select a multiple of the factor at every shift, where g is the gcd of d and its occupied exponents. When g=1 only the two trivial masks work.",
+    "scope": "Odd positive integer factors and raw monomial shifts before carrying. A particular companion or a carry correction can still expose a factor.",
+    "detail": "Every nonempty proper subset of the nonadjacent signed digits has nonzero value modulo the original positive integer. An exhaustive small control checked the prediction on 32,004 masks.",
+    "sources": [
+      {
+        "label": "Exact period classification",
+        "href": "PrimeFactors/SignedDigitSubsetMask.lean"
+      },
+      {
+        "label": "Shift and subset controls",
+        "href": "experiments/signed_mask_scope.py"
+      },
+      {
+        "label": "Scope and explanation",
+        "href": "discoveries/why-reading-groups-of-signed-digits-rarely-factors-a-random-product.md"
+      }
+    ]
+  },
+  {
+    "id": "all-strides-signed-interval-population",
+    "category": "limits",
+    "title": "Even every cyclic digit interval misses almost every balanced prime product",
+    "impact": "The share of uniformly chosen eligible 2,048-bit products split by any cyclic interval at any positive stride is below 2^−152. For singleton groups at every stride at least four it is below 2^−195.",
+    "scope": "Distinct uniform 1,024-bit primes conditioned on an actual 2,048-bit product. Includes incidental gcd hits and product-dependent choices of stride and endpoints.",
+    "detail": "One fixed mask covers less than 2^−183. The same bound holds when an arbitrary mask is selected using the upper signed word. An additional b-bit statistic costs a factor of at most 2^b.",
+    "sources": [
+      {
+        "label": "Meaning, proof and finite results",
+        "href": "discoveries/why-reading-groups-of-signed-digits-rarely-factors-a-random-product.md"
+      },
+      {
+        "label": "Every cyclic interval",
+        "href": "PrimeFactors/SignedMaskPopulation.lean"
+      },
+      {
+        "label": "Every singleton at stride four or above",
+        "href": "PrimeFactors/SignedSliceHitPopulation.lean"
+      },
+      {
+        "label": "Upper-word-dependent masks",
+        "href": "PrimeFactors/SignedAdaptiveMaskPopulation.lean"
+      },
+      {
+        "label": "Signed encoding",
+        "href": "PrimeFactors/SignedMaskEncoding.lean"
+      }
+    ]
+  },
+  {
     "id": "independent-equations-for-sparse-factor-positions",
     "category": "formulas",
     "title": "One equation per free position suffices for sparse signed factors",

@@ -116,6 +116,7 @@ CHECKS = (
     experiment('sieve_direction_nonresidues', data=()),
     experiment('sieve_worst_error', data=()),
     experiment('signed_sparse_exponent_system', data=()),
+    experiment('signed_mask_scope', data=()),
     Check('signed-digit-residue-read', ('python3', '-m', 'experiments.signed_digit_residue_read'),
           ('benchmarks/signed-digit-residue-read.json',), True,
           ('signed-residue-grid-four-2048.lean', 'signed-residue-grid-sixteen-2048.lean')),
