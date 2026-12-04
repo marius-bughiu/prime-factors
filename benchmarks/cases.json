@@ -1,5 +1,15 @@
 [
   {
+    "id": "principal-midpoint-reading-76217",
+    "description": "A nine-fractional-bit public L-value estimate isolates midpoint 291 in this bounded Euler–Maclaurin experiment. Ordinary Fermat uses 15 midpoint trials.",
+    "n": "76217",
+    "max_steps": 15,
+    "status": "complete",
+    "factors": ["199", "383"],
+    "remaining": [],
+    "fermat_steps": 15
+  },
+  {
     "id": "mixed-pascal-bits-8549",
     "description": "Four leading bits and one trailing bit of the canonical remainder 5068 leave the three guesses 95, 99 and 103 for this 14-bit product.",
     "n": "8549",

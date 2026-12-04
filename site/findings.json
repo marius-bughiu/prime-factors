@@ -1,5 +1,31 @@
 [
   {
+    "id": "principal-frequency-precision-sets-the-fermat-budget",
+    "category": "formulas",
+    "title": "A principal L-function measurement sets the number of Fermat checks",
+    "impact": "On balanced 2,048-bit inputs, an observed value with absolute error below B times 2^-1039 places the true midpoint in a public list of B checks. This includes nearly equal prime factors.",
+    "scope": "A public frequency and the principal character. No character selection or GRH premise enters the proof. Efficiently measuring the principal L-function quotient remains open.",
+    "detail": "At 76,217, nine fractional bits recovered the midpoint in one check. Seven bits left four candidates. The independent computation summed 75,636 nonzero terms, while ordinary Fermat took 15 checks.",
+    "sources": [
+      {
+        "label": "Precision, cost and close-prime behavior",
+        "href": "discoveries/how-a-principal-reading-sets-the-fermat-search-budget.md"
+      },
+      {
+        "label": "Lean coverage and uncertainty bounds",
+        "href": "PrimeFactors/PrincipalMidpointPrecision.lean"
+      },
+      {
+        "label": "Public Hurwitz calculation",
+        "href": "experiments/principal_midpoint_precision.py"
+      },
+      {
+        "label": "Verified factors of 76,217",
+        "href": "proofs/principal-midpoint-reading-76217.lean"
+      }
+    ]
+  },
+  {
     "id": "any-prefix-and-suffix-totaling-1022-bits-leaves-three-candidates",
     "category": "formulas",
     "title": "Any 1,022 leading and trailing bits of the Pascal remainder leave at most three guesses",

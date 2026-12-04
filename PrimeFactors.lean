@@ -2359,3 +2359,4 @@ import PrimeFactors.PascalRatioThreshold
 import PrimeFactors.BinarySplitDeficitFamily
 import PrimeFactors.BinarySplitDeficitScale
 import PrimeFactors.PascalResidueMixed
+import PrimeFactors.PrincipalMidpointPrecision

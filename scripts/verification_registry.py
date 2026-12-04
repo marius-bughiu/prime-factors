@@ -121,6 +121,7 @@ CHECKS = (
     experiment('gaussian_conductor_reading', data=()),
     experiment('euler_boundary_frequencies', data=()),
     experiment('opposite_euler_boundary', data=()),
+    experiment('principal_midpoint_precision', data=()),
     experiment('signed_band_residue_sieve', data=()),
     experiment('signed_band_fermat', data=()),
     experiment('signed_band_companion', data=()),
