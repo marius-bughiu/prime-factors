@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One more digit of a supplied binomial remainder can remove a spurious factor residue or introduce several lifts. The discriminant characterizes uniqueness at every odd prime power. At 19,897 two candidates modulo 11 become one modulo 121. [Precision theorem and finite controls](when-an-odd-prime-pascal-reading-determines-one-factor-residue.md)
+
 At the same public half-period, a principal-character cosine controls the Fermat midpoint. An absolute error below $B\,2^{-1039}$ guarantees a list of $B$ candidate checks on balanced 2,048-bit inputs, even near equal primes. [Precision-to-work tradeoff and cost of obtaining the reading](how-a-principal-reading-sets-the-fermat-search-budget.md)
 
 Any combination of leading and trailing bits of the canonical Pascal remainder totaling 1,022 bits leaves at most three candidate integers for the larger prime of a full-width product. An existing certified example reaches three at 511 bits from each end. [Mixed precision and true observation costs](combining-leading-and-trailing-pascal-bits.md)

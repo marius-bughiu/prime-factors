@@ -1,5 +1,31 @@
 [
   {
+    "id": "pascal-odd-prime-root-gate",
+    "category": "formulas",
+    "title": "When a second binomial digit singles out the larger prime’s residue",
+    "impact": "The cubic discriminant determines exactly when the supplied digits leave one root modulo an odd prime power.",
+    "scope": "Distinct odd primes p < q < 2p. The canonical binomial remainder must be observed to the requested precision.",
+    "detail": "At 19,897 two roots modulo 11 become one modulo 121. Across 525 bounded comparisons 28 changed from two to one and 73 changed from one to several. Fixed menus of k primes above three can attain all 3^k cubic candidates.",
+    "sources": [
+      {
+        "label": "Proof and examples",
+        "href": "discoveries/when-an-odd-prime-pascal-reading-determines-one-factor-residue.md"
+      },
+      {
+        "label": "Lean criteria",
+        "href": "PrimeFactors/PascalOddPrimeRoots.lean"
+      },
+      {
+        "label": "Direct census",
+        "href": "experiments/pascal_odd_prime_roots.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/ramified-binomial-lift-19897.lean"
+      }
+    ]
+  },
+  {
     "id": "principal-frequency-precision-sets-the-fermat-budget",
     "category": "formulas",
     "title": "A principal L-function measurement sets the number of Fermat checks",

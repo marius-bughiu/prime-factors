@@ -1,5 +1,15 @@
 [
   {
+    "id": "ramified-binomial-lift-19897",
+    "description": "A second supplied base-11 digit of the reduced binomial leaves one larger-prime class among 121 residues.",
+    "n": "19897",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["101", "197"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "principal-midpoint-reading-76217",
     "description": "A nine-fractional-bit public L-value estimate isolates midpoint 291 in this bounded Euler–Maclaurin experiment. Ordinary Fermat uses 15 midpoint trials.",
     "n": "76217",
