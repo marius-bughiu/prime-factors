@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Fewer than one in $2^{635}$ eligible pairs of full-size primes satisfies the low- and middle-coefficient no-carry conditions at any binary radix. At ten bits, 25 of the 1,718 eligible pairs qualify. [Population bound and exact small census](how-rare-is-a-carry-free-binary-product.md)
+
 On the constructed 2,048-bit product where the bounded power tests almost always miss, three public radix coefficients yield a direct factor by one square root and one gcd. Taking one third of the bit length rounded up selects width 683, and all 477 widths from 520 through 996 work. [Direct recovery and its binary-digit hypotheses](when-a-carry-free-product-reveals-both-linear-factors.md)
 
 On a different, deliberately constructed 2,048-bit product, trying an entire interval of exponent multipliers on one uniform unit base gives less than a one-in-$2^{1009}$ chance of a factor. Two certified 1,011-bit prime divisors protect the same two subgroups throughout the search. [Bound through multiplier $2^{1010}$](how-often-a-whole-interval-of-exponent-multipliers-can-split.md)

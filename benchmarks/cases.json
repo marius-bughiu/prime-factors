@@ -1,5 +1,15 @@
 [
   {
+    "id": "carry-free-radix-overlap-594437",
+    "description": "The ten-bit primes 769 and 773 meet the carry-free coefficient conditions at widths seven and eight. The ordinary Fermat search independently certifies both at the first midpoint.",
+    "n": "594437",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["769", "773"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "carry-free-three-product-coefficients-99973",
     "description": "The public radix 128 exposes coefficients 6, 13 and 5. Their discriminant is 49; the resulting gcd finds 389. Ordinary Fermat search independently certifies both factors in seven midpoints.",
     "n": "99973",

@@ -1,11 +1,37 @@
 [
   {
+    "id": "binary-no-carry-population",
+    "category": "limits",
+    "title": "Fewer than one in 2⁶³⁵ eligible full-width prime pairs meet the binary no-carry conditions",
+    "impact": "The bound already accounts for trying every binary width, even when the product chooses the width. It quantifies how unusual the structural promise behind the direct recovery is.",
+    "scope": "Uniform unordered pairs of distinct 1,024-bit primes whose product has 2,048 bits. The theorem bounds the two positive-block no-carry conditions. A gcd may also succeed outside those conditions.",
+    "detail": "At ten bits, exhaustive enumeration finds 25 qualifying pairs among 1,718 eligible pairs. The pair 769 and 773 qualifies at two widths and is counted once.",
+    "sources": [
+      {
+        "label": "Counting argument and small exhaustive control",
+        "href": "discoveries/how-rare-is-a-carry-free-binary-product.md"
+      },
+      {
+        "label": "Simultaneous population theorem",
+        "href": "PrimeFactors/CarryFreeRadixPopulation.lean"
+      },
+      {
+        "label": "Ten-bit census",
+        "href": "tests/test_carry_free_radix_population.py"
+      },
+      {
+        "label": "Worked positive 2,048-bit example",
+        "href": "discoveries/when-a-carry-free-product-reveals-both-linear-factors.md"
+      }
+    ]
+  },
+  {
     "id": "carry-free-radix-factor-recovery",
     "category": "cases",
     "title": "A square root and a gcd recover the smaller prime at 477 block widths",
     "impact": "The 2,048-bit example with very rare exponent-test success splits directly at the public width 683. Every binary width from 520 through 996 returns the same 1,024-bit prime.",
     "scope": "The example was constructed with long gaps in both factors’ binary digits. The general recovery proof requires carry-free low and middle product coefficients. The width rule was identified on this construction.",
-    "detail": "Reading three product coefficients exposes the sum and product of two cross terms. One square root recovers the larger cross term and one gcd reveals a factor. At 99,973, the same computation using radix 128 gives 389.",
+    "detail": "Three product coefficients expose the sum and product of two cross terms. The earlier rounded-digit implementation also recovers this full-size factor after eight widths and a single square-root test. At 99,973, the radix-128 calculation gives 389.",
     "sources": [
       {
         "label": "Worked full-width and small examples",
@@ -18,6 +44,10 @@
       {
         "label": "477-width theorem and public choice",
         "href": "PrimeFactors/CarryFreeRadixWindow.lean"
+      },
+      {
+        "label": "Full-size benchmark using the existing search",
+        "href": "benchmarks/radix-carries.json"
       },
       {
         "label": "Independent check of every binary width",
