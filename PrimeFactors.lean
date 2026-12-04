@@ -2213,3 +2213,7 @@ import PrimeFactors.ChebyshevSignedOrderControl
 import PrimeFactors.ChebyshevLargeSeedControl
 import PrimeFactors.ChebyshevRareShortRepeats
 import PrimeFactors.ChebyshevLargeSeedObstruction
+import PrimeFactors.ChebyshevMixedTrace
+import PrimeFactors.ChebyshevMixedOrderControl
+import PrimeFactors.ChebyshevMixedSeedCount
+import PrimeFactors.ChebyshevLargeBranchObstruction

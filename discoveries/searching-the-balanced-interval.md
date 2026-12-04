@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a selected 2,048-bit product, branching between two polynomial updates still leaves fewer than one in $2^{132}$ uniform seeds with a factor-revealing collision through depth $10^{12}$. The bound covers all pairs of endpoints from the same seed. [Proof and small complete census](does-branching-the-chebyshev-search-escape-the-obstruction.md)
+
 On one deliberately constructed 2,048-bit product, fewer than one in $2^{132}$ uniform seeds even has a repeated $x^2-2$ iterate modulo either prime before step $2^{126}$. The theorem includes a trillion updates and all pairs of positions. [Checked example, scope and exact counting bound](when-a-trillion-chebyshev-updates-still-give-no-split.md)
 
 For every seed of $x\mapsto x^2-2$ at a prime $p$, the tail is at most $\lfloor\log_2(p+1)\rfloor$. Factor width alone therefore sets a public bound for the optimal comparison schedule. On 9,271, 37 of the 78 pairs through step 12 preserve all 9,212 successful seeds. [Public bound, sharp fixed-prime converse and measured work](how-long-a-chebyshev-orbit-tail-can-be.md)

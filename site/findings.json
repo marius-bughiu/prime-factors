@@ -1,5 +1,31 @@
 [
   {
+    "id": "mixed-chebyshev-branches-full-width",
+    "category": "limits",
+    "title": "A second polynomial still leaves fewer than one in 2¹³² seeds with a useful collision",
+    "impact": "On the chosen 2,048-bit product, the same bound holds even if every pair of branches of depth up to a trillion is compared.",
+    "scope": "A uniformly sampled starting residue, a constructed pair of 1,024-bit primes, and the two moves x²−2 and x³−3x.",
+    "detail": "Distinct move counts give distinct signed degrees on the certified auxiliary moduli. On a smaller comparison input, 23,701, the six branch labels through depth two split the product for 1,856 starting values.",
+    "sources": [
+      {
+        "label": "Full-width obstruction and small comparison",
+        "href": "discoveries/does-branching-the-chebyshev-search-escape-the-obstruction.md"
+      },
+      {
+        "label": "Lean theorem for all branches",
+        "href": "PrimeFactors/ChebyshevLargeBranchObstruction.lean"
+      },
+      {
+        "label": "Certificates for the signed degrees",
+        "href": "discoveries/certifying-two-mixed-chebyshev-exponents.md"
+      },
+      {
+        "label": "Independent direct census",
+        "href": "tests/test_chebyshev_mixed_branches.py"
+      }
+    ]
+  },
+  {
     "id": "chebyshev-trillion-rare-full-width",
     "category": "limits",
     "title": "A trillion updates give less than a one-in-2¹³² chance of a repeat on a chosen 2,048-bit input",
