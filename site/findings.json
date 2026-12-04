@@ -1,5 +1,27 @@
 [
   {
+    "id": "harmonic-split-frequency-conditioned-products",
+    "category": "limits",
+    "title": "A billion early Pascal columns reach fewer than one pair in 2⁹²²",
+    "impact": "Even selecting the two columns after seeing the product, fewer than one in 2⁹²² eligible pairs can yield a factor by this comparison.",
+    "scope": "Uniformly selected distinct 1,024-bit primes conditioned on a 2,048-bit product. The observation is the first lift of signed Pascal entries. The prime-count estimate is unconditional.",
+    "detail": "At 8 bits per prime, 21 of the 148 eligible pairs give a nontrivial gcd through column 7. At full width, even allowing endpoints as far as 2³³⁶ reaches fewer than half of eligible pairs.",
+    "sources": [
+      {
+        "label": "Sampling assumptions and direct count",
+        "href": "discoveries/how-often-can-early-pascal-digits-split-a-product.md"
+      },
+      {
+        "label": "Population theorem",
+        "href": "PrimeFactors/HarmonicEligiblePopulation.lean"
+      },
+      {
+        "label": "Independent bounded census",
+        "href": "tests/test_harmonic_eligible_population.py"
+      }
+    ]
+  },
+  {
     "id": "which-primes-a-second-pascal-digit-can-reveal",
     "category": "limits",
     "title": "A second Pascal digit tests a public harmonic numerator",

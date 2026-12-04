@@ -1,5 +1,15 @@
 [
   {
+    "id": "harmonic-conditioned-pairs-33017",
+    "description": "The normalized signed comparison on columns 0 and 5 gives 548 and gcd 137. The same split follows from the public harmonic numerator. Baseline verifies the prime factors separately.",
+    "n": "33017",
+    "max_steps": 64,
+    "status": "complete",
+    "factors": ["137", "241"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "harmonic-second-pascal-digit-47053",
     "description": "The normalized difference of signed columns 1 and 7 reveals 223. The harmonic numerator of that interval is the same public integer. Baseline verifies the prime factors separately.",
     "n": "47053",

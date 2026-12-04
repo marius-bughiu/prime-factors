@@ -2166,3 +2166,4 @@ import PrimeFactors.NodalDegreeAnchor
 import PrimeFactors.PascalPeakWitness
 import PrimeFactors.PascalHarmonicLifts
 import PrimeFactors.HarmonicIntervalPopulation
+import PrimeFactors.HarmonicEligiblePopulation
