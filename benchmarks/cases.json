@@ -1,5 +1,15 @@
 [
   {
+    "id": "odd-binomial-menu-25199",
+    "description": "A bounded adaptive CRT example that uses 14 supplied odd-prime readings and retains the moduli 13, 19 and 47.",
+    "n": "25199",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["113", "223"],
+    "remaining": [],
+    "fermat_steps": 10
+  },
+  {
     "id": "signed-subscale-141304831",
     "description": "Only the strict dyadic subscale 128 splits this bounded product; ordinary Fermat tests 529 midpoints.",
     "n": "141304831",

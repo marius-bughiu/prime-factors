@@ -133,6 +133,7 @@ CHECKS = (
     experiment('factor_sum_pascal_coefficient', data=()),
     experiment('pascal_residue_suffix', data=()),
     experiment('pascal_odd_prime_roots', data=()),
+    experiment('pascal_odd_prime_menu', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

@@ -1,5 +1,31 @@
 [
   {
+    "id": "odd-prime-binomial-menu-cover",
+    "category": "formulas",
+    "title": "A width-only list of odd-prime readings can identify the larger factor",
+    "impact": "Under an explicit Dirichlet GRH bound, enough primes below five million have a unique cubic root to determine the 1,024-bit prime by CRT.",
+    "scope": "Requires the reduced binomial reading at each queried modulus. Lean assumes the outside-subgroup bound supplied by Lamzouri, Li and Soundararajan under GRH.",
+    "detail": "A simpler unconditional comparison needs only the first 233 odd primes through 1,481 to recover the entire reading, then the existing square-root decoder gives the prime. The bounded unique-root method recovered all 108 tested products.",
+    "sources": [
+      {
+        "label": "Conditional theorem and unconditional baseline",
+        "href": "discoveries/how-far-the-odd-prime-pascal-menu-must-extend.md"
+      },
+      {
+        "label": "Cutoff and CRT proof",
+        "href": "PrimeFactors/PascalOddPrimeMenu.lean"
+      },
+      {
+        "label": "Menu census",
+        "href": "experiments/pascal_odd_prime_menu.py"
+      },
+      {
+        "label": "Bounded example",
+        "href": "proofs/odd-binomial-menu-25199.lean"
+      }
+    ]
+  },
+  {
     "id": "signed-coefficient-subscales",
     "category": "gains",
     "title": "A smaller dyadic scale splits a constructed full-width product on square test seven",

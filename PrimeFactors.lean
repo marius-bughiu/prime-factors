@@ -2366,3 +2366,4 @@ import PrimeFactors.PascalSuffixBias
 import PrimeFactors.BinarySplitScaleReadout
 import PrimeFactors.BinarySplitScalePopulation
 import PrimeFactors.BinarySplitSignedScales
+import PrimeFactors.PascalOddPrimeMenu

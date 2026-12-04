@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Given modular readings of the reduced binomial, a Dirichlet GRH bound guarantees enough unique cubic roots below five million to determine the larger prime. Direct CRT already reconstructs the full reading using the first 233 odd primes through 1,481. [Proof, assumptions and comparison](how-far-the-odd-prime-pascal-menu-must-extend.md)
+
 On a cross of two existing synthetic 1,024-bit primes, the largest dyadic scale misses while the seventh signed square test at smaller scales succeeds. All dyadic scales in both orientations still cover fewer than one in 2^989 eligible full-width pairs. [Full-width control and proof](when-smaller-dyadic-coefficient-squares-split.md)
 
 The public one-square coefficient test that succeeds on a deliberately constructed 2,048-bit family succeeds on fewer than one in 2^991 eligible prime pairs overall. Testing either rounded output for a gcd adds only the prime gap eight. [Exact characterization and population count](how-often-the-public-coefficient-square-splits.md)
