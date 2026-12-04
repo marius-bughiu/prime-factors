@@ -1,5 +1,27 @@
 [
   {
+    "id": "signed-radix-window-full-population",
+    "category": "limits",
+    "title": "Trying every nearby integer still finds fewer than one in 2³⁰³ full-width pairs",
+    "impact": "The bound covers every binary width and every positive or negative offset through 2^128 at once. Allowing a candidate to leave the digit interval can find extra factors on small examples.",
+    "scope": "Uniform distinct 1,024-bit prime pairs with a 2,048-bit product. Success means a proper gcd of the signed candidate and the product. The search may select widths and offsets using the product.",
+    "detail": "At 607,027, moving from 4,739 to 4,735 recovers 947 just outside the original interval. On all 1,718 eligible ten-bit pairs, allowing radius four yields 192 successes, up from 74 within the digit interval.",
+    "sources": [
+      {
+        "label": "Full bound and two complete small populations",
+        "href": "discoveries/how-often-nearby-radix-values-split.md"
+      },
+      {
+        "label": "Lean theorem for signed candidates",
+        "href": "PrimeFactors/UnrestrictedRadixNeighborhood.lean"
+      },
+      {
+        "label": "Verified example",
+        "href": "#radix-outside-window-607027"
+      }
+    ]
+  },
+  {
     "id": "rounded-radix-neighborhood-in-range",
     "category": "limits",
     "title": "Moving the rounded digit can rescue a split, but rarely at full width",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Moving the candidate outside its digit interval uncovers 947 on 607,027. Even allowing every signed change up to $2^{128}$ at every binary width, fewer than one in $2^{303}$ full-width prime pairs gives a proper gcd. [Unrestricted theorem and exact small counts](how-often-nearby-radix-values-split.md)
+
 On 530,263, moving a rounded digit up by one finds 919. Even if every digit within $2^{128}$ of the rounded choice is tried at every binary width, fewer than one in $2^{303}$ eligible full-width prime pairs splits while the digit stays within its observed range. [Forced companion digit and population bound](how-often-nearby-rounded-radix-values-can-split.md)
 
 Keeping the gcd at every binary width, even when the square check fails, succeeds for fewer than one in $2^{484}$ eligible 2,048-bit prime pairs. The seven extra ten-bit successes all came from negative discriminants. A nonnegative inexact square root cannot add a success when both primes are at least the radix. [Rounding proof, clipped cases and population bound](how-often-the-raw-radix-reader-can-return-a-factor.md)

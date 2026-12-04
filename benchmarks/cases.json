@@ -1,5 +1,15 @@
 [
   {
+    "id": "radix-outside-window-607027",
+    "description": "A signed offset of minus four at radix 128 exposes 947 one below the digit interval. Every in-range candidate within four misses. Ordinary Fermat certification checks fifteen midpoints.",
+    "n": "607027",
+    "max_steps": 15,
+    "status": "complete",
+    "factors": ["641", "947"],
+    "remaining": [],
+    "fermat_steps": 15
+  },
+  {
     "id": "rounded-radix-correction-530263",
     "description": "Increasing the rounded digit by one at radix 64 recovers 919. The raw candidate misses at every width. The independent Fermat certificate uses twenty midpoints.",
     "n": "530263",

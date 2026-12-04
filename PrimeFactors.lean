@@ -2242,3 +2242,7 @@ import PrimeFactors.RadixSmallCompanion
 import PrimeFactors.RadixMidpointErrorPopulation
 import PrimeFactors.RoundedRadixNeighborhoodPopulation
 import PrimeFactors.PerturbedRadixPopulation
+import PrimeFactors.NearMultipleResidueCount
+import PrimeFactors.BelowRadixWindowPopulation
+import PrimeFactors.AboveRadixWindowPopulation
+import PrimeFactors.UnrestrictedRadixNeighborhood
