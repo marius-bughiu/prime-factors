@@ -1,5 +1,15 @@
 [
   {
+    "id": "all-short-sieve-rows-902701260090041",
+    "description": "Second product passing the nonsquare certificate that makes all bounded rows usable at seven for modulus 1687.",
+    "n": "902701260090041",
+    "max_steps": 34,
+    "status": "complete",
+    "factors": ["30000001", "30090041"],
+    "remaining": [],
+    "fermat_steps": 34
+  },
+  {
     "id": "degenerate-sieve-slope-903042877286993",
     "description": "Balanced control whose two true classes have the same degenerate nearest row at modulus 1547.",
     "n": "903042877286993",

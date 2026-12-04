@@ -1,5 +1,31 @@
 [
   {
+    "id": "product-only-modulus-chooses-usable-rows",
+    "category": "formulas",
+    "title": "A product-only modulus choice makes all 360 shortest rows usable",
+    "impact": "The old modulus has 15 degenerate optima among 144 slopes on the 50-bit control. The new modulus has none among 360.",
+    "scope": "Exact certificate at modulus 1687 for every product coprime to seven with negative Jacobi sign at 241. A bounded modulus search passed on 132 of 255 additional products.",
+    "detail": "A square test rules out every pair of short coefficients divisible by seven. A separate theorem gives the exact scale at which an excluded rational direction reappears.",
+    "sources": [
+      {
+        "label": "Calculation and counterexamples",
+        "href": "discoveries/choosing-a-modulus-to-avoid-degenerate-sieve-rows.md"
+      },
+      {
+        "label": "Every bounded row",
+        "href": "PrimeFactors/SieveDirectionChoice.lean"
+      },
+      {
+        "label": "Exact least scale",
+        "href": "PrimeFactors/ProjectedSlopeScalePrice.lean"
+      },
+      {
+        "label": "Class census",
+        "href": "experiments/sieve_direction_nonresidues.py"
+      }
+    ]
+  },
+  {
     "id": "quadratic-sieve-minimum-625",
     "category": "limits",
     "title": "Forcing a usable sieve can turn 11 table entries into 625",

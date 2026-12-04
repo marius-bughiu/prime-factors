@@ -113,6 +113,7 @@ CHECKS = (
     experiment('collision_sign_orbits', data=()),
     experiment('collision_vertex_orbits', data=()),
     experiment('sieve_slope_obstruction', data=()),
+    experiment('sieve_direction_nonresidues', data=()),
     Check('collision-vertex-cohort', ('python3', '-m', 'experiments.collision_vertex_cohort'),
           (), True, ('vertex-cohort-255.lean',)),
     experiment('certified_control', '--verify', lean=True, data=(

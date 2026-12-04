@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a 50-bit input a modulus chosen from the product makes the seven-sieve usable on all 360 shortest slopes, while increasing the total number of slopes. A separate CRT theorem gives the first scale where each excluded direction can return. [Choosing the modulus and pricing a direction](choosing-a-modulus-to-avoid-degenerate-sieve-rows.md)
+
 On one true remainder class of a 50-bit product, imposing a usable quadratic sieve increases the best contiguous table from 11 entries to 625 after filtering. Lean checks the optimum over all eligible rows and their translations. [When a sieve increases the table](when-a-quadratic-sieve-increases-the-table.md)
 
 On a predeclared 255-product cohort, a vertex-sieved power-sharing policy saved 14.53% of the complete scan’s modular multiplications. All 255 factorizations have one kernel-checked certificate, including four sieve-eligible inputs recovered through global equalities. [Sieved CRT powers and exact collisions](combining-vertex-sieving-with-shared-collision-powers.md)

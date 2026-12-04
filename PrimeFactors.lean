@@ -2286,3 +2286,6 @@ import PrimeFactors.GlobalCollisionRecovery
 import PrimeFactors.DegenerateSieveSlope
 import PrimeFactors.SieveSlopeWindow
 import PrimeFactors.SieveSlopeResidueCount
+import PrimeFactors.ProjectedSlopeNonresidues
+import PrimeFactors.ProjectedSlopeScalePrice
+import PrimeFactors.SieveDirectionChoice
