@@ -1,5 +1,31 @@
 [
   {
+    "id": "twenty-candidates-signed-binary-trinomials",
+    "category": "gains",
+    "title": "Six divisions split two 2,048-bit products with signed-trinomial primes",
+    "impact": "Each product yielded its exact primes after six divisions and two square roots. Lean bounds every promised input by 20 candidate integers at any width.",
+    "scope": "Equal-width odd factors with at most three nonadjacent signed binary digits. Two constructed 2,048-bit products with four distinct primes. The promise covers fewer than one in 2^1998 eligible prime pairs.",
+    "detail": "The product gives the bit width and the smaller displacement. At equal displacement a factor sum or difference gives a quadratic formula. All 380 eligible pairs in a bounded small census split.",
+    "sources": [
+      {
+        "label": "Formula, examples and frequency",
+        "href": "discoveries/six-divisions-on-two-2048-bit-signed-trinomial-products.md"
+      },
+      {
+        "label": "Lean coverage and population",
+        "href": "PrimeFactors/SignedTrinomialMenu.lean"
+      },
+      {
+        "label": "First 2,048-bit certificate",
+        "href": "proofs/signed-trinomial-first-2048.lean"
+      },
+      {
+        "label": "Second 2,048-bit certificate",
+        "href": "proofs/signed-trinomial-second-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "reciprocal-lanes-share-whole-collision-tests",
     "category": "gains",
     "title": "The product predicts which complete collision tests coincide",

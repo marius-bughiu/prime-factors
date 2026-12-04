@@ -2297,3 +2297,6 @@ import PrimeFactors.ScaledCosetPopulation
 import PrimeFactors.ShortSieveWorstError
 import PrimeFactors.ShortSieveRatioPopulation
 import PrimeFactors.ReciprocalCollisionLanes
+import PrimeFactors.SignedTrinomialRecovery
+import PrimeFactors.SignedTrinomialCenters
+import PrimeFactors.SignedTrinomialMenu

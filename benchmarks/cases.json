@@ -1,5 +1,15 @@
 [
   {
+    "id": "equal-signed-trinomial-sum-136224769",
+    "description": "The two centers expose the exact factor sum when the shared middle digit has opposite signs.",
+    "n": "136224769",
+    "max_steps": 616,
+    "status": "complete",
+    "factors": ["8447", "16127"],
+    "remaining": [],
+    "fermat_steps": 616
+  },
+  {
     "id": "shared-exact-collision-15994179811",
     "description": "Two classes have the same exact exponent, local sieve, and recovery equation at a true whole-product collision.",
     "n": "15994179811",
