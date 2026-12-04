@@ -2173,3 +2173,4 @@ import PrimeFactors.PascalValuationBlocks
 import PrimeFactors.PascalPrefixMoments
 import PrimeFactors.PascalSubsetDenominator
 import PrimeFactors.PascalTruncatedDigits
+import PrimeFactors.PascalMaskEncoding

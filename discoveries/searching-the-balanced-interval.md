@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Giving all unit Pascal entries one polynomial label and all nonunits another is possible modulo $N=pq$ exactly when the larger prime divides the label difference. Any distinct labels already encode that prime. [Classification, square precision and controls](can-a-polynomial-encode-the-pascal-unit-count.md)
+
 On two 1,024-bit primes the first three digits of every signed Pascal difference through column 465 have no proper factor as their gcd with the product. For the first four digits the bound reaches column 385. [Precision-dependent limits and an eighth-digit control](how-far-the-first-pascal-digits-can-reach.md)
 
 The least denominator for products of up to $r$ distinct reciprocals through $1/v$ is the product of the interval lcms through $\lfloor v/j\rfloor$ for $1\le j\le r$. At $v=10$ it is 151,200 for pair products. [Valuations, minimality and size exclusion](the-exact-denominator-for-distinct-pascal-terms.md)

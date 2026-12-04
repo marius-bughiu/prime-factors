@@ -1,5 +1,27 @@
 [
   {
+    "id": "polynomial-pascal-mask-encoding",
+    "category": "limits",
+    "title": "A polynomial that labels every coprime Pascal entry already encodes a prime",
+    "impact": "At 2,279 the signed entries in columns 429 and 430 agree modulo 53, although only one is a unit. Any distinct polynomial labels modulo 2,279 reveal 53 through their difference.",
+    "scope": "For N = pq with distinct primes p < q. The entire signed Pascal row admits labels a and b modulo N exactly when q divides a−b. Modulo N² the condition becomes divisibility by q².",
+    "detail": "This rules out two distinct public labels with coprime difference, including 0 and 1. The proof also gives a polynomial when the condition holds. The square-precision criterion has an explicit limit at higher precision.",
+    "sources": [
+      {
+        "label": "Encoding classification and examples",
+        "href": "discoveries/can-a-polynomial-encode-the-pascal-unit-count.md"
+      },
+      {
+        "label": "Base and square precision proofs",
+        "href": "PrimeFactors/PascalMaskEncoding.lean"
+      },
+      {
+        "label": "Finite function controls",
+        "href": "tests/test_pascal_mask_encoding.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-digits-by-precision",
     "category": "limits",
     "title": "The first three Pascal digits exclude a factor through column 465",
