@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On one constructed 2,048-bit product, the zero-split square which recovers the factors has an 818-bit increasing rank. Starting at the upper bound implied by the two factor widths gives the correct residual on the first trial. The same rule succeeded on four of 435 small comparison cases. [Candidate counts and both search directions](how-search-direction-changes-the-zero-split-rank.md)
+
 Either of two disjoint portions of one binomial remainder determines the larger prime. On a 2,048-bit product of two 1,024-bit primes, the upper 1,024 bits take one square root to decode or the lower 1,022 bits take nine modular updates. Obtaining either portion efficiently remains open. [Both formulas, costs and examples](what-either-half-of-one-pascal-remainder-reveals.md)
 
 Reserving a negative unit gives a complete square certificate from the factor gap. It adds 391 zero-split successes among 1,718 eligible ten-bit prime pairs. At full width fewer than one pair in $2^{184}$ succeeds with either sign at zero splits. [Sum and gap coverage, including twin primes](what-the-binary-factor-gap-adds-to-the-factor-sum.md)

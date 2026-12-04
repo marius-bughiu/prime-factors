@@ -1,5 +1,15 @@
 [
   {
+    "id": "binary-split-rank-39319039",
+    "description": "The largest allowed zero-split residual recovers a constructed 26-bit product on the first square test. A forward full-dyadic scan finds it on test 33.",
+    "n": "39319039",
+    "max_steps": 130,
+    "status": "complete",
+    "factors": ["5119", "7681"],
+    "remaining": [],
+    "fermat_steps": 130
+  },
+  {
     "id": "half-pascal-remainder-9017",
     "description": "The upper and lower portions of the reduced Pascal entry 7804 each recover the larger prime 127 in a bounded example.",
     "n": "9017",

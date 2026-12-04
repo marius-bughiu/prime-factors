@@ -2351,3 +2351,4 @@ import PrimeFactors.SignedBandWheelSpacing
 import PrimeFactors.BinarySplitGap
 import PrimeFactors.FactorSumPascalCoefficient
 import PrimeFactors.PascalResidueSuffix
+import PrimeFactors.BinarySplitRankBlock

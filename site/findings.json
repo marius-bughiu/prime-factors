@@ -1,5 +1,31 @@
 [
   {
+    "id": "a-zero-split-factor-sum-can-have-an-818-bit-rank",
+    "category": "cases",
+    "title": "Reversing the search order finds a constructed 2,048-bit split on its first trial",
+    "impact": "The increasing zero-split search has an 818-bit first-hit rank on this product, even with every power-of-two feasibility filter. The greatest allowed residual below a public upper bound gives both factors in one square test.",
+    "scope": "A new product deliberately combines primes from two earlier constructed fixtures. Both factors have 1,024 bits. Lean checks the width bound, the block argument and the recovered factorization.",
+    "detail": "On 435 unselected ten-bit pairs with the required product residue, the fixed descending rule found four products in 58 square tests. A single Fermat trial from the lower endpoint found 215.",
+    "sources": [
+      {
+        "label": "Rank, direction and selection of the example",
+        "href": "discoveries/how-search-direction-changes-the-zero-split-rank.md"
+      },
+      {
+        "label": "Lean candidate rank and endpoint bounds",
+        "href": "PrimeFactors/BinarySplitRankBlock.lean"
+      },
+      {
+        "label": "Reproducible search and census",
+        "href": "experiments/binary_split_rank_block.py"
+      },
+      {
+        "label": "Full-width factor certificate",
+        "href": "proofs/binary-split-rank-crossed-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "invert-the-low-bits-of-a-pascal-remainder",
     "category": "formulas",
     "title": "The lower 1,022 bits of the same remainder also determine the larger prime",
