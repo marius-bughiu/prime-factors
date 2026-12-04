@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-three-halves-correction-3431",
+    "description": "The three-halves public midpoint detects the positive oriented correction of five for factors 47 and 73.",
+    "n": "3431",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["47", "73"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "opposite-euler-frequency-10823",
     "description": "A bounded analytic calculation reads the gap 58 between 79 and 137. The ordinary factorization control independently verifies the two primes.",
     "n": "10823",

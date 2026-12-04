@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One integer square root of the product gives the first normalized bit of the new Pascal remainder. Other rational thresholds equal a factor-ratio comparison with a small correction detectable at a single weighted midpoint. [Which digits can be measured directly](which-pascal-remainder-thresholds-are-cheap-to-check.md)
+
 At a public point on the imaginary axis, opposite character signs turn the omitted Euler factors into a sine of the log gap. A reading accurate to $2^{-1033}$ suffices to recover the exact even gap at 2,048 bits. A full-period evaluation remains expensive. [Formula, independent numerical control and source of the character bound](reading-a-factor-gap-at-one-public-frequency.md)
 
 Low bits of the unreduced binomial cannot in general supply even the first required bit of its remainder. Lean constructs examples at every width, and two 124-bit examples even share both public indices and both exact carry counts. [Unreduced and reduced observations](why-the-original-binomial-bits-can-miss-the-reduced-pascal-bit.md)

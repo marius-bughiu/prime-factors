@@ -2355,3 +2355,4 @@ import PrimeFactors.BinarySplitRankBlock
 import PrimeFactors.BinarySplitMultiplier
 import PrimeFactors.PascalRawSignature
 import PrimeFactors.OppositeEulerBoundary
+import PrimeFactors.PascalRatioThreshold

@@ -131,6 +131,7 @@ CHECKS = (
     experiment('binary_split_gap', data=()),
     experiment('factor_sum_pascal_coefficient', data=()),
     experiment('pascal_residue_suffix', data=()),
+    experiment('pascal_ratio_threshold', data=()),
     Check('pascal-raw-collision', ('python3', '-m', 'experiments.pascal_raw_collision', '--verify'),
           (), True, ('pascal-raw-collision-first-124.lean', 'pascal-raw-collision-second-124.lean')),
     experiment('binary_split_multipliers', data=()),

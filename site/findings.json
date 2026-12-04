@@ -1,5 +1,31 @@
 [
   {
+    "id": "first-normalized-pascal-bit-with-one-public-square-root",
+    "category": "gains",
+    "title": "One public square root gives the first normalized Pascal bit",
+    "impact": "The first fractional bit of C/N is zero exactly when the first Fermat displacement is 1 or 4. Every other eligible product gives one, so this bit can be obtained without evaluating C.",
+    "scope": "Distinct odd primes p < q < 2p and the reduced binomial at twice the integer square root of N. The rule concerns one normalized digit.",
+    "detail": "At rational thresholds a single weighted midpoint detects the small correction to an unknown factor-ratio comparison. At three halves it identified 18 real corrections and rejected 14 unsigned false positives.",
+    "sources": [
+      {
+        "label": "Exactly which information is public",
+        "href": "discoveries/which-pascal-remainder-thresholds-are-cheap-to-check.md"
+      },
+      {
+        "label": "Lean theorem and oriented correction",
+        "href": "PrimeFactors/PascalRatioThreshold.lean"
+      },
+      {
+        "label": "All direct comparisons",
+        "href": "experiments/pascal_ratio_threshold.py"
+      },
+      {
+        "label": "Certificate for 3,431",
+        "href": "proofs/pascal-three-halves-correction-3431.lean"
+      }
+    ]
+  },
+  {
     "id": "one-opposite-sign-euler-frequency-gives-the-gap",
     "category": "formulas",
     "title": "One public L-function frequency encodes the prime gap",
