@@ -2268,3 +2268,6 @@ import PrimeFactors.SparseComplementPopulation
 import PrimeFactors.ThreeBitComplementObstruction
 import PrimeFactors.TracePrimeCertificate
 import PrimeFactors.MixedTracePrimeCertificate
+import PrimeFactors.CyclicComplementCarryPositions
+import PrimeFactors.CyclicComplementPartners
+import PrimeFactors.SparseComplementDivisionBound

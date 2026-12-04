@@ -1,5 +1,15 @@
 [
   {
+    "id": "cyclic-gap-zero-slack-2839169",
+    "description": "The cyclic pair rule needs zero carries for the actual gap supports, yet leaves 84 potential divisors. The true primes occur at trials 54 and 56. Independent Fermat certification checks eleven midpoints.",
+    "n": "2839169",
+    "max_steps": 11,
+    "status": "complete",
+    "factors": ["1511", "1879"],
+    "remaining": [],
+    "fermat_steps": 11
+  },
+  {
     "id": "truncated-complement-bits-56792347",
     "description": "The low 13 product bits leave seven visible set bits. A nine-term product excludes complement bit position five on both sides. Independent Fermat certification checks ten midpoints.",
     "n": "56792347",

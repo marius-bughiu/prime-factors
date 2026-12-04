@@ -2,13 +2,19 @@
 
 import json
 from itertools import product
-from math import isqrt
+from math import comb, isqrt
 import unittest
 
 from experiments.sparse_complement_positions import FIXTURE, measure, positions
 
 
 class SparseComplementPositions(unittest.TestCase):
+    def test_sharp_menu_size(self):
+        low = sum(1 << i for i in (0, 10, 24, 38, 52, 66, 80, 94))
+        sizes = [len(positions(low, 128, 4*w) or []) for w in range(1, 5)]
+        self.assertEqual(sizes, [0, 7, 37, 69])
+        self.assertEqual(sum(comb(sizes[w-1], w-1) for w in (2, 3, 4)), 53067)
+
     def test_strict_cutoff_and_small_word_coverage(self):
         # 3*3 = 9 ≡ 1 mod 8. The original bit at 1 requires the escape branch.
         self.assertEqual(positions(1, 3, 4), [1])

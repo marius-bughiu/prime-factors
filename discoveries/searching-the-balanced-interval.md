@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two product residues reduce the search to one trial division on three selected 2,048-bit sparse-gap examples, and twelve on a fourth. The first-residue search alone is guaranteed to split every product satisfying the gap promise within 53,067 divisions at any width. [Uniform bound, cyclic carries and census](how-two-product-residues-restrict-sparse-gaps.md)
+
 The same low-bit test splits three constructed 2,048-bit products whose prime factors each have 1,021 set bits. On one product both simple sum tests fail and a true gap bit is lost to a carry. [Dense primes with sparse gaps](when-dense-prime-factors-have-sparse-gaps.md)
 
 The low product bits restrict the positions in both gaps below a power of two. At width 1,024 an explicit divisor also rules out every three-bit gap for a prime, leaving only 1,022 integer candidates with at most three gap bits. [Truncated carries and forced divisors](what-the-low-product-bits-reveal-about-sparse-complements.md)

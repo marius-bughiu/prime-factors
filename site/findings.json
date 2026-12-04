@@ -1,5 +1,57 @@
 [
   {
+    "id": "sparse-gap-53067-divisions",
+    "category": "gains",
+    "title": "Four bits in each prime gap guarantee a split in at most 53,067 divisions at any width",
+    "impact": "The bound covers every equal-width odd product with the stated gap structure. At width 1,024 it cuts the candidate menu from 177,911,294 to at most 53,067.",
+    "scope": "Each gap below the next power of two has at most four set bits. The guarantee counts arbitrary-precision divisions. This structure occurs for fewer than one in 2^1967 eligible random 2,048-bit semiprimes.",
+    "detail": "Eight visible low bits give the largest menu. A width-128 word attains the full size with 7, 666 and 52,394 choices of distinct interior positions. The example establishes sharpness for candidate-list size. A factor can occur earlier.",
+    "sources": [
+      {
+        "label": "Bound and scope",
+        "href": "discoveries/how-two-product-residues-restrict-sparse-gaps.md"
+      },
+      {
+        "label": "Lean completeness and attaining example",
+        "href": "PrimeFactors/SparseComplementDivisionBound.lean"
+      },
+      {
+        "label": "Full-width population",
+        "href": "PrimeFactors/SparseComplementPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "cyclic-sparse-gap-intersections",
+    "category": "gains",
+    "title": "A second product residue selects the first divisor on three constructed 2,048-bit examples",
+    "impact": "The cyclic pair test cut 18,300, 9,314 and 13,328 divisions to one each, after 50, 33 and 40 prefix checks. A fourth 2,048-bit example with a genuine cyclic carry takes twelve divisions and 1,046 prefix checks.",
+    "scope": "Both gaps below the next power of two have at most four set bits. In this rare family one division is an observed outcome. Across 2,219 eligible small prime pairs the median was 16 and the maximum was 157.",
+    "detail": "Modulo 2^h−1, the stripped gaps multiply to the public product residue. A proposed factor bit restricts every partner bit by its cyclic sum. At width 1,024 the pair constraint leaves exactly two candidates on three selected products, and 28 on the fourth.",
+    "sources": [
+      {
+        "label": "Residues, timings and census",
+        "href": "discoveries/how-two-product-residues-restrict-sparse-gaps.md"
+      },
+      {
+        "label": "Cyclic carry proof",
+        "href": "PrimeFactors/CyclicComplementCarryPositions.lean"
+      },
+      {
+        "label": "Partner intersections",
+        "href": "PrimeFactors/CyclicComplementPartners.lean"
+      },
+      {
+        "label": "Full-width carry certificate",
+        "href": "proofs/sparse-complement-cyclic-carry-2048.lean"
+      },
+      {
+        "label": "Small census counterexample",
+        "href": "#cyclic-gap-zero-slack-2839169"
+      }
+    ]
+  },
+  {
     "id": "dense-prime-sparse-gap-controls",
     "category": "gains",
     "title": "Low product bits split three constructed 2,048-bit products with dense prime factors",

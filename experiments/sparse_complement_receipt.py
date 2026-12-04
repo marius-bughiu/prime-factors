@@ -4,6 +4,7 @@ import json
 from math import gcd, prod
 from pathlib import Path
 
+from experiments.cyclic_complement_positions import measure as measure_cyclic
 from experiments.line_powers import trace_power
 from experiments.sparse_complement_positions import measure
 from scripts.factor import render_certificate, verify_file
@@ -93,20 +94,23 @@ def check_case(case):
     factors = sorted([factor, cofactor])
     if list(map(str, factors)) != case["factors"] or result != case["expected"]:
         raise ValueError(f"{case['id']}: unexpected factors or work counts")
+    cyclic = measure_cyclic(n)
+    if {cyclic.pop("factor"), cyclic.pop("cofactor")} != set(factors) or cyclic != case["expected_cyclic"]:
+        raise ValueError(f"{case['id']}: cyclic split or work counts differ from the fixture")
     proof = PROOF_DIR / (case["id"] + ".lean")
     proof.parent.mkdir(parents=True, exist_ok=True)
     proof.write_text(certificate(n, factors))
     verify_file(proof)
-    print(f"{case['id']}: {result['trials']} divisions, kernel-checked {proof.name}")
+    print(f"{case['id']}: {result['trials']} low-bit divisions, {cyclic['divisions']} cyclic divisions, kernel-checked {proof.name}")
 
 
 def main():
     cases = json.loads(FIXTURE.read_text())
     ids = {case["id"] for case in cases}
     expected_ids = {"sparse-complement-low-198", "sparse-complement-low-2048",
-                    "sparse-complement-mixed-2048", "sparse-complement-hidden-2048"}
+                    "sparse-complement-mixed-2048", "sparse-complement-hidden-2048", "sparse-complement-cyclic-carry-2048"}
     if ids != expected_ids or len(cases) != len(ids):
-        raise ValueError("Expected four separate sparse-complement controls")
+        raise ValueError("Expected five separate sparse-complement controls")
     for case in cases:
         check_case(case)
 
