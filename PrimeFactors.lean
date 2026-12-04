@@ -2272,3 +2272,8 @@ import PrimeFactors.CyclicComplementCarryPositions
 import PrimeFactors.CyclicComplementPartners
 import PrimeFactors.SparseComplementDivisionBound
 import PrimeFactors.NormalizedGapRecovery
+import PrimeFactors.QuadraticCollisionRows
+import PrimeFactors.ProjectedCollisionRowBound
+import PrimeFactors.SmallModulusCollisionRows
+import PrimeFactors.ProjectedResidualOrdering
+import PrimeFactors.BoundedSlopeMinimum

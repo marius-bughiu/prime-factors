@@ -1,5 +1,61 @@
 [
   {
+    "id": "quadratic-collision-row-weights",
+    "category": "formulas",
+    "title": "Two integer weights capture the factor information in a quadratic collision row",
+    "impact": "Rows with the same weights repeat a known relation at translated indices. One integer rounding selects the shortest representative of that direction. A public approximation supplies a nontrivial row with an explicit length bound.",
+    "scope": "The integer quadratic lattice of Gao, Feng, Hu and Pan with an invertible residue modulus and unit lane. The length bound depends on the interval width and coefficient cap.",
+    "detail": "In the 221 example, the polynomial 2x²+7x+30 produces a factor-sum relation and a modular power collision with gcd 13. The transfer to two-dimensional approximation preserves the familiar one-fifth search scale at classical parameter choices.",
+    "sources": [
+      {
+        "label": "Derivation and comparison",
+        "href": "discoveries/choosing-a-quadratic-collision-row-with-smaller-integers.md"
+      },
+      {
+        "label": "Row classification and power identity",
+        "href": "PrimeFactors/QuadraticCollisionRows.lean"
+      },
+      {
+        "label": "Public row-size bound",
+        "href": "PrimeFactors/ProjectedCollisionRowBound.lean"
+      }
+    ]
+  },
+  {
+    "id": "smaller-modulus-exact-collision-row",
+    "category": "gains",
+    "title": "A smaller rational approximation can select the exact best coefficient in a quadratic collision row",
+    "impact": "For 32 sampled lanes of a synthetic 2,048-bit input, a 410-bit denominator gave the same unique optimum as a 2,048-bit denominator. On one machine the approximation step took 0.511 ms versus 1.186 ms for all 32.",
+    "scope": "Unit lanes, positive coefficient bounded by K, with 2K<m and 2Kj²<N for the unique-optimum theorem. The optimization concerns one residual. The full search also has to visit the residue classes and find collisions.",
+    "detail": "A two-row certificate proves the minimum over every permitted coefficient, even though only two neighboring continued fractions are checked. At modulus 105, square-class sharing on a 34-bit product reduces 168 Euclidean divisions to 21 across 48 lanes.",
+    "sources": [
+      {
+        "label": "Algebra, bounds, external research and measured scope",
+        "href": "discoveries/choosing-a-quadratic-collision-row-with-smaller-integers.md"
+      },
+      {
+        "label": "Small-modulus proof",
+        "href": "PrimeFactors/SmallModulusCollisionRows.lean"
+      },
+      {
+        "label": "Unique residual ordering",
+        "href": "PrimeFactors/ProjectedResidualOrdering.lean"
+      },
+      {
+        "label": "Minimum certificate theorem",
+        "href": "PrimeFactors/BoundedSlopeMinimum.lean"
+      },
+      {
+        "label": "Kernel proof for 32 full-width lanes",
+        "href": "proofs/projected-row-sample-2048.lean"
+      },
+      {
+        "label": "Certified medium product",
+        "href": "#projected-collision-row-16000580003"
+      }
+    ]
+  },
+  {
     "id": "normalized-gap-shape-scale",
     "category": "formulas",
     "title": "Two supplied gap shapes recover the factors without searching their shifts",

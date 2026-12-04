@@ -1,5 +1,15 @@
 [
   {
+    "id": "projected-collision-row-16000580003",
+    "description": "Across all 100 unit classes modulo 101, smaller-modulus approximations match the full bounded residual minima. Class 13 and baby index ten give factor 100,003 by a modular-power gcd. Independent Fermat verification uses 3,509 midpoints.",
+    "n": "16000580003",
+    "max_steps": 3509,
+    "status": "complete",
+    "factors": ["100003", "160001"],
+    "remaining": [],
+    "fermat_steps": 3509
+  },
+  {
     "id": "equal-normalized-gap-scales-532409",
     "description": "Supplied odd gap shapes 109 and 29 below 1,023 yield a common scale of four from a square root of 115,886. The product-only two-adic scale is eight. Independent Fermat verification takes eighteen midpoints.",
     "n": "532409",
