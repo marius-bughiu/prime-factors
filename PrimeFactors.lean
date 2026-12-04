@@ -2384,3 +2384,4 @@ import PrimeFactors.PascalReadingSurvivors
 import PrimeFactors.PascalMenuPrimeCandidates
 import PrimeFactors.PascalIntervalHistogram
 import PrimeFactors.PascalMagnitudeObservation
+import PrimeFactors.PascalIntervalMinimum

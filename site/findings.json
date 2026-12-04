@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-interval-survivor-floor",
+    "category": "limits",
+    "title": "One local reading always leaves more than 2¹⁰¹⁵ integers in the full balanced interval",
+    "impact": "Even knowing all five exact factor residues leaves at least 2⁹⁹⁸ odd candidate integers in this interval for every eligible 2,048-bit product.",
+    "scope": "Uses the ratio bound p < q < 2p and counts candidates between √N and √(2N) coprime to all five menu primes. A known common bit width can shorten this interval. The bound counts integers including composites.",
+    "detail": "One true class modulo 31 still gives 177,408 compatible classes per wheel period. At 96,409 the deliberately smaller test interval has only 52 eligible integers and all five readings together retain just the prime 421.",
+    "sources": [
+      {
+        "label": "Explanation and interval assumptions",
+        "href": "discoveries/how-many-integers-a-pascal-reading-must-leave.md"
+      },
+      {
+        "label": "Lean candidate bounds",
+        "href": "PrimeFactors/PascalIntervalMinimum.lean"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-interval-minimum-96409.lean"
+      }
+    ]
+  },
+  {
     "id": "binomial-magnitude-ambiguity",
     "category": "limits",
     "title": "Even the first 10³¹¹ bits of a full-width binomial can leave every remainder possible",

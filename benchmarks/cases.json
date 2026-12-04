@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-interval-minimum-96409",
+    "description": "At this bounded ratio interval the five true labels jointly isolate 421 among 52 eligible integers.",
+    "n": "96409",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["229", "421"],
+    "remaining": [],
+    "fermat_steps": 15
+  },
+  {
     "id": "binomial-magnitude-15347",
     "description": "A 1,814-bit unreduced coefficient at 15,347 is congruent to 2 modulo 7. Dropping its lowest 17 bits leaves all possible remainders modulo the input.",
     "n": "15347",
