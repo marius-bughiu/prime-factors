@@ -1,5 +1,31 @@
 [
   {
+    "id": "any-prefix-and-suffix-totaling-1022-bits-leaves-three-candidates",
+    "category": "formulas",
+    "title": "Any 1,022 leading and trailing bits of the Pascal remainder leave at most three guesses",
+    "impact": "For 2,048-bit products of two 1,024-bit primes, the measured bits can be split between the ends in any proportion. At most four integers enter the multiplication test and at most three need divisibility checks.",
+    "scope": "The bits are supplied from the canonical remainder after reduction by the public product. Efficient acquisition from the product remains open.",
+    "detail": "At 8,549 the actual remainder leaves 95, 99 and 103. With 511 bits from each end on an existing full-width fixture, three candidates also survived. Known factors supplied the digits only in the full-width replay.",
+    "sources": [
+      {
+        "label": "List construction, proof and controls",
+        "href": "discoveries/combining-leading-and-trailing-pascal-bits.md"
+      },
+      {
+        "label": "Lean candidate bound",
+        "href": "PrimeFactors/PascalResidueMixed.lean"
+      },
+      {
+        "label": "All 1,023 ways of splitting the readings",
+        "href": "experiments/pascal_residue_mixed.py"
+      },
+      {
+        "label": "Certificate for 8,549",
+        "href": "proofs/mixed-pascal-bits-8549.lean"
+      }
+    ]
+  },
+  {
     "id": "when-the-top-binary-guess-is-guaranteed-and-a-cheaper-readout",
     "category": "gains",
     "title": "A public scale reduces a constructed 2,048-bit split to an 86-bit square root",

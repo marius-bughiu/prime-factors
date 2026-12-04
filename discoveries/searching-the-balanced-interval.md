@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Any combination of leading and trailing bits of the canonical Pascal remainder totaling 1,022 bits leaves at most three candidate integers for the larger prime of a full-width product. An existing certified example reaches three at 511 bits from each end. [Mixed precision and true observation costs](combining-leading-and-trailing-pascal-bits.md)
+
 An explicit family guarantees that the greatest zero-split residual succeeds. On a freshly constructed 2,048-bit example, reading a binary scale directly from the product reduced the square-root operand from 2,008 bits to 86. The normalized formula also explains other hits in the same model. [Family theorem, stronger comparison and new factor certificate](when-the-top-zero-split-residual-is-guaranteed.md)
 
 One integer square root of the product gives the first normalized bit of the new Pascal remainder. Other rational thresholds equal a factor-ratio comparison with a small correction detectable at a single weighted midpoint. [Which digits can be measured directly](which-pascal-remainder-thresholds-are-cheap-to-check.md)

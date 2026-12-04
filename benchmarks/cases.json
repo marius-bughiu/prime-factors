@@ -1,5 +1,15 @@
 [
   {
+    "id": "mixed-pascal-bits-8549",
+    "description": "Four leading bits and one trailing bit of the canonical remainder 5068 leave the three guesses 95, 99 and 103 for this 14-bit product.",
+    "n": "8549",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["83", "103"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "deficit-family-224132351",
     "description": "A bounded member of the coefficient family exposing a top zero-split residual; ordinary consecutive Fermat takes five midpoint tests.",
     "n": "224132351",
