@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+At the first positive doubling probe, reading each scale in ascending order and its falling entry first guarantees that the first gcd above one equals the smaller prime. On 3,337 the two readings are 47 and 3,337. This saves the bisection when actual gcds are available. [Order, sharp endpoint and direct checks](which-pascal-gcd-to-read-at-a-positive-column.md)
+
 On $803=11\cdot73$, all four Pascal tests miss at the balanced search cap 267. Doubling from one brackets the first hit at 33 between 32 and 64. The proof covers every ratio of distinct primes and counts the decisions needed to locate the transition. [Doubling bound and actual probes](how-doubling-brackets-the-first-pascal-hit.md)
 
 For a fixed product of two 1,024-bit primes, three public random multipliers give a sign predicate with probability at most $2^{-171}$ of also accepting a false prime of that width, using the published complete character-sum bound. It still needs a candidate. On the smaller example 188 Jacobi checks compared with 78 direct remainder tests. [Probability and measured work](how-many-prime-candidates-pass-random-multiplier-signs.md)

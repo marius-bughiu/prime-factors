@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-first-nonunit-gcd",
+    "category": "gains",
+    "title": "Reading the falling Pascal entry first recovers the smaller prime at a positive probe",
+    "impact": "The first positive doubling probe already gives a proper divisor, saving the bisection when the actual gcds are available.",
+    "scope": "For a product of distinct primes p < q, scales are read in ascending order up to B < p and the column must be below p². Direct binomial evaluation can still dominate the search.",
+    "detail": "At column 2,048 on 3,337 the falling gcd is 47 and the rising gcd is the entire input. At the endpoint p² even an entire menu can miss both proper factors.",
+    "sources": [
+      {
+        "label": "Order proof and endpoint counterexample",
+        "href": "discoveries/which-pascal-gcd-to-read-at-a-positive-column.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/PascalMenuProperGcd.lean"
+      },
+      {
+        "label": "20,460 direct menu checks",
+        "href": "tests/test_pascal_menu_proper_gcd.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-doubling-any-ratio",
     "category": "formulas",
     "title": "Doubling finds the first Pascal transition at every prime ratio",

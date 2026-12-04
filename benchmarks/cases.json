@@ -1,5 +1,15 @@
 [
   {
+    "id": "ordered-pascal-probe-3337",
+    "description": "The first positive power-of-two probe with one scale has gcds 47 and 3,337, in that order. The falling coefficient gives the smaller prime at once.",
+    "n": "3337",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["47", "71"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "doubling-pascal-probes-803",
     "description": "The balanced search cap 267 misses on 11 times 73. Doubling and bisection find column 33 after 12 menu decisions, and the raw probe at 64 already contains 11.",
     "n": "803",

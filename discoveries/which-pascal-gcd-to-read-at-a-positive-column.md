@@ -1,0 +1,18 @@
+# Which Pascal gcd gives the smaller prime at a positive column?
+
+At any positive probe below the square of the smaller prime, **the first gcd greater than one is exactly the smaller prime** if the scales are read in ascending order and the falling entry is read first. For $35=5\cdot7$, one scale first answers yes at column 10. Doubling probes $1,2,4,8,16$ reach their first yes at 16, where the two gcds are $5$ and $35$. The column number itself is coprime to 35. A reader with access to the actual entries gets the factor at this probe, without narrowing the position to 10. [Formal theorem](../PrimeFactors/PascalMenuProperGcd.lean) · [Direct binomial controls](../tests/test_pascal_menu_proper_gcd.py)
+
+Fix distinct primes $p<q$, their public product $N$, a scale budget $1\le B<p$, and a column $k<p^2$. At each scale $a=1,\ldots,B$, take gcds with $N$ in this order.
+
+1. The falling coefficient $\binom{aN-1}{k}$.
+2. The rising coefficient $\binom{aN+k}{k}$.
+
+A probe is positive if at least one gcd exceeds one. Earlier work computed the first positive column from a near equality between multiples of the factors. The order result applies to *every* positive column in the stated range and to every ratio $q/p$. Since the first positive column $T$ satisfies $(B+1)T\le p^2$, the first power of two at or above $T$ is below $2T\le p^2$. [Thresholds for both streams](../PrimeFactors/PascalTwoSidedThreshold.lean) · [Doubling bound](../PrimeFactors/PascalDoublingSearch.lean)
+
+To see why the order matters, consider a coefficient divisible by $q$. If it is falling, write $ap=bq+d$ with $b=\lfloor ap/q\rfloor$ and $d=ap\bmod q$. The hit implies $qd\le k<p^2$, hence $0<d<p$ and $0<b<a$. At scale $b$ the rising $p$ threshold is $pd<qd$. If the original coefficient is rising, write $ap+d=bq$ with $b=\lceil ap/q\rceil$ and $d=q-(ap\bmod q)$. This time $0<b\le a$, and scale $b$ has a falling $p$ hit at $pd$. If $b=a$, then $d=a(q-p)<p$, so scale one already has a falling $p$ hit at $p(q-p)$. Only the first scale can therefore require the falling-before-rising ordering. In both cases the $p$ hit is earlier in the public reading order. The first gcd greater than one therefore divides $N$ and contains $p$ alone. [Directed reflections and first gcd](../PrimeFactors/PascalMenuProperGcd.lean)
+
+Both aspects of the order can matter. For $N=35$, $B=3$, $k=8$, the three pairs of gcds are $(1,1),(1,5),(35,1)$. Starting with the last scale gives the whole input. At $N=143$ and $k=32$, scale one returns $(11,13)$, so choosing the other direction can return the larger prime. The strict endpoint is also needed for a uniform guarantee. At $N=15$, $B=2$, $k=9=3^2$, the pairs are $(1,1),(15,1)$, with neither factor exposed. Exhaustive integer binomials covered 20,460 menus from 45 prime pairs, including 17,757 positive menus below $p^2$. [Examples and exhaustive comparisons](../tests/test_pascal_menu_proper_gcd.py)
+
+On $3337=47\cdot71$ with one scale, every power-of-two probe through 1,024 gives two unit gcds. Column 2,048 returns 47 on the falling coefficient and 3,337 on the rising coefficient. The falling coefficient alone therefore resolves the split at this probe. [Exact power-of-two control](../tests/test_pascal_menu_proper_gcd.py)
+
+The order can save the remaining entries of a positive probe and the follow-up probes used to find the exact transition. Each entry still needs to be evaluated or supplied. For small fixed $B$ and 1,024-bit factors the transition can occur at an enormous column. A direct coefficient recurrence costs work proportional to the column number. [Cost of the individual Pascal probes](how-many-pascal-columns-a-two-sided-search-needs.md)
