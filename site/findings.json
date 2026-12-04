@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-integral-shift-information",
+    "category": "formulas",
+    "title": "Integer combinations of Pascal shifts retain the gap between balanced primes",
+    "impact": "There is exactly one finite cyclic component. Its order for balanced primes is twice the factor gap, which would determine both primes if measured.",
+    "scope": "For any p<q the finite order is the product of the base-p digits of q−1 after adding one to each. The balanced gap formula assumes q<2p. Direct construction reads all N mask entries.",
+    "detail": "At 51=3·17 the integer quotient has two free coordinates and a finite component of order 12. This unbalanced control has all 51 entries checked, and an independent 51-by-51 matrix computation verifies the diagonal.",
+    "sources": [
+      {
+        "label": "Integer coordinates, examples and costs",
+        "href": "discoveries/what-integer-information-the-pascal-mask-retains.md"
+      },
+      {
+        "label": "Lean quotient decomposition",
+        "href": "PrimeFactors/PascalIntegralCokernel.lean"
+      },
+      {
+        "label": "Independent Smith forms and minors",
+        "href": "tests/test_pascal_integral_cokernel.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-mask-orders-every-field",
     "category": "limits",
     "title": "Binary arithmetic shortens the Pascal recurrence by at most one",

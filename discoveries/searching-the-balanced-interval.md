@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For balanced primes $p<q<2p$, the finite part of the integer quotient formed from all rotations of the Pascal unit mask has order $2(q-p)$. Knowing that one integer gives the factor gap. The integer quotient is proved for every ratio, and a direct construction needs all $N$ mask entries. [Integer decomposition and measured small examples](what-integer-information-the-pascal-mask-retains.md)
+
 Across every coefficient field, the shortest cyclic recurrence for the Pascal unit decisions has one of two orders, $N-p$ and $N-p+1$. Binary arithmetic gives $N-p$ on equal-width primes. On $2041=13\cdot157$ the order drops only in characteristic 13, which divides the number of live blocks. [Exact orders by characteristic](does-binary-arithmetic-shorten-the-pascal-recurrence.md)
 
 For two 1,024-bit primes, the first 2,047 positive zeros of their missing Euler factors alternate between the larger and smaller factor. The ordering is predetermined. At rank 2,047, distinguishing neighboring odd candidate values near $2^{1024}$ still requires timing error below about $2^{-1030}$. [Ordered zeros and measurement precision](when-the-first-euler-zeros-change-order.md)

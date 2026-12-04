@@ -1,0 +1,39 @@
+# What integer information do the rotations of the Pascal mask retain?
+
+At $51=3\cdot17$, the 51 rotations of the Pascal unit mask leave **two independent integer coordinates and one residue modulo 12**. Together, these three quantities decide whether a target vector is an integer combination of the rotations. Over the rationals, the residue disappears. The example was chosen to make its order visible, including the factor $4$ in $12$. [Direct integer checks](../tests/test_pascal_integral_cokernel.py)
+
+For distinct primes $p<q$, put $N=pq$ and form the binary vector $w$ with $w_j=1$ when $\binom{N-1}{j}$ is coprime to $N$, and $w_j=0$ otherwise. Let $A$ be the $N$-by-$N$ matrix whose columns are all cyclic rotations of $w$. Write the base-$p$ digits of $q-1$ as $d_0,d_1,\ldots$ and put $M=\prod_i(d_i+1)$. Then
+
+$$\mathbb Z^N/A\mathbb Z^N\ \cong\ \mathbb Z^{p-1}\oplus\mathbb Z/M\mathbb Z.$$
+
+Consequently the integer Smith diagonal consists of $N-p$ ones, one $M$, and $p-1$ zeros. The additive quotient is the Lean result. The diagonal description follows by the classification of finitely generated abelian groups. The result holds at every ratio $q/p$. [Integral quotient](../PrimeFactors/PascalIntegralCokernel.lean) · [Lucas digit product](../PrimeFactors/PascalLucasBlockProduct.lean)
+
+For **balanced primes** $p<q<2p$, the two digits of $q-1=p+(q-p-1)$ give $M=2(q-p)$. Knowing the order of the finite subgroup therefore supplies the factor gap $g=M/2$. The prime sum is then $\sqrt{4N+g^2}$, which recovers both factors. On $35$, the measured order 4 gives gap 2 and sum 12, yielding 5 and 7. [Balanced specialization](../PrimeFactors/PascalIntegralCokernel.lean) · [Measured orders](../tests/test_pascal_integral_cokernel.py)
+
+## Which vectors can the shifts generate?
+
+Given a target vector $v$, let $S_i=\sum_{j\equiv i\pmod p}v_j$ for $0\le i<p$. Its quotient coordinates are
+
+$$
+\big(S_0-S_{p-1},\ldots,S_{p-2}-S_{p-1},\ S_{p-1}\bmod M\big).
+$$
+
+Thus the integral span contains $v$ exactly when the $p$ sums agree and their common value is divisible by $M$. To see the connection with polynomial division, encode $v$ by $V(X)=\sum_j v_jX^j$ and write $V=G_p Q+R$, with $G_p=1+X+\cdots+X^{p-1}$ and $\deg R<p-1$. Modulo $G_p$, $X^p=1$ and $X^{p-1}=-(1+\cdots+X^{p-2})$. The coefficients of $R$ are precisely the displayed differences. Evaluating at one gives $pQ(1)=V(1)-R(1)=pS_{p-1}$, so $Q(1)=S_{p-1}$. [Quotient coordinates](../PrimeFactors/PascalIntegralCokernel.lean)
+
+At $N=51$, $e_i$ denotes the vector with a single one at position $i$, starting at zero. The classes of $e_0$ and $e_1$ have free coordinates $(1,0)$ and $(0,1)$, both with residue zero. The vector $h=e_0+e_1+e_2$ has coordinates $(0,0,1\bmod12)$. Exactly the multiples $12h,24h,\ldots$ among its positive multiples are generated. The difference $e_3-e_0$ is generated as well. [Explicit integer combinations](../tests/test_pascal_integral_cokernel.py)
+
+## An integer certificate on 51
+
+The actual binomial gcds give twelve occupied blocks of width three, beginning at block numbers $0,1,3,4,6,7,9,10,12,13,15,16$. Let $P(Y)$ be the sum of those twelve monomials. The mask polynomial is $G_3(X)P(X^3)$, and $16=(121)_3$ gives $M=2\cdot3\cdot2=12$.
+
+Take $B(Y)=1+Y+Y^2+Y^4+Y^6+Y^8+Y^{10}+Y^{12}+Y^{14}+Y^{16}$ and $H(Y)=1+\cdots+Y^{16}$. Exact cyclic convolution gives $PB=1+7H$ modulo $Y^{17}-1$. At $Y=X^3$, multiplying the mask by $(X-1)B(X^3)$ therefore gives $X^3-1$ modulo $X^{51}-1$, an explicit lift of $e_3-e_0$. Also $PH=12H$, so $P(12B-7H)=12$ in the same block ring. Multiplying the mask by $(12B-7H)(X^3)$ gives $12G_3(X)$ and lifts $12h$. Rotating the first lift permits any integer transfer inside a residue class, while the second changes the common class sum by 12. [Verified cyclic products](../tests/test_pascal_integral_cokernel.py)
+
+Independent integer row and column operations recover the predicted Smith form at $N=6,15,35,51,85$. At 51 the leading minors of sizes 48 and 49 have determinants 5 and 12. Hence the gcd of all size-48 minors divides both 5 and 12 and must be 1. At 6, enumerating all 923 nonempty square minors gives determinantal divisors $1,1,1,1,2,0$. [Matrix and minor controls](../tests/test_pascal_integral_cokernel.py)
+
+A matched control shows what depends on the Pascal entries. At $N=21$ the actual occupied blocks are $0,3,6$, and the torsion has order 3. Replacing them by $0,1,3$ keeps the width, number of ones and two free coordinates. This artificial word instead has eight factors $\mathbb Z/2$ and one $\mathbb Z/6$. The Lucas factorization constrains the integral answer beyond the block count. [Matched Smith diagonals](../tests/test_pascal_integral_cokernel.py)
+
+## Relation to earlier work and cost
+
+Noferini and Williams proved that a common monic polynomial factor splits a zero block from a companion matrix, and that a resultant gives the remaining determinant. Their later work treats invariant factors of circulants generated by products of cyclotomic polynomials, which includes this mask after the Lucas factorization. The calculation here identifies the surviving integer residue and gives its coordinates for the particular binomial word. [Theorem A and Corollary B, 2021](https://arxiv.org/pdf/1908.07331#page=2) · [Corollary 2.7, 2026 preprint](https://arxiv.org/pdf/2610.19205)
+
+Knowing the rational nullity of the shift matrix gives $p$ by adding one. Its integral quotient additionally gives $M$, and the digit formula for $M$ uses the factor labels. Our direct control starts from $N$ alone, builds all $N$ mask entries, and stores $N^2$ integer matrix entries. At 51 this means 51 binomial gcds and 2,601 matrix entries. The baseline verifies the factors by trial division with zero Fermat steps. For a 2,048-bit input, even writing the full mask takes at least $2^{2047}$ entries. A faster way to obtain these invariants from the product remains open. [Earlier rational recurrence](../PrimeFactors/PascalMaskDenominator.lean) · [Bounded integer implementation](../tests/test_pascal_integral_cokernel.py)

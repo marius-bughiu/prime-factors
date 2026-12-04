@@ -2188,3 +2188,4 @@ import PrimeFactors.PascalLucasBlockProduct
 import PrimeFactors.PascalCyclotomicUnits
 import PrimeFactors.PascalFieldDenominator
 import PrimeFactors.PascalMaskCharacteristics
+import PrimeFactors.PascalIntegralCokernel
