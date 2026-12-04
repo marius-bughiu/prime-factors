@@ -1,5 +1,15 @@
 [
   {
+    "id": "integer-scale-split-136992161",
+    "description": "The only successful scales among the divisors of N+1 are 93 and 186. The ordinary factor benchmark takes 665 Fermat midpoints.",
+    "n": "136992161",
+    "max_steps": 1000,
+    "status": "complete",
+    "factors": ["8369", "16369"],
+    "remaining": [],
+    "fermat_steps": 665
+  },
+  {
     "id": "native-binomial-menu-20291",
     "description": "The unreduced binomial is divisible by all moduli through 16, yet the true remainder ends in three ones.",
     "n": "20291",

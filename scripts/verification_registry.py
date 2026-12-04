@@ -146,6 +146,7 @@ CHECKS = (
           (), True, ('pascal-raw-collision-first-124.lean', 'pascal-raw-collision-second-124.lean')),
     experiment('binary_split_multipliers', data=()),
     experiment('binary_split_scale_population', data=()),
+    experiment('binary_split_all_scales', data=()),
     Check('binary-split-signed-subscales', ('python3', '-m', 'experiments.binary_split_signed_scales', '--check'),
           ('benchmarks/weighted-crowding.json', 'benchmarks/sparse-complement-positions.json'), True,
           ('binary-split-signed-subscale-2048.lean',)),

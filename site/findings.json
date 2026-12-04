@@ -1,5 +1,31 @@
 [
   {
+    "id": "all-integer-scale-gap-bound",
+    "category": "limits",
+    "title": "Trying every divisor of N+1 still covers fewer than one in 2⁴⁸⁵ eligible pairs",
+    "impact": "The prime pair specifies the exact set of successful scales. The full-width bound even grants the complete factorization of N+1.",
+    "scope": "Exact-square tests in both orientations on distinct 1,024-bit prime pairs with a 2,048-bit product. Obtaining the divisors has a separate cost.",
+    "detail": "At 136,992,161 only scales 93 and 186 succeed. The first takes 14 square tests with the divisors supplied, against 665 ordinary Fermat midpoints. In the complete 14-bit census 22,799 of 228,713 pairs admit an integer scale.",
+    "sources": [
+      {
+        "label": "Scope and comparison",
+        "href": "discoveries/what-every-divisor-of-the-neighbor-can-recover.md"
+      },
+      {
+        "label": "GCD criterion and population proof",
+        "href": "PrimeFactors/BinarySplitAllScales.lean"
+      },
+      {
+        "label": "Independent census",
+        "href": "experiments/binary_split_all_scales.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/integer-scale-split-136992161.lean"
+      }
+    ]
+  },
+  {
     "id": "unreduced-binomial-65536-zeros",
     "category": "limits",
     "title": "65,536 matching native binomial readings still leave opposite reduced endings",
