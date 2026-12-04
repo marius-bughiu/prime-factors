@@ -1,5 +1,31 @@
 [
   {
+    "id": "two-sided-pascal-menu",
+    "category": "formulas",
+    "title": "Several Pascal rows shorten the first factor-revealing column",
+    "impact": "The gcd of the first matching column and the product gives the smaller prime. Four scales move that column from 954 to 53 on the selected example.",
+    "scope": "For N=pq with p<q<2p and a scale budget 1≤B<p. The proof bounds the column by N/(B+1). Evaluating a column can still be expensive.",
+    "detail": "On 3,763, nine yes/no decisions used 72 binomial evaluations across eight rows. The example uses 3·71−4·53=1, and ordinary Fermat search succeeds on its first square test.",
+    "sources": [
+      {
+        "label": "Search and measured work",
+        "href": "discoveries/how-many-pascal-columns-a-two-sided-search-needs.md"
+      },
+      {
+        "label": "Competing thresholds",
+        "href": "discoveries/where-the-two-scaled-pascal-rows-first-hit.md"
+      },
+      {
+        "label": "Lean menu proof",
+        "href": "PrimeFactors/PascalTwoSidedMenu.lean"
+      },
+      {
+        "label": "Lean threshold proof",
+        "href": "PrimeFactors/PascalTwoSidedThreshold.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-weight-prefix-criterion",
     "category": "formulas",
     "title": "A divisibility test classifies all weights that reduce a prefix to one endpoint",

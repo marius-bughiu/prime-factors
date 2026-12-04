@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $3763=53\cdot71$, four scales and two Pascal row directions move the first factor-revealing column from 954 to 53. For every $p<q<2p$, the first hit among these rows has gcd $p$ with the product. Computing the small example by bisection used 72 binomial evaluations. Ordinary Fermat search found the factors on its first square test. [First column and query costs](how-many-pascal-columns-a-two-sided-search-needs.md)
+
 A weighted polynomial prefix reduces universally to its endpoint precisely when each prefix length divides its scaled weight total. Alternating signs through length 9 need multiplier 315. [Characterization and first-prime controls](which-weights-collapse-every-pascal-prefix.md)
 
 Giving all unit Pascal entries one polynomial label and all nonunits another is possible modulo $N=pq$ exactly when the larger prime divides the label difference. Any distinct labels already encode that prime. [Classification, square precision and controls](can-a-polynomial-encode-the-pascal-unit-count.md)
