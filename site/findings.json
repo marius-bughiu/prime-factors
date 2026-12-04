@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-three-digit-reduced-denominator",
+    "category": "limits",
+    "title": "Three early Pascal digits can be ruled out through column 466",
+    "impact": "The exact coefficient sizes exclude one more column for every product of two 1,024-bit primes.",
+    "scope": "Digits at positions zero, one and two of differences between signed entries in Pascal row N−1. The proof leaves the outcome at column 467 open.",
+    "detail": "At column nine the common denominator falls from 30,240 to 10,080. At columns 465 through 467 it stays the same, and the gain comes from bounding the coefficients themselves. The all-horizon odd-prime formula has a paper proof and an independent arithmetic check through 2,048.",
+    "sources": [
+      {
+        "label": "Arithmetic and formalization scope",
+        "href": "discoveries/when-reciprocals-cancel-in-pascal-digits.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/PascalReducedDenominator.lean"
+      },
+      {
+        "label": "Independent exact controls",
+        "href": "tests/test_pascal_reduced_denominator.py"
+      }
+    ]
+  },
+  {
     "id": "bounded-pascal-weight-classification",
     "category": "limits",
     "title": "Only weights that settle to a balanced constant tail work at every length",

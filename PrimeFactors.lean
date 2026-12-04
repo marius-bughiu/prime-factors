@@ -2178,3 +2178,4 @@ import PrimeFactors.PascalWeightCriterion
 import PrimeFactors.PascalTwoSidedThreshold
 import PrimeFactors.PascalTwoSidedMenu
 import PrimeFactors.PascalBoundedWeights
+import PrimeFactors.PascalReducedDenominator

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For two 1,024-bit primes, the first three base-product digits of every signed Pascal difference through column 466 are zero or coprime to the product. A tighter coefficient bound gains one column. Denominator cancellation helps a smaller chosen example, where all 45 intervals through column nine satisfy the exclusion. [Denominator cancellation and the full-width cutoff](when-reciprocals-cancel-in-pascal-digits.md)
+
 For bounded integer weights, one multiplier works for every Pascal prefix exactly when the weights eventually equal a constant and their earlier deviations from that constant sum to zero. This excludes every nonconstant periodic or two-valued choice. The three-valued example on 3,139 deliberately picks index 43 in advance. [Exact classification of bounded weights](which-bounded-pascal-weights-work-at-every-length.md)
 
 On $3763=53\cdot71$, four scales and two Pascal row directions move the first factor-revealing column from 954 to 53. For every $p<q<2p$, the first hit among these rows has gcd $p$ with the product. Computing the small example by bisection used 72 binomial evaluations. Ordinary Fermat search found the factors on its first square test. [First column and query costs](how-many-pascal-columns-a-two-sided-search-needs.md)
