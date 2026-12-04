@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-binary-mask-exact-gcd",
+    "category": "formulas",
+    "title": "A gcd on the packed Pascal mask gives the smaller prime as a bit length",
+    "impact": "The gcd with 2^N−1 always equals 2^p−1. Its binary length is the smaller prime p.",
+    "scope": "Products of distinct primes at all ratios. The input to the gcd includes a binary word of exactly N bits. For a 1,024-bit smaller prime, every positive modulus of at most 1,024 bits is coprime to this gcd.",
+    "detail": "At 517=11·47 the binary gcd is 2,047. The arbitrary-base proof also accounts for a factor shared by the number of live blocks and the base minus one. Computing the packed readout cheaply from N remains open.",
+    "sources": [
+      {
+        "label": "Packed word, precision and scope",
+        "href": "discoveries/what-a-packed-pascal-mask-reveals.md"
+      },
+      {
+        "label": "Lean gcd theorem",
+        "href": "PrimeFactors/PascalPackedMask.lean"
+      },
+      {
+        "label": "Direct binomial controls",
+        "href": "tests/test_pascal_packed_mask.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-integral-shift-information",
     "category": "formulas",
     "title": "Integer combinations of Pascal shifts retain the gap between balanced primes",

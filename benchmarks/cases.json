@@ -1,5 +1,15 @@
 [
   {
+    "id": "packed-pascal-mask-517",
+    "description": "The 517-bit binary mask on 11·47 has common divisor 2,047 with 2^517−1. Two other bases check the contribution of the 15 live blocks. Trial division finds the factors separately.",
+    "n": "517",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["11", "47"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "integral-pascal-cokernel-51",
     "description": "The 51 rotated Pascal unit masks leave two free coordinates and one residue modulo twelve. Independent exact integer operations compute the full Smith diagonal. Trial division certifies 3 and 17.",
     "n": "51",

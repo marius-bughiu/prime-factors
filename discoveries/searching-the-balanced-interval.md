@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $517=11\cdot47$, the packed binary Pascal unit mask has gcd $2047=2^{11}-1$ with $2^{517}-1$. The formula gives the smaller prime from the gcd’s bit length at every ratio. The full packed word has $N$ bits; every modulus with at most 1,024 bits misses this gcd when the smaller prime has 1,024 bits. [Packed integer and exact cost](what-a-packed-pascal-mask-reveals.md)
+
 For balanced primes $p<q<2p$, the finite part of the integer quotient formed from all rotations of the Pascal unit mask has order $2(q-p)$. Knowing that one integer gives the factor gap. The integer quotient is proved for every ratio, and a direct construction needs all $N$ mask entries. [Integer decomposition and measured small examples](what-integer-information-the-pascal-mask-retains.md)
 
 Across every coefficient field, the shortest cyclic recurrence for the Pascal unit decisions has one of two orders, $N-p$ and $N-p+1$. Binary arithmetic gives $N-p$ on equal-width primes. On $2041=13\cdot157$ the order drops only in characteristic 13, which divides the number of live blocks. [Exact orders by characteristic](does-binary-arithmetic-shorten-the-pascal-recurrence.md)
