@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Given one reduced binomial reading at a small prime of our choice, the product-dependent rule identifies one factor residue in 63.04% of uniform cases. The best fixed choice reaches 50.39%. The same comparison transfers conditionally to two specified prime intervals. [Choosing one of five binomial readings](choosing-one-of-five-binomial-readings.md).
+
 Across all product classes modulo a prime ℓ above three, exactly (ℓ²−1)/3 local product-and-label pairs are impossible. The other three fiber counts and the frequencies seen by actual unit inputs are exact as well. [Histogram and independent CRT check](how-many-pascal-labels-have-each-number-of-roots.md)
 
 At ordinary odd primes the first binomial digit does all of the local filtering. Every higher digit above an attainable first digit occurs in the field model. At the exceptional prime 5 for 40,913 only three fourth-digit refinements of the exceptional branch survive. [All-precision proof and controls](which-pascal-readings-lift-to-all-prime-powers.md)

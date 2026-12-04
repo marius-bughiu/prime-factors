@@ -2374,3 +2374,9 @@ import PrimeFactors.BinarySplitAllScales
 import PrimeFactors.PascalReadingPrimePowers
 import PrimeFactors.PascalReadingUniformClass
 import PrimeFactors.PascalReadingGlobalLabels
+import PrimeFactors.PascalFiveClassChooser
+import PrimeFactors.PascalFiveChoiceAggregation
+import PrimeFactors.PascalFiveFixedChoice
+import PrimeFactors.PascalReadingScoreTable
+import PrimeFactors.PascalMenuPrimePopulation
+import PrimeFactors.PascalFiveChoiceRate

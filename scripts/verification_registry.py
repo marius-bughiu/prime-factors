@@ -136,6 +136,7 @@ CHECKS = (
     experiment('pascal_odd_prime_menu', data=()),
     experiment('pascal_reading_curve', data=()),
     experiment('pascal_global_labels', data=()),
+    experiment('pascal_five_choice_rate', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

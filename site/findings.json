@@ -1,5 +1,31 @@
 [
   {
+    "id": "five-prime-choice-rate",
+    "category": "gains",
+    "title": "Choosing the observation prime raises one-read local success from 50.39% to 63.04%",
+    "impact": "The product tells us which of five small primes offers the best chance to identify a single residue of the larger factor from one supplied binomial reading.",
+    "scope": "Exact for uniform unit-class pairs modulo 6,678,671. For two specified 1,024-bit prime intervals the relative error is at most 2⁻²³⁹ under explicit progression estimates implied by Dirichlet GRH.",
+    "detail": "For 5,723 = 59 × 97 the rule chooses 29. The observed value singles out 97 ≡ 10 modulo 29. Modulo 17 two classes survive and modulo 31 three survive. Computing the reading efficiently from the product remains open.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/choosing-one-of-five-binomial-readings.md"
+      },
+      {
+        "label": "Lean rate theorem",
+        "href": "PrimeFactors/PascalFiveChoiceRate.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/pascal_five_choice_rate.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/five-prime-choice-5723.lean"
+      }
+    ]
+  },
+  {
     "id": "all-odd-binomial-ambiguity-classes",
     "category": "formulas",
     "title": "Count every impossible, unique, two-way and three-way reading",

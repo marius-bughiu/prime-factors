@@ -1,5 +1,15 @@
 [
   {
+    "id": "five-prime-choice-5723",
+    "description": "A choice of modulus 29 singles out the larger factor's residue. Compare the outcomes modulo 17 and 31.",
+    "n": "5723",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["59", "97"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "three-binomial-input-classes-3239",
     "description": "The doubled binomial label has three possible factor classes modulo eleven, of which 2 is the actual larger-prime residue.",
     "n": "3239",
