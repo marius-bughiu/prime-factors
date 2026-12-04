@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 255 small products, the input residue predicted exactly which complete collision tests could be shared. This saved another 21.44% of the modular multiplications in the three-prime scan. [Reciprocal classes and six batch comparisons](when-two-factor-classes-can-share-the-whole-collision-test.md)
+
 At a 410-bit modulus of the form 7T, a short square-class representative forces millions of public classes to have degenerate optima. Separate finite conditions sometimes reduce the exact worst-error calculation to six candidate slopes. [Row bounds, counts and analytic premises](why-a-large-modulus-cannot-make-every-short-row-usable.md)
 
 On 255 small balanced products, checking each row's own residues at 3, 5 and 7 cut modular multiplications by 60.28% against the previous same-modulus policy. All 255 recovered prime pairs passed Lean. [Joint residue tables and complete costs](checking-each-rows-own-residues-in-a-collision-search.md)

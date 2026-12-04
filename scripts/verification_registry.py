@@ -121,6 +121,8 @@ CHECKS = (
           (), True, ('vertex-cohort-255.lean',)),
     Check('collision-residue-tables', ('python3', '-m', 'experiments.collision_residue_tables'),
           (), True, ('residue-tables-255.lean',)),
+    Check('collision-packed-tables', ('python3', '-m', 'experiments.collision_packed_tables'),
+          (), True, ('packed-residue-tables-255.lean',)),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),

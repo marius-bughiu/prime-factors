@@ -1,5 +1,15 @@
 [
   {
+    "id": "shared-exact-collision-15994179811",
+    "description": "Two classes have the same exact exponent, local sieve, and recovery equation at a true whole-product collision.",
+    "n": "15994179811",
+    "max_steps": 3502,
+    "status": "complete",
+    "factors": ["100003", "159937"],
+    "remaining": [],
+    "fermat_steps": 3502
+  },
+  {
     "id": "coset-lane-obstruction-15993579793",
     "description": "A unit class of the 34-bit control has unique shortest pair (7,35); the least usable error on that class is 8692.",
     "n": "15993579793",

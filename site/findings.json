@@ -1,5 +1,31 @@
 [
   {
+    "id": "reciprocal-lanes-share-whole-collision-tests",
+    "category": "gains",
+    "title": "The product predicts which complete collision tests coincide",
+    "impact": "The 255 full searches used 2,187,474 modular multiplications, 21.44% fewer than the earlier three-prime row-specific scan. Sharing complete recovery reduces terminal gcds to 9,684.",
+    "scope": "Fixed modulus 105, coefficient cap 10, a 255-product 34-bit cohort and a census of all 48 unit product residues. Small buckets favor direct evaluation here.",
+    "detail": "Reciprocal intercepts explain the duplicate integer exponents. One counterexample shows why matching a power and mask alone cannot justify reusing an integer quadratic.",
+    "sources": [
+      {
+        "label": "Math and complete comparison",
+        "href": "discoveries/when-two-factor-classes-can-share-the-whole-collision-test.md"
+      },
+      {
+        "label": "Lean component and recovery identities",
+        "href": "PrimeFactors/ReciprocalCollisionLanes.lean"
+      },
+      {
+        "label": "255 prime-pair certificates",
+        "href": "proofs/packed-residue-tables-255.lean"
+      },
+      {
+        "label": "Six batch backends",
+        "href": "experiments/collision_packed_tables.py"
+      }
+    ]
+  },
+  {
     "id": "six-slopes-for-worst-usable-error",
     "category": "formulas",
     "title": "At most six candidates can predict the worst usable approximation",
