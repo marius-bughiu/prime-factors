@@ -107,6 +107,7 @@ CHECKS = (
            'sparse-complement-mixed-2048.lean', 'sparse-complement-hidden-2048.lean',
            'sparse-complement-cyclic-carry-2048.lean')),
     experiment('cyclic_complement_census', data=()),
+    experiment('normalized_gap_shape_census', data=()),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),

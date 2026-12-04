@@ -2271,3 +2271,4 @@ import PrimeFactors.MixedTracePrimeCertificate
 import PrimeFactors.CyclicComplementCarryPositions
 import PrimeFactors.CyclicComplementPartners
 import PrimeFactors.SparseComplementDivisionBound
+import PrimeFactors.NormalizedGapRecovery

@@ -1,5 +1,15 @@
 [
   {
+    "id": "equal-normalized-gap-scales-532409",
+    "description": "Supplied odd gap shapes 109 and 29 below 1,023 yield a common scale of four from a square root of 115,886. The product-only two-adic scale is eight. Independent Fermat verification takes eighteen midpoints.",
+    "n": "532409",
+    "max_steps": 18,
+    "status": "complete",
+    "factors": ["587", "907"],
+    "remaining": [],
+    "fermat_steps": 18
+  },
+  {
     "id": "cyclic-gap-zero-slack-2839169",
     "description": "The cyclic pair rule needs zero carries for the actual gap supports, yet leaves 84 potential divisors. The true primes occur at trials 54 and 56. Independent Fermat certification checks eleven midpoints.",
     "n": "2839169",

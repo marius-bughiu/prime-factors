@@ -1,5 +1,31 @@
 [
   {
+    "id": "normalized-gap-shape-scale",
+    "category": "formulas",
+    "title": "Two supplied gap shapes recover the factors without searching their shifts",
+    "impact": "When the shifts differ, the product gives the smaller scale. When they agree, one integer square root gives the shared scale. At 532,409 this yields 587 and 907 from shapes 109 and 29.",
+    "scope": "Equal-width factors with positive gaps below 2^h−1. The odd parts of those gaps must be supplied or discovered. The recovery theorem has no sparsity assumption.",
+    "detail": "A census tested whether cyclic pair positions could reveal the shapes. On 1,356 of 1,358 small positive-slack pairs, that constraint admitted every normalized shape on both sides even at the true weights.",
+    "sources": [
+      {
+        "label": "Formula, examples and shape limits",
+        "href": "discoveries/when-two-normalized-gap-shapes-determine-the-factors.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/NormalizedGapRecovery.lean"
+      },
+      {
+        "label": "Finite shape census",
+        "href": "experiments/normalized_gap_shape_census.py"
+      },
+      {
+        "label": "Certified equal-scale example",
+        "href": "#equal-normalized-gap-scales-532409"
+      }
+    ]
+  },
+  {
     "id": "sparse-gap-53067-divisions",
     "category": "gains",
     "title": "Four bits in each prime gap guarantee a split in at most 53,067 divisions at any width",
