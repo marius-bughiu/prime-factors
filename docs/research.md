@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+The compact November RH proof supplies Schoenfeld’s explicit error bound for the Chebyshev function. Summing that bound estimates the size of the denominator in a Pascal digit test. For a product of two 1,024-bit primes, the analytic estimate puts the last column covered by the original three-digit inequality between 436 and 505. Exact integer arithmetic gives 465. The local Lean 4.19 theorem takes the upstream Lean 4.35 estimate as a hypothesis. The denominator depends only on the chosen column and digit count. [Local derivation and numerical checks](../discoveries/what-schoenfeld-predicts-about-pascal-digit-heights.md) · [Verification of the upstream estimate](https://math.mit.edu/~drew/shortgrh/)
+
 The 960 order classes at a fixed product remainder use an unconditional prime-count estimate. The extension to every 483-bit order ending takes explicit endpoint bounds from Ernvall-Hytönen and Palojärvi under Dirichlet GRH. [Prime intervals, calculations and sources](../discoveries/can-product-residues-predict-the-cubic-order.md)
 
 For class-polynomial selection, Lamzouri, Li and Soundararajan’s prime bound assumes Dirichlet GRH. At full width it gives an imaginary quadratic discriminant below 8.07 million with opposite signs at the two primes. Kaneko’s separate common-root bound controls the smoothness of the chosen model. Computing its translated coefficients remains expensive. [Derivation, explicit CM assumptions and sources](../discoveries/when-a-class-polynomial-has-repeated-roots.md)

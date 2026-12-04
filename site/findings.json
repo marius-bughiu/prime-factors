@@ -1,5 +1,31 @@
 [
   {
+    "id": "schoenfeld-pascal-height-envelope",
+    "category": "limits",
+    "title": "The RH estimate bounds how far a Pascal digit exclusion reaches",
+    "impact": "For two 1,024-bit primes, the analytic estimate brackets the last column covered by the original three-digit bound between 436 and 505. Exact integer arithmetic gives 465.",
+    "scope": "Schoenfeld’s explicit estimate is a hypothesis in local Lean 4.19 and was independently checked with the compact RH proof in Lean 4.35. The exact integer cutoffs hold unconditionally.",
+    "detail": "The logarithm of the public denominator equals a sum of Chebyshev function values. The denominator alone fits through column 466. Including the original proof’s coefficient-height correction gives 465. A tighter coefficient calculation separately proves exclusion through 466.",
+    "sources": [
+      {
+        "label": "Analytic input and exact comparisons",
+        "href": "discoveries/what-schoenfeld-predicts-about-pascal-digit-heights.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PascalDenominatorChebyshev.lean"
+      },
+      {
+        "label": "Independent rational brackets",
+        "href": "tests/test_pascal_denominator_chebyshev.py"
+      },
+      {
+        "label": "Tighter coefficient calculation",
+        "href": "discoveries/when-reciprocals-cancel-in-pascal-digits.md"
+      }
+    ]
+  },
+  {
     "id": "pascal-three-digit-reduced-denominator",
     "category": "limits",
     "title": "Three early Pascal digits can be ruled out through column 466",

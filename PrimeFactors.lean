@@ -2179,3 +2179,4 @@ import PrimeFactors.PascalTwoSidedThreshold
 import PrimeFactors.PascalTwoSidedMenu
 import PrimeFactors.PascalBoundedWeights
 import PrimeFactors.PascalReducedDenominator
+import PrimeFactors.PascalDenominatorChebyshev

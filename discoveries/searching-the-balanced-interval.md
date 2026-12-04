@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The explicit Chebyshev estimate verified with the November RH proof puts the canonical three-digit Pascal cutoff between 436 and 505 for two 1,024-bit prime factors. Exact arithmetic gives 465 for that bound. The logarithm of its denominator is a sum of Chebyshev function values at public arguments. [RH estimate and exact cutoffs](what-schoenfeld-predicts-about-pascal-digit-heights.md)
+
 For two 1,024-bit primes, the first three base-product digits of every signed Pascal difference through column 466 are zero or coprime to the product. A tighter coefficient bound gains one column. Denominator cancellation helps a smaller chosen example, where all 45 intervals through column nine satisfy the exclusion. [Denominator cancellation and the full-width cutoff](when-reciprocals-cancel-in-pascal-digits.md)
 
 For bounded integer weights, one multiplier works for every Pascal prefix exactly when the weights eventually equal a constant and their earlier deviations from that constant sum to zero. This excludes every nonconstant periodic or two-valued choice. The three-valued example on 3,139 deliberately picks index 43 in advance. [Exact classification of bounded weights](which-bounded-pascal-weights-work-at-every-length.md)
