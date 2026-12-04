@@ -1,5 +1,15 @@
 [
   {
+    "id": "guarded-radix-counterexample-567191",
+    "description": "The unguarded gcd happens to split 567,191 at radix 64 despite a negative discriminant. Across all 1,718 eligible ten-bit prime pairs, 25 pass the square test and 32 split if the gcd is retained after failed checks. Ordinary Fermat certification takes 27 midpoints.",
+    "n": "567191",
+    "max_steps": 27,
+    "status": "complete",
+    "factors": ["577", "983"],
+    "remaining": [],
+    "fermat_steps": 27
+  },
+  {
     "id": "carry-free-radix-overlap-594437",
     "description": "The ten-bit primes 769 and 773 meet the carry-free coefficient conditions at widths seven and eight. The ordinary Fermat search independently certifies both at the first midpoint.",
     "n": "594437",

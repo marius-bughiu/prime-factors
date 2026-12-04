@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On semiprimes, a nonnegative perfect-square discriminant in the carry-free binary reader reconstructs the true factor digits. Thus the public square-guarded method itself has success frequency below one in $2^{635}$ across the eligible full-size pairs. [Exact coverage and the unguarded comparison](when-a-square-discriminant-forces-the-factor-digits.md)
+
 Fewer than one in $2^{635}$ eligible pairs of full-size primes satisfies the low- and middle-coefficient no-carry conditions at any binary radix. At ten bits, 25 of the 1,718 eligible pairs qualify. [Population bound and exact small census](how-rare-is-a-carry-free-binary-product.md)
 
 On the constructed 2,048-bit product where the bounded power tests almost always miss, three public radix coefficients yield a direct factor by one square root and one gcd. Taking one third of the bit length rounded up selects width 683, and all 477 widths from 520 through 996 work. [Direct recovery and its binary-digit hypotheses](when-a-carry-free-product-reveals-both-linear-factors.md)

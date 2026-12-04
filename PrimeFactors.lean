@@ -2230,3 +2230,5 @@ import PrimeFactors.BoundedMultiplierFullWidth
 import PrimeFactors.CarryFreeRadixProduct
 import PrimeFactors.CarryFreeRadixWindow
 import PrimeFactors.CarryFreeRadixPopulation
+import PrimeFactors.ReducibleRadixQuadratic
+import PrimeFactors.GuardedRadixPopulation

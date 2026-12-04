@@ -1,5 +1,31 @@
 [
   {
+    "id": "square-guard-exact-prime-pair-coverage",
+    "category": "limits",
+    "title": "The public perfect-square check recognizes exactly the factor pairs with carry-free digits",
+    "impact": "The one-in-2⁶³⁵ bound covers every possible success of the square-guarded method across every binary radix in the full-size prime sample.",
+    "scope": "Distinct 1,024-bit primes producing a 2,048-bit product, with nonzero leading and low coefficients and a nonnegative exact square discriminant. The unguarded gcd can succeed on additional inputs.",
+    "detail": "A square reconstructs two positive linear factors of the radix polynomial. Since the product has exactly two prime factors, those linear expressions evaluated at the radix must be the primes. In the complete ten-bit sample 25 pairs pass the square guard, compared with 32 giving a proper gcd when failed guards are ignored.",
+    "sources": [
+      {
+        "label": "Recognition proof and census",
+        "href": "discoveries/when-a-square-discriminant-forces-the-factor-digits.md"
+      },
+      {
+        "label": "Population bound for the public reader",
+        "href": "PrimeFactors/GuardedRadixPopulation.lean"
+      },
+      {
+        "label": "Positive integer quadratic reconstruction",
+        "href": "PrimeFactors/ReducibleRadixQuadratic.lean"
+      },
+      {
+        "label": "Direct comparison on every ten-bit pair",
+        "href": "tests/test_guarded_radix_population.py"
+      }
+    ]
+  },
+  {
     "id": "binary-no-carry-population",
     "category": "limits",
     "title": "Fewer than one in 2⁶³⁵ eligible full-width prime pairs meet the binary no-carry conditions",
