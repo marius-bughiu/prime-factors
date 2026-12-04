@@ -1,5 +1,31 @@
 [
   {
+    "id": "carry-free-radix-factor-recovery",
+    "category": "cases",
+    "title": "A square root and a gcd recover the smaller prime at 477 block widths",
+    "impact": "The 2,048-bit example with very rare exponent-test success splits directly at the public width 683. Every binary width from 520 through 996 returns the same 1,024-bit prime.",
+    "scope": "The example was constructed with long gaps in both factors’ binary digits. The general recovery proof requires carry-free low and middle product coefficients. The width rule was identified on this construction.",
+    "detail": "Reading three product coefficients exposes the sum and product of two cross terms. One square root recovers the larger cross term and one gcd reveals a factor. At 99,973, the same computation using radix 128 gives 389.",
+    "sources": [
+      {
+        "label": "Worked full-width and small examples",
+        "href": "discoveries/when-a-carry-free-product-reveals-both-linear-factors.md"
+      },
+      {
+        "label": "Recovery and its hypotheses",
+        "href": "PrimeFactors/CarryFreeRadixProduct.lean"
+      },
+      {
+        "label": "477-width theorem and public choice",
+        "href": "PrimeFactors/CarryFreeRadixWindow.lean"
+      },
+      {
+        "label": "Independent check of every binary width",
+        "href": "tests/test_carry_free_radix_product.py"
+      }
+    ]
+  },
+  {
     "id": "bounded-power-menu-rare-full-width",
     "category": "limits",
     "title": "Even every multiplier through 2¹⁰¹⁰ rarely reveals a factor on a chosen 2,048-bit input",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On the constructed 2,048-bit product where the bounded power tests almost always miss, three public radix coefficients yield a direct factor by one square root and one gcd. Taking one third of the bit length rounded up selects width 683, and all 477 widths from 520 through 996 work. [Direct recovery and its binary-digit hypotheses](when-a-carry-free-product-reveals-both-linear-factors.md)
+
 On a different, deliberately constructed 2,048-bit product, trying an entire interval of exponent multipliers on one uniform unit base gives less than a one-in-$2^{1009}$ chance of a factor. Two certified 1,011-bit prime divisors protect the same two subgroups throughout the search. [Bound through multiplier $2^{1010}$](how-often-a-whole-interval-of-exponent-multipliers-can-split.md)
 
 On 923, the initial six multipliers split the product on 836 of 840 unit bases. The other four fail for every multiplier. When the local orders differ, the first separating multiplier is their minimum. [First success and exact unresolved population](which-multiplier-first-separates-two-orders.md)

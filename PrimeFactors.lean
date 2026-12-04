@@ -2227,3 +2227,5 @@ import PrimeFactors.InitialPowerMultiplierMenu
 import PrimeFactors.ShiftedPowerMenuCeiling
 import PrimeFactors.BoundedMultiplierPrimeControl
 import PrimeFactors.BoundedMultiplierFullWidth
+import PrimeFactors.CarryFreeRadixProduct
+import PrimeFactors.CarryFreeRadixWindow
