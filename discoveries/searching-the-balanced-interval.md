@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Given one cubic root, exactly half of the admissible classes for a second base split the product. Among all sign-negative, padding-compatible classes, the splitting fraction is only $2/((p-1)(q-1))$. Two distinct positive representations of the same Eisenstein norm also recover the primes, but reaching the second by testing coordinates in order already takes more than $2^{511}$ tests on a 2,048-bit input. [Fixed-auxiliary classes](how-often-a-second-cubic-base-separates.md) · [Two norm representations](when-two-eisenstein-norm-representations-give-the-factors.md)
+
 Subtracting partial products of already known bits cuts the two sparse 2,048-bit searches from 495 and 951 divisions to 93 and 123. The new checks count how many positions remain for the partner. [Full work comparison and completeness conditions](when-known-factor-bits-remove-false-candidates.md)
 
 Given only each product, the same binary search identified factors of two constructed 2,048-bit numbers after 495 and 951 candidate divisions. A carry can move an original contribution up at most one place per lost set bit. Few carries and a sparse factor therefore give a short list of possible positions. [Two checked examples, comparison methods and rarity of the promise](which-factor-bits-can-disappear-in-binary-carries.md)

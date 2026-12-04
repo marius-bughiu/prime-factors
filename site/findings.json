@@ -1,5 +1,49 @@
 [
   {
+    "id": "two-eisenstein-norm-representations",
+    "category": "formulas",
+    "title": "Two ordered norm representations give both factors by gcd",
+    "impact": "At 530,683, the representations (538, 291) and (491, 346) return 883 and 601. On any 2,048-bit input a sequential search for two representations must pass coordinate 2^511.",
+    "scope": "Two distinct positive representations N = x² + xy + y² with x ≥ y. Both gcds are proper. They give complementary primes when N is the product of two distinct primes.",
+    "detail": "A determinant identity makes the product of the two test integers a multiple of N. The interval condition keeps both integers strictly between zero and N in absolute value. The search bound applies to testing each possible second coordinate in order.",
+    "sources": [
+      {
+        "label": "Formula, examples and search cost",
+        "href": "discoveries/when-two-eisenstein-norm-representations-give-the-factors.md"
+      },
+      {
+        "label": "Lean norm and acquisition theorems",
+        "href": "PrimeFactors/EisensteinNormSplit.lean"
+      },
+      {
+        "label": "Fermat certificate control",
+        "href": "#cubic-norm-rows-530683"
+      }
+    ]
+  },
+  {
+    "id": "cubic-base-class-proportions",
+    "category": "formulas",
+    "title": "Exactly half of eligible cubic residue classes separate a supplied root",
+    "impact": "The conditioned success proportion is one half, or two thirds after excluding the reference orientation. Selecting an eligible class in the first place costs much more: fewer than one in 2^2045 padding-compatible, sign-negative classes splits at full width.",
+    "scope": "Uniform residue classes for fixed auxiliary prime, two distinct primes congruent to one modulo three and coprime to the padding, and a supplied primitive cubic reference. The prime representatives below a finite cutoff need not be uniform.",
+    "detail": "At 2,257, four concrete primes match the four orientations and give gcds 61, 1, 2,257 and 37. Every counted class has arbitrarily large prime representatives, whose cubes contribute at strictly later endpoints.",
+    "sources": [
+      {
+        "label": "Conditional probability and cost",
+        "href": "discoveries/how-often-a-second-cubic-base-separates.md"
+      },
+      {
+        "label": "CRT classes and prime representatives",
+        "href": "PrimeFactors/CubicBaseClassPopulation.lean"
+      },
+      {
+        "label": "Independent fixture",
+        "href": "#cubic-norm-rows-530683"
+      }
+    ]
+  },
+  {
     "id": "residual-binary-carry-position-filter",
     "category": "gains",
     "title": "Known factor bits reduce the two sparse searches to 93 and 123 divisions",

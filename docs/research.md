@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+For a fixed auxiliary prime and one given cubic root, exactly two of four local root combinations yield a factor with a second admissible class. The corresponding fraction among all sign-negative classes meeting the padding is $2/((p-1)(q-1))$. Every counted class contains prime bases but counting classes does not bound the first useful prime. [Fixed-auxiliary class population and cost](../discoveries/how-often-a-second-cubic-base-separates.md)
+
 For the compact proof’s finite sum at progression modulus 2,257 and auxiliary prime 383, the only contributing prime power near the selected endpoint is 47³. Its base has order three at both factors, so every signed-power gcd misses. Two supplied cubic roots separate exactly when their reductions agree at only one prime. The endpoint census uses the finite identity; the final GRH deduction uses a lifted progression. [Exact calculation, cutoff construction and source locations](../discoveries/when-a-prime-power-in-the-rh-sum-fails-to-separate.md)
 
 The analogous obstruction also holds in the actual lifted modulus $18{,}480\cdot2{,}257$ with the required auxiliary residue. For any finite cutoff, an auxiliary prime can isolate odd cube powers of 164,675,281. Its reductions have the same order at 37 and 61. [Lifted construction and two explicit auxiliary controls](../discoveries/when-the-lifted-rh-progression-repeats-one-base.md)

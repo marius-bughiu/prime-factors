@@ -1,5 +1,15 @@
 [
   {
+    "id": "cubic-norm-rows-530683",
+    "description": "Two distinct positive norm representations yield gcds 883 and 601. The four primitive cubic residue choices give the same split classification. Ordinary Fermat certification checks fourteen midpoints.",
+    "n": "530683",
+    "max_steps": 14,
+    "status": "complete",
+    "factors": ["601", "883"],
+    "remaining": [],
+    "fermat_steps": 14
+  },
+  {
     "id": "residual-carry-8951681",
     "description": "Subtracting the partial products of known bits and counting partner positions reduces the sparse-bit search from 52 candidate divisions to ten. Independent Fermat certification checks eighteen midpoints.",
     "n": "8951681",

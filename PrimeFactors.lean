@@ -2256,3 +2256,5 @@ import PrimeFactors.SparseFactorWeightPopulation
 import PrimeFactors.ResidualBinaryCarryPositions
 import PrimeFactors.ResidualPartnerCapacity
 import PrimeFactors.SparseGcdPopulation
+import PrimeFactors.CubicBaseClassPopulation
+import PrimeFactors.EisensteinNormSplit
