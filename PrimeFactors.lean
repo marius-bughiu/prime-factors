@@ -2203,3 +2203,4 @@ import PrimeFactors.DedekindBalancedLagAvoidance
 import PrimeFactors.BalancedLagCharacterRuns
 import PrimeFactors.PrimeRemainderCharacterSlope
 import PrimeFactors.PascalLaneEqualityBatch
+import PrimeFactors.DedekindLagWindow

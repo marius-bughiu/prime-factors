@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For $5\le p<q$ and $q\ge16384$, every window of $32\lceil\sqrt q\rceil$ smaller-prime multiples inside $p,2p,\ldots,(q-1)p$ contains useful mixed fractional Dedekind matches at at least one sixteenth of its positions. A bound on the first useful distance depends only on the product. [Window count, published inputs and search limitations](how-far-to-the-next-useful-dedekind-lag.md)
+
 On $34717=149\cdot233$, products of 25 candidates recover the smaller prime and reproduce four exact Pascal readings that cost 8,138 column visits to read directly. Ordinary odd trial division wins on the same input with nine divisions. [Executable evaluator, proof and comparison](evaluating-an-adjacent-pascal-parity-by-trial-products.md)
 
 On the class one modulo $N$, the input’s own Jacobi character is identically one. It leaves even the nonzero terms of the compact RH proof’s progression sum unchanged. Two supplied centered remainders would instead reveal the totient, and the precision needed to distinguish two candidate values is sharp. [Exact formulas and cost of public counts](can-a-semiprime-character-change-the-rh-prime-sum.md)

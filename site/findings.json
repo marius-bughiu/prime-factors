@@ -1,5 +1,27 @@
 [
   {
+    "id": "dedekind-maximum-lag-window",
+    "category": "formulas",
+    "title": "A useful Dedekind match occurs in every square-root-length window of smaller-prime multiples",
+    "impact": "For distinct primes 5 ≤ p < q and q ≥ 16,384, at least one sixteenth of every 32⌈√q⌉ consecutive multipliers inside 1 through q−1 give a mixed match at lag kp.",
+    "scope": "Lean takes two published estimates on complete and short exponential sums as explicit hypotheses. A useful lag exists with h⁴ ≤ 33⁴N³. Locating it from the product alone remains open.",
+    "detail": "At 280,513,223, all 12,901 windows were tested directly and each contained 2,043 to 2,158 useful multipliers. Along multiples of 16,411 the first is six.",
+    "sources": [
+      {
+        "label": "Bound, primary references and example",
+        "href": "discoveries/how-far-to-the-next-useful-dedekind-lag.md"
+      },
+      {
+        "label": "Lean conversion and occupancy bound",
+        "href": "PrimeFactors/DedekindLagWindow.lean"
+      },
+      {
+        "label": "Every translated window on the sample",
+        "href": "tests/test_dedekind_lag_window.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-lane-trial-products",
     "category": "gains",
     "title": "A product of candidate divisors computes the adjacent Pascal reading exactly",
