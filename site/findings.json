@@ -1,5 +1,49 @@
 [
   {
+    "id": "composite-signed-words-with-no-square-certificate",
+    "category": "limits",
+    "title": "Some composites have no passing digit partition",
+    "impact": "Every possible pair of groups misses 2^2047 + 1, a 2,048-bit composite divisible by three. Lean proves two infinite families of misses.",
+    "scope": "Complete classifications for 2^m ± 1 with m ≥ 2 and for words with three separated positive digits 1 + 2^i + 2^j.",
+    "detail": "The minus family passes precisely at even m. The three-digit family passes exactly when j + 2 = 2i. It finds 9 from 81 and misses 529, which is itself 23 squared.",
+    "sources": [
+      {
+        "label": "Classification and examples",
+        "href": "discoveries/which-digit-assignments-can-be-skipped-before-taking-a-square-root.md"
+      },
+      {
+        "label": "Lean proof of obstruction",
+        "href": "PrimeFactors/SignedBandObstruction.lean"
+      }
+    ]
+  },
+  {
+    "id": "modular-pruning-of-signed-digit-square-tests",
+    "category": "gains",
+    "title": "Small remainders skip square roots before testing digit groups",
+    "impact": "The modulo-15 search used 49,224 integer roots across 120 prime pairs. The direct search used 137,832. Both retained the same 304 ordered square hits.",
+    "scope": "All distinct primes from 127 through 199. The filtered search also used 94,275 modular tests on pairs of residue groups. The modulo-three rejection formula holds for every signed word.",
+    "detail": "For inputs coprime to three the count rejected differs from one third of all assignments by exactly 3^floor((h−1)/2), where h is the digit count. The signed digits determine the direction. The surviving search still grows exponentially.",
+    "sources": [
+      {
+        "label": "Count and measured costs",
+        "href": "discoveries/which-digit-assignments-can-be-skipped-before-taking-a-square-root.md"
+      },
+      {
+        "label": "Actual digit-word proof",
+        "href": "PrimeFactors/SignedBandResidueSieve.lean"
+      },
+      {
+        "label": "Full residue-grid proof",
+        "href": "PrimeFactors/SignedBandResidueGrid.lean"
+      },
+      {
+        "label": "Reproducible census",
+        "href": "experiments/signed_band_residue_sieve.py"
+      }
+    ]
+  },
+  {
     "id": "population-of-narrow-signed-band-squares",
     "category": "limits",
     "title": "Even adaptive three-class bands rarely give a square",

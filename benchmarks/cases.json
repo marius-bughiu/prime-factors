@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-band-residue-sieve-14767691",
+    "description": "The eleven-digit word has two ordered square hits, both preserved when the modulo-15 sieve cuts integer roots from 145656 to 57004.",
+    "n": "14767691",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["3691", "4001"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
     "id": "signed-band-quadratic-45901",
     "description": "Two disjoint groups give the exact square 6880 squared, whose shifted roots split 197 and 233.",
     "n": "45901",
