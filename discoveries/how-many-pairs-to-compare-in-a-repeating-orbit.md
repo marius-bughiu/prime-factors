@@ -1,0 +1,17 @@
+# How many pairs should a fixed schedule compare in a repeating orbit?
+
+On $2623=43\cdot61$, start at 6 and repeatedly square and subtract 2 modulo the product. The first seven values are $6,34,1154,1853,100,2129,95$. Comparing values 34 and 95 gives $\gcd(95-34,2623)=61$. The usual comparison of positions $j$ and $2j$ can miss this split forever. At both primes it sees a repeat exactly when the positive index $j$ is a multiple of five. The local tails have different lengths, two at 43 and one at 61. [Direct orbit and gcd checks](../tests/test_orbit_comparison_schedule.py) · [Brent’s analysis of cycle comparisons](https://maths-people.anu.edu.au/brent/pub/pub051.html)
+
+Consider positions $0,\ldots,T$ of a deterministic orbit at each prime. If a sequence has a tail of length $\mu$ followed by a cycle of length $\lambda$, positions $i$ and $i+d$ with $d>0$ are equal exactly when $i\ge\mu$ and $\lambda\mid d$. Assume both tails have length at most $M$. A fixed schedule must detect any disagreement that comparing *every* pair within this horizon would detect. It selects its pairs before receiving any comparison results. [Lean definitions and optimality theorem](../PrimeFactors/OrbitShapeSchedule.lean)
+
+Put $m=\min(M,T)$ and $n=T-m$. The smallest possible number of pairs is
+$$
+\sum_{i=0}^{m-1}\left\lceil\frac{T-i}{2}\right\rceil+n-\left\lfloor\frac n3\right\rfloor.
+$$
+One optimal schedule takes, for each $i<m$, all pairs starting at $i$ whose lag exceeds $(T-i)/2$. It also compares the final position $T$ to positions $T-d$ for $n/3<d\le n$. For the example with $T=6$ and a known tail cap of two, nine of 21 pairs suffice. With no cap tighter than the horizon, the minimum is $\lfloor(T+1)^2/4\rfloor$. This counts individual comparisons of positions, and permits arbitrary positive cycle lengths. [Exact count and exhaustive minimum search through horizon five](../tests/test_orbit_comparison_schedule.py)
+
+To see the lower bound in row $i<m$, compare hypothetical tails $i$ and $i+1$ with the same period $d>(T-i)/2$. The only disagreement in the entire observation is the pair $(i,i+d)$. At tail $m$, each lag $d>n/2$ is the only one that can detect a cycle of length $d$. For $n/3<d\le n/2$, only lag $d$ can distinguish periods $d$ and $2d$ there. These additional comparisons start at or beyond $m$. Together the requirements force the stated count.
+
+For sufficiency, any detectable tail $\mu<m$ has a matching pair in row $\mu$, using the greatest multiple of its period that fits in that row. No earlier row can have a match. If the cycle is detectable and there is no such early row, the tail is $m$. The matching lags among the comparisons ending at $T$ recover the period. They include either the period itself or two consecutive multiples of it, while every matching lag is a multiple of the period. If the sequence has no repeat by $T$, all full comparisons are negative. [Recovery and all-negative case](../PrimeFactors/OrbitShapeSchedule.lean)
+
+A proper gcd requires the two local sequences to disagree on a comparison. The schedule preserves all such opportunities by the chosen time; the example’s split is the one at positions 1 and 6. The time until a repeat occurs can still be large, and these conclusions give no short horizon for a general balanced semiprime. The finite-field graph description for the map $x\mapsto x^2-2$ is classical. [Qureshi and Panario, Chebyshev functional graphs](https://arxiv.org/abs/1803.06539)

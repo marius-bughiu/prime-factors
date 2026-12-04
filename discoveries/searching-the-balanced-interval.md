@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $2623=43\cdot61$, comparing orbit positions 1 and 6 gives 61; the doubled-index comparison misses forever. A smallest fixed schedule preserves every split visible by a given horizon for abstract locally periodic sequences. With a known tail cap of two, nine pairs suffice through time six. [Exact count and exhaustive comparison](how-many-pairs-to-compare-in-a-repeating-orbit.md)
+
 For $5\le p<q$ and $q\ge16384$, every window of $32\lceil\sqrt q\rceil$ smaller-prime multiples inside $p,2p,\ldots,(q-1)p$ contains useful mixed fractional Dedekind matches at at least one sixteenth of its positions. A bound on the first useful distance depends only on the product. [Window count, published inputs and search limitations](how-far-to-the-next-useful-dedekind-lag.md)
 
 On $34717=149\cdot233$, products of 25 candidates recover the smaller prime and reproduce four exact Pascal readings that cost 8,138 column visits to read directly. Ordinary odd trial division wins on the same input with nine divisions. [Executable evaluator, proof and comparison](evaluating-an-adjacent-pascal-parity-by-trial-products.md)

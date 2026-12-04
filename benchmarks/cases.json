@@ -1,5 +1,15 @@
 [
   {
+    "id": "orbit-comparison-schedule-2623",
+    "description": "The orbit of 6 under x²−2 modulo 2,623 has local tails 2 and 1 and common period 5. Positions 1 and 6 give the factor 61, but positive-index doubled comparisons miss it forever.",
+    "n": "2623",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["43", "61"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "dedekind-lag-windows-280513223",
     "description": "Across all 12,901 windows of 4,192 smaller-prime multipliers, each has 2,043 to 2,158 mixed Dedekind lags. A direct score witness at lag 98,466 yields 16,411.",
     "n": "280513223",

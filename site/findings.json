@@ -1,5 +1,27 @@
 [
   {
+    "id": "optimal-finite-orbit-comparison-schedule",
+    "category": "gains",
+    "title": "A smallest fixed schedule preserves every observable orbit disagreement",
+    "impact": "The exact comparison count depends on the horizon and the tail bound. At horizon six and tail bound two, nine comparisons retain every opportunity present in all 21 pairs.",
+    "scope": "A worst-case theorem for abstract eventually periodic sequences and individual comparisons chosen in advance. It gives no short time by which two factor projections must disagree.",
+    "detail": "At 2,623 the orbit of 6 gives 61 from positions 1 and 6. Comparing only j and 2j misses the distinction at every positive j because both local cycles have period five.",
+    "sources": [
+      {
+        "label": "Schedule, optimality and explicit orbit",
+        "href": "discoveries/how-many-pairs-to-compare-in-a-repeating-orbit.md"
+      },
+      {
+        "label": "Lean minimum comparison theorem",
+        "href": "PrimeFactors/OrbitShapeSchedule.lean"
+      },
+      {
+        "label": "All smaller schedules on small horizons",
+        "href": "tests/test_orbit_comparison_schedule.py"
+      }
+    ]
+  },
+  {
     "id": "dedekind-maximum-lag-window",
     "category": "formulas",
     "title": "A useful Dedekind match occurs in every square-root-length window of smaller-prime multiples",
