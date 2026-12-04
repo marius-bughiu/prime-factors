@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For every seed of $x\mapsto x^2-2$ at a prime $p$, the tail is at most $\lfloor\log_2(p+1)\rfloor$. Factor width alone therefore sets a public bound for the optimal comparison schedule. On 9,271, 37 of the 78 pairs through step 12 preserve all 9,212 successful seeds. [Public bound, sharp fixed-prime converse and measured work](how-long-a-chebyshev-orbit-tail-can-be.md)
+
 Once the full orbit has repeated, the exact worst-case number of individual comparisons is $\omega(L)+\mathbf{1}_{m>0}$ for global period $L$ and tail $m$. On 2,537, the first complete repeat at step 12 gives comparisons exposing both 43 and 59. [Acquisition cost, schedule and matching necessity](how-many-comparisons-after-the-first-full-orbit-repeat.md)
 
 One seed for $x\mapsto x^2-2$ can have any prescribed pair of tails and periods at arbitrarily large chosen primes. The common seed 27,888 has tails 4 and 1 and periods 2 and 5 at 241 and 311. The theorem does not impose equal widths. [Construction and finite-field graph attribution](which-chebyshev-tail-and-period-pairs-can-occur.md)

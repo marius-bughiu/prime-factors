@@ -1,5 +1,27 @@
 [
   {
+    "id": "chebyshev-width-caps-every-local-tail",
+    "category": "gains",
+    "title": "A public factor width bounds the nonrepeating start of every Chebyshev orbit",
+    "impact": "For 1,024-bit factors the initial nonrepeating part lasts at most 1,024 updates. This gives a fixed schedule of 512,404,352 pairs through a million updates, compared with 500,000,500,000 possible pairs.",
+    "scope": "The theorem covers every starting value and both split and nonsplit traces modulo a prime. It bounds the tail. The cycle length and the time until a split remain uncontrolled.",
+    "detail": "At 9,271 the 37 scheduled comparisons detect exactly the same 9,212 successful seeds as all 78 pairs by step 12. Modulo 127 the seed 3 attains the full seven-step tail.",
+    "sources": [
+      {
+        "label": "Public comparison budget and exact fixed-prime characterization",
+        "href": "discoveries/how-long-a-chebyshev-orbit-tail-can-be.md"
+      },
+      {
+        "label": "Lean proof for arbitrary prime-field seeds",
+        "href": "PrimeFactors/ChebyshevTailBound.lean"
+      },
+      {
+        "label": "All seeds and bounded comparison census",
+        "href": "tests/test_chebyshev_tail_bound.py"
+      }
+    ]
+  },
+  {
     "id": "optimal-after-full-orbit-repeat",
     "category": "gains",
     "title": "A full orbit repeat reduces the remaining comparisons to one per prime in its period",

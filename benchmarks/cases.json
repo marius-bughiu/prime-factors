@@ -1,5 +1,15 @@
 [
   {
+    "id": "chebyshev-maximum-tail-9271",
+    "description": "The nonsplit seed 3 has the full seven-step tail at 127. On 9,271 the width-capped 37 comparisons detect exactly the same 9,212 successful seeds as all 78 comparisons by step 12.",
+    "n": "9271",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["73", "127"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "first-full-orbit-repeat-2537",
     "description": "The full orbit of 6 first repeats at step 12, giving tail 2 and period 10. Comparisons indexed by that period produce gcds 1, 43 and 59.",
     "n": "2537",
