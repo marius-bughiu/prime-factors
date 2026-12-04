@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-prefix-moments-943",
+    "description": "The scalar mask count gives 23 while ordinary polynomial moments match their endpoints. Weight 22 gives a discrepancy of 41; its denominator already shares 23 with the product. Baseline verifies the prime factors separately.",
+    "n": "943",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["23", "41"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "pascal-prefix-unit-count-629",
     "description": "The first 314 columns of row 628 have 76 units and 238 nonunits; the latter count gives gcd 17. Baseline verifies the prime factors separately.",
     "n": "629",

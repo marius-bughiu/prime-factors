@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-prefix-moment-collapse",
+    "category": "limits",
+    "title": "A polynomial sum of signed Pascal entries reduces to one endpoint",
+    "impact": "At 943 the count of nonunit entries reveals 23, while the unweighted polynomial sum is 628 and has gcd 1. Its value follows from the endpoint alone.",
+    "scope": "For every positive row parameter N, every integer polynomial, and any prefix length. A binomially weighted sum also reduces to its endpoint whenever the weight index plus one is coprime to N.",
+    "detail": "At weight 22 a discrepancy gives 41, but gcd(23,943) already supplies the other prime. The first possible exceptional weight on any semiprime row is exactly the smaller prime minus one.",
+    "sources": [
+      {
+        "label": "Count versus polynomial sum",
+        "href": "discoveries/which-pascal-prefix-sums-collapse-to-one-column.md"
+      },
+      {
+        "label": "Moment and sharp boundary theorems",
+        "href": "PrimeFactors/PascalPrefixMoments.lean"
+      },
+      {
+        "label": "36,270 direct comparisons",
+        "href": "tests/test_pascal_prefix_moments.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-prefix-unit-count",
     "category": "formulas",
     "title": "One count of coprime entries in half a Pascal row determines a prime",
