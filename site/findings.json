@@ -1,5 +1,27 @@
 [
   {
+    "id": "joint-precision-of-euler-boundary-frequencies",
+    "category": "limits",
+    "title": "A second Euler zero barely changes the precision needed for balanced factors",
+    "impact": "For fixed-product candidate pairs of common width 1,024, the second zero height improves the error tolerance by less than 0.196%. Their spacing retains more than 99.902% of that tolerance with an unknown common clock offset.",
+    "scope": "Both heights are assumed supplied. The theorem concerns the finite Euler corrections at the boundary, with worst-case bounded measurement errors.",
+    "detail": "Distinct semiprime levels can share arbitrarily long prefixes of principal-character coefficients and have different first zero heights. The levels 15,857 and 16,463 first differ at coefficient 157. An affordable evaluator from the product remains open.",
+    "sources": [
+      {
+        "label": "Precision and analytic interpretation",
+        "href": "discoveries/how-much-a-second-euler-zero-improves-factor-precision.md"
+      },
+      {
+        "label": "Lean theorem",
+        "href": "PrimeFactors/EulerBoundaryFrequencies.lean"
+      },
+      {
+        "label": "Finite controls",
+        "href": "experiments/euler_boundary_frequencies.py"
+      }
+    ]
+  },
+  {
     "id": "unique-complementary-signed-fermat-squares",
     "category": "gains",
     "title": "Using every digit leaves just one possible pair of squares",

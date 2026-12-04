@@ -1,5 +1,15 @@
 [
   {
+    "id": "paired-euler-frequency-prefix-15857",
+    "description": "The levels 101 times 157 and 101 times 163 have identical principal-character coefficients through 156 but different first Euler boundary heights.",
+    "n": "15857",
+    "max_steps": 4,
+    "status": "complete",
+    "factors": ["101", "157"],
+    "remaining": [],
+    "fermat_steps": 4
+  },
+  {
     "id": "complementary-signed-squares-9875401",
     "description": "Rounding a signed-digit correction down to consecutive bit and square constraints took 24 integer roots, recovering the Fermat midpoint in an example that ordinarily takes 93 midpoints.",
     "n": "9875401",

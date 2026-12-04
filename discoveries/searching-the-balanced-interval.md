@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A [second missing Euler zero](how-much-a-second-euler-zero-improves-factor-precision.md) improves full-width factor resolution by less than 0.196% when the two candidates have the same product. The spacing tolerates a common clock offset. Obtaining the necessary heights remains open.
+
 When two groups [use all the digits](recovering-the-only-possible-square-when-all-digits-are-used.md), the only possible square exposes the Fermat midpoint and half-gap. A decreasing-cap search used 24 integer square roots on 9,875,401. A full-width count bounds all such successes below one in 2^299 eligible products.
 
 An [exact residue sieve](which-digit-assignments-can-be-skipped-before-taking-a-square-root.md) skips square roots before testing groups of signed digits. Modulo 15 it cut 137,832 integer roots to 49,224 over all 120 distinct prime pairs in a fixed interval, with every square retained. Composites of several infinite families have no passing group pair at all.

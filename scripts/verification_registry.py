@@ -119,6 +119,7 @@ CHECKS = (
     experiment('signed_mask_scope', data=()),
     experiment('signed_weighted_masks', data=()),
     experiment('gaussian_conductor_reading', data=()),
+    experiment('euler_boundary_frequencies', data=()),
     experiment('signed_band_residue_sieve', data=()),
     experiment('signed_band_fermat', data=()),
     Check('signed-band-quadratic', ('python3', '-m', 'experiments.signed_band_quadratic'),

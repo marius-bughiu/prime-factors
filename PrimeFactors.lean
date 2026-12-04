@@ -2337,3 +2337,4 @@ import PrimeFactors.SignedBandObstruction
 import PrimeFactors.SignedBandFermatPopulation
 import PrimeFactors.SignedBandFermat
 import PrimeFactors.SignedBandFermatSearch
+import PrimeFactors.EulerBoundaryFrequencies
