@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-band-wheel-547531",
+    "description": "A nine-digit signed word whose mod-105 square sieve preserves two ordered square hits.",
+    "n": "547531",
+    "max_steps": 31,
+    "status": "complete",
+    "factors": ["557", "983"],
+    "remaining": [],
+    "fermat_steps": 31
+  },
+  {
     "id": "binary-split-sum-600709",
     "description": "Two ordinary binary splits expose the true residual 1604, after both canonical representations missed every partition. The matched Fermat baseline uses the same modulo-four information.",
     "n": "600709",

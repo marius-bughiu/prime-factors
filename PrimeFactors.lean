@@ -2346,3 +2346,5 @@ import PrimeFactors.SignedBandResidueMixing
 import PrimeFactors.SignedBandSharpBudget
 import PrimeFactors.BinarySplitSquare
 import PrimeFactors.BinarySplitSquarePopulation
+import PrimeFactors.SignedBandWheelLimit
+import PrimeFactors.SignedBandWheelSpacing

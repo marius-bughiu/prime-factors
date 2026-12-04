@@ -1,5 +1,53 @@
 [
   {
+    "id": "fixed-wheels-retain-exponentially-many-square-candidates",
+    "category": "limits",
+    "title": "Every fixed modular sieve still passes exponentially many digit assignments",
+    "impact": "For word length h above 2m⁴, more than 3ʰ/(2m²) assignments pass the square test modulo any fixed odd m of at least three.",
+    "scope": "All signed binary words and all inputs. For any requested positive passing fraction, a single odd squarefree modulus attains it on every sufficiently long word at every semiprime.",
+    "detail": "The modulus and length threshold can be chosen before seeing the input. The guarantee concerns modular survival. An exact integer square is required to obtain a factor.",
+    "sources": [
+      {
+        "label": "Bounds for larger wheels",
+        "href": "discoveries/what-a-105-wheel-removes-from-the-digit-square-search.md"
+      },
+      {
+        "label": "Lean upper and lower bounds",
+        "href": "PrimeFactors/SignedBandWheelLimit.lean"
+      },
+      {
+        "label": "Fixed-word controls and setup costs",
+        "href": "experiments/signed_band_wheel_limit.py"
+      }
+    ]
+  },
+  {
+    "id": "canonical-105-square-survivors",
+    "category": "gains",
+    "title": "Three small primes rule out about 77.14% of long-word square tests",
+    "impact": "For each eligible product with at least 672 occupied signed digits, the fraction retained is within 0.000025 percentage points of 8/35.",
+    "scope": "Products below 2^2048 coprime to 105, using canonical signed binary digits. The theorem counts all ordered assignments, including empty groups.",
+    "detail": "At 547,531, a separate nine-digit example, all square hits survive. The filter cuts 14,142 candidate square roots to 3,068 and adds 18,954 modular bucket tests.",
+    "sources": [
+      {
+        "label": "Savings, setup cost and scope",
+        "href": "discoveries/what-a-105-wheel-removes-from-the-digit-square-search.md"
+      },
+      {
+        "label": "Lean spacing theorem",
+        "href": "PrimeFactors/SignedBandWheelSpacing.lean"
+      },
+      {
+        "label": "Independent frequency bounds",
+        "href": "experiments/signed_band_wheel_spacing.py"
+      },
+      {
+        "label": "Factor certificate for 547,531",
+        "href": "proofs/signed-band-wheel-547531.lean"
+      }
+    ]
+  },
+  {
     "id": "sharp-magnitude-budget-for-arbitrary-square-groups",
     "category": "formulas",
     "title": "The sharp five-thirds bound certifies squares from arbitrary signed sums",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The primes 3, 5 and 7 rule out about 77.14% of ordered digit assignments on every eligible product below $2^{2048}$ with at least 672 occupied signed digits. Fixed larger wheels can discard an arbitrarily high fraction on sufficiently long words, while always retaining exponentially many assignments. [How many square tests a fixed wheel removes](what-a-105-wheel-removes-from-the-digit-square-search.md)
+
 Allowing [ordinary binary powers to split](how-many-binary-splits-expose-the-true-factor-sum.md) makes every factor sum expressible. Its exact minimum cost is a binomial valuation. Two previously constructed full-width fixtures took one and 256 candidate square roots, while the low-budget method followed by Fermat cost more on the whole small census.
 
 The [units-digit square and modular tests](which-signed-digit-square-candidates-survive-from-the-product-alone.md) give two product-only pruning results. The units case leaves at most 2^511 masks at full width. Modulo 15, every qualifying word with at least 672 occupied digits passes between 39.9% and 40.1% of all assignments.
