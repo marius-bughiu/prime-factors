@@ -17,11 +17,11 @@
       },
       {
         "label": "Verified first factorization",
-        "href": "proofs/unreduced-pascal-collision-first.lean"
+        "href": "proofs/pascal-raw-collision-first-124.lean"
       },
       {
         "label": "Verified second factorization",
-        "href": "proofs/unreduced-pascal-collision-second.lean"
+        "href": "proofs/pascal-raw-collision-second-124.lean"
       }
     ]
   },

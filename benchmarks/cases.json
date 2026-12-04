@@ -1,25 +1,23 @@
 [
   {
     "id": "unreduced-pascal-collision-second",
-    "description": "Second half of the 124-bit collision. Its canonical even-index remainder is even despite identical raw valuations at both selected indices.",
-    "n": "21267647932519968321774626031404056579",
+    "description": "Second half of the 54-bit collision. Its canonical even-index remainder is even despite identical raw valuations at both selected indices.",
+    "n": "18014396079813697",
     "max_steps": 1,
-    "certificate_trial_limit": 1000000,
     "status": "complete",
-    "factors": ["4611686018314141693", "4611686018532245503"],
+    "factors": ["134214011", "134221427"],
     "remaining": [],
     "fermat_steps": 1
   },
   {
     "id": "unreduced-pascal-collision-first",
-    "description": "First half of a 124-bit pair with equal public integer roots and Kummer valuations. Its canonical even-index Pascal residue is odd.",
-    "n": "21267647932519968321758370852052664323",
-    "max_steps": 1,
-    "certificate_trial_limit": 1000000,
+    "description": "First half of a 54-bit pair with equal public integer roots and Kummer valuations. Its canonical even-index Pascal residue is odd.",
+    "n": "18014395979150401",
+    "max_steps": 531,
     "status": "complete",
-    "factors": ["4611686018255421439", "4611686018590965757"],
+    "factors": ["133840909", "134595589"],
     "remaining": [],
-    "fermat_steps": 1
+    "fermat_steps": 531
   },
   {
     "id": "three-binary-groups-563879",

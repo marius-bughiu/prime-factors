@@ -2,6 +2,7 @@
 
 Run with python3 -m experiments.pascal_raw_collision. Add --verify for
 Lean checks of both factorizations, exact Kummer valuations and reduced bits.
+The verified sources are retained under build/site/proofs.
 """
 
 import argparse
@@ -72,29 +73,41 @@ theorem control :
     return "import PrimeFactors.PascalRawSignature\n" + base[:base.rfind(end)] + body + "\n" + end + "\n"
 
 
+def verify_both(rows):
+    proof_dir = Path(__file__).resolve().parents[1] / "build" / "site" / "proofs"
+    proof_dir.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=proof_dir) as tmp:
+        staged = []
+        for label, (p, q, data) in zip(("first", "second"), rows):
+            path = Path(tmp) / f"pascal-raw-collision-{label}-124.lean"
+            path.write_text(checked_source(p, q, data))
+            verify_file(path, "PrimeFactors.Generated.control")
+            staged.append(path)
+        for path in staged:
+            destination = proof_dir / path.name
+            path.replace(destination)
+            print(f"Verified proof: {destination.relative_to(proof_dir.parents[2])}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    with TemporaryDirectory() as tmp:
-        observed = []
-        for i, g in enumerate(GAPS):
-            p, q = CENTER-g, CENTER+g
-            n = p*q
-            data = signature(n, p, q)
-            observed.append(data)
-            assert n.bit_length() == 124 and p < q < 2*p
-            assert data[:4] == (3, CENTER-1, 60, 61)
-            assert data[4:] == ((1, 0), (0, 2))[i]
-            if args.verify:
-                path = Path(tmp)/f"PascalRawCollision{i}.lean"
-                path.write_text(checked_source(p, q, data))
-                verify_file(path, "PrimeFactors.Generated.control")
-            print(f"N={n} p={p} q={q} product_mod_2^24={data[0]} "
-                  f"sqrt={data[1]} valuations={data[2:4]} reduced_bits={data[4:]}")
-        assert observed[0][:4] == observed[1][:4]
+    rows = []
+    for i, g in enumerate(GAPS):
+        p, q = CENTER-g, CENTER+g
+        n = p*q
+        data = signature(n, p, q)
+        assert n.bit_length() == 124 and p < q < 2*p
+        assert data[:4] == (3, CENTER-1, 60, 61)
+        assert data[4:] == ((1, 0), (0, 2))[i]
+        rows.append((p, q, data))
+        print(f"N={n} p={p} q={q} product_mod_2^24={data[0]} "
+              f"sqrt={data[1]} valuations={data[2:4]} reduced_bits={data[4:]}")
     if args.verify:
-        print("Lean verified both exact factor lists, common measurements and opposite reduced bits.")
+        verify_both(rows)
+    for p, q, parity, old_mod in ((133840909, 134595589, 1, 0), (134214011, 134221427, 0, 2)):
+        assert signature(p*q, p, q) == (3028033, 134217718, 27, 27, parity, old_mod)
 
 
 if __name__ == "__main__":
