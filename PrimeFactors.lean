@@ -2334,3 +2334,6 @@ import PrimeFactors.SignedBandSquarePopulation
 import PrimeFactors.SignedBandResidueGrid
 import PrimeFactors.SignedBandResidueSieve
 import PrimeFactors.SignedBandObstruction
+import PrimeFactors.SignedBandFermatPopulation
+import PrimeFactors.SignedBandFermat
+import PrimeFactors.SignedBandFermatSearch

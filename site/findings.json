@@ -1,5 +1,35 @@
 [
   {
+    "id": "unique-complementary-signed-fermat-squares",
+    "category": "gains",
+    "title": "Using every digit leaves just one possible pair of squares",
+    "impact": "The new search found the factors of 9,875,401 using 24 integer roots, compared with 93 ordinary Fermat midpoints. It skips digit assignments that cannot work.",
+    "scope": "Both groups together use all the digits. For distinct primes above three, the groups must be the positive squared midpoint and the negative squared half-gap.",
+    "detail": "Of all 27,549 eligible products of three- through twelve-bit primes, 411 admitted this partition. On those 411 the search took 1,225 roots against 1,725 Fermat midpoints. Ordinary Fermat also resolved the other inputs. Full-width coverage is below one in 2^299.",
+    "sources": [
+      {
+        "label": "Proof and comparisons",
+        "href": "discoveries/recovering-the-only-possible-square-when-all-digits-are-used.md"
+      },
+      {
+        "label": "Characterization",
+        "href": "PrimeFactors/SignedBandFermat.lean"
+      },
+      {
+        "label": "Search proof",
+        "href": "PrimeFactors/SignedBandFermatSearch.lean"
+      },
+      {
+        "label": "Population bound",
+        "href": "PrimeFactors/SignedBandFermatPopulation.lean"
+      },
+      {
+        "label": "Reproducible census",
+        "href": "experiments/signed_band_fermat.py"
+      }
+    ]
+  },
+  {
     "id": "composite-signed-words-with-no-square-certificate",
     "category": "limits",
     "title": "Some composites have no passing digit partition",

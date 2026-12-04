@@ -1,5 +1,15 @@
 [
   {
+    "id": "complementary-signed-squares-9875401",
+    "description": "Rounding a signed-digit correction down to consecutive bit and square constraints took 24 integer roots, recovering the Fermat midpoint in an example that ordinarily takes 93 midpoints.",
+    "n": "9875401",
+    "max_steps": 93,
+    "status": "complete",
+    "factors": ["2467", "4003"],
+    "remaining": [],
+    "fermat_steps": 93
+  },
+  {
     "id": "signed-band-residue-sieve-14767691",
     "description": "The eleven-digit word has two ordered square hits, both preserved when the modulo-15 sieve cuts integer roots from 145656 to 57004.",
     "n": "14767691",
