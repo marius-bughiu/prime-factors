@@ -2324,3 +2324,10 @@ import PrimeFactors.SignedScaledMaskPopulation
 import PrimeFactors.SignedCrossedDigitGroups
 import PrimeFactors.SignedCrossedGroupPopulation
 import PrimeFactors.GaussianConductorReading
+import PrimeFactors.SignedBandQuadratic
+import PrimeFactors.SignedBandWordCancellation
+import PrimeFactors.SignedBandSquareSaturation
+import PrimeFactors.SignedBandSquareCertificate
+import PrimeFactors.SignedBandDivisorBound
+import PrimeFactors.SignedTwoClassPopulation
+import PrimeFactors.SignedBandSquarePopulation

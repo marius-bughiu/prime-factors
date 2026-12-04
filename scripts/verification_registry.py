@@ -119,6 +119,8 @@ CHECKS = (
     experiment('signed_mask_scope', data=()),
     experiment('signed_weighted_masks', data=()),
     experiment('gaussian_conductor_reading', data=()),
+    Check('signed-band-quadratic', ('python3', '-m', 'experiments.signed_band_quadratic'),
+          ('benchmarks/signed-band-quadratic.json',), True, ('signed-band-quadratic-2048.lean',)),
     Check('crossed-signed-groups', ('python3', '-m', 'experiments.crossed_signed_groups'),
           ('benchmarks/crossed-signed-groups.json',), True,
           ('crossed-signed-exceptional-2048.lean', 'crossed-signed-colliding-2048.lean')),

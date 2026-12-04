@@ -1,0 +1,29 @@
+# When a square from two digit bands certifies a factor
+
+A square test on two groups of digits of the product has a guarantee for **every integer greater than three**. If the test produces an exact square, one of two gcds gives a proper divisor. Finding groups that pass is the hard part. Some composites have no passing groups, even if every assignment of digits is tried. [Lean theorem](../PrimeFactors/SignedBandSquareCertificate.lean)
+
+## The test
+
+Write the given integer $N$ in its canonical signed binary expansion. Each occupied position contributes $+2^i$ or $-2^i$, and successive occupied positions are at least two apart. Choose two disjoint nonempty groups of digits with sums $S,T$. Let $R=N-S-T$. Compute
+
+$$D=R^2-4ST.$$
+
+If $D=w^2$ for a nonnegative integer $w$, both $X=(N+S-T+w)/2$ and $Y=(N+S-T-w)/2$ are integers. At least one of $\gcd(N,X)$ and $\gcd(N,Y)$ lies strictly between 1 and $N$. The product identity $XY=NS$ puts a prime divisor of $N$ in at least one gcd. The remaining difficulty is the possibility that a root is divisible by the entire input. [Root identities](../PrimeFactors/SignedBandQuadratic.lean)
+
+Nonadjacency gives $|S|+|T|+|R|<2N$. If a root is divisible by $N$, this bound leaves two possible multiples, $2N$ and $-N$. They force either $S+2R+4T=0$ or $T+2R+4S=0$. Starting at the lowest occupied position, each digit of weight four must cancel a digit of weight one exactly two positions higher. Repeating leaves no digit of weight two, so $R=0$. The other root then gives the proper divisor $N/3$. The cutoff $N>3$ matters. At $N=3$, the groups $4,-1$ produce the gcds 3 and 1. Disjoint groups of actual digits also matter. Arbitrary guesses $S=6,T=-32$ at $N=35$ give a square and only the gcds 35 and 1. [Magnitude bound](../PrimeFactors/SignedBandSquareSaturation.lean) · [Cancellation proof](../PrimeFactors/SignedBandWordCancellation.lean)
+
+For example, the signed expansion of $45{,}901$ yields two bands with $S=-256$ and $T=45{,}069$. The remaining digits sum to $1{,}088$, and $D=6{,}880^2$. The shifted roots are $-3{,}152$ and $3{,}728$. Their gcds with the product give 197 and 233. [Reproducible search and controls](../experiments/signed_band_quadratic.py)
+
+## How the full-width example was made
+
+Choose primes $p=A+a$ and $q=B+b$ so the normalized signed words of $AB+ab$, $aB$ and $bA$ occupy separate bands with a vacant position between words. Then the merged word is the canonical expansion of $N$. Selecting $S=aB$ and $T=bA$ gives $D=(AB-ab)^2$. The search only receives $N$. The construction arranged for it to have this property. [Source theorem](../PrimeFactors/SignedBandQuadratic.lean) · [Fixture and construction parameters](../benchmarks/signed-band-quadratic.json)
+
+The 1,024-bit primes have 14 and 18 occupied positions. Each has several off-grid digits. The 2,048-bit product has 96 occupied positions. For each stride from 2 through 32 the search grouped positions by remainder, collected maximal consecutive runs of occupied remainders around the cycle and tried pairs of runs. At stride 32 the runs starting at 9 and 23 each had length three. The complete search used 2,976 digit additions, seven pairs of runs, four integer square roots, one successful gcd and one exact division. Lean independently checked both prime factors. A separate comparison using the recovered factors checked 183,626 occupied prefix positions and found that every individual cyclic interval at every stride missed. The earlier two-group odd-part search through stride 16 also missed. [Fixture replay](../experiments/signed_band_quadratic.py)
+
+## How often the search works
+
+For all 2,472 pairs of distinct primes of the same width from four through ten bits whose product has twice that width, the run-pair search split 54. On 39 of these products every single cyclic interval missed. On 36 the odd-part search missed. An exhaustive search over *all* disjoint groups is more expensive and still incomplete. Among the 543 eligible pairs of nine-bit primes, exactly 233 products admitted any square. Independently, all 22,392 ordered nonempty assignments for positive inputs through 511 gave 742 exact squares. Only the two orderings at $N=3$ failed to return a proper divisor. [Finite controls](../experiments/signed_band_quadratic.py)
+
+For a pair of fixed nonzero integer values $S,T$, at most as many positive integers $N$ pass as there are positive divisors of $|ST|$. This bound is attained at $S=1,T=4$, where the qualifying inputs are 1, 9 and 10. Counting the values available in narrow bands gives an upper bound on the actual square rate, including accidental successes. When each group can select any subset of positions in up to three residue classes at any stride at least 32, fewer than one in $2^{880}$ eligible full-width prime pairs admits a square. Both groups can choose their own stride and classes after seeing the input. Lowering the minimum stride to 16 gives fewer than one in $2^{272}$. Fixing the two triples of residues in advance at stride 32 gives fewer than one in $2^{968}$. These bounds cover narrow bands. The frequency for arbitrary disjoint groups at full width remains open. [Fixed-value bound](../PrimeFactors/SignedBandDivisorBound.lean) · [Actual square population](../PrimeFactors/SignedBandSquarePopulation.lean)
+
+The construction imposes an additional shape on the hidden primes. At stride 32, fewer than one in $2^{1809}$ eligible prime pairs has both signed words confined to positions congruent to zero or one other chosen residue per prime. Even allowing each prime to choose any stride at least three, this source family covers fewer than one in $2^{402}$. All full-width proportions on this page refer to uniform unordered pairs of distinct 1,024-bit primes conditioned on a 2,048-bit product. [Source population](../PrimeFactors/SignedTwoClassPopulation.lean)

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A square test on [two disjoint signed-digit groups](when-a-square-from-two-digit-bands-certifies-a-factor.md) returns a proper divisor for every successful square on every integer above three. Four integer square roots sufficed on a constructed 2,048-bit product where every cyclic interval missed. The existence of a successful pair depends on the input.
+
 The exact ratio of two Gaussian-character L-values gives either the factor sum or gap. Directly reading Euler corrections sees its first signal at the smaller prime; early rounding succeeds exactly for gaps two or six. [What the analytic ratio reveals and costs](what-the-gaussian-character-at-level-four-times-the-product-reveals.md)
 
 Two different signed digit groups can together identify both main odd parts and both missing powers. A deliberately constructed 2,048-bit product splits with one multiplication even though every cyclic interval at every stride misses. [Crossing digit groups and bounding the actual output family](crossing-two-signed-digit-groups-to-recover-both-primes.md)

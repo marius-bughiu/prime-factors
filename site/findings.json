@@ -1,5 +1,57 @@
 [
   {
+    "id": "population-of-narrow-signed-band-squares",
+    "category": "limits",
+    "title": "Even adaptive three-class bands rarely give a square",
+    "impact": "Fewer than one in 2^880 eligible full-width prime pairs admits a square with both strides at least 32. Lowering the minimum stride to 16 gives fewer than one in 2^272.",
+    "scope": "Each nonzero group may freely choose any subset of digits in up to three residue classes. The classes and strides can depend on the input and differ between groups.",
+    "detail": "For fixed nonzero sums S and T, the number of positive integers passing is at most the divisor count of |ST|. The resulting population bound includes accidental squares. Arbitrary dense groups fall outside this estimate.",
+    "sources": [
+      {
+        "label": "What is counted",
+        "href": "discoveries/when-a-square-from-two-digit-bands-certifies-a-factor.md"
+      },
+      {
+        "label": "Adaptive-band population proof",
+        "href": "PrimeFactors/SignedBandSquarePopulation.lean"
+      },
+      {
+        "label": "Sharp divisor bound",
+        "href": "PrimeFactors/SignedBandDivisorBound.lean"
+      },
+      {
+        "label": "Construction frequency",
+        "href": "PrimeFactors/SignedTwoClassPopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "square-from-two-disjoint-signed-groups",
+    "category": "gains",
+    "title": "A square from two disjoint digit groups always gives a proper divisor",
+    "impact": "The test split a constructed 2,048-bit product after seven group pairs and four integer square roots. The proof covers every successful square on every integer above three.",
+    "scope": "The two groups must use actual disjoint digits of the product's canonical signed expansion. Finding a pair that passes remains open, and some composites admit none.",
+    "detail": "At 45,901 the square root 6,880 gives the factors 197 and 233. On the full-width example, both primes had several off-grid digits and all individual cyclic intervals missed. Of 543 eligible products of nine-bit primes, exactly 233 passed any disjoint-group square test.",
+    "sources": [
+      {
+        "label": "Proof and examples",
+        "href": "discoveries/when-a-square-from-two-digit-bands-certifies-a-factor.md"
+      },
+      {
+        "label": "Universal certificate",
+        "href": "PrimeFactors/SignedBandSquareCertificate.lean"
+      },
+      {
+        "label": "Full-width prime certificate",
+        "href": "proofs/signed-band-quadratic-2048.lean"
+      },
+      {
+        "label": "Exhaustive controls",
+        "href": "experiments/signed_band_quadratic.py"
+      }
+    ]
+  },
+  {
     "id": "gaussian-conductor-ratio-and-cutoff",
     "category": "formulas",
     "title": "A Gaussian L-value ratio gives the exact factor sum or gap",

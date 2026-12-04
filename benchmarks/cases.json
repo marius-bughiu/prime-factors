@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-band-quadratic-45901",
+    "description": "Two disjoint groups give the exact square 6880 squared, whose shifted roots split 197 and 233.",
+    "n": "45901",
+    "max_steps": 1,
+    "status": "complete",
+    "factors": ["197", "233"],
+    "remaining": [],
+    "fermat_steps": 1
+  },
+  {
     "id": "gaussian-conductor-early-rounding-3149",
     "description": "The first Fermat midpoint splits this product while the early Gaussian L-value gives a circle count off by 112.",
     "n": "3149",
