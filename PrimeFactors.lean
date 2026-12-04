@@ -2280,3 +2280,6 @@ import PrimeFactors.BoundedSlopeMinimum
 import PrimeFactors.CollisionInterceptSigns
 import PrimeFactors.CollisionInterceptWindow
 import PrimeFactors.ProjectedSlopeMenuPopulation
+import PrimeFactors.CollisionVertexLift
+import PrimeFactors.TranslatedCollisionWindow
+import PrimeFactors.GlobalCollisionRecovery

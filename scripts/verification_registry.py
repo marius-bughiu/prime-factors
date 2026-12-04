@@ -111,6 +111,9 @@ CHECKS = (
     Check('projected-collision-rows', ('python3', '-m', 'experiments.projected_collision_rows'),
           (), True, ('projected-row-sample-2048.lean',)),
     experiment('collision_sign_orbits', data=()),
+    experiment('collision_vertex_orbits', data=()),
+    Check('collision-vertex-cohort', ('python3', '-m', 'experiments.collision_vertex_cohort'),
+          (), True, ('vertex-cohort-255.lean',)),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),

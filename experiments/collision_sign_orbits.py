@@ -30,22 +30,22 @@ def costs(exponents, joins):
     return squares, products, table, products
 
 
-def public_rows():
+def public_rows(n=N):
     lanes = defaultdict(list)
     for j in range(1, M):
         if gcd(j, M) == 1:
             lanes[j*j % M].append(j)
-    inverse_n = pow(N, -1, M)
+    inverse_n = pow(n, -1, M)
     classes, polynomials = [], {}
     for square, group in sorted(lanes.items()):
         (a, t), _, _ = bracketing_rows(square*inverse_n % M, M, CAP)
-        common = a+t*N
+        common = a+t*n
         intercepts = {}
         for j in group:
-            w, rem = divmod(N*t-a*j*j, M)
+            w, rem = divmod(n*t-a*j*j, M)
             if rem:
                 raise ValueError(f"Nonintegral projected row on lane {j}")
-            _, b, c, _ = centered(N, M, j, WIDTH, (a, w))
+            _, b, c, _ = centered(n, M, j, WIDTH, (a, w))
             polynomials[j] = a, b, c
             intercepts[j] = M*b-2*a*j
             if common+intercepts[j] != c*PERIOD + b*M*(1-j) + a*(1-j)**2:
@@ -142,8 +142,9 @@ def check_giant_costs():
 class FixedBasePowers:
     """Binary tables for the fixed base 2 and its inverse modulo the control product."""
 
-    def __init__(self):
-        self.tables = ([2], [pow(2, -1, N)])
+    def __init__(self, n=N):
+        self.modulus = n
+        self.tables = ([2], [pow(2, -1, n)])
         self.squares = 0
         self.products = 0
 
@@ -153,14 +154,14 @@ class FixedBasePowers:
         table = self.tables[exponent < 0]
         exponent = abs(exponent)
         while len(table) < exponent.bit_length():
-            table.append(table[-1]*table[-1] % N)
+            table.append(table[-1]*table[-1] % self.modulus)
             self.squares += 1
         bit = exponent & -exponent
         result = table[bit.bit_length()-1]
         exponent -= bit
         while exponent:
             bit = exponent & -exponent
-            result = result*table[bit.bit_length()-1] % N
+            result = result*table[bit.bit_length()-1] % self.modulus
             self.products += 1
             exponent -= bit
         return result
@@ -181,7 +182,7 @@ def giant_table(classes, signed, powers):
         for component in components:
             multiplier = powers.get(2*component)
             joins += len(orbit)
-            orbit += [value*multiplier % N for value in orbit]
+            orbit += [value*multiplier % powers.modulus for value in orbit]
         for j, intercept in intercepts.items():
             index = sign_index(j, reference)
             representative = sum(c if index & (1 << i) else -c for i, c in enumerate(components))
@@ -192,16 +193,66 @@ def giant_table(classes, signed, powers):
     return giants, shifts, joins
 
 
-def public_search(signed):
+def equal_power_factors(n, lane, polynomial, index):
+    """Test the integer weighted sum when the two powers agree modulo the whole product."""
+    a, b, c = polynomial
+    t, remainder = divmod(PERIOD*c-M*lane*b+a*lane*lane, n)
+    if remainder:
+        raise ValueError("The quadratic does not encode an integral weight")
+    total = PERIOD*index-(M*b-2*a*lane)
+    delta = total*total-4*a*t*n
+    if delta < 0:
+        return set()
+    root = isqrt(delta)
+    factors = set()
+    if root*root == delta:
+        for numerator in (total-root, total+root):
+            factor, rem = divmod(numerator, 2*a)
+            if rem == 0 and 1 < factor < n and n % factor == 0:
+                factors.add(factor)
+    return factors
+
+
+def batch_collisions(n, giants, babies, indices, shifts, polynomials):
+    terminal = Counter()
+    gcd_factors, exact_factors = set(), set()
+    fallback_gcds = equal_residues = 0
+    for lane, giant in giants.items():
+        iterator = iter(babies)
+        product = (giant-next(iterator)) % n
+        for baby in iterator:
+            product = product*(giant-baby) % n
+        divisor = gcd(product, n)
+        terminal[divisor] += 1
+        if divisor == n:
+            fallback_gcds += len(babies)
+            for index, baby in zip(indices, babies):
+                individual = gcd(giant-baby, n)
+                if individual == n:
+                    equal_residues += 1
+                    exact_factors.update(equal_power_factors(
+                        n, lane, polynomials[lane], index-shifts[lane]))
+                elif individual > 1:
+                    gcd_factors.add(individual)
+        elif divisor > 1:
+            gcd_factors.add(divisor)
+    gcd_factors.update(n//d for d in tuple(gcd_factors))
+    exact_factors.update(n//d for d in tuple(exact_factors))
+    counts = dict(batch_products=len(giants)*(len(babies)-1), batch_gcds=len(giants),
+                  saturated=terminal[n], fallback_gcds=fallback_gcds, equal_residues=equal_residues)
+    return sorted(gcd_factors | exact_factors), sorted(gcd_factors), terminal, counts
+
+
+def public_search(signed, n=N):
     """Search the complete public windows for this one balanced semiprime control."""
-    classes, polynomials = public_rows()
-    pmin, pmax = isqrt((N-1)//2)+1, isqrt(N)
+    classes, polynomials = public_rows(n)
+    pmin, pmax = isqrt((n-1)//2)+1, isqrt(n)
     if pmin < M or (pmax-1)//M > WIDTH:
         raise ValueError("The fixed polynomial width does not cover every smaller-factor lane")
     height = max(c*c + b*b*WIDTH**2 + a*a*WIDTH**4 for a, b, c in polynomials.values())
     # For 0 <= x <= WIDTH, |a*x²+b*x+c|² <= 3*height. Its factor-lane label divides by p.
     radius = isqrt(3*height)//pmin
-    powers = FixedBasePowers()
+    powers = FixedBasePowers(n)
     giants, shifts, joins = giant_table(classes, signed, powers)
     giant_ops = powers.squares + powers.products + joins
     first, last = -radius + min(shifts.values()), radius + max(shifts.values())
@@ -209,31 +260,13 @@ def public_search(signed):
     stride = powers.get(PERIOD)
     baby_seed_ops = powers.squares + powers.products + joins - giant_ops
     for _ in range(first, last):
-        babies.append(babies[-1]*stride % N)
+        babies.append(babies[-1]*stride % n)
 
-    counts = dict(giants=giant_ops, baby_powers=baby_seed_ops, rolling=last-first,
-                  batch_products=len(giants)*(len(babies)-1), batch_gcds=len(giants),
-                  saturated=0, fallback_gcds=0, equal_residues=0)
-    factors = set()
-    for giant in giants.values():
-        iterator = iter(babies)
-        product = (giant-next(iterator)) % N
-        for baby in iterator:
-            product = product*(giant-baby) % N
-        divisor = gcd(product, N)
-        if divisor == N:
-            counts["saturated"] += 1
-            for baby in babies:
-                individual = gcd(giant-baby, N)
-                counts["fallback_gcds"] += 1
-                if 1 < individual < N:
-                    factors.add(individual)
-                elif individual == N:
-                    counts["equal_residues"] += 1
-        elif divisor > 1:
-            factors.add(divisor)
-    factors.update(N//d for d in tuple(factors))
-    return dict(factors=sorted(factors), counts=counts, first=first, last=last, radius=radius,
+    factors, gcd_only, terminal, counts = batch_collisions(
+        n, giants, babies, range(first, last+1), shifts, polynomials)
+    counts.update(giants=giant_ops, baby_powers=baby_seed_ops, rolling=len(babies)-1)
+    return dict(factors=factors, gcd_factors=gcd_only, terminal_gcds=terminal,
+                counts=counts, first=first, last=last, radius=radius,
                 height=height, pmin=pmin, pmax=pmax, giants=giants, shifts=shifts, babies=babies,
                 polynomials=polynomials)
 

@@ -1,5 +1,57 @@
 [
   {
+    "id": "equal-power-exact-quadratic-recovery",
+    "category": "formulas",
+    "title": "A whole-product power collision can still yield the prime factors through its exact integer label",
+    "impact": "On 15,998,379,937 the gcd returned the entire product. The label yielded factors 100,003 and 159,979 by a square root and exact divisions. The step resolved four gcd-only misses on a 125-product subset.",
+    "scope": "A genuine quadratic lattice row and integer label at the true factor. All global equalities must be checked because an unrelated power equality can have a nonsquare discriminant.",
+    "detail": "At the true label the discriminant is (ap−tq)², including for negative second weights. At 221 a wrong label gives equal powers and fails the square check. This formalizes the global-equality step in published collision searches.",
+    "sources": [
+      {
+        "label": "Derivation, counterexample and benchmark context",
+        "href": "discoveries/combining-vertex-sieving-with-shared-collision-powers.md"
+      },
+      {
+        "label": "Lean recovery and rejection proofs",
+        "href": "PrimeFactors/GlobalCollisionRecovery.lean"
+      },
+      {
+        "label": "Verified equality case",
+        "href": "#equal-powers-recovery-15998379937"
+      }
+    ]
+  },
+  {
+    "id": "vertex-sieved-crt-shared-powers",
+    "category": "gains",
+    "title": "A translated quadratic sieve and shared powers cut modular products by 14.53% across 255 small inputs",
+    "impact": "The complete comparison recovered and kernel-certified all 255 prime pairs. The combined policy used 7,009,377 modular products versus 8,201,136 for the unsieved centered policy.",
+    "scope": "A predeclared 34-bit prime-pair cohort, fixed auxiliary modulus 105 and base two. A common sieve at seven was usable for 125 products. The other 130 fell back to the corresponding unsieved scan.",
+    "detail": "One extra local digit lets CRT-generated powers respect the selected baby residues. On the individual benchmark the baby table fell from 669 entries to 483. The benefit of CRT alone on top of the same sieve was 550 of 24,567 modular products.",
+    "sources": [
+      {
+        "label": "Methods, literature and all comparison arms",
+        "href": "discoveries/combining-vertex-sieving-with-shared-collision-powers.md"
+      },
+      {
+        "label": "Local target vertex",
+        "href": "PrimeFactors/CollisionVertexLift.lean"
+      },
+      {
+        "label": "CRT translation and recentering",
+        "href": "PrimeFactors/TranslatedCollisionWindow.lean"
+      },
+      {
+        "label": "Certificate of 255 distinct complete factorizations",
+        "href": "proofs/vertex-cohort-255.lean"
+      },
+      {
+        "label": "Complete cohort replay",
+        "href": "experiments/collision_vertex_cohort.py"
+      }
+    ]
+  },
+  {
     "id": "projected-slope-bounded-pair-population",
     "category": "limits",
     "title": "Covering every lane at a 410-bit modulus still requires more than 2^139 distinct coefficient pairs",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "equal-powers-recovery-15998379937",
+    "description": "The modular powers agree on the whole product at index 118. The integer weight equation gives total 1,299,910 and square root 299,880, recovering both primes. Independent Fermat verification uses 3,507 midpoints.",
+    "n": "15998379937",
+    "max_steps": 3507,
+    "status": "complete",
+    "factors": ["100003", "159979"],
+    "remaining": [],
+    "fermat_steps": 3507
+  },
+  {
     "id": "signed-intercept-translation-25283",
     "description": "At modulus 21, the signed CRT intercept differs from the centered one by −441. The signed giant misses at baby index −1 and recovers 131 at −2. Ordinary Fermat certification checks three midpoints.",
     "n": "25283",

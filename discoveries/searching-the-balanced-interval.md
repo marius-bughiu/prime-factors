@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a predeclared 255-product cohort, a vertex-sieved power-sharing policy saved 14.53% of the complete scan’s modular multiplications. All 255 factorizations have one kernel-checked certificate, including four sieve-eligible inputs recovered through global equalities. [Sieved CRT powers and exact collisions](combining-vertex-sieving-with-shared-collision-powers.md)
+
 CRT sign choices let several lanes share the powers used in modular collision search. On a complete finite control the saving was 1.63%, and a population theorem puts more than 2^139 distinct coefficient pairs in any full such cover at a 410-bit modulus. [Shared powers and remaining work](how-sign-related-lanes-can-share-modular-powers.md)
 
 A short rational approximation with a smaller denominator can select the exact best bounded residual for a quadratic collision row. Lean checked 32 examples using 410-bit denominators on a synthetic 2,048-bit input; the cost of scanning all residue classes remains. [Projected rows and minimum certificates](choosing-a-quadratic-collision-row-with-smaller-integers.md)
