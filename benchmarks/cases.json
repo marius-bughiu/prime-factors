@@ -1,5 +1,15 @@
 [
   {
+    "id": "missing-euler-alternation-130813",
+    "description": "The nine-bit factors 257 and 509 attain the guaranteed seventeen alternating zero labels. Label eighteen repeats the larger prime. The bounded Fermat search uses 22 steps.",
+    "n": "130813",
+    "max_steps": 22,
+    "status": "complete",
+    "factors": ["257", "509"],
+    "remaining": [],
+    "fermat_steps": 22
+  },
+  {
     "id": "pascal-menu-coverage-14111",
     "description": "A chosen short relation makes scale three reveal 103 after 618 sequential stream updates instead of 7,004 at scale one. Fermat succeeds in two steps.",
     "n": "14111",

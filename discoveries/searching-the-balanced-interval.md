@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For two 1,024-bit primes, the first 2,047 positive zeros of their missing Euler factors alternate between the larger and smaller factor. The ordering is predetermined. At rank 2,047, distinguishing neighboring odd candidate values near $2^{1024}$ still requires timing error below about $2^{-1030}$. [Ordered zeros and measurement precision](when-the-first-euler-zeros-change-order.md)
+
 With 65,536 Pascal scales, fewer than one in $2^{966}$ eligible full-width prime products reaches a factor-revealing column by $65{,}536p$, where $p$ is the smaller prime. At equal sequential update cost, one scale covers at least as many odd integer partners. On the chosen prime product 14,111, three scales help, reducing 7,004 updates to 618. [Coverage, work and the prime-only distinction](how-often-a-pascal-scale-reaches-an-early-column.md)
 
 On $403=13\cdot31$, two gaps of 13 give different outcomes for Dedekind scores. Numerators 28 and 41 give the same value, whereas 121 and 134 agree only in the fractional part. At every gap strictly smaller than the smaller prime, equal fractional parts force the two numerators to be inverses modulo the product. [Exact spacing and class sizes](how-close-can-equal-dedekind-scores-be.md)

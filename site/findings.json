@@ -1,5 +1,27 @@
 [
   {
+    "id": "first-missing-euler-zeros-alternate",
+    "category": "limits",
+    "title": "The first 2,047 Euler zero labels are fixed by the prime widths",
+    "impact": "For two distinct 1,024-bit primes, the first 2,047 labels alternate between larger and smaller factor. A timing at the final guaranteed label improves resolution by ten bits.",
+    "scope": "Zeros of the two omitted Euler factors on the imaginary axis. The result uses elementary finite factors. Using an ordinate to distinguish candidates requires a separate source of accurate timings.",
+    "detail": "Near 2^1024, distinguishing neighboring odd candidates at the 2,047th zero still needs error below roughly 2^−1030. At 130,813, the eighteenth label is the first repetition after all seventeen guaranteed alternating labels.",
+    "sources": [
+      {
+        "label": "Rank, precision and sharp example",
+        "href": "discoveries/when-the-first-euler-zeros-change-order.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/MissingEulerLowZeros.lean"
+      },
+      {
+        "label": "Independent order checks",
+        "href": "tests/test_missing_euler_low_zeros.py"
+      }
+    ]
+  },
+  {
     "id": "pascal-menu-coverage-budget",
     "category": "limits",
     "title": "A short early hit across many Pascal rows is rare at full width",
