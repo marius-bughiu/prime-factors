@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $6767=67\cdot101$, the reciprocal weight from the shorter RH proof, combined with a product-specific coprimality filter, yields $\log(101)/128$ or $\log(67)/128$ according to a public choice of auxiliary prime. The upstream estimate does not give the filtered readings. [Finite identity, pinned sources and required accuracy](what-two-masked-prime-sums-reveal.md)
+
 On $8137=79\cdot103$, four adjacent-class parities give $79^2\equiv97\pmod{128}$ and leave just the seven-bit values 79 and 113 to test. The full-width decoder needs 1,021 supplied parities, but obtaining even the first one directly requires at least $2^{2044}$ column visits. [Factor-square bits and query costs](reading-a-factor-square-from-adjacent-pascal-lanes.md)
 
 On $10{,}947{,}763$, twelve plain Jacobi divisor tests kept eight of 317 odd candidates. Twelve tests tailored to the same list kept all 317, even though only one in $2^{12}$ invertible residue classes passes over their full period. The construction works on any explicitly listed finite set. [Complete-period density versus actual candidates](when-every-divisor-candidate-passes-independent-sign-tests.md)

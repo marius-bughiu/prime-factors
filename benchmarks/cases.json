@@ -1,5 +1,15 @@
 [
   {
+    "id": "masked-prime-error-slope-6767",
+    "description": "The reciprocal weights in the shorter RH proof, combined with a separate product mask, isolate log(101)/128 at d=7 and log(67)/128 at d=23. The known prime pair is independently certified.",
+    "n": "6767",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["67", "101"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "adjacent-pascal-lane-parity-8137",
     "description": "Four parities computed from adjacent Pascal column residues give a factor square ending 97 modulo 128. The seven-bit roots are 79 and 113, and 79 divides the input. The direct computation uses 1,912 binomial visits.",
     "n": "8137",

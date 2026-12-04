@@ -1,5 +1,27 @@
 [
   {
+    "id": "two-masked-prime-sums",
+    "category": "formulas",
+    "title": "A public sign can isolate either factor’s logarithm in two weighted prime sums",
+    "impact": "The difference equals log(s)/X, where s is the factor with negative character. At 6,767 two auxiliary primes select different factors.",
+    "scope": "Uses the shorter RH proof’s reciprocal weighting with an added coprimality filter for the supplied product. The finite identity is unconditional. The published estimate does not evaluate these masked sums.",
+    "detail": "At X=128 the exact differences are log(101)/128 and log(67)/128. For two 1,024-bit primes, an error below 2^−2049 in the difference suffices. Direct summation reaches the prime factors before it finishes.",
+    "sources": [
+      {
+        "label": "Pinned upstream construction and examples",
+        "href": "discoveries/what-two-masked-prime-sums-reveal.md"
+      },
+      {
+        "label": "Lean identity and precision",
+        "href": "PrimeFactors/MaskedPrimeErrorSlope.lean"
+      },
+      {
+        "label": "Exact coefficient replay",
+        "href": "tests/test_masked_prime_error_slope.py"
+      }
+    ]
+  },
+  {
     "id": "adjacent-pascal-lane-parities",
     "category": "formulas",
     "title": "One parity at each width gives the next bit of a factor’s square",
