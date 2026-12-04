@@ -1,5 +1,15 @@
 [
   {
+    "id": "public-binomial-curve-4187",
+    "description": "The product-only selector chooses 19, where a supplied binomial reading has one factor residue. The same reading modulo 31 leaves three.",
+    "n": "4187",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["53", "79"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "odd-binomial-menu-25199",
     "description": "A bounded adaptive CRT example that uses 14 supplied odd-prime readings and retains the moduli 13, 19 and 47.",
     "n": "25199",

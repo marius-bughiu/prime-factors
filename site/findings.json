@@ -1,5 +1,31 @@
 [
   {
+    "id": "public-elliptic-binomial-image",
+    "category": "formulas",
+    "title": "A public elliptic curve counts exactly which binomial readings are impossible",
+    "impact": "The number of excluded labels is one third of the curve’s point count. A second identity counts the factor classes that a single reading would identify.",
+    "scope": "Odd primes above three, coprime to N, with 2N different from one modulo the prime. Every nonzero local factor class is allowed.",
+    "detail": "At 4,187 the five small-prime filters together permit 904,400 of 6,678,671 candidate binomial labels. Each nonzero factor class still has an allowed label. Selecting a modulus before observing the reading gave 633 unique local decodings on 1,027 bounded products versus 522 for the best fixed prime.",
+    "sources": [
+      {
+        "label": "Point count and selection experiment",
+        "href": "discoveries/which-binomial-readings-the-public-product-rules-out.md"
+      },
+      {
+        "label": "Excluded-value theorem",
+        "href": "PrimeFactors/PascalReadingValueSet.lean"
+      },
+      {
+        "label": "Reproducible census",
+        "href": "experiments/pascal_reading_curve.py"
+      },
+      {
+        "label": "Example certificate",
+        "href": "proofs/public-binomial-curve-4187.lean"
+      }
+    ]
+  },
+  {
     "id": "odd-prime-binomial-menu-cover",
     "category": "formulas",
     "title": "A width-only list of odd-prime readings can identify the larger factor",

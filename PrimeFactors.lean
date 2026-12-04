@@ -2367,3 +2367,5 @@ import PrimeFactors.BinarySplitScaleReadout
 import PrimeFactors.BinarySplitScalePopulation
 import PrimeFactors.BinarySplitSignedScales
 import PrimeFactors.PascalOddPrimeMenu
+import PrimeFactors.PascalReadingCurve
+import PrimeFactors.PascalReadingValueSet
