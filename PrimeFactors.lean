@@ -2321,3 +2321,5 @@ import PrimeFactors.SignedAdaptiveMaskPopulation
 import PrimeFactors.SignedMaskRunCount
 import PrimeFactors.SignedWeightedMaskPopulation
 import PrimeFactors.SignedScaledMaskPopulation
+import PrimeFactors.SignedCrossedDigitGroups
+import PrimeFactors.SignedCrossedGroupPopulation

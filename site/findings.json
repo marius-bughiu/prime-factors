@@ -1,5 +1,35 @@
 [
   {
+    "id": "crossed-signed-digit-groups",
+    "category": "gains",
+    "title": "Two groups recover both primes on a product missed by every cyclic interval",
+    "impact": "On a constructed 2,048-bit input, 616 digit additions and 41 group-pair tests produced both 1,024-bit primes, confirmed by one multiplication.",
+    "scope": "Each factor has one signed digit outside its regular grid. Neither prime lies on any grid of stride two or more. Across every stride the actual two-output formula covers fewer than one in 2^380 eligible random products.",
+    "detail": "One group supplies the main odd part and the other the missing signed power. A post-recovery check excluded all cyclic intervals at every stride, using 169,125 occupied prefix positions.",
+    "sources": [
+      {
+        "label": "Formula, two controls and limits",
+        "href": "discoveries/crossing-two-signed-digit-groups-to-recover-both-primes.md"
+      },
+      {
+        "label": "Protected-group reconstruction",
+        "href": "PrimeFactors/SignedCrossedDigitGroups.lean"
+      },
+      {
+        "label": "Population of actual outputs",
+        "href": "PrimeFactors/SignedCrossedGroupPopulation.lean"
+      },
+      {
+        "label": "Merged-term prime certificate",
+        "href": "proofs/crossed-signed-colliding-2048.lean"
+      },
+      {
+        "label": "Separate-term prime certificate",
+        "href": "proofs/crossed-signed-exceptional-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "weighted-signed-mask-population",
     "category": "limits",
     "title": "Subtracting digit groups can reveal new primes, but a fixed ternary rule rarely splits",

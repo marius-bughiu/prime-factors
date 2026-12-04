@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Two different signed digit groups can together identify both main odd parts and both missing powers. A deliberately constructed 2,048-bit product splits with one multiplication even though every cyclic interval at every stride misses. [Crossing digit groups and bounding the actual output family](crossing-two-signed-digit-groups-to-recover-both-primes.md)
+
 Two changes to digit masks have limited full-width coverage. A fixed ternary coefficient rule succeeds on fewer than one in $2^{114}$ eligible products. Even allowing every cyclic interval for each of the first million public multiples gives fewer than one in $2^{118}$. [Weighted and rescaled signed-digit searches](why-weighting-signed-digits-and-trying-public-multiples-still-misses.md)
 
 Trying every cyclic interval at every stride splits fewer than one in $2^{152}$ uniformly sampled eligible prime products. This bound includes incidental successes. The fixed-mask bound also permits arbitrary dependence on the upper signed word. [Scope of signed-digit gcd searches](why-reading-groups-of-signed-digits-rarely-factors-a-random-product.md)

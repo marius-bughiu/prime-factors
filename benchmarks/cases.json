@@ -1,5 +1,15 @@
 [
   {
+    "id": "crossed-signed-groups-45649",
+    "description": "The earlier unprotected singleton example splits when the odd part from one group is combined with the signed power from another.",
+    "n": "45649",
+    "max_steps": 2,
+    "status": "complete",
+    "factors": ["191", "239"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "ternary-signed-mask-43039",
     "description": "A periodic ternary coefficient rule extracts 193 even though all binary subsets miss the product.",
     "n": "43039",
