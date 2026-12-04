@@ -309,6 +309,22 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    # Each entrypoint kernel-checks a temporary proof, then atomically publishes those bytes.
+    Check('pascal-native-divisibility', ('python3', '-m', 'experiments.pascal_native_divisibility', '--check'),
+          ('research/certified-control.json',), True, ('pascal-native-divisibility-2048.lean',)): {
+        'driver_sha256': '8674172d598ae11d54f6f8fda9168655f6fbe4b2d404e4d3c0a97d6408d09626',
+        'fixtures': {'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925'},
+        'output_sha256': {'pascal-native-divisibility-2048.lean': 'c0706491ec1a53783b72e80d97bc208f1ceed9d16a5e88a08b0f4eee36e27e49'},
+        'roots': ('PrimeFactors/PascalNativeDivisibility.lean',),
+    },
+    Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
+          ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)): {
+        'driver_sha256': '4c7f09a374941e543674be9dcc6f89797734cad71c5933eb3e82c9bdb7cd7a67',
+        'fixtures': {'research/certified-control.json': '177384087f418b4018993343e24397cce9307d2db81d3fa51b8d138f4519c925'},
+        'output_sha256': {'pascal-opposite-endings-2048.lean': 'b820f0eca4bd352693ace1fbc98c8ba1b55da8757bafa02ca261fe840ef1a719'},
+        'roots': ('PrimeFactors/Certificate.lean', 'PrimeFactors/FactorSumPascalCoefficient.lean',
+                  'PrimeFactors/FixedBaseSignature.lean', 'PrimeFactors/PartialOrder.lean'),
+    },
     # These four drivers have fixed data and kernel targets. Empty output pins
     # mean the check publishes no Pages proof and changed inputs run uncached.
     Check('transposed-blocks', ('python3', '-m', 'experiments.transposed_block_receipt'),

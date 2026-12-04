@@ -1,5 +1,6 @@
 """Check real input files and verified Lean bytes for reviewed generators."""
 from contextlib import redirect_stdout
+from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
@@ -13,6 +14,8 @@ from unittest.mock import patch
 
 
 TARGETS = {
+    'pascal-native-divisibility': 'PrimeFactors.Generated.NativeDivisibility.common_native_divisor',
+    'pascal-opposite-endings': 'PrimeFactors.Generated.opposite_endings',
     'transposed-blocks': 'PrimeFactors.Generated.factorization',
     'certified_control': 'PrimeFactors.Generated.control_checks',
     'full_width_totient_divisor': 'PrimeFactors.FullWidthTotientDivisor.checked_results',
@@ -28,9 +31,15 @@ def capture_drivers(root, commands):
     sys.path.insert(0, str(root))
     from scripts import factor
     reads = set()
+    renames = []
     result = {}
 
-    def record_read(event, args):
+    def record_io(event, args):
+        if event == 'os.rename':
+            source, destination = (Path(value).absolute() for value in args[:2])
+            if source.is_relative_to(root/'build/site/proofs'):
+                renames.append((source, destination))
+            return
         if event != 'open' or not isinstance(args[0], str):
             return
         path = Path(args[0]).absolute()
@@ -39,18 +48,29 @@ def capture_drivers(root, commands):
             if relative.parts[0] in ('research', 'benchmarks'):
                 reads.add(relative.as_posix())
 
-    sys.addaudithook(record_read)
+    sys.addaudithook(record_io)
     for name, command in commands.items():
         reads.clear()
+        renames.clear()
         verified = {}
+        checked_digests = {}
         def capture(path, theorem='PrimeFactors.Generated.factorization'):
             relative = path.relative_to(root).as_posix()
             if relative in verified:
                 raise AssertionError(f'repeated proof {path}')
             verified[relative] = theorem
+            checked_digests[relative] = sha256(path.read_bytes()).hexdigest()
         with patch.object(factor, 'verify_file', capture), redirect_stdout(StringIO()):
             sys.argv = [name, *command[3:]]
             runpy.run_module(command[2], run_name='__main__')
+        if name in ('pascal-native-divisibility', 'pascal-opposite-endings'):
+            [relative] = verified
+            source = root/relative
+            public = root/'build/site/proofs'/source.name
+            if (source.parent.parent != public.parent or renames != [(source, public)]
+                    or source.exists() or sha256(public.read_bytes()).hexdigest() != checked_digests[relative]):
+                raise AssertionError(f'{name} did not publish the exact kernel-checked temporary file')
+            verified = {public.relative_to(root).as_posix(): verified[relative]}
         result[name] = dict(reads=sorted(reads), checked=verified)
     print(json.dumps(result))
 
