@@ -1,5 +1,31 @@
 [
   {
+    "id": "chebyshev-trillion-rare-full-width",
+    "category": "limits",
+    "title": "A trillion updates give less than a one-in-2¹³² chance of a repeat on a chosen 2,048-bit input",
+    "impact": "Even checking every pair of iterates of x²−2 misses every factor-revealing equality for more than 1−2⁻¹³² of all starting residues on this input.",
+    "scope": "Two specially selected, certified 1,024-bit primes and a uniformly chosen seed. The proof covers all horizons below 2^126. It gives no probability for random prime pairs or another iteration map.",
+    "detail": "At 67 exactly five seeds repeat within three updates, meeting the local bound. In the full-size fixture the factors were chosen first. The unhinted benchmark leaves the product unresolved after one Fermat midpoint.",
+    "sources": [
+      {
+        "label": "Full-size construction, interpretation and finite controls",
+        "href": "discoveries/when-a-trillion-chebyshev-updates-still-give-no-split.md"
+      },
+      {
+        "label": "Checked full-width probability statement",
+        "href": "PrimeFactors/ChebyshevLargeSeedObstruction.lean"
+      },
+      {
+        "label": "Certified factors and exact widths",
+        "href": "PrimeFactors/ChebyshevLargeSeedControl.lean"
+      },
+      {
+        "label": "Integer checks and small exact census",
+        "href": "tests/test_chebyshev_large_seed_obstruction.py"
+      }
+    ]
+  },
+  {
     "id": "chebyshev-width-caps-every-local-tail",
     "category": "gains",
     "title": "A public factor width bounds the nonrepeating start of every Chebyshev orbit",

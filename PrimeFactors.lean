@@ -2209,3 +2209,7 @@ import PrimeFactors.ChebyshevOrbitShapeRealization
 import PrimeFactors.OrbitGlobalRepeat
 import PrimeFactors.OrbitRepeatLowerBound
 import PrimeFactors.ChebyshevTailBound
+import PrimeFactors.ChebyshevSignedOrderControl
+import PrimeFactors.ChebyshevLargeSeedControl
+import PrimeFactors.ChebyshevRareShortRepeats
+import PrimeFactors.ChebyshevLargeSeedObstruction

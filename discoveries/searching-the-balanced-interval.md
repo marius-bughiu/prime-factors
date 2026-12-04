@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On one deliberately constructed 2,048-bit product, fewer than one in $2^{132}$ uniform seeds even has a repeated $x^2-2$ iterate modulo either prime before step $2^{126}$. The theorem includes a trillion updates and all pairs of positions. [Checked example, scope and exact counting bound](when-a-trillion-chebyshev-updates-still-give-no-split.md)
+
 For every seed of $x\mapsto x^2-2$ at a prime $p$, the tail is at most $\lfloor\log_2(p+1)\rfloor$. Factor width alone therefore sets a public bound for the optimal comparison schedule. On 9,271, 37 of the 78 pairs through step 12 preserve all 9,212 successful seeds. [Public bound, sharp fixed-prime converse and measured work](how-long-a-chebyshev-orbit-tail-can-be.md)
 
 Once the full orbit has repeated, the exact worst-case number of individual comparisons is $\omega(L)+\mathbf{1}_{m>0}$ for global period $L$ and tail $m$. On 2,537, the first complete repeat at step 12 gives comparisons exposing both 43 and 59. [Acquisition cost, schedule and matching necessity](how-many-comparisons-after-the-first-full-orbit-repeat.md)
