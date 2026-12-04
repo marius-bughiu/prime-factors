@@ -1,5 +1,27 @@
 [
   {
+    "id": "adjacent-pascal-lane-parities",
+    "category": "formulas",
+    "title": "One parity at each width gives the next bit of a factor’s square",
+    "impact": "For two 1,024-bit primes, 1,021 supplied parities determine the smaller prime’s square modulo 2^1024 and leave at most four residues to check.",
+    "scope": "Distinct odd primes with p<q<2p. Each parity counts nonunit binomial entries in two adjacent residue classes. The direct first query at full width visits at least 2^2044 columns.",
+    "detail": "At 8,137, four parities determined the square ending 97 modulo 128. Of the seven-bit possibilities 79 and 113, only 79 divides the product. The four answers took 1,912 direct visits. Fermat found the same factors on its first square test.",
+    "sources": [
+      {
+        "label": "Decoding and measured visits",
+        "href": "discoveries/reading-a-factor-square-from-adjacent-pascal-lanes.md"
+      },
+      {
+        "label": "Lean parity and induction",
+        "href": "PrimeFactors/PascalLaneParity.lean"
+      },
+      {
+        "label": "Integer binomial controls",
+        "href": "tests/test_pascal_lane_parity.py"
+      }
+    ]
+  },
+  {
     "id": "divisor-sign-finite-plateau",
     "category": "limits",
     "title": "Independent divisor signs can accept every candidate in the actual interval",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On $8137=79\cdot103$, four adjacent-class parities give $79^2\equiv97\pmod{128}$ and leave just the seven-bit values 79 and 113 to test. The full-width decoder needs 1,021 supplied parities, but obtaining even the first one directly requires at least $2^{2044}$ column visits. [Factor-square bits and query costs](reading-a-factor-square-from-adjacent-pascal-lanes.md)
+
 On $10{,}947{,}763$, twelve plain Jacobi divisor tests kept eight of 317 odd candidates. Twelve tests tailored to the same list kept all 317, even though only one in $2^{12}$ invertible residue classes passes over their full period. The construction works on any explicitly listed finite set. [Complete-period density versus actual candidates](when-every-divisor-candidate-passes-independent-sign-tests.md)
 
 On $517=11\cdot47$, the packed binary Pascal unit mask has gcd $2047=2^{11}-1$ with $2^{517}-1$. The formula gives the smaller prime from the gcd’s bit length at every ratio. The full packed word has $N$ bits; every modulus with at most 1,024 bits misses this gcd when the smaller prime has 1,024 bits. [Packed integer and exact cost](what-a-packed-pascal-mask-reveals.md)

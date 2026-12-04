@@ -2191,3 +2191,4 @@ import PrimeFactors.PascalMaskCharacteristics
 import PrimeFactors.PascalIntegralCokernel
 import PrimeFactors.PascalPackedMask
 import PrimeFactors.DivisorSignPlateau
+import PrimeFactors.PascalLaneParity

@@ -1,5 +1,15 @@
 [
   {
+    "id": "adjacent-pascal-lane-parity-8137",
+    "description": "Four parities computed from adjacent Pascal column residues give a factor square ending 97 modulo 128. The seven-bit roots are 79 and 113, and 79 divides the input. The direct computation uses 1,912 binomial visits.",
+    "n": "8137",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["79", "103"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "divisor-sign-plateau-10947763",
     "description": "Twelve plain Jacobi divisor-sign tests keep eight of 317 odd candidates. Twelve moduli deliberately tailored to the same explicit list keep every candidate. Fermat verifies 2,897 and 3,779 in 30 steps.",
     "n": "10947763",
