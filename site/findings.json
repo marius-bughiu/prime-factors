@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-digits-by-precision",
+    "category": "limits",
+    "title": "The first three Pascal digits exclude a factor through column 465",
+    "impact": "For two 1,024-bit primes, every nonzero one of the first three digits of these signed differences has gcd 1 through column 465. The first four digits have the same guarantee through column 385.",
+    "scope": "For a signed difference of any pair of Pascal entries in row N−1. The proof uses a common denominator for products of up to r distinct reciprocals to bound digits through position r.",
+    "detail": "At 112,566,049,069 the first three digits cannot split the example through column 9. On columns 8 and 9, an eighth digit does reveal 333,803. This separates guarantees at different precisions.",
+    "sources": [
+      {
+        "label": "Precision limits and control",
+        "href": "discoveries/how-far-the-first-pascal-digits-can-reach.md"
+      },
+      {
+        "label": "Truncated expansion and carries",
+        "href": "PrimeFactors/PascalTruncatedDigits.lean"
+      },
+      {
+        "label": "Exact digit tests",
+        "href": "tests/test_pascal_truncated_digits.py"
+      }
+    ]
+  },
+  {
     "id": "optimal-pascal-subset-denominator",
     "category": "formulas",
     "title": "One exact denominator clears every product of distinct reciprocals",

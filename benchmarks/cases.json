@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-truncated-low-digits-112566049069",
+    "description": "The exact denominator excludes every proper gcd in the first three digits through column 9. On columns 8 and 9 an eighth digit gives 333803. Baseline verifies the prime factors separately.",
+    "n": "112566049069",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["333803", "337223"],
+    "remaining": [],
+    "fermat_steps": 5
+  },
+  {
     "id": "exact-subset-denominator-259435433",
     "description": "The 45 pair-product denominators through 10 have lcm 151200. The isolated quadratic numerator has the deliberately selected prime factor 16103. Baseline verifies the prime factors separately.",
     "n": "259435433",
