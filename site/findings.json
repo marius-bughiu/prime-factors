@@ -1,5 +1,35 @@
 [
   {
+    "id": "pascal-full-width-stable-choice",
+    "category": "gains",
+    "title": "Five table lookups select the best reading even after enforcing both factor widths",
+    "impact": "When the first Fermat midpoint misses, choosing the smallest expected integer search among the five local readings needs only the public product residues and five small precomputed scores.",
+    "scope": "For a 2,048-bit product of two 1,024-bit primes and a uniform candidate among odd integers coprime to the five-prime menu in the known factor interval. The ordering is unconditional. The actual binomial reading still has to be obtained.",
+    "detail": "Any interval with more than 16,934,400 eligible integers preserves the full ordering. The smallest possible gap between two distinct local scores is 1/88,200. With 29,732,392 candidates at 998,244,359,987,710,471, both exact rankings start with 31 and agree on every choice.",
+    "sources": [
+      {
+        "label": "Rule and assumptions",
+        "href": "discoveries/when-the-full-width-pascal-interval-chooser-agrees-with-the-uniform-rule.md"
+      },
+      {
+        "label": "Interval score proof",
+        "href": "PrimeFactors/PascalIntervalStability.lean"
+      },
+      {
+        "label": "Known-width theorem",
+        "href": "PrimeFactors/PascalWidthChoice.lean"
+      },
+      {
+        "label": "Exact census",
+        "href": "experiments/pascal_interval_stability.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-interval-stability-998244359987710471.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-width-fermat-floor",
     "category": "limits",
     "title": "If the first square test fails, even five exact residues leave at least 2⁴⁸⁸ candidates",

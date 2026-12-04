@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-interval-stability-998244359987710471",
+    "description": "A 30-bit width cap leaves 29,732,392 candidates. Small-table scores and exact interval scores independently rank all five choices in the same order.",
+    "n": "998244359987710471",
+    "max_steps": 1000,
+    "status": "complete",
+    "factors": ["998244353", "1000000007"],
+    "remaining": [],
+    "fermat_steps": 386
+  },
+  {
     "id": "pascal-width-cap-43139",
     "description": "With known eight-bit factors, capping at 255 selects modulus 29 and the supplied reading isolates 241. Fermat succeeds on its third midpoint.",
     "n": "43139",

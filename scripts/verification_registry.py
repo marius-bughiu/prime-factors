@@ -140,6 +140,7 @@ CHECKS = (
     experiment('pascal_survivor_choice', data=()),
     experiment('pascal_interval_histogram', data=('benchmarks/sparse-product-positions.json',)),
     experiment('pascal_width_cap', data=('benchmarks/sparse-product-positions.json',)),
+    experiment('pascal_interval_stability', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

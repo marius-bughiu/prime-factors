@@ -2386,3 +2386,5 @@ import PrimeFactors.PascalIntervalHistogram
 import PrimeFactors.PascalMagnitudeObservation
 import PrimeFactors.PascalIntervalMinimum
 import PrimeFactors.PascalWidthFermatFloor
+import PrimeFactors.PascalIntervalStability
+import PrimeFactors.PascalWidthChoice
