@@ -23,26 +23,15 @@ def q : ℕ := 16853373139334211634962236163647106877668534239576342802542670627
 
 def N : ℕ := p*q
 
-/-- An order of `2^600` suffices to certify both inputs. -/
-private theorem prime_of_half {n : ℕ} (a : ZMod n) (large : 1<n) (bound : n ≤ (2^600:ℕ)^2)
-    (unit : Nat.Coprime ((-1:ZMod n)-1).val n) (half : a^(2^599) = -1) : n.Prime := by
-  apply prime_of_partial_order_cover a large (show 0<(2:ℕ)^600 by positivity) bound (ps:=[2])
-  · simpa only [mul_one] using Covers.cons (n:=1) 600 Nat.prime_two covers_one
-  · rw [show (2:ℕ)^600=2^599*2 by decide +kernel,pow_mul,half]
-    norm_num
-  · intro l hl
-    obtain rfl := List.mem_singleton.mp hl
-    rwa [show (2:ℕ)^600/2=2^599 by decide +kernel,half]
-
 theorem p_prime : p.Prime := by
-  apply prime_of_half ((3:ZMod p)^((p-1)/2^600))
+  apply prime_of_half (e:=599) ((3:ZMod p)^((p-1)/2^600))
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [←pow_mul]
   unfold p
   reduce_mod_char
 
 theorem q_prime : q.Prime := by
-  apply prime_of_half ((7:ZMod q)^((q-1)/2^600))
+  apply prime_of_half (e:=599) ((7:ZMod q)^((q-1)/2^600))
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [←pow_mul]
   unfold q

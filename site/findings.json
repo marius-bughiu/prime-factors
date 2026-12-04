@@ -1,5 +1,31 @@
 [
   {
+    "id": "public-power-four-fifths-full-width",
+    "category": "cases",
+    "title": "One modular power finds a factor on a chosen 2,048-bit example",
+    "impact": "The public choice of base 2 recovers the smaller 1,024-bit prime. Exactly four in five unit starting values succeed on this product.",
+    "scope": "The primes were constructed so that p−1 and q−1 have ratio 3 to 5. This family also splits using one integer square root.",
+    "detail": "Starting the quadratic sequence directly at the same uniformly chosen unit gives less than a one-in-2¹³² chance of a local repeat in a trillion steps. Raising the unit to a public exponent changes the exact success probability to four in five.",
+    "sources": [
+      {
+        "label": "Explanation and simpler square-root identity",
+        "href": "discoveries/when-a-public-seed-change-splits-a-full-width-example.md"
+      },
+      {
+        "label": "Paired probability proof",
+        "href": "PrimeFactors/ChebyshevPairedSeedComparison.lean"
+      },
+      {
+        "label": "Certified 2,048-bit construction",
+        "href": "PrimeFactors/ChebyshevSeedFamilyControl.lean"
+      },
+      {
+        "label": "Benchmark inputs and expected factors",
+        "href": "benchmarks/line-powers.json"
+      }
+    ]
+  },
+  {
     "id": "mixed-chebyshev-branches-full-width",
     "category": "limits",
     "title": "A second polynomial still leaves fewer than one in 2¹³² seeds with a useful collision",

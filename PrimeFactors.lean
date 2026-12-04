@@ -2217,3 +2217,7 @@ import PrimeFactors.ChebyshevMixedTrace
 import PrimeFactors.ChebyshevMixedOrderControl
 import PrimeFactors.ChebyshevMixedSeedCount
 import PrimeFactors.ChebyshevLargeBranchObstruction
+import PrimeFactors.ChebyshevPublicSeedFamily
+import PrimeFactors.ChebyshevSeedFamilyControl
+import PrimeFactors.ChebyshevPublicPowerEnvelope
+import PrimeFactors.ChebyshevPairedSeedComparison

@@ -37,21 +37,24 @@ theorem signed_iff (n t : ℕ) :
     simp only [Nat.cast_zero,Nat.cast_add,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_one,add_eq_zero_iff_eq_neg]
   exact or_congr left right
 
-private theorem prime_of_half {n : ℕ} (a : ZMod n) (large : 1<n) (bound : n ≤ (2^128:ℕ)^2)
-    (minus : Nat.Coprime ((-1:ZMod n)-1).val n) (half : a^(2^127) = -1) : n.Prime := by
-  apply prime_of_partial_order_cover a large (show 0<(2:ℕ)^128 by positivity) bound (ps:=[2])
-  · simpa only [mul_one] using Covers.cons (n:=1) 128 Nat.prime_two covers_one
-  · rw [show (2:ℕ)^128=2^127*2 by decide +kernel,pow_mul,half]; norm_num
+/-- A half-order witness gives a prime certificate once the square of the
+certified power-of-two order covers the candidate. -/
+theorem prime_of_half {n e : ℕ} (a : ZMod n) (large : 1<n) (bound : n ≤ (2^(e+1):ℕ)^2)
+    (minus : Nat.Coprime ((-1:ZMod n)-1).val n) (half : a^(2^e) = -1) : n.Prime := by
+  apply prime_of_partial_order_cover a large (show 0<(2:ℕ)^(e+1) by positivity) bound (ps:=[2])
+  · simpa only [mul_one] using Covers.cons (n:=1) (e+1) Nat.prime_two covers_one
+  · rw [pow_succ 2 e,pow_mul,half]
+    norm_num
   · intro l hl
     obtain rfl := List.mem_singleton.mp hl
-    rwa [show (2:ℕ)^128/2=2^127 by decide +kernel,half]
+    rwa [pow_succ 2 e,Nat.mul_div_cancel _ (by decide : 0<2),half]
 
 theorem r_prime : r.Prime := by
-  apply prime_of_half ((5:ZMod r)^21) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  apply prime_of_half (e:=127) ((5:ZMod r)^21) (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [←pow_mul]; unfold r; reduce_mod_char
 
 theorem s_prime : s.Prime := by
-  apply prime_of_half ((5:ZMod s)^111) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  apply prime_of_half (e:=127) ((5:ZMod s)^111) (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [←pow_mul]; unfold s; reduce_mod_char
 
 theorem width : 2^128 < r ∧ r < s ∧ s < 2^136 ∧ Odd r ∧ Odd s := by decide +kernel

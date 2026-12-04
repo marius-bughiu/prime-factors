@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On a second constructed 2,048-bit product, starting a quadratic sequence at a random unit rarely gives a repeat in a trillion steps. Changing the seed using the public product lets exactly four out of five units recover the smaller prime in one comparison. This pair has a prescribed 3-to-5 ratio between the prime predecessors, which also yields a direct square-root formula. [Paired result and public base-2 example](when-a-public-seed-change-splits-a-full-width-example.md)
+
 On a selected 2,048-bit product, branching between two polynomial updates still leaves fewer than one in $2^{132}$ uniform seeds with a factor-revealing collision through depth $10^{12}$. The bound covers all pairs of endpoints from the same seed. [Proof and small complete census](does-branching-the-chebyshev-search-escape-the-obstruction.md)
 
 On one deliberately constructed 2,048-bit product, fewer than one in $2^{132}$ uniform seeds even has a repeated $x^2-2$ iterate modulo either prime before step $2^{126}$. The theorem includes a trillion updates and all pairs of positions. [Checked example, scope and exact counting bound](when-a-trillion-chebyshev-updates-still-give-no-split.md)

@@ -25,13 +25,13 @@ def search(n, exponent, start, max_seeds):
     if n < 3 or start < 0 or max_seeds < 0:
         raise ValueError("invalid product, first label or label budget")
     degrees = {"square-1": n * n - 1, "minus": n - 1, "plus": n + 1,
-               "monomial-square-1": n * n - 1}
+               "monomial-square-1": n * n - 1, "monomial-triple-minus": 3 * (n - 1)}
     degree = degrees[exponent]
     work = {"labels": 0, "gcds": 0, "ladder_steps": 0, "modular_powers": 0}
     seed = None
     for seed in range(start, start + max_seeds):
         work["labels"] += 1
-        if exponent == "monomial-square-1":
+        if exponent in ("monomial-square-1", "monomial-triple-minus"):
             value = pow(seed, degree, n) - 1
             work["modular_powers"] += 1
         else:
