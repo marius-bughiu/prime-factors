@@ -1,0 +1,18 @@
+# Reading the smaller prime’s square at one Pascal lane width
+
+For $4{,}717=53\cdot89$, five parity readings suffice to recover $53^2\bmod256=249$. All five read a single residue class modulo 256. Directly testing their Pascal columns visits 92 positions. The earlier method, which doubles the modulus at each step, visits 1,144 positions on the same input. These counts measure work when constructing the readings from individual column decisions. [Lean decoder and inspection bounds](../PrimeFactors/PascalFixedLaneSearch.lean) · [Exact binomial checks](../tests/test_pascal_fixed_lane_search.py)
+
+Let $N=pq$ for odd primes $p<q<2p$, choose $M=2^w$ with $w\ge3$, and set $c=(N-1)/2$. The public observation at a residue $r$ is the parity of the number of columns $0\le j<N$ with $j\equiv r\pmod M$ and $\gcd(\binom{N-1}{j},N)>1$. Write $H(r)$ for that count. The nonunit columns form the interval $[N-p^2,p^2)$. Folding it by residue gives changes in $H(r-1)-H(r)$ only at $r\equiv N-p^2$ or $r\equiv p^2$. The two endpoints have opposite parity. [Interval theorem](which-columns-of-the-product-pascal-row-share-a-factor.md) · [Folded differences and growing-width decoder](reading-a-factor-square-from-adjacent-pascal-lanes.md)
+
+Reflection $j\mapsto2c-j$ pairs the columns of the central lane except for $c$ itself. Thus $H(c)$ is odd. The opposite lane at $c+M/2$ is also preserved by reflection, but has no fixed column, so its count is even. These two starting bits follow from the product and require no measurements. Bisection between them first gives a search using $w-1$ measured parities. The algorithm can save another two measurements using the known ending $p^2\equiv1\pmod8$. [Reflection and orientation proofs](../PrimeFactors/PascalFixedLaneSearch.lean)
+
+In the shorter search, probe only residues $c+4j$. Bisection uses **$w-3$ single-lane parities**, all at modulus $M$, to obtain a four-position block containing a change. The two possible endpoint endings modulo 8 are $1$ and $N-1$. Within $c+4j+1,\ldots,c+4j+4$, exactly one position has either ending. For two distinct positions with different allowed endings, their relative offsets from $c+4j+1$ would sum to 7 modulo 8, impossible for two numbers between 0 and 3. Four public arithmetic tests select the position. If the selected position is odd it gives $p^2\bmod M$ directly. If it is even, subtract it from $N$ modulo $M$. [Fixed-width algorithm and correctness theorem](../PrimeFactors/PascalFixedLaneSearch.lean)
+
+| Method at $N=4{,}717$ | Moduli used | Lanes read | Raw columns in those lanes |
+|---|---|---:|---:|
+| Growing-width lift | 16, 32, 64, 128, 256 | 10 | 1,144 |
+| Fixed-width bisection | 256 | 5 | 92 |
+
+The five fixed-width residues are 118, 86, 102, 110 and 114. Their counts are 4, 3, 3, 3 and 3. Their parities locate the even endpoint 116, and $4{,}717-116\equiv249\pmod{256}$. If raw gcd values are available, the eighth column tested in the first lane, column 1,910, already returns 53. Fermat’s method needs three square tests on this example. [Reproducible readings](../tests/test_pascal_fixed_lane_search.py)
+
+Each lane contains either $\lfloor N/M\rfloor$ or $\lceil N/M\rceil$ raw columns. For a 2,048-bit input at $w=1{,}024$, the 1,021 parities each cover at least $2^{1023}$ columns. At $M\ge N$, each lane contains at most one column, but queried binomial coefficients can still have indices comparable with $N$. The query bound describes what supplied parities determine. An efficient way to evaluate a selected parity directly from a large product remains open. [Exact lane sizes](../PrimeFactors/PascalFixedLaneSearch.lean)

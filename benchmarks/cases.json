@@ -1,5 +1,15 @@
 [
   {
+    "id": "fixed-pascal-lane-4717",
+    "description": "Five parities at one public modulus 256 give 53²≡249 mod 256 from 4,717. The observed lanes contain 92 columns, compared with 1,144 in the growing-width decoder.",
+    "n": "4717",
+    "max_steps": 0,
+    "status": "complete",
+    "factors": ["53", "89"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "masked-prime-error-slope-6767",
     "description": "The reciprocal weights in the shorter RH proof, combined with a separate product mask, isolate log(101)/128 at d=7 and log(67)/128 at d=23. The known prime pair is independently certified.",
     "n": "6767",

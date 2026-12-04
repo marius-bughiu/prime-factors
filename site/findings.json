@@ -1,5 +1,27 @@
 [
   {
+    "id": "single-width-pascal-lane-search",
+    "category": "gains",
+    "title": "Holding the Pascal lane width fixed cuts the number of columns read",
+    "impact": "On 4,717, five single-lane parities read 92 columns to recover the square ending. Growing widths read 1,144 columns for the same ending.",
+    "scope": "Odd primes with p<q<2p and a width 2^w with w≥3. The proof uses w−3 parity readings at that width. Each direct full-width reading still costs at least 2^1023 column visits on a 2,048-bit input at w=1024.",
+    "detail": "Symmetry fixes the parities at the central and opposite lanes. Bisection finds where the parity changes, and the known residue of an odd square modulo eight resolves the last four positions. At width 256 it recovers 249, the ending of 53².",
+    "sources": [
+      {
+        "label": "Fixed-width search and matched comparison",
+        "href": "discoveries/reading-a-factor-square-at-one-pascal-lane-width.md"
+      },
+      {
+        "label": "Lean decoder",
+        "href": "PrimeFactors/PascalFixedLaneSearch.lean"
+      },
+      {
+        "label": "Direct binomial counts",
+        "href": "tests/test_pascal_fixed_lane_search.py"
+      }
+    ]
+  },
+  {
     "id": "two-masked-prime-sums",
     "category": "formulas",
     "title": "A public sign can isolate either factor’s logarithm in two weighted prime sums",
