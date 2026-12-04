@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 530,263, moving a rounded digit up by one finds 919. Even if every digit within $2^{128}$ of the rounded choice is tried at every binary width, fewer than one in $2^{303}$ eligible full-width prime pairs splits while the digit stays within its observed range. [Forced companion digit and population bound](how-often-nearby-rounded-radix-values-can-split.md)
+
 Keeping the gcd at every binary width, even when the square check fails, succeeds for fewer than one in $2^{484}$ eligible 2,048-bit prime pairs. The seven extra ten-bit successes all came from negative discriminants. A nonnegative inexact square root cannot add a success when both primes are at least the radix. [Rounding proof, clipped cases and population bound](how-often-the-raw-radix-reader-can-return-a-factor.md)
 
 On semiprimes, a nonnegative perfect-square discriminant in the carry-free binary reader reconstructs the true factor digits. Thus the public square-guarded method itself has success frequency below one in $2^{635}$ across the eligible full-size pairs. [Exact coverage and the unguarded comparison](when-a-square-discriminant-forces-the-factor-digits.md)

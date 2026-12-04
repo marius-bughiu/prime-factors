@@ -2237,3 +2237,8 @@ import PrimeFactors.RawRadixAcceptance
 import PrimeFactors.ClippedRadixCarry
 import PrimeFactors.ClippedRadixPopulation
 import PrimeFactors.RawRadixPopulation
+import PrimeFactors.RadixMiddleWindow
+import PrimeFactors.RadixSmallCompanion
+import PrimeFactors.RadixMidpointErrorPopulation
+import PrimeFactors.RoundedRadixNeighborhoodPopulation
+import PrimeFactors.PerturbedRadixPopulation

@@ -1,4 +1,4 @@
-import PrimeFactors.CarryFreeRadixProduct
+import PrimeFactors.RadixMiddleWindow
 
 /-! # The raw radix candidate at a negative discriminant
 
@@ -22,44 +22,21 @@ def window (p c A B d : ℕ) : Prop :=
 theorem candidate_eq {B N : ℕ} (neg : negative B N) : candidate B N = clipped B N := by
   simp only [candidate, clipped, cross, Nat.sub_eq_zero_of_le neg.le, Nat.sqrt_zero, Nat.add_zero]
 
-private theorem quotient (B N : ℕ) : N/B = high B N*B + middle B N := by
-  rw [high, middle, pow_two, ← Nat.div_div_eq_div_mul, Nat.mul_comm (N/B/B), Nat.div_add_mod]
-
 theorem sandwich {B N : ℕ} (bp : 0<B) :
-    clipped B N * B ≤ N ∧ N < (clipped B N + B)*B := by
-  have limit : middle B N < B := Nat.mod_lt _ bp
-  have digits := quotient B N
-  constructor
-  · apply (Nat.le_div_iff_mul_le bp).mp
-    unfold clipped
-    omega
-  · apply (Nat.div_lt_iff_lt_mul bp).mp
-    unfold clipped
-    omega
+    clipped B N * B ≤ N ∧ N < (clipped B N + B)*B :=
+  RadixMiddleWindow.sandwich bp (Nat.div_le_self _ 2)
 
 /-- Divisibility forces the multiple immediately below the other factor
 in radix units. This also applies when either factor is composite. -/
 theorem forced {p q B : ℕ} (bp : 0<B) (small : B≤p) (neg : negative B (p*q))
     (dvd : p∣candidate B (p*q)) : candidate B (p*q) = p*(q/B) := by
-  have pp := bp.trans_le small
-  obtain ⟨j,hj⟩ := dvd
-  obtain ⟨lo,hi⟩ := sandwich (N:=p*q) bp
-  rw [← candidate_eq neg,hj] at lo hi
-  have below : j*B ≤ q := Nat.le_of_mul_le_mul_left (by rwa [← Nat.mul_assoc]) pp
-  have above : q < (j+1)*B := by
-    apply Nat.lt_of_mul_lt_mul_left (a:=p)
-    calc
-      p*q < (p*j+B)*B := hi
-      _ ≤ (p*j+p)*B := Nat.mul_le_mul_right _ (Nat.add_le_add_left small _)
-      _ = p*((j+1)*B) := by ring
-  have down := (Nat.le_div_iff_mul_le bp).mpr below
-  have up := (Nat.div_lt_iff_lt_mul bp).mpr above
-  rw [hj, show q/B=j by omega]
+  rw [candidate_eq neg] at dvd ⊢
+  exact RadixMiddleWindow.forced bp small (Nat.div_le_self _ 2) dvd
 
 theorem clipped_div {B N : ℕ} (bp : 0<B) :
     clipped B N = (N + high B N*B^2)/(2*B) := by
   rw [show high B N*B^2=(high B N*B)*B by ring, Nat.mul_comm 2 B,
-    ← Nat.div_div_eq_div_mul, Nat.add_mul_div_right _ _ bp, quotient B N]
+    ← Nat.div_div_eq_div_mul, Nat.add_mul_div_right _ _ bp, RadixMiddleWindow.quotient B N]
   unfold clipped
   omega
 

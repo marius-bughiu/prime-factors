@@ -1,5 +1,27 @@
 [
   {
+    "id": "rounded-radix-neighborhood-in-range",
+    "category": "limits",
+    "title": "Moving the rounded digit can rescue a split, but rarely at full width",
+    "impact": "Even allowing a change of up to 2^128 in either direction at every binary width, fewer than one in 2^303 eligible prime pairs has a dividing candidate inside the digit interval.",
+    "scope": "Uniform distinct 1,024-bit prime pairs with a 2,048-bit product. Positive leading coefficient. The corrected digit stays between zero and the observed middle digit.",
+    "detail": "At 530,263, increasing the rounded digit from 14 to 15 at radix 64 gives a multiple of 919. Any in-range multiple of a prime p must equal p times the quotient of its companion by the radix. That identity bounds the companion's low digit.",
+    "sources": [
+      {
+        "label": "Proof and worked example",
+        "href": "discoveries/how-often-nearby-rounded-radix-values-can-split.md"
+      },
+      {
+        "label": "Combined Lean bound",
+        "href": "PrimeFactors/PerturbedRadixPopulation.lean"
+      },
+      {
+        "label": "Checked fixture",
+        "href": "#rounded-radix-correction-530263"
+      }
+    ]
+  },
+  {
     "id": "raw-radix-reader-full-population",
     "category": "limits",
     "title": "Keeping the gcd after a failed square test still succeeds on fewer than one in 2⁴⁸⁴ full-width pairs",

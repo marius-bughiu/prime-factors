@@ -1,5 +1,15 @@
 [
   {
+    "id": "rounded-radix-correction-530263",
+    "description": "Increasing the rounded digit by one at radix 64 recovers 919. The raw candidate misses at every width. The independent Fermat certificate uses twenty midpoints.",
+    "n": "530263",
+    "max_steps": 20,
+    "status": "complete",
+    "factors": ["577", "919"],
+    "remaining": [],
+    "fermat_steps": 20
+  },
+  {
     "id": "raw-radix-two-kinds-12819979",
     "description": "Width seven gives factor 3,851 after clipping a negative discriminant; width eight gives the same factor using an exact square. The independent Fermat certificate needs ten midpoints.",
     "n": "12819979",
