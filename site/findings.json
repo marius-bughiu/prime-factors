@@ -1,5 +1,71 @@
 [
   {
+    "id": "sharp-magnitude-budget-for-arbitrary-square-groups",
+    "category": "formulas",
+    "title": "The sharp five-thirds bound certifies squares from arbitrary signed sums",
+    "impact": "An exact square yields a proper factor whenever the total magnitude of the three pieces is at most 5N/3. Odd composites can give spurious squares arbitrarily close above that threshold.",
+    "scope": "Every integer above three and arbitrary nonzero integer guesses for both groups. The result also covers unsigned positional digits and certain signed radices.",
+    "detail": "Changing the representation can reveal a factor missed by all canonical signed-binary groups. Ordinary ternary digits recover 7 and 19 from 133 and ordinary binary digits recover 7 and 73 from 511.",
+    "sources": [
+      {
+        "label": "Guarantee and worked examples",
+        "href": "discoveries/how-many-binary-splits-expose-the-true-factor-sum.md"
+      },
+      {
+        "label": "Sharp theorem and infinite family",
+        "href": "PrimeFactors/SignedBandSharpBudget.lean"
+      }
+    ]
+  },
+  {
+    "id": "population-of-low-split-factor-sums",
+    "category": "limits",
+    "title": "Few balanced products have factor sums that need only a few binary splits",
+    "impact": "Fewer than one in 2^149 eligible full-width prime pairs needs at most 16 splits. At 128 splits the bound is one in 2^54, and at 256 splits it is one in 32.",
+    "scope": "The true factor-sum and totient groups in the public positive binary expansion with one unit reserved. Every allowed splitting schedule counts.",
+    "detail": "The proof combines exact weighted counts of carry transitions across 1,024 positions with a bound on how many prime pairs have the same low sum and product.",
+    "sources": [
+      {
+        "label": "What the bounds count",
+        "href": "discoveries/how-many-binary-splits-expose-the-true-factor-sum.md"
+      },
+      {
+        "label": "Lean population proof",
+        "href": "PrimeFactors/BinarySplitSquarePopulation.lean"
+      }
+    ]
+  },
+  {
+    "id": "minimum-binary-split-cost-for-a-factor-sum",
+    "category": "gains",
+    "title": "Splitting binary digits makes the square certificate complete",
+    "impact": "Every factor pair has a certificate. On two existing constructed 2,048-bit examples the search used one and 256 candidate roots. Two additional roots set each public interval.",
+    "scope": "With a reserved unit, the true residual is the factor sum minus two. The minimum number of splits is exactly a binary carry count. Low cost is a strong input restriction.",
+    "detail": "At 600,709 two splits left exactly two candidates where neither unsplit word had any square. Budget two recovered 591 of 2,472 small products. Completing the others took more square tests than matched Fermat alone.",
+    "sources": [
+      {
+        "label": "Theorem, costs and examples",
+        "href": "discoveries/how-many-binary-splits-expose-the-true-factor-sum.md"
+      },
+      {
+        "label": "Minimum and uniqueness",
+        "href": "PrimeFactors/BinarySplitSquare.lean"
+      },
+      {
+        "label": "Full-width search and matched census",
+        "href": "experiments/binary_split_square.py"
+      },
+      {
+        "label": "One-candidate factor certificate",
+        "href": "proofs/signed-trinomial-second-2048.lean"
+      },
+      {
+        "label": "256-candidate factor certificate",
+        "href": "proofs/six-budget-displaced-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "uniform-sieve-rate-for-fixed-signed-words",
     "category": "formulas",
     "title": "Modulo 15 keeps almost exactly two fifths of every sufficiently long word's assignments",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "binary-split-sum-600709",
+    "description": "Two ordinary binary splits expose the true residual 1604, after both canonical representations missed every partition. The matched Fermat baseline uses the same modulo-four information.",
+    "n": "600709",
+    "max_steps": 28,
+    "status": "complete",
+    "factors": ["593", "1013"],
+    "remaining": [],
+    "fermat_steps": 28
+  },
+  {
     "id": "unit-group-542077",
     "description": "The units digit and a residual of 1536 yield the sum 1538. Two integer roots on the restricted menu recover 547 and 991.",
     "n": "542077",

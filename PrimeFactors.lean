@@ -2343,3 +2343,6 @@ import PrimeFactors.SignedBandCompanionDivisors
 import PrimeFactors.SignedBandWeightPopulation
 import PrimeFactors.SignedBandSingleton
 import PrimeFactors.SignedBandResidueMixing
+import PrimeFactors.SignedBandSharpBudget
+import PrimeFactors.BinarySplitSquare
+import PrimeFactors.BinarySplitSquarePopulation
