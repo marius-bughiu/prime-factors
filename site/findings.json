@@ -1,5 +1,31 @@
 [
   {
+    "id": "three-prime-row-specific-collision-search",
+    "category": "gains",
+    "title": "Three local residue tests cut complete batch work on 255 products",
+    "impact": "The 255 full searches used 2,784,290 modular multiplications, 60.28% fewer than the earlier vertex-sieve policy. Every recovered prime pair passed Lean.",
+    "scope": "Predeclared 34-bit products, 48 public factor classes per input, modulus 105, direct product batches with row-specific residue selections.",
+    "detail": "A CRT theorem proves that local image sizes multiply. On one true factor class the modulo-seven filter admits all seven residues while the combined test retains 42 of 105. Eighteen products needed exact quadratic recovery.",
+    "sources": [
+      {
+        "label": "Measurements and example",
+        "href": "discoveries/checking-each-rows-own-residues-in-a-collision-search.md"
+      },
+      {
+        "label": "CRT image theorem",
+        "href": "PrimeFactors/JointCollisionResidues.lean"
+      },
+      {
+        "label": "All 255 factor certificates",
+        "href": "proofs/residue-tables-255.lean"
+      },
+      {
+        "label": "Reproducible comparison",
+        "href": "experiments/collision_residue_tables.py"
+      }
+    ]
+  },
+  {
     "id": "product-only-modulus-chooses-usable-rows",
     "category": "formulas",
     "title": "A product-only modulus choice makes all 360 shortest rows usable",

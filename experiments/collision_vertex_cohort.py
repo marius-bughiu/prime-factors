@@ -16,7 +16,7 @@ def usable_at_seven(n):
     return all(bracketing_rows(s, M, CAP)[0][0] % 7 for s in slopes)
 
 
-def verify_products(results):
+def verify_products(results, proof_name="vertex-cohort-255.lean"):
     """Kernel-check all splits together, proving each distinct prime just once."""
     factors = sorted({v for _, pair in results for v in pair})
     rows = ",\n  ".join(f"({n}, {p}, {q})" for n, (p, q) in results)
@@ -54,7 +54,7 @@ theorem cohort : products.length=255 ∧ (products.map Prod.fst).Nodup ∧
 #print axioms cohort
 end PrimeFactors.Generated
 """
-    proof = Path(__file__).resolve().parents[1] / "build/site/proofs/vertex-cohort-255.lean"
+    proof = Path(__file__).resolve().parents[1] / "build/site/proofs" / proof_name
     proof.parent.mkdir(parents=True, exist_ok=True)
     proof.write_text(source)
     verify_file(proof, "PrimeFactors.Generated.cohort")

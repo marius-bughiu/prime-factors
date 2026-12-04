@@ -116,6 +116,8 @@ CHECKS = (
     experiment('sieve_direction_nonresidues', data=()),
     Check('collision-vertex-cohort', ('python3', '-m', 'experiments.collision_vertex_cohort'),
           (), True, ('vertex-cohort-255.lean',)),
+    Check('collision-residue-tables', ('python3', '-m', 'experiments.collision_residue_tables'),
+          (), True, ('residue-tables-255.lean',)),
     experiment('certified_control', '--verify', lean=True, data=(
         'research/certified-control.json', 'benchmarks/controls/PocklingtonControl.lean',
         'benchmarks/quartic-factor-lanes.json')),

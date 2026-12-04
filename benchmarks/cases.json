@@ -1,5 +1,15 @@
 [
   {
+    "id": "joint-residue-affine-lane-16009780279",
+    "description": "A true class with an affine image at seven and a 42-of-105 joint image at three, five and seven.",
+    "n": "16009780279",
+    "max_steps": 3519,
+    "status": "complete",
+    "factors": ["100003", "160093"],
+    "remaining": [],
+    "fermat_steps": 3519
+  },
+  {
     "id": "all-short-sieve-rows-902701260090041",
     "description": "Second product passing the nonsquare certificate that makes all bounded rows usable at seven for modulus 1687.",
     "n": "902701260090041",

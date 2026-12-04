@@ -2289,3 +2289,4 @@ import PrimeFactors.SieveSlopeResidueCount
 import PrimeFactors.ProjectedSlopeNonresidues
 import PrimeFactors.ProjectedSlopeScalePrice
 import PrimeFactors.SieveDirectionChoice
+import PrimeFactors.JointCollisionResidues

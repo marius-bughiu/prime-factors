@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On 255 small balanced products, checking each row's own residues at 3, 5 and 7 cut modular multiplications by 60.28% against the previous same-modulus policy. All 255 recovered prime pairs passed Lean. [Joint residue tables and complete costs](checking-each-rows-own-residues-in-a-collision-search.md)
+
 On a 50-bit input a modulus chosen from the product makes the seven-sieve usable on all 360 shortest slopes, while increasing the total number of slopes. A separate CRT theorem gives the first scale where each excluded direction can return. [Choosing the modulus and pricing a direction](choosing-a-modulus-to-avoid-degenerate-sieve-rows.md)
 
 On one true remainder class of a 50-bit product, imposing a usable quadratic sieve increases the best contiguous table from 11 entries to 625 after filtering. Lean checks the optimum over all eligible rows and their translations. [When a sieve increases the table](when-a-quadratic-sieve-increases-the-table.md)
