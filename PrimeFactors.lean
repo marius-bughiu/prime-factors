@@ -2300,3 +2300,5 @@ import PrimeFactors.ReciprocalCollisionLanes
 import PrimeFactors.SignedTrinomialRecovery
 import PrimeFactors.SignedTrinomialCenters
 import PrimeFactors.SignedTrinomialMenu
+import PrimeFactors.DisjointSignedDigitSearch
+import PrimeFactors.SignedFourDigitWindow

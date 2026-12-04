@@ -1,5 +1,15 @@
 [
   {
+    "id": "shared-signed-position-window-10999297",
+    "description": "The four-digit reader genuinely needs the interior common-position search on this finite example.",
+    "n": "10999297",
+    "max_steps": 13,
+    "status": "complete",
+    "factors": ["3041", "3617"],
+    "remaining": [],
+    "fermat_steps": 13
+  },
+  {
     "id": "equal-signed-trinomial-sum-136224769",
     "description": "The two centers expose the exact factor sum when the shared middle digit has opposite signs.",
     "n": "136224769",

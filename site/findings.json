@@ -1,5 +1,57 @@
 [
   {
+    "id": "disjoint-signed-digits-valuation-reader",
+    "category": "formulas",
+    "title": "The product residual reveals successive disjoint signed positions",
+    "impact": "One selected 2,048-bit product with six signed digits per prime split in 1,631 divisions and 3,202 residual products.",
+    "scope": "Supplied odd centers and disjoint remaining bit positions across factors. For the finite controls the centers come from the equal factor widths and signed units.",
+    "detail": "Exactly four extensions per position cover all assignments before pruning. An overlapping-position census exposes the scope of the simpler reader.",
+    "sources": [
+      {
+        "label": "Disjoint-position proof",
+        "href": "PrimeFactors/DisjointSignedDigitSearch.lean"
+      },
+      {
+        "label": "Six-digit prime certificate",
+        "href": "proofs/disjoint-signed-six-2048.lean"
+      },
+      {
+        "label": "Four-digit prime certificate",
+        "href": "proofs/disjoint-signed-four-2048.lean"
+      },
+      {
+        "label": "Search and census",
+        "href": "experiments/disjoint_signed_positions.py"
+      }
+    ]
+  },
+  {
+    "id": "four-signed-digits-arbitrary-overlap",
+    "category": "gains",
+    "title": "Four signed digits per factor allow arbitrary overlap",
+    "impact": "The 1,024-bit factor bound is 982,128 candidate integers. On two constructed 2,048-bit products the searches used zero and 31 trial divisions, plus one and 19 square roots respectively.",
+    "scope": "Equal-width odd factors, each with at most four nonzero nonadjacent signed digits. Distinct from general 2,048-bit factoring and from the earlier condition on positive binary gaps.",
+    "detail": "A unique lowest remaining position is read directly from the product residual. Guessing one shared position finishes the four-digit case. All 9,324 eligible small prime pairs passed.",
+    "sources": [
+      {
+        "label": "Formula, counts and scope",
+        "href": "discoveries/reading-signed-positions-even-when-two-factors-share-a-digit.md"
+      },
+      {
+        "label": "Product-only coverage",
+        "href": "PrimeFactors/SignedFourDigitWindow.lean"
+      },
+      {
+        "label": "First overlapping certificate",
+        "href": "proofs/overlapping-signed-four-2048.lean"
+      },
+      {
+        "label": "Mixed-center certificate",
+        "href": "proofs/overlapping-signed-four-mixed-centers-2048.lean"
+      }
+    ]
+  },
+  {
     "id": "twenty-candidates-signed-binary-trinomials",
     "category": "gains",
     "title": "Six divisions split two 2,048-bit products with signed-trinomial primes",

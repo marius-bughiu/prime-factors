@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Allowing four signed digits per factor still gives a product-only search with a bound linear in the width, even with overlapping positions. Two selected 2,048-bit products split with zero and 31 trial divisions, plus square-root tests. [Four-digit formula, certificates and disjoint six-digit control](reading-signed-positions-even-when-two-factors-share-a-digit.md)
+
 Two constructed 2,048-bit products with signed-trinomial primes split in six divisions and two square roots each. For every equal-width pair with at most three nonadjacent signed digits per factor, Lean bounds the product-only menu by 20 integers. [Exact factors, formula and frequency](six-divisions-on-two-2048-bit-signed-trinomial-products.md)
 
 On 255 small products, the input residue predicted exactly which complete collision tests could be shared. This saved another 21.44% of the modular multiplications in the three-prime scan. [Reciprocal classes and six batch comparisons](when-two-factor-classes-can-share-the-whole-collision-test.md)
