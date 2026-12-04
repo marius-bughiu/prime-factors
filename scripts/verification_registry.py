@@ -138,6 +138,8 @@ CHECKS = (
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
+    Check('pascal-native-divisibility', ('python3', '-m', 'experiments.pascal_native_divisibility', '--check'),
+          ('research/certified-control.json',), True, ('pascal-native-divisibility-2048.lean',)),
     experiment('pascal_ratio_threshold', data=()),
     experiment('pascal_residue_mixed', data=('benchmarks/binary-split-deficit-family.json',)),
     Check('pascal-raw-collision', ('python3', '-m', 'experiments.pascal_raw_collision', '--verify'),

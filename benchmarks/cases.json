@@ -1,5 +1,15 @@
 [
   {
+    "id": "native-binomial-menu-20291",
+    "description": "The unreduced binomial is divisible by all moduli through 16, yet the true remainder ends in three ones.",
+    "n": "20291",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["103", "197"],
+    "remaining": [],
+    "fermat_steps": 8
+  },
+  {
     "id": "public-binomial-curve-4187",
     "description": "The product-only selector chooses 19, where a supplied binomial reading has one factor residue. The same reading modulo 31 leaves three.",
     "n": "4187",

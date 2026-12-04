@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On two explicitly constructed 2,048-bit products, every unreduced binomial reading modulo 1 through 65,536 gives zero, yet the true remainders have opposite 256-bit endings. The exact quotient parity separates these two examples. [Certified common divisor and limits of the observation](how-many-small-moduli-can-miss-a-binomial-ending.md)
+
 The product determines an elliptic curve whose point count gives the exact number of impossible binomial labels at a smooth odd prime. Choosing which of five readings to request before seeing it singled out a factor residue on 633 of 1,027 small products, versus 522 for the best fixed prime. [Point counts, scope and comparison](which-binomial-readings-the-public-product-rules-out.md)
 
 Given modular readings of the reduced binomial, a Dirichlet GRH bound guarantees enough unique cubic roots below five million to determine the larger prime. Direct CRT already reconstructs the full reading using the first 233 odd primes through 1,481. [Proof, assumptions and comparison](how-far-the-odd-prime-pascal-menu-must-extend.md)

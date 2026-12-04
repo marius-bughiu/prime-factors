@@ -1,5 +1,31 @@
 [
   {
+    "id": "unreduced-binomial-65536-zeros",
+    "category": "limits",
+    "title": "65,536 matching native binomial readings still leave opposite reduced endings",
+    "impact": "Both full-width controls give zero modulo every positive integer through 65,536. After reduction by their respective products, all 256 trailing bits differ.",
+    "scope": "Two specifically constructed 2,048-bit products with common outer bits. Other observations can distinguish these controls.",
+    "detail": "Their unreduced binomials share a certified 98,133-bit divisor. The powers 2⁶³³ and 3³¹³ distinguish the entries, as does the actual division quotient’s parity. Full-width observation and factor acquisition remain open.",
+    "sources": [
+      {
+        "label": "Matching data and distinguishing observations",
+        "href": "discoveries/how-many-small-moduli-can-miss-a-binomial-ending.md"
+      },
+      {
+        "label": "Lean valuation and quotient lemmas",
+        "href": "PrimeFactors/PascalNativeDivisibility.lean"
+      },
+      {
+        "label": "Full-width divisibility certificate",
+        "href": "proofs/pascal-native-divisibility-2048.lean"
+      },
+      {
+        "label": "Small factor certificate",
+        "href": "proofs/native-binomial-menu-20291.lean"
+      }
+    ]
+  },
+  {
     "id": "public-elliptic-binomial-image",
     "category": "formulas",
     "title": "A public elliptic curve counts exactly which binomial readings are impossible",
