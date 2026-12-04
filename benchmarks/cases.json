@@ -1,5 +1,15 @@
 [
   {
+    "id": "pascal-menu-coverage-14111",
+    "description": "A chosen short relation makes scale three reveal 103 after 618 sequential stream updates instead of 7,004 at scale one. Fermat succeeds in two steps.",
+    "n": "14111",
+    "max_steps": 8,
+    "status": "complete",
+    "factors": ["103", "137"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "dedekind-score-fibers-403",
     "description": "On 403 the Euclidean scores at numerators 28 and 41 agree, while scores at 121 and 134 differ by 168 despite coinciding fractional parts. Both pairs attain spacing 13.",
     "n": "403",

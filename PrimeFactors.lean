@@ -2182,3 +2182,4 @@ import PrimeFactors.PascalReducedDenominator
 import PrimeFactors.PascalDenominatorChebyshev
 import PrimeFactors.PascalMaskDenominator
 import PrimeFactors.DedekindScoreFibers
+import PrimeFactors.PascalMenuCoverage

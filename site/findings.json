@@ -1,5 +1,27 @@
 [
   {
+    "id": "pascal-menu-coverage-budget",
+    "category": "limits",
+    "title": "A short early hit across many Pascal rows is rare at full width",
+    "impact": "Even 65,536 scales reach a factor-revealing column by 65,536 times the smaller prime on fewer than one in 2^966 eligible products.",
+    "scope": "Uniform distinct unordered 1,024-bit prime pairs conditioned on a 2,048-bit product. The equal-work comparison counts odd integer partners, and its ordering can reverse when restricted to primes.",
+    "detail": "At equal sequential update cost, one scale covers at least as many balanced odd integer partners. Which partners it covers changes. On the chosen 14,111, three scales take 618 updates against 7,004 for one scale. Fermat needs two steps.",
+    "sources": [
+      {
+        "label": "Full-width population and work model",
+        "href": "discoveries/how-often-a-pascal-scale-reaches-an-early-column.md"
+      },
+      {
+        "label": "Lean population and exact counts",
+        "href": "PrimeFactors/PascalMenuCoverage.lean"
+      },
+      {
+        "label": "Independent controls",
+        "href": "tests/test_pascal_menu_coverage.py"
+      }
+    ]
+  },
+  {
     "id": "dedekind-fractional-score-spacing",
     "category": "limits",
     "title": "Two nearby Dedekind scores can agree only at an inverse pair",

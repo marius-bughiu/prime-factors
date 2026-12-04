@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+With 65,536 Pascal scales, fewer than one in $2^{966}$ eligible full-width prime products reaches a factor-revealing column by $65{,}536p$, where $p$ is the smaller prime. At equal sequential update cost, one scale covers at least as many odd integer partners. On the chosen prime product 14,111, three scales help, reducing 7,004 updates to 618. [Coverage, work and the prime-only distinction](how-often-a-pascal-scale-reaches-an-early-column.md)
+
 On $403=13\cdot31$, two gaps of 13 give different outcomes for Dedekind scores. Numerators 28 and 41 give the same value, whereas 121 and 134 agree only in the fractional part. At every gap strictly smaller than the smaller prime, equal fractional parts force the two numerators to be inverses modulo the product. [Exact spacing and class sizes](how-close-can-equal-dedekind-scores-be.md)
 
 For every pair of distinct primes $p<q$, the binary unit decisions in the periodic Pascal row of $N=pq$ have shortest rational linear recurrence order $N-p+1$. The order determines $p$ but spans almost the whole row. On 791 the order is 785, while a direct gcd reveals 7 at column seven. [Exact recurrence order](how-long-a-recurrence-the-pascal-unit-mask-needs.md)
