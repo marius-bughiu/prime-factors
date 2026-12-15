@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-sign-cube-772202781313",
+    "description": "At 772,202,781,313 two of the 832 unequal-exponent pairs gave equal powers modulo one factor in a separate audit after recovery.",
+    "n": "772202781313",
+    "max_steps": 12500,
+    "status": "complete",
+    "factors": ["743881", "1038073"],
+    "remaining": [],
+    "fermat_steps": 12227
+  },
+  {
     "id": "tilted-direct-3003646245373021",
     "description": "At 3,003,646,245,373,021 two remainders give the same successful row.",
     "n": "3003646245373021",

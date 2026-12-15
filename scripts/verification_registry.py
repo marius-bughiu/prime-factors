@@ -178,6 +178,7 @@ CHECKS = (
     experiment('tilted_pivot_budget', data=('PrimeFactors/TiltedPivotBudget.lean',)),
     experiment('tilted_swap', data=('PrimeFactors/TiltedSwap.lean',)),
     experiment('tilted_direct_shift', data=('benchmarks/tilted-direct.json',)),
+    experiment('tilted_sign_cube', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
