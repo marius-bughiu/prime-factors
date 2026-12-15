@@ -2418,3 +2418,6 @@ import PrimeFactors.TiltedBatch
 import PrimeFactors.TiltedExceptions
 import PrimeFactors.TiltedStripping
 import PrimeFactors.TiltedTrial
+import PrimeFactors.TiltedPrimes
+import PrimeFactors.TiltedBSGS
+import PrimeFactors.TiltedDeterministic

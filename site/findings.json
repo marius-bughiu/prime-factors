@@ -1,5 +1,43 @@
 [
   {
+    "id": "tilted-deterministic",
+    "category": "gains",
+    "title": "A fixed list of 450 small primes removes random retries",
+    "impact": "For two distinct 1,024-bit primes with a 2,048-bit product, each short cycle either exposes a divisor or contributes information about the sum. At most one base needs the full weighted search.",
+    "scope": "The algorithm uses the primes through 3,181 as starting values for modular powers. Selecting a base can still take nearly 2²¹⁴ table positions, and the full search can require about 2⁴⁰⁷ entries. This remains impractical.",
+    "detail": "At 11,645,436,241 a cycle previously discarded for being too short gave the exact sum 218,450 in one test. Its factors are 92,353 and 126,097. On the 168-product sample the deterministic selection added work and needed only the first base on every nonsquare.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/why-450-small-primes-suffice-for-the-weighted-search.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedDeterministic.lean"
+      },
+      {
+        "label": "450 starting values",
+        "href": "PrimeFactors/TiltedPrimes.lean"
+      },
+      {
+        "label": "Short-cycle test",
+        "href": "PrimeFactors/TiltedBSGS.lean"
+      },
+      {
+        "label": "168 product certificates",
+        "href": "proofs/tilted-trace-168.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_deterministic.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-deterministic-11645436241.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-trace-batch",
     "category": "gains",
     "title": "A polynomial lets one search test many candidate pairs at once",

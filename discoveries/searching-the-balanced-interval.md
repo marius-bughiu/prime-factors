@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The [450 fixed starting values](why-450-small-primes-suffice-for-the-weighted-search.md) remove the need for random retries. An early repeat yields an order that can be combined with earlier orders. The full weighted search is needed at most once. Its two lists can still contain about $2^{407}$ entries.
+
 The [batched weighted search](skipping-the-full-weighted-table-scan.md) removes the direct comparison of more than $2^{811}$ pairs. Repeating powers can expose a factor or shorten the ordinary sum search. Lean bounds the remaining retry probability below $2^{-106}$ for a uniform draw. The tables are still far too large to build at 2,048 bits.
 
 Weighting the factors using the product's square root and the larger factor's size limit puts the true pair in two tables with fewer than $2^{407}$ entries combined. The direct full scan remains impractical. On 168 small equal-width products, one setting reduced modular multiplications by 64%. [Derivation, cost comparison and exact recovery](tilting-the-factor-sum.md)

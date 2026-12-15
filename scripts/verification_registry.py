@@ -161,6 +161,7 @@ CHECKS = (
     Check('tilted_trace_band', ('python3', '-m', 'experiments.tilted_trace_band'),
           (), True, ('tilted-trace-168.lean',)),
     experiment('tilted_trace_batch', data=()),
+    experiment('tilted_deterministic', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

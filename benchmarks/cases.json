@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-deterministic-11645436241",
+    "description": "At 11,645,436,241 a cycle previously discarded for being too short gave the exact sum 218,450 in one test.",
+    "n": "11645436241",
+    "max_steps": 1400,
+    "status": "complete",
+    "factors": ["92353", "126097"],
+    "remaining": [],
+    "fermat_steps": 1311
+  },
+  {
     "id": "tilted-trace-batch-9755060179",
     "description": "At 9,755,060,179 the polynomial search found 84,913 times 114,883 on probe 105.",
     "n": "9755060179",
