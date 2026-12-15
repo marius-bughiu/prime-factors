@@ -1,5 +1,39 @@
 [
   {
+    "id": "smoothed-character-window",
+    "category": "gains",
+    "title": "256 public clues cut the candidate ceiling below 1% on two 2,048-bit products",
+    "impact": "Lean proves that at most 0.8864% and 0.6521% of the possible smaller-factor positions pass. All 512 clues were recovered from the products. The previous 16-test bounds were 8.5580% and 6.1590%.",
+    "scope": "The starting integers exclude multiples of 2, 3 and 5. Both ceilings still have 1,013 bits. We have no fast way to jump to the survivors, and neither product was split by these tests.",
+    "detail": "At 163,364,025,289 a smaller run left 17 of 24,692 positions after 48,981 Jacobi tests. Removing 16 squares left 330,017, and one division gave 495,017. Each full-size input took 1,048,576 continued-fraction steps just to collect the clues.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/how-256-public-clues-bound-the-smaller-factor.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/SmoothedCharacterWindow.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/smoothed_character_window.py"
+      },
+      {
+        "label": "Fresh 2,048-bit bound",
+        "href": "proofs/smoothed-character-fresh-2048.lean"
+      },
+      {
+        "label": "Crossed 2,048-bit bound",
+        "href": "proofs/smoothed-character-crossed-2048.lean"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/smoothed-character-window-163364025289.lean"
+      }
+    ]
+  },
+  {
     "id": "fermat-allocation",
     "category": "gains",
     "title": "Four choices replace 253 when planning a two-ended search",

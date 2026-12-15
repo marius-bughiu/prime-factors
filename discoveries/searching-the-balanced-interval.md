@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+On two 2,048-bit products, 256 tests derived from each product leave at most **0.8864% and 0.6521%** of the possible smaller-factor integers after excluding multiples of 2, 3 and 5. Lean verifies the entire bound, including the character sums. Finding the survivors without scanning the interval remains open. [Proof, counts and search cost](how-256-public-clues-bound-the-smaller-factor.md)
+
 When dividing a fixed number of tests between the two ends of the interval, only one period of choices matters. On a synthetic 2,048-bit example we can compare four plans instead of 253. [What this saves and what it leaves untouched](how-to-divide-a-fermat-search-between-two-ends.md)
 
 A clue computed from the product selects half of a small table of possible prime sums at once. The two 2,048-bit examples supplied the clue and halved the square tests in the sampled sections. Both full searches remain far too large. [How one sign selects a row of factor sums](how-one-sign-selects-a-row-of-factor-sums.md)

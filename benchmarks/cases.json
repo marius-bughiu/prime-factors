@@ -1,5 +1,15 @@
 [
   {
+    "id": "smoothed-character-window-163364025289",
+    "description": "At 163,364,025,289 a smaller run left 17 of 24,692 positions after 48,981 Jacobi tests.",
+    "n": "163364025289",
+    "max_steps": 10000,
+    "status": "complete",
+    "factors": ["330017", "495017"],
+    "remaining": [],
+    "fermat_steps": 8334
+  },
+  {
     "id": "fermat-allocation-39512653",
     "description": "At 39,512,653, moving one of five tests to the upper end left 613 possible larger-factor integers instead of 790.",
     "n": "39512653",

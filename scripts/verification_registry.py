@@ -149,6 +149,8 @@ CHECKS = (
     experiment('positive_five', data=()),
     experiment('positive_norm_rows', data=('benchmarks/reciprocal-anchors.json',)),
     experiment('fermat_allocation', data=('benchmarks/sparse-product-positions.json',)),
+    experiment('smoothed_character_window', '--verify', lean=True, proof='smoothed-character',
+               data=('research/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
@@ -324,6 +326,21 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    # Each public bound has one fixed Lean import. Replay both when the witnesses,
+    # the generator, or any of that import's dependencies change.
+    experiment('smoothed_character_window', '--verify', lean=True, proof='smoothed-character',
+               data=('research/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '702b50b4b410c6ee8f4cd30e4086a11bdd42edb8717bd439bcab09aa4b8e7867',
+        'fixtures': {
+            'research/smoothed-character-witnesses.json': 'c7396d1e2ca346653b91d78397d04685a4150478efdeebd5e3eff99fb4b7f083',
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+        },
+        'output_sha256': {
+            'smoothed-character-fresh-2048.lean': '72723543524dcaa7ce4664abf3fdecfc3e9b7d4781dc75ce0ec37c4df4a66660',
+            'smoothed-character-crossed-2048.lean': '72116da5df740bcdeec68469b667e597646bfabf84f1509f4ba233e514a5bb9e',
+        },
+        'roots': ('PrimeFactors/SmoothedCharacterWindow.lean',),
+    },
     # Each entrypoint kernel-checks a temporary proof, then atomically publishes those bytes.
     Check('pascal-native-divisibility', ('python3', '-m', 'experiments.pascal_native_divisibility', '--check'),
           ('research/certified-control.json',), True, ('pascal-native-divisibility-2048.lean',)): {

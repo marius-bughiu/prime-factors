@@ -2400,3 +2400,7 @@ import PrimeFactors.PositiveFive
 import PrimeFactors.PositiveFivePopulation
 import PrimeFactors.PositiveNormRows
 import PrimeFactors.FermatAllocation
+import PrimeFactors.JacobiEnergy
+import PrimeFactors.SmoothedJacobi
+import PrimeFactors.SquarefreeCharacter
+import PrimeFactors.SmoothedCharacterWindow
