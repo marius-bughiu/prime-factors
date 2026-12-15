@@ -1,5 +1,31 @@
 [
   {
+    "id": "packed-fermat-streams",
+    "category": "gains",
+    "title": "A small table leaves just one and three exact square tests in two long searches",
+    "impact": "Across 301,989,888 consecutive midpoints per 2,048-bit input, the previous sieve needed 16,777,216 exact square tests each. Intersecting 64-bit masks left one test on Fresh and three on Crossed.",
+    "scope": "Both products remain unresolved. The new search made 1,843,470 and 1,994,719 lookups respectively. Lean proves every genuine sum survives and bounds the work. The exact counts come from two independent calculations.",
+    "detail": "At 161,235,729,029 the 8,440-byte table found 318,001 times 507,029 with 160 lookups and one square test. For a stream of 4,194,304 positions, Lean caps exact tests at 136,080 for any starting point when the product is coprime to the table primes.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/checking-64-prime-sums-at-once.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PackedFermatStreams.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/packed_fermat_streams.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/packed-fermat-streams-161235729029.lean"
+      }
+    ]
+  },
+  {
     "id": "smoothed-character-limits",
     "category": "limits",
     "title": "At least 2⁷²⁶ nonsquare composites pass all 256 tests on each example",

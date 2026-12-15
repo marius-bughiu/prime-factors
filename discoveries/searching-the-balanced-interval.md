@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+An 8,440-byte table checks 64 possible sums per lookup. Over 301,989,888 consecutive midpoints on each archived product, just one and three candidates reached an exact square test. Neither product split. [Why every real factor pair survives and what it costs](checking-64-prime-sums-at-once.md)
+
 The same 256 signs admit at least **$2^{726}$ distinct nonsquare composites** on each of the two 2,048-bit products. The current counting bound cannot skip even one nonempty block by proving it has no survivors. The constructed composites have small divisors, so these limitations apply before further sieving or primality tests. [False positives, block limits and a small example](how-many-composites-pass-all-256-tests.md)
 
 A direct or reflected sum with matched indices and weights cannot supply the first two signed Euler readings to the target accuracy on a 2,048-bit product while using only indices coprime to it. Within the range 1 through $N-1$, a successful sum would include an index whose gcd reveals a factor. [Exact limitation and numerical checks](when-two-signed-euler-readings-require-a-factor.md)

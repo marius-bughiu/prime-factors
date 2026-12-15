@@ -2409,3 +2409,4 @@ import PrimeFactors.SignCollisions
 import PrimeFactors.SmoothedRowFloor
 import PrimeFactors.SmoothedSquareSurvivors
 import PrimeFactors.SmoothedCompositeSurvivors
+import PrimeFactors.PackedFermatStreams

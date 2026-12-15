@@ -1,5 +1,15 @@
 [
   {
+    "id": "packed-fermat-streams-161235729029",
+    "description": "At 161,235,729,029 the 8,440-byte table found 318,001 times 507,029 with 160 lookups and one square test.",
+    "n": "161235729029",
+    "max_steps": 12000,
+    "status": "complete",
+    "factors": ["318001", "507029"],
+    "remaining": [],
+    "fermat_steps": 10974
+  },
+  {
     "id": "smoothed-character-limits-166077666119",
     "description": "At 166,077,666,119 six signs left 315 integers, including 17 squares, 205 nonsquare composites and 93 primes.",
     "n": "166077666119",
