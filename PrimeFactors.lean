@@ -2414,3 +2414,7 @@ import PrimeFactors.ShortJacobiTables
 import PrimeFactors.PrimeSignLanes
 import PrimeFactors.TiltedTraceBand
 import PrimeFactors.TiltedTraceScale
+import PrimeFactors.TiltedBatch
+import PrimeFactors.TiltedExceptions
+import PrimeFactors.TiltedStripping
+import PrimeFactors.TiltedTrial

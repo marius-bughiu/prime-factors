@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+The [batched weighted search](skipping-the-full-weighted-table-scan.md) removes the direct comparison of more than $2^{811}$ pairs. Repeating powers can expose a factor or shorten the ordinary sum search. Lean bounds the remaining retry probability below $2^{-106}$ for a uniform draw. The tables are still far too large to build at 2,048 bits.
+
 Weighting the factors using the product's square root and the larger factor's size limit puts the true pair in two tables with fewer than $2^{407}$ entries combined. The direct full scan remains impractical. On 168 small equal-width products, one setting reduced modular multiplications by 64%. [Derivation, cost comparison and exact recovery](tilting-the-factor-sum.md)
 
 An explicit Chebotarev estimate under Dirichlet GRH implies that every complete group fixing 232 combined high and low bits, including oddness, still admits at least $2^{526}$ wrong primes on both archived examples. Lean checks the implication for 228 splits of the bit budget. [Hypotheses and finite checks](which-high-and-low-bits-survive-256-tests.md)

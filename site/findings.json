@@ -1,5 +1,47 @@
 [
   {
+    "id": "tilted-trace-batch",
+    "category": "gains",
+    "title": "A polynomial lets one search test many candidate pairs at once",
+    "impact": "The weighted search can skip the full scan of more than 2⁸¹¹ pairs. Lean bounds the chance of needing another random starting value below 1 in 2¹⁰⁶, including the case where powers repeat early.",
+    "scope": "This covers each 2,048-bit product of two distinct 1,024-bit primes and a uniform draw modulo that product. One attempt can still require about 2⁴⁰⁷ table entries plus polynomial arithmetic. This remains impractical.",
+    "detail": "At 9,755,060,179 the polynomial search found 84,913 times 114,883 on probe 105. At 104 probes it had no result. Four fixed bases each recovered all 168 small products. Extra gcds and packed polynomial work make elapsed-time gains uncertain.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/skipping-the-full-weighted-table-scan.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedTrial.lean"
+      },
+      {
+        "label": "Polynomial search",
+        "href": "PrimeFactors/TiltedBatch.lean"
+      },
+      {
+        "label": "Early repeats",
+        "href": "PrimeFactors/TiltedStripping.lean"
+      },
+      {
+        "label": "Retry bound",
+        "href": "PrimeFactors/TiltedExceptions.lean"
+      },
+      {
+        "label": "168 product certificates",
+        "href": "proofs/tilted-trace-168.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_trace_batch.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-trace-batch-9755060179.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-trace-band",
     "category": "gains",
     "title": "Weighting the two primes together shortens a shared search table",

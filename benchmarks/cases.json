@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-trace-batch-9755060179",
+    "description": "At 9,755,060,179 the polynomial search found 84,913 times 114,883 on probe 105.",
+    "n": "9755060179",
+    "max_steps": 1200,
+    "status": "complete",
+    "factors": ["84913", "114883"],
+    "remaining": [],
+    "fermat_steps": 1131
+  },
+  {
     "id": "tilted-trace-band-15998179931",
     "description": "At 15,998,179,931 an exact match recovered 100,003 times 159,977 after testing both signs.",
     "n": "15998179931",
