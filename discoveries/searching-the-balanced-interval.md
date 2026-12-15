@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Generate distinct rows directly.** A five-prime comparison reproduced every one of 18,840 distinct rows without first scanning 23,040 guesses. After setup, each step changes only one sign and uses one modular multiplication. [How to group guesses and walk through them](tilted-direct.md)
+
 **More than half of the starting guesses disappear.** Replacing 17 and 41 by 311 removes at least 51.56% of the starting rows. Paying for longer intervals leaves a 14.77% reduction in the combined table bound. [Where each saving comes from and a small case with more comparisons](skip-half-the-starting-rows-again.md)
 
 **Let each row choose its direction.** When a prime test fails, a different prime can tell us whether to count from the left or the right. The combined table bound falls another 7.46%. Both directions together need one shared table. [The proof and 64 small comparisons](let-each-row-choose-its-direction.md)

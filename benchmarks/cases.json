@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-direct-3003646245373021",
+    "description": "At 3,003,646,245,373,021 two remainders give the same successful row.",
+    "n": "3003646245373021",
+    "max_steps": 60000,
+    "status": "complete",
+    "factors": ["52310057", "57420053"],
+    "remaining": [],
+    "fermat_steps": 59524
+  },
+  {
     "id": "tilted-swap-644000024055000209",
     "description": "At 644,000,024,055,000,209 the smaller example uses 964 starting guesses instead of 1,448.",
     "n": "644000024055000209",

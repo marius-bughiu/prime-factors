@@ -1,0 +1,19 @@
+[
+  {
+    "id": "tilted-direct-52",
+    "description": "Two starting residues merge on a reflected row with negative trace",
+    "n": "3003646245373021",
+    "factors": ["52310057", "57420053"],
+    "remaining": [],
+    "status": "complete",
+    "slopes": 30,
+    "groups": 27,
+    "outputs": 106,
+    "walks": 29,
+    "setup_powers": 241,
+    "power_products": 77,
+    "giants": 118,
+    "babies": 291,
+    "pair_gcds": 34338
+  }
+]

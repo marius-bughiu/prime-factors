@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-direct",
+    "category": "gains",
+    "title": "Generate each distinct row once and reuse its power",
+    "impact": "After group setup, moving to the next row takes one modular multiplication. Duplicate guesses are skipped before expansion.",
+    "scope": "For the tilted search on a squarefree modulus coprime to 24 and the input. The full-size setup still processes more than 2^342 square tuples.",
+    "detail": "At 3,003,646,245,373,021 two remainders give the same successful row. The search makes 106 distinct rows in 29 walks. A separate five-prime comparison reproduces all 18,840 distinct rows of an earlier 23,040-row scan. Lean checks the sign restrictions, traversal and power update. Sorting the groups and preparing the powers still cost work.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-direct.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedDirect.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_direct_shift.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-direct-3003646245373021.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-swap",
     "category": "gains",
     "title": "Replace two primes with one to skip starting guesses",
