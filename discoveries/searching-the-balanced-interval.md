@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Weighting the factors using the product's square root and the larger factor's size limit puts the true pair in two tables with fewer than $2^{407}$ entries combined. The direct full scan remains impractical. On 168 small equal-width products, one setting reduced modular multiplications by 64%. [Derivation, cost comparison and exact recovery](tilting-the-factor-sum.md)
+
 An explicit Chebotarev estimate under Dirichlet GRH implies that every complete group fixing 232 combined high and low bits, including oddness, still admits at least $2^{526}$ wrong primes on both archived examples. Lean checks the implication for 228 splits of the bit budget. [Hypotheses and finite checks](which-high-and-low-bits-survive-256-tests.md)
 
 A short table and a reflection rule generate every allowed remainder from a public Jacobi sign. A small control cut direct sign evaluations from 2,793 to 114. Listing the remainders still takes work proportional to the modulus. [Proof and complete costs](shorter-tables-for-divisor-signs.md)

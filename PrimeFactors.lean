@@ -2412,3 +2412,5 @@ import PrimeFactors.SmoothedCompositeSurvivors
 import PrimeFactors.PackedFermatStreams
 import PrimeFactors.ShortJacobiTables
 import PrimeFactors.PrimeSignLanes
+import PrimeFactors.TiltedTraceBand
+import PrimeFactors.TiltedTraceScale

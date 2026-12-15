@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-trace-band-15998179931",
+    "description": "At 15,998,179,931 an exact match recovered 100,003 times 159,977 after testing both signs.",
+    "n": "15998179931",
+    "max_steps": 10000,
+    "status": "complete",
+    "factors": ["100003", "159977"],
+    "remaining": [],
+    "fermat_steps": 3507
+  },
+  {
     "id": "prime-sign-lanes-630001600001",
     "description": "At 630,001,600,001 an unconditional check found 403 primes passing five signs.",
     "n": "630001600001",

@@ -1,5 +1,43 @@
 [
   {
+    "id": "tilted-trace-band",
+    "category": "gains",
+    "title": "Weighting the two primes together shortens a shared search table",
+    "impact": "On 168 products of two 17-bit primes, the weighted search cut modular multiplications from 233,686 to 84,438 with modulus 7. Both methods recovered every pair. Lean proves the true pair always has a place in the search.",
+    "scope": "For a 2,048-bit product of two 1,024-bit primes, fewer than 2⁴⁰⁷ combined entries suffice. That remains impractical. Entries measure storage and candidate coverage. Checking every pair would take more than 2⁸¹¹ comparisons at the stated settings.",
+    "detail": "At 15,998,179,931 an exact match recovered 100,003 times 159,977 after testing both signs. The smaller tables can cost more to set up. At modulus 35 the weighted search needed more modular multiplications on seven of the 168 products.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilting-the-factor-sum.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedTraceBand.lean"
+      },
+      {
+        "label": "2,048-bit bound",
+        "href": "PrimeFactors/TiltedTraceScale.lean"
+      },
+      {
+        "label": "168 equal-width products",
+        "href": "proofs/tilted-trace-168.lean"
+      },
+      {
+        "label": "255 comparison products",
+        "href": "proofs/vertex-cohort-255.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_trace_band.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-trace-band-15998179931.lean"
+      }
+    ]
+  },
+  {
     "id": "prime-sign-lanes",
     "category": "limits",
     "title": "Even 232 known bits would leave many wrong primes passing all 256 tests",

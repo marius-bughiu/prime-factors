@@ -158,6 +158,8 @@ CHECKS = (
     experiment('short_jacobi_tables', data=()),
     experiment('prime_sign_lanes', '--verify', lean=True, proof='prime-sign-lanes',
                data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
+    Check('tilted_trace_band', ('python3', '-m', 'experiments.tilted_trace_band'),
+          (), True, ('tilted-trace-168.lean',)),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
@@ -333,6 +335,44 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    # These four finite searches use the same cohort certificate generator.
+    # Their inputs are generated deterministically by the reviewed drivers.
+    Check('tilted_trace_band', ('python3', '-m', 'experiments.tilted_trace_band'),
+          (), True, ('tilted-trace-168.lean',)): {
+        'driver_sha256': 'adb9bc282dfae49d638f6ab3543044bef7fd61b46e775f319cf20d09b3637381',
+        'fixtures': {},
+        'output_sha256': {
+            'tilted-trace-168.lean': '4f40ac6d110fba0c8282baede024930ec082fa7f674d65e52ae0ae8f72a5a9cb',
+        },
+        'roots': ('PrimeFactors/Certificate.lean',),
+    },
+    Check('collision-vertex-cohort', ('python3', '-m', 'experiments.collision_vertex_cohort'),
+          (), True, ('vertex-cohort-255.lean',)): {
+        'driver_sha256': 'ccb47fd4b97e301b5a64e86063fd9bea20a24f8c9dcf060d43e2b7e3c5082daf',
+        'fixtures': {},
+        'output_sha256': {
+            'vertex-cohort-255.lean': '6d333c859fd1220d4a00ba28800c792ec84bc14293ccf809213f627bfa01a396',
+        },
+        'roots': ('PrimeFactors/Certificate.lean',),
+    },
+    Check('collision-residue-tables', ('python3', '-m', 'experiments.collision_residue_tables'),
+          (), True, ('residue-tables-255.lean',)): {
+        'driver_sha256': '61c545a0dcb43bdd0df05eb643742e4246b2c19773f52fdfec8b2ca11cdc5590',
+        'fixtures': {},
+        'output_sha256': {
+            'residue-tables-255.lean': '6d333c859fd1220d4a00ba28800c792ec84bc14293ccf809213f627bfa01a396',
+        },
+        'roots': ('PrimeFactors/Certificate.lean',),
+    },
+    Check('collision-packed-tables', ('python3', '-m', 'experiments.collision_packed_tables'),
+          (), True, ('packed-residue-tables-255.lean',)): {
+        'driver_sha256': '2090196caab78d33e1498326436f7e2564e7f0301965ccd371794eef155e7bad',
+        'fixtures': {},
+        'output_sha256': {
+            'packed-residue-tables-255.lean': '6d333c859fd1220d4a00ba28800c792ec84bc14293ccf809213f627bfa01a396',
+        },
+        'roots': ('PrimeFactors/Certificate.lean',),
+    },
     experiment('prime_sign_lanes', '--verify', lean=True, proof='prime-sign-lanes',
                data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
         'driver_sha256': '87dd165de683faa50b017afe0dc8803bc4066facffbda11783b2a05ac8c5cf9f',

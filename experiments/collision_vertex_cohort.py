@@ -16,7 +16,7 @@ def usable_at_seven(n):
     return all(bracketing_rows(s, M, CAP)[0][0] % 7 for s in slopes)
 
 
-def verify_products(results, proof_name="vertex-cohort-255.lean"):
+def verify_products(results, proof_name="vertex-cohort-255.lean", *, expected_count=255):
     """Kernel-check all splits together, proving each distinct prime just once."""
     factors = sorted({v for _, pair in results for v in pair})
     rows = ",\n  ".join(f"({n}, {p}, {q})" for n, (p, q) in results)
@@ -38,7 +38,7 @@ private theorem prime_mem {{p : ℕ}} (h : p ∈ primes) : Nat.Prime p := by
 private def pass (v : ℕ × ℕ × ℕ) : Bool := decide (
   v.2.1*v.2.2=v.1 ∧ v.2.1∈primes ∧ v.2.2∈primes)
 
-theorem cohort : products.length=255 ∧ (products.map Prod.fst).Nodup ∧
+theorem cohort : products.length={expected_count} ∧ (products.map Prod.fst).Nodup ∧
     ∀ v∈products, ExactFactorization v.1 [v.2.1,v.2.2] := by
   refine ⟨by decide +kernel,by decide +kernel,?_⟩
   intro v mem
