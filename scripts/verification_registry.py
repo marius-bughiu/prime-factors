@@ -148,6 +148,7 @@ CHECKS = (
     experiment('fermat_geometry', data=('benchmarks/sparse-product-positions.json',)),
     experiment('positive_five', data=()),
     experiment('positive_norm_rows', data=('benchmarks/reciprocal-anchors.json',)),
+    experiment('fermat_allocation', data=('benchmarks/sparse-product-positions.json',)),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

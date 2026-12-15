@@ -1,5 +1,31 @@
 [
   {
+    "id": "fermat-allocation",
+    "category": "gains",
+    "title": "Four choices replace 253 when planning a two-ended search",
+    "impact": "For a periodic sieve, comparing one period of possible splits gets within one integer of the best remaining interval on any fixed residue class. The same choice works for every class.",
+    "scope": "This reduces planning work. The synthetic 2,048-bit search still made 252 trials and two endpoint probes, all misses. The number of integers left still had 1,022 bits.",
+    "detail": "At 39,512,653, moving one of five tests to the upper end left 613 possible larger-factor integers instead of 790. Both searches also used two boundary roots. Spending those roots on two more ascending tests would have found the factors.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/how-to-divide-a-fermat-search-between-two-ends.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/FermatAllocation.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/fermat_allocation.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/fermat-allocation-39512653.lean"
+      }
+    ]
+  },
+  {
     "id": "positive-norm-rows",
     "category": "gains",
     "title": "One sign selects half a row of possible factor sums",

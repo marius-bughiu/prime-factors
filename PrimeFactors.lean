@@ -2399,3 +2399,4 @@ import PrimeFactors.FermatGeometry
 import PrimeFactors.PositiveFive
 import PrimeFactors.PositiveFivePopulation
 import PrimeFactors.PositiveNormRows
+import PrimeFactors.FermatAllocation

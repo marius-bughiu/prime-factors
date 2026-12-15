@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+When dividing a fixed number of tests between the two ends of the interval, only one period of choices matters. On a synthetic 2,048-bit example we can compare four plans instead of 253. [What this saves and what it leaves untouched](how-to-divide-a-fermat-search-between-two-ends.md)
+
 A clue computed from the product selects half of a small table of possible prime sums at once. The two 2,048-bit examples supplied the clue and halved the square tests in the sampled sections. Both full searches remain far too large. [How one sign selects a row of factor sums](how-one-sign-selects-a-row-of-factor-sums.md)
 
 When the product supplies a square root of five, one sign picks which possible sums to keep at every power of five. A chosen 32-bit example needs 20 square tests instead of 141. The simple way we found the root is rare at full width. [Which sums survive and how often the clue occurs](when-a-square-root-of-five-shrinks-the-sum-search.md)
