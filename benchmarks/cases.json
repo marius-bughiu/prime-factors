@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-euler-cost-8611",
+    "description": "At 8,611 the first mismatch was at 79, giving 79 times 109.",
+    "n": "8611",
+    "max_steps": 16,
+    "status": "complete",
+    "factors": ["79", "109"],
+    "remaining": [],
+    "fermat_steps": 0
+  },
+  {
     "id": "smoothed-character-window-163364025289",
     "description": "At 163,364,025,289 a smaller run left 17 of 24,692 positions after 48,981 Jacobi tests.",
     "n": "163364025289",

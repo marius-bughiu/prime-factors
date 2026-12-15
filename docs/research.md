@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+The first two signed readings cannot both reach the required accuracy by matching weighted sums on indices coprime to the product. This holds even if each reading can switch between the direct series and its Fourier reflection. For indices from 1 through $N-1$, a successful choice would contain one whose gcd with $N$ reveals a factor. The proof uses no zero-location assumption. [Error bound and acquisition cost](../discoveries/when-two-signed-euler-readings-require-a-factor.md)
+
 The opposite-sign character also gives a signed sine at every positive height after a rotation computed from the product. A fixed list of 128 readings through height 2¹⁰⁰⁹, each accurate to 2⁻¹⁹ after normalization, would determine both primes. The proof assumes the character and the readings. The direct evaluator encounters the factors while building its input mask. [Proof and two numerical examples](../discoveries/two-signed-euler-readings-per-scale.md)
 
 At a frequency determined by the product, the quotient of two Dirichlet L-functions gives a sine of the prime log gap. Opposite local signs give a sufficient error of $2^{-1033}$ at 2,048 bits. The quotient and precision proofs are unconditional once the character is specified. The least-prime interface controls the search for that character. Computing the reading is still expensive. [One public frequency and its acquisition cost](../discoveries/reading-a-factor-gap-at-one-public-frequency.md)

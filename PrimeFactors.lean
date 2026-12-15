@@ -2404,3 +2404,4 @@ import PrimeFactors.JacobiEnergy
 import PrimeFactors.SmoothedJacobi
 import PrimeFactors.SquarefreeCharacter
 import PrimeFactors.SmoothedCharacterWindow
+import PrimeFactors.SignedEulerCost

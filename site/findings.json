@@ -1,5 +1,31 @@
 [
   {
+    "id": "signed-euler-cost",
+    "category": "limits",
+    "title": "A shortcut for two analytic readings needs an index that reveals a factor",
+    "impact": "For 2,048-bit products with opposite character signs, matching weights at both levels misses at least one of the first two readings by 1/1,250 or more if all indices are coprime to the product. The required tolerance is 1/524,288.",
+    "scope": "This covers both direct and reflected sums with matched weights and nonzero denominators. A successful choice of indices from 1 through N − 1 contains one whose gcd with N reveals a factor. Other ways to estimate the readings remain open.",
+    "detail": "At 8,611 the first mismatch was at 79, giving 79 times 109. The numerical control used a full table of 34,444 gcds and 275,552 Fourier terms. The lower bound also survives a small, precisely specified error in the denominator.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/when-two-signed-euler-readings-require-a-factor.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/SignedEulerCost.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/signed_euler_cost.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/signed-euler-cost-8611.lean"
+      }
+    ]
+  },
+  {
     "id": "smoothed-character-window",
     "category": "gains",
     "title": "256 public clues cut the candidate ceiling below 1% on two 2,048-bit products",
