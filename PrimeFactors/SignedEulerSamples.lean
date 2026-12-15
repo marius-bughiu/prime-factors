@@ -10,7 +10,7 @@ open private PrimeFactors.OppositeEulerBoundary.phase
   PrimeFactors.OppositeEulerBoundary.phasor
   PrimeFactors.OppositeEulerBoundary.phasor_product from PrimeFactors.OppositeEulerBoundary
 
-local notation "φ" => PrimeFactors.OppositeEulerBoundary.phasor
+private noncomputable abbrev wave := PrimeFactors.OppositeEulerBoundary.phasor
 
 /-- Only the character, public product and requested height enter this reading. -/
 noncomputable def sample {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m)
@@ -22,15 +22,17 @@ noncomputable def sample {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m)
   Real.sin c - (Complex.exp ((c:ℂ)*I) * quotient).im / 2
 
 private theorem rotate (a b c : ℝ) (center : c = (a+b)/2) :
-    Real.sin c - (φ c * ((1-φ (-a))*(1+φ (-b)))).im / 2 =
+    Real.sin c - (wave c * ((1-wave (-a))*(1+wave (-b)))).im / 2 =
       Real.sin ((b-a)/2) := by
-  have im (x : ℝ) : (φ x).im = Real.sin x := by
+  have im (x : ℝ) : (wave x).im = Real.sin x := by
     change (Complex.exp ((x:ℂ)*I)).im = _
     simp
-  have expand : φ c * ((1-φ (-a))*(1+φ (-b))) =
-      φ c + φ c * φ (-b) - φ c * φ (-a) -
-        φ c * φ (-a) * φ (-b) := by ring
-  rw [expand,PrimeFactors.OppositeEulerBoundary.phasor_product,
+  have expand : wave c * ((1-wave (-a))*(1+wave (-b))) =
+      wave c + wave c * wave (-b) - wave c * wave (-a) -
+        wave c * wave (-a) * wave (-b) := by ring
+  rw [expand]
+  unfold wave at im ⊢
+  rw [PrimeFactors.OppositeEulerBoundary.phasor_product,
     PrimeFactors.OppositeEulerBoundary.phasor_product, PrimeFactors.OppositeEulerBoundary.phasor_product,
     show c + -b = -((b-a)/2) by linarith,
     show c + -a + -b = -c by linarith,
