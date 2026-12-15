@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-residues-100000949779",
+    "description": "At 100,000,949,779 the 48 possible remainders need only 42 distinct searches.",
+    "n": "100000949779",
+    "max_steps": 9000,
+    "status": "complete",
+    "factors": ["250013", "399983"],
+    "remaining": [],
+    "fermat_steps": 8769
+  },
+  {
     "id": "tilted-direction-2471519",
     "description": "At 2,471,519 all four original weight pairs in the true row share 19.",
     "n": "2471519",

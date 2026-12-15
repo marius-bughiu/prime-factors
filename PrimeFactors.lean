@@ -2422,3 +2422,4 @@ import PrimeFactors.TiltedPrimes
 import PrimeFactors.TiltedBSGS
 import PrimeFactors.TiltedDeterministic
 import PrimeFactors.TiltedDirection
+import PrimeFactors.TiltedResidues

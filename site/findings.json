@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-residues",
+    "category": "gains",
+    "title": "Two different remainders can give the same search",
+    "impact": "Merging repeated rows saved 11.05% of the comparisons on 272 small products.",
+    "scope": "Product-only replay with modulus 65 and a shared sieve modulo 13. The count excludes setup and indexing.",
+    "detail": "At 100,000,949,779 the 48 possible remainders need only 42 distinct searches. Remainders 23 and 36 give the same calculation even though 36 matches neither factor. Lean proves a general upper bound on the number of records and shows that a common sieve shift is safe. Every original row still costs work to construct.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/when-different-remainders-give-the-same-search.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedResidues.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_residues.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-residues-100000949779.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-direction",
     "category": "limits",
     "title": "Can better weights avoid every failed test?",
