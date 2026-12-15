@@ -2405,3 +2405,7 @@ import PrimeFactors.SmoothedJacobi
 import PrimeFactors.SquarefreeCharacter
 import PrimeFactors.SmoothedCharacterWindow
 import PrimeFactors.SignedEulerCost
+import PrimeFactors.SignCollisions
+import PrimeFactors.SmoothedRowFloor
+import PrimeFactors.SmoothedSquareSurvivors
+import PrimeFactors.SmoothedCompositeSurvivors

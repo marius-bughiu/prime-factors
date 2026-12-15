@@ -16,7 +16,7 @@ from scripts.factor import verify_file
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'research/smoothed-character-witnesses.json'
+DATA = ROOT / 'benchmarks/smoothed-character-witnesses.json'
 OUTPUT = ROOT / 'build/site/proofs'
 THEOREM = 'PrimeFactors.Generated.SmoothedWindow.checked'
 COUNT = 256

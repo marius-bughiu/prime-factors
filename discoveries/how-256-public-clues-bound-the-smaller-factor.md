@@ -2,6 +2,8 @@
 
 On two 2,048-bit examples, **less than 1%** of the starting integers can pass all 256 tests. Lean checks the bounds without listing those integers. Neither example was factored by this method. The bottleneck is finding the survivors, even when we can prove there are relatively few of them.
 
+The [lower bound on false positives](how-many-composites-pass-all-256-tests.md) shows that even removing all perfect squares still leaves at least $2^{726}$ composites on both inputs. A separate calculation there explains why this upper bound cannot identify empty blocks.
+
 Assume $N=pq$ with $p\le q\le M=2^{1024}-1$ and $N$ coprime to 60. Count every integer from $\lceil N/M\rceil$ through $\lfloor\sqrt N\rfloor$ that is coprime to 60. This removes multiples of 2, 3 and 5, but includes composites. Every percentage in the table uses this same starting count for its column.
 
 | Upper bound on the share passing | Fresh | Crossed |
@@ -46,4 +48,4 @@ A smaller example makes that distinction visible. At $N=163,364,025,289$ with a 
 
 ## Reproduce the result
 
-After `lake build`, run `python3 -m experiments.smoothed_character_window --verify` to check the [saved roots](../research/smoothed-character-witnesses.json), both exact interval bounds and the small example. Add `--refresh` to repeat the two million-step searches from the products. The [generator](../experiments/smoothed_character_window.py) publishes the checked Lean files under `build/site/proofs/`. Each proves that the true smaller factor belongs to the filtered set and that the stated fraction bounds its size. The progress page links both proofs.
+After `lake build`, run `python3 -m experiments.smoothed_character_window --verify` to check the [saved roots](../benchmarks/smoothed-character-witnesses.json), both exact interval bounds and the small example. Add `--refresh` to repeat the two million-step searches from the products. The [generator](../experiments/smoothed_character_window.py) publishes the checked Lean files under `build/site/proofs/`. Each proves that the true smaller factor belongs to the filtered set and that the stated fraction bounds its size. The progress page links both proofs.

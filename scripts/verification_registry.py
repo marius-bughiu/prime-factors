@@ -150,8 +150,10 @@ CHECKS = (
     experiment('positive_norm_rows', data=('benchmarks/reciprocal-anchors.json',)),
     experiment('fermat_allocation', data=('benchmarks/sparse-product-positions.json',)),
     experiment('smoothed_character_window', '--verify', lean=True, proof='smoothed-character',
-               data=('research/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('signed_euler_cost', data=()),
+    experiment('smoothed_character_limits', '--verify', lean=True, proof='smoothed-limits',
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
@@ -327,13 +329,26 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    experiment('smoothed_character_limits', '--verify', lean=True, proof='smoothed-limits',
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '0287c67b398c77b8d9cdc63aec1566114e32f59a0e65b2047bb285276a10079f',
+        'fixtures': {
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+            'benchmarks/smoothed-character-witnesses.json': 'c7396d1e2ca346653b91d78397d04685a4150478efdeebd5e3eff99fb4b7f083',
+        },
+        'output_sha256': {
+            'smoothed-limits-fresh-2048.lean': 'e5c454d21d4be6b2176e0c156e2c47a31296d5b78863932794f238ca730366db',
+            'smoothed-limits-crossed-2048.lean': '894a144f97bf833ffa2f5f19d48da84fc2877662966486f1e038c415001fb079',
+        },
+        'roots': ('PrimeFactors/SmoothedCompositeSurvivors.lean', 'PrimeFactors/SmoothedRowFloor.lean'),
+    },
     # Each public bound has one fixed Lean import. Replay both when the witnesses,
     # the generator, or any of that import's dependencies change.
     experiment('smoothed_character_window', '--verify', lean=True, proof='smoothed-character',
-               data=('research/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
-        'driver_sha256': '702b50b4b410c6ee8f4cd30e4086a11bdd42edb8717bd439bcab09aa4b8e7867',
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '2ff1b8f2483b0e52da30249df910837958b3ec04cb0d4500f1e5749048565d43',
         'fixtures': {
-            'research/smoothed-character-witnesses.json': 'c7396d1e2ca346653b91d78397d04685a4150478efdeebd5e3eff99fb4b7f083',
+            'benchmarks/smoothed-character-witnesses.json': 'c7396d1e2ca346653b91d78397d04685a4150478efdeebd5e3eff99fb4b7f083',
             'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
         },
         'output_sha256': {

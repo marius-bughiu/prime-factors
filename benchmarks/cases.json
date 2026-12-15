@@ -1,5 +1,15 @@
 [
   {
+    "id": "smoothed-character-limits-166077666119",
+    "description": "At 166,077,666,119 six signs left 315 integers, including 17 squares, 205 nonsquare composites and 93 primes.",
+    "n": "166077666119",
+    "max_steps": 10000,
+    "status": "complete",
+    "factors": ["341017", "487007"],
+    "remaining": [],
+    "fermat_steps": 6486
+  },
+  {
     "id": "signed-euler-cost-8611",
     "description": "At 8,611 the first mismatch was at 79, giving 79 times 109.",
     "n": "8611",

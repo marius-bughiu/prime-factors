@@ -1,5 +1,43 @@
 [
   {
+    "id": "smoothed-character-limits",
+    "category": "limits",
+    "title": "At least 2⁷²⁶ nonsquare composites pass all 256 tests on each example",
+    "impact": "Even after removing every perfect square, the two 2,048-bit examples each have at least 2⁷²⁶ false positives. Applying the same count to shorter blocks cannot certify that a block is empty.",
+    "scope": "This is a limit of the 256 signs after excluding multiples of 2, 3 and 5. The constructed composites have small divisors. Further trial division or primality checks can eliminate them.",
+    "detail": "At 166,077,666,119 six signs left 315 integers, including 17 squares, 205 nonsquare composites and 93 primes. Only 341,017 divided the product. A pair with matching signs made 629 × 563 = 354,127 pass every test.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/how-many-composites-pass-all-256-tests.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/SmoothedCompositeSurvivors.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/smoothed_character_limits.py"
+      },
+      {
+        "label": "Block estimate proof",
+        "href": "PrimeFactors/SmoothedRowFloor.lean"
+      },
+      {
+        "label": "Fresh 2,048-bit limits",
+        "href": "proofs/smoothed-limits-fresh-2048.lean"
+      },
+      {
+        "label": "Crossed 2,048-bit limits",
+        "href": "proofs/smoothed-limits-crossed-2048.lean"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/smoothed-character-limits-166077666119.lean"
+      }
+    ]
+  },
+  {
     "id": "signed-euler-cost",
     "category": "limits",
     "title": "A shortcut for two analytic readings needs an index that reveals a factor",
