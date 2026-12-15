@@ -88,13 +88,15 @@ theorem readPrefix {α : Type*} (S : Finset α) (f : α → ℕ) {B k : ℕ}
     Nat.mod_eq_zero_of_dvd high, add_zero, Nat.mod_mod, Nat.mod_eq_of_lt small]
   exact Eq.trans (total L) (Nat.mod_eq_of_lt sz)
 
-noncomputable def checkCells (n prior : ℕ) : List Block → Bool
-  | [] => prior == period
+noncomputable def checkCellsFor (B M n prior : ℕ) : List Block → Bool
+  | [] => prior == M
   | (last,A,_,_)::rest =>
-    let cumulative := n%(base^(last+1))%(base-1)
+    let cumulative := n%(B^(last+1))%(B-1)
     let cells := cumulative-prior
     decide ((A-1)*2^360 < cells ∧ cells ≤ A*2^360) &&
-      checkCells n cumulative rest
+      checkCellsFor B M n cumulative rest
+
+noncomputable abbrev checkCells := checkCellsFor base period
 
 theorem cells :
     selected.prod = period ∧ period < base-1 ∧

@@ -201,12 +201,15 @@ theorem returns {G : Type*} [Group G] (v : G) :
 
 /-- If every base gives a return and all scans finish without a split,
 the combined order gives at most 2^397 possible sums. -/
-theorem joint {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+theorem jointAt {p q L lim : ℕ} (fac : ℕ → List ℕ)
+    (correct : ∀ h : ℕ, 0 < h → h ≤ lim →
+      (fac h).prod = L*h ∧ ∀ r ∈ fac h, Nat.Prime r)
+    (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
     (width : 2^1023 ≤ p) (bp : p ≤ 2^1024) (bq : q ≤ 2^1024)
     (u : ℕ → (ZMod (p*q))ˣ) (lift : ∀ a ∈ bases, (u a : ZMod (p*q)) = (a : ZMod (p*q)))
-    (h d : ℕ → ℕ) (kept : ∀ a ∈ bases, 0 < h a ∧ h a ≤ limit ∧
-      (u a ^ (24*modulus^2 : ℕ))^(h a) = 1 ∧
-      scan (u a) (24*modulus^2*h a) (factors (h a)) = .inr (d a)) :
+    (h d : ℕ → ℕ) (kept : ∀ a ∈ bases, 0 < h a ∧ h a ≤ lim ∧
+      (u a ^ (L : ℕ))^(h a) = 1 ∧
+      scan (u a) (L*h a) (fac (h a)) = .inr (d a)) :
     let D := bases.lcm d
     2^314 < D ∧ p+q ∈ sums (p*q) D (2^1025) ∧ (sums (p*q) D (2^1025)).card ≤ 2^397 := by
   intro D
@@ -214,9 +217,9 @@ theorem joint {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
       d a ∣ p-1 ∧ d a ∣ q-1 ∧ orderOf (localUnit (u a) (dvd_mul_right p q)) = d a := by
     obtain ⟨pos,small,kill,scanEq⟩ := kept a ha
     rw [←pow_mul] at kill
-    have facts := factors_spec pos small
-    have spec := strip_or_split (h:=1) (L:=24*modulus^2*h a) hp hq (u a)
-      (by rw [mul_one]; exact kill) (factors (h a)) facts.1 facts.2.1
+    have facts := correct _ pos small
+    have spec := strip_or_split (h:=1) (L:=L*h a) hp hq (u a)
+      (by rw [mul_one]; exact kill) (fac (h a)) facts.1 facts.2
     rw [pow_one,scanEq] at spec
     exact ⟨spec.2.2.2.2.1,spec.2.2.2.2.2.1,spec.2.2.1⟩
   have dp : D ∣ p-1 := Finset.lcm_dvd fun a ha => (cert a ha).1
@@ -240,6 +243,63 @@ theorem joint {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
 /-- Exhausting the fixed list with an insufficient combined order is
 impossible. The three outcomes are a base suitable for miss_preflight,
 a proper gcd from the order scan, or a bounded list of ordinary sums. -/
+theorem alternativesAt {p q L lim X Y W : ℕ} (fac : ℕ → List ℕ)
+    (correct : ∀ h : ℕ, 0 < h → h ≤ lim →
+      (fac h).prod = L*h ∧ ∀ r ∈ fac h, Nat.Prime r)
+    (retSpec : ∀ v : (ZMod (p*q))ˣ, (∃ j k, Hit v X Y W j k) ↔
+      ∃ h : ℕ, 0 < h ∧ h ≤ lim ∧ v^h = 1)
+    (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+    (width : 2^1023 ≤ p) (bp : p ≤ 2^1024) (bq : q ≤ 2^1024)
+    (u : ℕ → (ZMod (p*q))ˣ) (lift : ∀ a ∈ bases, (u a : ZMod (p*q)) = (a : ZMod (p*q))) :
+    (∃ a ∈ bases, ¬∃ j k, Hit (u a ^ L) X Y W j k) ∨
+    (∃ a ∈ bases, ∃ h g : ℕ, 0 < h ∧ h ≤ lim ∧ (u a ^ L)^h = 1 ∧
+      scan (u a) (L*h) (fac h) = .inl g ∧ 1 < g ∧ g < p*q ∧ g ∣ p*q) ∨
+    ∃ h d : ℕ → ℕ, (∀ a ∈ bases, 0 < h a ∧ h a ≤ lim ∧ (u a ^ L)^(h a) = 1 ∧
+      scan (u a) (L*h a) (fac (h a)) = .inr (d a)) ∧
+      p+q ∈ sums (p*q) (bases.lcm d) (2^1025) ∧
+      (sums (p*q) (bases.lcm d) (2^1025)).card ≤ 2^397 := by
+  classical
+  by_cases miss : ∃ a ∈ bases, ¬∃ j k, Hit (u a ^ L) X Y W j k
+  · exact Or.inl miss
+  right
+  push_neg at miss
+  have ret (a : ℕ) (ha : a ∈ bases) : ∃ h : ℕ, 0 < h ∧ h ≤ lim ∧ (u a ^ L)^h = 1 :=
+    (retSpec _).mp (miss a ha)
+  choose! h hh using ret
+  by_cases split : ∃ a ∈ bases, ∃ g, scan (u a) (L*h a) (fac (h a)) = .inl g
+  · obtain ⟨a,ha,g,run⟩ := split
+    obtain ⟨pos,small,kill⟩ := hh a ha
+    have facts := correct _ pos small
+    rw [←pow_mul] at kill
+    have result := strip_or_split (h:=1) (L:=L*h a) hp hq (u a)
+      (by rw [mul_one]; exact kill) (fac (h a)) facts.1 facts.2
+    rw [pow_one] at result
+    rw [pow_mul] at kill
+    rw [run] at result
+    exact Or.inl ⟨a,ha,h a,g,pos,small,kill,run,result⟩
+  right
+  have kept (a : ℕ) (ha : a ∈ bases) : ∃ d : ℕ, 0 < h a ∧ h a ≤ lim ∧
+      (u a ^ L)^(h a) = 1 ∧ scan (u a) (L*h a) (fac (h a)) = .inr d := by
+    obtain ⟨pos,small,kill⟩ := hh a ha
+    cases run : scan (u a) (L*h a) (fac (h a)) with
+    | inl g => exact (split ⟨a,ha,g,run⟩).elim
+    | inr d => exact ⟨d,pos,small,kill,rfl⟩
+  choose! d hd using kept
+  exact ⟨h,d,hd,(jointAt fac correct hp hq ne width bp bq u lift h d hd).2⟩
+
+/-- Specialize to the original 61-prime modulus. -/
+theorem joint {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+    (width : 2^1023 ≤ p) (bp : p ≤ 2^1024) (bq : q ≤ 2^1024)
+    (u : ℕ → (ZMod (p*q))ˣ) (lift : ∀ a ∈ bases, (u a : ZMod (p*q)) = (a : ZMod (p*q)))
+    (h d : ℕ → ℕ) (kept : ∀ a ∈ bases, 0 < h a ∧ h a ≤ limit ∧
+      (u a ^ (24*modulus^2 : ℕ))^(h a) = 1 ∧
+      scan (u a) (24*modulus^2*h a) (factors (h a)) = .inr (d a)) :
+    let D := bases.lcm d
+    2^314 < D ∧ p+q ∈ sums (p*q) D (2^1025) ∧ (sums (p*q) D (2^1025)).card ≤ 2^397 := by
+  exact jointAt (L := 24*modulus^2) (lim := limit) factors
+    (fun _ pos small => ⟨(factors_spec pos small).1, (factors_spec pos small).2.1⟩)
+    hp hq ne width bp bq u lift h d kept
+
 theorem alternatives {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
     (width : 2^1023 ≤ p) (bp : p ≤ 2^1024) (bq : q ≤ 2^1024)
     (u : ℕ → (ZMod (p*q))ˣ) (lift : ∀ a ∈ bases, (u a : ZMod (p*q)) = (a : ZMod (p*q))) :
@@ -251,35 +311,9 @@ theorem alternatives {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
       scan (u a) (L*h a) (factors (h a)) = .inr (d a)) ∧
       p+q ∈ sums (p*q) (bases.lcm d) (2^1025) ∧
       (sums (p*q) (bases.lcm d) (2^1025)).card ≤ 2^397 := by
-  classical
-  intro L
-  by_cases miss : ∃ a ∈ bases, ¬∃ j k, Hit (u a ^ L) (2^206) (7*2^203) (7*2^408) j k
-  · exact Or.inl miss
-  right
-  push_neg at miss
-  have ret (a : ℕ) (ha : a ∈ bases) : ∃ h : ℕ, 0 < h ∧ h ≤ limit ∧ (u a ^ L)^h = 1 :=
-    (returns _).mp (miss a ha)
-  choose! h hh using ret
-  by_cases split : ∃ a ∈ bases, ∃ g, scan (u a) (L*h a) (factors (h a)) = .inl g
-  · obtain ⟨a,ha,g,run⟩ := split
-    obtain ⟨pos,small,kill⟩ := hh a ha
-    have facts := factors_spec pos small
-    rw [←pow_mul] at kill
-    have result := strip_or_split (h:=1) (L:=L*h a) hp hq (u a)
-      (by rw [mul_one]; exact kill) (factors (h a)) facts.1 facts.2.1
-    rw [pow_one] at result
-    rw [pow_mul] at kill
-    rw [run] at result
-    exact Or.inl ⟨a,ha,h a,g,pos,small,kill,run,result⟩
-  right
-  have kept (a : ℕ) (ha : a ∈ bases) : ∃ d : ℕ, 0 < h a ∧ h a ≤ limit ∧
-      (u a ^ L)^(h a) = 1 ∧ scan (u a) (L*h a) (factors (h a)) = .inr d := by
-    obtain ⟨pos,small,kill⟩ := hh a ha
-    cases run : scan (u a) (L*h a) (factors (h a)) with
-    | inl g => exact (split ⟨a,ha,g,run⟩).elim
-    | inr d => exact ⟨d,pos,small,kill,rfl⟩
-  choose! d hd using kept
-  exact ⟨h,d,hd,(joint hp hq ne width bp bq u lift h d hd).2⟩
+  exact alternativesAt (L := 24*modulus^2) (lim := limit) factors
+    (fun _ pos small => ⟨(factors_spec pos small).1, (factors_spec pos small).2.1⟩)
+    returns hp hq ne width bp bq u lift
 
 /-- The selected residue 27 represents the larger prime, and the true
 label uses the last of the three folded positions. -/

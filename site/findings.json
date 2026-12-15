@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-swap",
+    "category": "gains",
+    "title": "Replace two primes with one to skip starting guesses",
+    "impact": "The search visits at least 51.56% fewer starting rows. Its combined table bound drops 14.77%.",
+    "scope": "For a 2,048-bit product of two distinct 1,024-bit primes. Longer intervals require a larger order check, and the bound still allows about 2^402.92 entries.",
+    "detail": "At 644,000,024,055,000,209 the smaller example uses 964 starting guesses instead of 1,448. Both searches recover the two primes. Direct comparisons actually increase because one of the lists grows. Lean checks the starting counts, new order guarantee and shared table counts. A written argument and integer calculation supply the bound on difficult rows.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/skip-half-the-starting-rows-again.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedSwap.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_swap.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-swap-644000024055000209.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-pivot",
     "category": "gains",
     "title": "Choose which end of the interval to search from",

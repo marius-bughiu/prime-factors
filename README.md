@@ -12,7 +12,9 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **Which end should we search from?** The product lets us [choose the direction separately for each row](discoveries/let-each-row-choose-its-direction.md). This saves another 7.46% of the table budget. On 64 small products, both versions recovered every pair and direct comparisons fell from 2,987,268 to 2,564,292.
 
-At 2,048 bits the two-list bound is about **12.34 times smaller than the original folded estimate**. It still allows about $2^{403.15}$ entries and starts with about $2^{402.56}$ rows. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
+**Can we skip more starting guesses?** [Replacing 17 and 41 by 311](discoveries/skip-half-the-starting-rows-again.md) removes at least 51.56% of the starting rows. Each row needs a longer search. Overall the table bound falls by another 14.77%. In a small comparison the direct gcd count went up, so fewer rows need not mean a faster search.
+
+At 2,048 bits the two-list bound is about **14.48 times smaller than the original folded estimate**. It still allows about $2^{402.92}$ entries and starts with about $2^{401.52}$ rows. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
 
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 

@@ -5,14 +5,15 @@ interpolated term. When too few are omitted, pay a fixed area surcharge. -/
 namespace PrimeFactors.TiltedClipping
 
 /-- At most seven minus s clipped factors can precede or equal the
-crossing factor, including that factor itself. -/
-noncomputable def loss (s : ℕ) : ℚ := (308/128 : ℚ)^(7-s)
+crossing factor, including that factor itself. Use the same loss
+bound for the 307 and 311 cutoffs. -/
+noncomputable def loss (s : ℕ) : ℚ := (312/128 : ℚ)^(7-s)
 
 theorem lost_factors {s h : ℕ} (limit : h ≤ 6) (suffix : h + (s-1) ≤ 6 ∨ h = 0)
-    {A B : ℚ} (bp : 0 ≤ B) (bound : A ≤ B*(308/128)^h) : A ≤ B*loss s := by
+    {A B : ℚ} (bp : 0 ≤ B) (bound : A ≤ B*(312/128)^h) : A ≤ B*loss s := by
   have hh : h ≤ 7-s := by omega
   exact bound.trans (mul_le_mul_of_nonneg_left
-    (pow_le_pow_right₀ (by norm_num : (1:ℚ) ≤ 308/128) hh) bp)
+    (pow_le_pow_right₀ (by norm_num : (1:ℚ) ≤ 312/128) hh) bp)
 
 private theorem discount (s : ℕ) (large : 4 ≤ s) :
     ∃ r : ℚ, 0 ≤ r ∧ r ≤ 1 ∧ (1-r)*2^s*2 ≤ 16 ∧ r^7*loss s ≤ 1 := by

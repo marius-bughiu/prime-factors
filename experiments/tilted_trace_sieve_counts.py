@@ -63,7 +63,7 @@ def hexagon_spans(b):
 
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
              tight=False, clip=False, unordered=False, prefixes=8, hexagon=False,
-             primitive=False, parity=False):
+             primitive=False, parity=False, omit=()):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -80,8 +80,14 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     The hexagon uses Gauss reduction and decreasing bounds per slice.
     For its primitive lattice vectors we can omit fixed points at failed
     primes and optionally separate even from odd first weights.
+    For the 311 cutoff remove two interior primes before any calculations.
     """
     primes = primes_through(endpoint)[2:]
+    if omit or endpoint == 311:
+        if (endpoint != 311 or len(omit) != 2 or len(set(omit)) != 2
+                or not set(omit).issubset(primes[:-1]) or not (hexagon and smooth)):
+            raise ValueError('the 311 comparison removes two interior primes with smoothed hexagon rows')
+        primes = [p for p in primes if p not in omit]
     selected = [p for p in primes if p >= first]
     if not selected or primes[-1] != endpoint or slices < 1:
         raise ValueError('need an odd prime endpoint >=5, a nonempty selection and slices>=1')
@@ -90,8 +96,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('use a squarefree modulus or the certified repeated-prime variant')
     if radical > 2**406:
         raise ValueError('the uniform character bound uses at most 406 bits in the exponent')
-    if clip and (not tight or endpoint != 307):
-        raise ValueError('clipping uses tight interpolation and the 307-prime cutoff')
+    if clip and (not tight or endpoint not in (307,311)):
+        raise ValueError('clipping requires tight interpolation and a supported cutoff')
     m, phi = extra*radical, extra*prod(p-1 for p in primes)
     P = 2**1024
     if hexagon and not unordered:
@@ -99,8 +105,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     if (primitive or parity) and not (hexagon and compress and smooth):
         raise ValueError('primitive estimates require smoothed, merged hexagon rows')
     if unordered:
-        if extra != 1 or endpoint != 307 or not 0 <= prefixes <= len(primes):
-            raise ValueError('use a prefix of the squarefree 307 primorial')
+        if extra != 1 or endpoint not in (307,311) or not 0 <= prefixes <= len(primes):
+            raise ValueError('use a comparison prefix of a supported squarefree modulus')
         if hexagon:
             from experiments.tilted_hexagon import parameters
             R, _, H = parameters(m, P)

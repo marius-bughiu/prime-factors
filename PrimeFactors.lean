@@ -2441,3 +2441,4 @@ import PrimeFactors.TiltedPivot
 import PrimeFactors.TiltedPivotScores
 import PrimeFactors.TiltedPivotExchange
 import PrimeFactors.TiltedPivotBudget
+import PrimeFactors.TiltedSwap
