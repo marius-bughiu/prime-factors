@@ -6,7 +6,7 @@ namespace PrimeFactors.SmoothedCharacterWindow
 open Finset CharacterWindowMoment
 
 /-- Numerator on the right of `row`, before division by the square of k+1. -/
-def budget {k : ℕ} (r : Fin k → ℕ) (A C : ℕ) : ℤ :=
+noncomputable def budget {k : ℕ} (r : Fin k → ℕ) (A C : ℕ) : ℤ :=
   (1+(k:ℤ))*A + C*(2*(∑ i, (r i:ℤ)) +
     (∑ i, (r i:ℤ))^2 - ∑ i, (r i:ℤ)^2)
 
