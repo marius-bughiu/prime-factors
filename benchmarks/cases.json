@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-shears-2119867",
+    "description": "At 2,119,867 the true row switches from weights (57, 57) to (79, −13).",
+    "n": "2119867",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["1051", "2017"],
+    "remaining": [],
+    "fermat_steps": 79
+  },
+  {
     "id": "tilted-unordered-134870101",
     "description": "At 134,870,101 the retained remainder belongs to the larger prime, 16,127.",
     "n": "134870101",

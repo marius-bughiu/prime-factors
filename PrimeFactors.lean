@@ -2430,3 +2430,4 @@ import PrimeFactors.TiltedPrefix
 import PrimeFactors.TiltedClipping
 import PrimeFactors.TiltedOrbits
 import PrimeFactors.TiltedUnordered
+import PrimeFactors.TiltedShears

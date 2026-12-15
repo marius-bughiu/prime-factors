@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-shears",
+    "category": "formulas",
+    "title": "Ten alternative weights can rescue a difficult row",
+    "impact": "A short row or a choice with at most four failed tests.",
+    "scope": "An alternative for the ordered search with at least seven failures among 56 tests. Its 0.038% budget saving is separate from the unordered result.",
+    "detail": "At 2,119,867 the true row switches from weights (57, 57) to (79, −13). In general, if the original pair does not fit within one fifth of the usual limits, one of ten replacements loses at most four tests. The replacement can need up to seven times the original width.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/ten-tilted-shears.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedShears.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_shears.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-shears-2119867.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-unordered",
     "category": "gains",
     "title": "The larger prime can come first",
