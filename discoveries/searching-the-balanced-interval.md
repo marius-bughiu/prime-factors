@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+For every 2,048-bit input, the two-division shortcut always needs a square root anyway at offsets 1 through 2²⁰⁰. We can skip both divisions, but we must still test the next midpoint. [Why the early shortcut fails](when-to-skip-the-two-division-fermat-update.md)
+
 One initial discriminant root and six two-division updates split 33,221. The exact same Fermat midpoints are tested. For 2,048-bit inputs we can prove every update works from offset 2²⁰⁶ through the floor root, far beyond a practical prefix. [When two divisions replace a square root](when-two-divisions-replace-the-next-fermat-square-root.md)
 
 A failed square test can remove a whole interval of possible factors. Two divisions using the test remainder leave just 251 at 48,443 and reproduce the exact surviving set on 200 of 240 bounded prefixes. [What a missed test rules out](what-a-missed-square-test-removes-from-the-factor-interval.md)

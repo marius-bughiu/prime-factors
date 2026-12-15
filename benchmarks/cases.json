@@ -1,5 +1,15 @@
 [
   {
+    "id": "fermat-early-1000140020000980091",
+    "description": "On the chosen 60-bit product 1,000,140,020,000,980,091 the shortcut fails just when the third midpoint reveals 1,000,000,007 × 1,000,140,013.",
+    "n": "1000140020000980091",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["1000000007", "1000140013"],
+    "remaining": [],
+    "fermat_steps": 3
+  },
+  {
     "id": "fermat-root-update-33221",
     "description": "At 33,221, one initial discriminant root and six updates find 139 × 239 on the seventh midpoint.",
     "n": "33221",

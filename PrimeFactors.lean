@@ -2393,3 +2393,4 @@ import PrimeFactors.FermatFrontier
 import PrimeFactors.FermatJumpError
 import PrimeFactors.FermatJumpThreshold
 import PrimeFactors.FermatRootUpdate
+import PrimeFactors.FermatEarly

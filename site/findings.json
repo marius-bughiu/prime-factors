@@ -1,5 +1,31 @@
 [
   {
+    "id": "fermat-early",
+    "category": "limits",
+    "title": "The first 2²⁰⁰ Fermat updates always need the fallback at 2,048 bits",
+    "impact": "We can tell from the input size alone that the two-division shortcut will miss the next root. On a synthetic 2,048-bit input this avoided 512 divisions in 256 updates.",
+    "scope": "This limit applies to one way of predicting the next square root. It excludes no factor pairs and saves no square tests. A scan to the end of this range would be impractical.",
+    "detail": "On the chosen 60-bit product 1,000,140,020,000,980,091 the shortcut fails just when the third midpoint reveals 1,000,000,007 × 1,000,140,013. The proof covers offset 2 here. The first offset requires a separate argument at 2,048 bits.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/when-to-skip-the-two-division-fermat-update.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/FermatEarly.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/fermat_root_update.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/fermat-early-1000140020000980091.lean"
+      }
+    ]
+  },
+  {
     "id": "fermat-root-update",
     "category": "gains",
     "title": "Reusing one root avoids 199 of 444 square roots in a small Fermat search",

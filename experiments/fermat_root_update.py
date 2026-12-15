@@ -23,18 +23,28 @@ def transition(a, root, excess):
     return exact, target-exact*exact, "fallback"
 
 
-def window(n, offset, length):
+def window(n, offset, length, *, skip_early=True):
     """Seed one chosen window. A separate integer square root checks every update."""
     s = isqrt(n)
+    # FermatEarly.dyadic covers j >= 2. At exactly 2,048 bits the
+    # power-of-two cap also guarantees fallback on the first transition.
+    first = 1 if n.bit_length() == 2048 else 2
+    last = 1 << max(0, (s.bit_length()-1-23)//5)
     a = s + offset
     delta = a*a-n
     root = isqrt(delta)
     excess = delta-root*root
     work = Counter()
-    for _ in range(length):
+    for j in range(offset, offset+length):
         if excess == 0:
             break
-        root, excess, branch = transition(a, root, excess)
+        if skip_early and first <= j <= last:
+            target = delta + 2*a + 1
+            root = isqrt(target)
+            excess = target-root*root
+            branch = "direct"
+        else:
+            root, excess, branch = transition(a, root, excess)
         work[branch] += 1
         a += 1
         delta = a*a-n
@@ -75,17 +85,37 @@ def census():
     print(f"{pairs} products, {trials} midpoints, {pairs} seeds, transitions {total}")
 
 
+def early_examples():
+    # A forced fallback can still be the step that finds both primes.
+    n = 1_000_140_020_000_980_091
+    factors = (1_000_000_007, 1_000_140_013)
+    assert window(n, 1, 100, skip_early=False) == (factors, {"fallback": 2})
+    assert window(n, 1, 100) == (factors, {"fallback": 1, "direct": 1})
+    print(f"{n} splits at midpoint {isqrt(n)+3} into {factors}")
+
+    # At other widths the first transition can succeed, even for large s.
+    counterexample = (2**31-1)**2-2
+    assert window(counterexample, 1, 1) == (None, {"at": 1})
+
+
 def full_width():
     path = Path(__file__).resolve().parents[1]/"benchmarks"/"sparse-product-positions.json"
     cases = json.loads(path.read_text())
     n = int(next(case["n"] for case in cases if case["id"] == "sparse-product-positions-2048"))
     assert n.bit_length() == 2048
-    for offset, expected in [(1, {"fallback": 256}), (2**206, {"below": 253, "at": 3})]:
-        factors, work = window(n, offset, 256)
-        assert factors is None and work == expected
-        print(f"2,048-bit control at offset {offset}, transitions {work}")
+    late = {"below": 253, "at": 3}
+    for offset, length, original, guarded in [
+        (1, 256, {"fallback": 256}, {"direct": 256}),
+        (2**200, 1, {"fallback": 1}, {"direct": 1}),
+        (2**206, 256, late, late),
+    ]:
+        before = window(n, offset, length, skip_early=False)
+        after = window(n, offset, length)
+        assert before == (None, original) and after == (None, guarded)
+        print(f"2,048-bit control at offset {offset}, before {before[1]}, after {after[1]}")
 
 
 if __name__ == "__main__":
     census()
+    early_examples()
     full_width()
