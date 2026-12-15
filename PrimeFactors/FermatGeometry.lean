@@ -11,7 +11,7 @@ open Finset
 
 /-- Admissible midpoint residues. The table stores N modulo the square-test
 modulus, which can differ from the period in the midpoint coordinate. -/
-def lanes (m period n : ℕ) : Finset ℕ :=
+noncomputable def lanes (m period n : ℕ) : Finset ℕ :=
   (range period).filter fun h =>
     h^2 % m ∈ (range m).image fun d => (n+d^2)%m
 
@@ -25,7 +25,7 @@ theorem counts :
 def seed (L a b : ℕ) := (9*a+64*b+(72-L%72))%72
 
 /-- Zero-based offsets from the first ordinary Fermat trial. -/
-def offsets (N blocks : ℕ) : Finset ℕ :=
+noncomputable def offsets (N blocks : ℕ) : Finset ℕ :=
   ((range blocks) ×ˢ ((lanes 16 8 (N%16)) ×ˢ (lanes 9 9 (N%9)))).image fun t =>
     72*t.1 + seed (ceilSqrt N) t.2.1 t.2.2
 
@@ -97,7 +97,7 @@ theorem offset_lt {N blocks i : ℕ} (mem : i ∈ offsets N blocks) : i < 72*blo
   omega
 
 /-- The order of testing does not affect a claim that the whole block missed. -/
-def screenedMiss (N blocks : ℕ) : Bool :=
+noncomputable def screenedMiss (N blocks : ℕ) : Bool :=
   ((offsets N blocks).sort (· ≤ ·)).all fun i =>
     let delta := (ceilSqrt N+i)^2-N
     decide (delta.sqrt^2 ≠ delta)

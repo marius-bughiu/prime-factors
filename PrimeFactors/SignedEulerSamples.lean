@@ -161,7 +161,7 @@ theorem enclosure {B K : ℕ} {read : ℕ → ℝ} {v : ℝ} (big : 2 ≤ B)
   linarith
 
 /-- At most two heights per scale, independently of the input and readings. -/
-def heights (B K : ℕ) : Finset ℕ :=
+noncomputable def heights (B K : ℕ) : Finset ℕ :=
   let steps := Finset.range K
   steps.image (fun i => B^i) ∪ steps.image (fun i => 2*B^i)
 
