@@ -53,7 +53,7 @@ R=G_0c_0+\sum_{j=1}^{56}G_j(c_j-c_{j-1}).
 $$
 The second formula charges every increase only to rows reaching that threshold. Subtracting two upper bounds would be unsafe as a count of rows with exactly $j$ degeneracies. Algebraically the same budget can be rewritten as $\sum_{j=0}^{56}(G_j-G_{j+1})c_j$ with $G_{57}=0$.
 
-The [integer calculation](../experiments/tilted_trace_schedule.py) minimizes this budget for the given bounds and whole-period schedule. At each level and candidate chunk count $c$, add $A_j\lceil T/c\rceil + (G_j-G_{j+1})c$ to the best cost at the previous level with count at most $c$. Prefix minima implement this step. For any fixed width, replacing every count by the smallest count giving that width preserves monotonicity and can only reduce the price. Such a count is either at most $\lfloor\sqrt T\rfloor$ or has the form $\lceil T/k\rceil$ for $k\le\lfloor\sqrt T\rfloor$. This takes $O(57\sqrt T)$ integer operations and stored backpointers. The argument optimizes this particular upper bound.
+The [integer calculation](../experiments/tilted_trace_schedule.py) minimizes this budget for the given bounds and whole-period schedule. At each level and candidate chunk count $c$, add $A_j\lceil T/c\rceil + (G_j-G_{j+1})c$ to the best cost at the previous level with count at most $c$. Prefix minima implement this step. For any fixed width, replacing every count by the smallest count giving that width preserves monotonicity and can only reduce the price. Such a count is either at most $\lfloor\sqrt T\rfloor+1$ or has the form $\lceil T/k\rceil$ for $k\le\lfloor\sqrt T\rfloor+1$. This takes $O(57\sqrt T)$ integer operations and stored backpointers. The argument optimizes this particular upper bound.
 
 ## What setup still costs
 

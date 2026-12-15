@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Averaging instead of an external character estimate.** Lean now checks the [finite rectangle bound](smoothing-the-tilted-row-count.md) using only an elementary second moment. With the previous prefix calculation this saves 5.05% of the combined list budget. Varying just the two smoothing parameters cannot push that formula under $2^{404}$.
+
 **A different table length for each failure count.** The new shared search spends more work on rare rows to save space on common ones. The combined budget is 15.81% of the previous folded estimate, using the character-sum bound. A small search recovers the factors from the second chunk. [The full accounting](shorter-prefixes-for-rare-rows.md)
 
 **Counting the difficult rows.** For the 307 primorial divided by six, the upper bound for rows losing at least eight small-prime tests falls from below $2^{398}$ to below $2^{390}$ after [merging duplicates](when-different-remainders-give-the-same-search.md). [How the estimate uses a published character bound](counting-exceptional-tilted-rows.md)

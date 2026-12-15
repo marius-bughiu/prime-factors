@@ -27,12 +27,17 @@ def root_up(a, b, power):
     return hi
 
 
-def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16):
+def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
+             tight=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
     repeated prime is still used just once in a character. We charge every
     additional lift and omit image merging at those primes.
+
+    A positive integer smooth replaces the external interval estimate by
+    a wider box convolution and the elementary Jacobi second moment.
+    The tight variant uses both bounds on the omitted product at once.
     """
     primes = primes_through(endpoint)[2:]
     selected = [p for p in primes if p >= first]
@@ -57,7 +62,15 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16):
         H = 11*2**402
     # Q = ceil(K*(K/slices + 24*m/(K+1))/12).
     Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
-    C = 12*slices*66**2
+    if not isinstance(smooth, int) or smooth < 0:
+        raise ValueError('smoothing denominator must be a nonnegative integer')
+    if smooth:
+        Q = up(Q*(smooth+1)**2, smooth**2)
+        endpoint_bound = up(K*(smooth+1)**2, smooth**2)
+        C = 12*slices*(smooth+1)
+    else:
+        endpoint_bound = K
+        C = 12*slices*66**2
     R0 = prod(p+1 for p in primes if p < 128)
     scale = 2**48
     # Each row of the dynamic program is a product of local two-term
@@ -72,7 +85,9 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16):
             (2*scale, up(scale*(p*a+(p+1)*b), p*p)),
         )
     weights = {p: local(p) for p in primes}
-    factors = (2*Q, 4*root_up(C*Q**6, 1, 7), root_up(C*R0*Q, 1, 2), K)
+    prefix = (root_up(129**7*C*Q**6, 64**7, 7) if tight
+              else 4*root_up(C*Q**6, 1, 7))
+    factors = (2*Q, prefix, root_up(C*R0*Q, 1, 2), endpoint_bound)
     cost = [0]*(len(selected)+1)
     for i, factor in enumerate(factors):
         counts = coefficients(primes, set(selected), lambda p: weights[p][i])

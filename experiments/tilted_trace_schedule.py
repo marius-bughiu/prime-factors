@@ -39,11 +39,12 @@ def best_schedule(T, populations, tails):
     """Minimize the certified sum over all nondecreasing chunk counts.
 
     At fixed width c -> ceil(T/c), prefer the smallest c giving that width.
-    Each such c is either <= sqrt(T) or ceil(T/k) for k <= sqrt(T).
+    Each such c is either <= floor(sqrt(T))+1 or ceil(T/k) for
+    k <= floor(sqrt(T))+1. Include the possible middle square.
     A prefix minimum enforces monotonicity at each level.
     """
     assert T > 0 and populations and len(populations) == len(tails)
-    root = range(1, isqrt(T)+1)
+    root = range(1, min(T, isqrt(T)+1)+1)
     choices = sorted(set(root) | {up(T,k) for k in root})
     widths = [up(T,c) for c in choices]
     prior = [0]*len(choices)

@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-smoothing",
+    "category": "gains",
+    "title": "Averaging removes an outside assumption",
+    "impact": "A finite sum replaces the published estimate and saves another 5.05% of the record budget.",
+    "scope": "One fixed 2,048-bit schedule. Lean checks the rectangle estimate. The full accounting combines paper deductions and integer calculations.",
+    "detail": "At 3,237,553,400,189 the small search recovered both primes with 88 shared entries and 24 row checks against that list. Averaging helps bound the count of difficult rows at full size. It changes no factor test and needs no Riemann hypothesis. The comparison holds the other constants fixed.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/smoothing-the-tilted-row-count.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedSmoothing.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_smoothing.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-smoothing-3237553400189.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-nested",
     "category": "gains",
     "title": "Store shorter lists for rare rows",

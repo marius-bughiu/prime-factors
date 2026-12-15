@@ -26,7 +26,7 @@ class TiltedScheduleTests(unittest.TestCase):
         self.assertEqual((got['babies'],got['giants'],got['pair_gcds']), (141,24,3384))
 
     def test_optimizer_with_ties_and_empty_levels(self):
-        for T in (1,3,7,10):
+        for T in (1,2,3,7,8,9,10,15):
             for counts,tails in (([5,0,9],[7,7,0]), ([4,8,2],[5,4,1]),
                                  ([9,3,1],[9,9,9]), ([1,1,1],[0,0,0])):
                 best = best_schedule(T,counts,tails)

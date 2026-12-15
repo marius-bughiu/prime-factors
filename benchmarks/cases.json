@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-smoothing-3237553400189",
+    "description": "At 3,237,553,400,189 the small search recovered both primes with 88 shared entries and 24 row checks against that list.",
+    "n": "3237553400189",
+    "max_steps": 700,
+    "status": "complete",
+    "factors": ["1750009", "1850021"],
+    "remaining": [],
+    "fermat_steps": 695
+  },
+  {
     "id": "tilted-nested-2740546749803",
     "description": "At 2,740,546,749,803 the right index lies in the second chunk.",
     "n": "2740546749803",
