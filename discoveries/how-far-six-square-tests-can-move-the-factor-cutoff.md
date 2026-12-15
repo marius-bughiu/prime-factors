@@ -6,7 +6,7 @@ This is a small modular sieve. The point of the [Lean result](../PrimeFactors/Fe
 
 ## Which positions to test
 
-Let $N=pq$ for odd $p<q$ with $3\nmid N$. For prime inputs these conditions can be checked by trial division by 2 and 3. The true midpoint $h=(p+q)/2$ satisfies $h^2-N=((q-p)/2)^2$. Therefore $h^2-N$ must be a square modulo both 16 and 9.
+Let $N=pq$ for odd $p<q$ with $3\nmid N$. Testing divisibility by 2 and 3 checks the coprimality assumption. The true midpoint $h=(p+q)/2$ satisfies $h^2-N=((q-p)/2)^2$. Therefore $h^2-N$ must be a square modulo both 16 and 9.
 
 * Modulo 16, $h^2$ repeats after eight steps. Exactly two of the eight midpoint residues survive for every odd product.
 * Modulo 9, either two or three of the nine midpoint residues survive when $3\nmid N$.
@@ -15,7 +15,7 @@ For a surviving pair of residues $a$ modulo 8 and $b$ modulo 9, use $9a+64b$ mod
 
 ## Why this removes more than three times as many integers
 
-Put $s=\lfloor\sqrt N\rfloor$. For a nonsquare product start at $s+1$. If $j$ consecutive positions have been ruled out, the true midpoint must be at least $s+j+1$. Thus the following number of consecutive integers above $s$ can be excluded as the larger factor.
+Put $s=\lfloor\sqrt N\rfloor$. For a nonsquare product start at $s+1$. If the first $j\ge1$ consecutive positions have been ruled out, the true midpoint must be at least $s+j+1$. Thus the following number of consecutive integers above $s$ can be excluded as the larger factor.
 
 $$
 E(j)=j+1+\left\lfloor\sqrt{(s+j)^2-N+2(s+j)}\right\rfloor .

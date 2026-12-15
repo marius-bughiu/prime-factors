@@ -14,7 +14,7 @@ $$
 
 The same shift at both ends leaves a narrower or equal interval of possible larger factors. This follows by squaring inequalities between nonnegative quantities.
 
-List the admissible midpoints as $h_0,\ldots,h_L$. The [sieve using 16 and 9](how-far-six-square-tests-can-move-the-factor-cutoff.md) gives $h_{i+d}=h_i+72$, where $d$ is four or six. More generally the proof allows any positive number of positions per period. If $k\le L$ tests miss, with $t$ taken from the high end and $k-t$ from the low end, the remaining larger factor must lie in
+List the admissible midpoints as $h_0,\ldots,h_L$. For $3\nmid N$ the [sieve using 16 and 9](how-far-six-square-tests-can-move-the-factor-cutoff.md) gives $h_{i+d}=h_i+72$, where $d$ is four or six. More generally the proof allows any positive number of positions per period. If $k\le L$ tests miss, with $t$ taken from the high end and $k-t$ from the low end, the remaining larger factor must lie in
 
 $$
 [Q(h_{k-t}),\ Q(h_{L-t})].
