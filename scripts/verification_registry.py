@@ -165,6 +165,7 @@ CHECKS = (
     experiment('tilted_direction', data=('PrimeFactors/TiltedDirection.lean',)),
     experiment('tilted_residues', data=()),
     experiment('tilted_trace_sieve_counts', data=()),
+    experiment('tilted_trace_schedule', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

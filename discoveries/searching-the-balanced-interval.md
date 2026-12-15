@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**A different table length for each failure count.** The new shared search spends more work on rare rows to save space on common ones. The combined budget is 15.81% of the previous folded estimate, using the character-sum bound. A small search recovers the factors from the second chunk. [The full accounting](shorter-prefixes-for-rare-rows.md)
+
 **Counting the difficult rows.** For the 307 primorial divided by six, the upper bound for rows losing at least eight small-prime tests falls from below $2^{398}$ to below $2^{390}$ after [merging duplicates](when-different-remainders-give-the-same-search.md). [How the estimate uses a published character bound](counting-exceptional-tilted-rows.md)
 
 **Merging repeated work.** Remainders 23 and 36 give the same weighted search on one product, even though neither prime has remainder 36. We can safely merge these rows before sieving. In 272 small searches that removed 54,912 of 496,848 comparisons. [Why the sieve survives the merge](when-different-remainders-give-the-same-search.md)

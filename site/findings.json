@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-nested",
+    "category": "gains",
+    "title": "Store shorter lists for rare rows",
+    "impact": "The two-list bound falls to 15.81% of the previous folded budget.",
+    "scope": "A 2,048-bit table estimate using a published character-sum bound. No full-size table was constructed.",
+    "detail": "At 2,740,546,749,803 the right index lies in the second chunk. The shared table recovers the factors from that chunk. Lean checks coverage and the cost inequalities. The large estimate still exceeds 2^404 records, before charging setup, indexing and polynomial arithmetic.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/shorter-prefixes-for-rare-rows.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedNested.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_trace_schedule.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-nested-2740546749803.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-sieve-counts",
     "category": "formulas",
     "title": "How many rows can lose eight or more tests?",
