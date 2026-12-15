@@ -2395,3 +2395,4 @@ import PrimeFactors.FermatJumpThreshold
 import PrimeFactors.FermatRootUpdate
 import PrimeFactors.FermatEarly
 import PrimeFactors.SignedEulerSamples
+import PrimeFactors.FermatGeometry

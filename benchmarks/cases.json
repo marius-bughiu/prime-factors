@@ -1,5 +1,15 @@
 [
   {
+    "id": "fermat-geometry-2551993",
+    "description": "At 2,551,993 the first selected midpoint finds 1,259 × 2,027 after skipping 45 impossible positions.",
+    "n": "2551993",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["1259", "2027"],
+    "remaining": [],
+    "fermat_steps": 46
+  },
+  {
     "id": "signed-euler-samples-39407",
     "description": "At 39,407, four readings isolate the prime 251 and division gives 157.",
     "n": "39407",

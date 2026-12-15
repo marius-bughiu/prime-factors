@@ -1,5 +1,31 @@
 [
   {
+    "id": "fermat-geometry",
+    "category": "gains",
+    "title": "Six square tests cover 72 midpoints and more than triple the exclusion count",
+    "impact": "The product determines four or six offsets in each block. After complete missed blocks the resulting cutoff excludes over three times as many larger-factor integers as testing consecutive midpoints with the same six-test budget per block.",
+    "scope": "For distinct odd factors with product coprime to three. Includes one more square root per final cutoff on either side. Compares counts before other filters. Stronger modular sieves are available.",
+    "detail": "At 2,551,993 the first selected midpoint finds 1,259 × 2,027 after skipping 45 impossible positions. On a synthetic 2,048-bit product, 252 square tests covered 4,536 positions. The remaining larger-factor count still had 1,022 bits.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/how-far-six-square-tests-can-move-the-factor-cutoff.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/FermatGeometry.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/fermat_geometry.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/fermat-geometry-2551993.lean"
+      }
+    ]
+  },
+  {
     "id": "signed-euler-samples",
     "category": "formulas",
     "title": "128 signed readings would determine both 1,024-bit primes",

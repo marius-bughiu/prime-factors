@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+With six square tests per block we can settle 72 consecutive Fermat midpoints. After a miss the new cutoff removes over three times as many integers from the larger-factor interval as six consecutive tests do. On a synthetic 2,048-bit input the improvement still removes only a tiny fraction. [Proof and matched comparison](how-far-six-square-tests-can-move-the-factor-cutoff.md)
+
 One fixed list of 128 signed readings would determine both 1,024-bit primes. The count assumes a suitable character and sufficiently accurate L-values. On 39,407 the calculation already encounters a factor while preparing the readings. [Two signed readings per scale](two-signed-euler-readings-per-scale.md)
 
 For every 2,048-bit input, the two-division shortcut always needs a square root anyway at offsets 1 through 2²⁰⁰. We can skip both divisions, but we must still test the next midpoint. [Why the early shortcut fails](when-to-skip-the-two-division-fermat-update.md)
