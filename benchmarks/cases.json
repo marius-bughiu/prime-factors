@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-orbits-2296933",
+    "description": "At 2,296,933 just 120 of 240 remainders were generated.",
+    "n": "2296933",
+    "max_steps": 10,
+    "status": "complete",
+    "factors": ["1451", "1583"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "tilted-clipping-3237574400297",
     "description": "At 3,237,574,400,297 an independent replay with 88 shared entries recovered both factors.",
     "n": "3237574400297",

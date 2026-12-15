@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-orbits",
+    "category": "gains",
+    "title": "Skip the other ordering before computing a row",
+    "impact": "Nearly half of the initial remainders can be skipped.",
+    "scope": "Any method covering both factor orders. The calculation counts generated remainders before merging or testing them.",
+    "detail": "At 2,296,933 just 120 of 240 remainders were generated. The comparison ties at 11 and keeps the larger factor at 7. A further digit would reverse the choice if checked in isolation. Lean proves that selecting by the first differing remainder keeps every pair. At full size about 2^402.56 rows remain.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-orbits.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedOrbits.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_orbits.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-orbits-2296933.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-clipping",
     "category": "gains",
     "title": "Use the size of the six largest sieve primes",

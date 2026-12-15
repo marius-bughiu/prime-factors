@@ -1,0 +1,16 @@
+[
+  {
+    "id": "tilted-orbits-22",
+    "description": "Larger factor first after a tie at 11, with the opposite comparison at 5",
+    "n": "2296933",
+    "factors": ["1451", "1583"],
+    "remaining": [],
+    "status": "complete",
+    "outputs": 120,
+    "edges": 150,
+    "directions": 30,
+    "cf_steps": 198,
+    "quadratics": 2,
+    "exact_hits": 1
+  }
+]

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Skip the second ordering from the start.** At the first small prime where the two remainders differ, generate only the smaller digit. The remaining digits can be anything. The resulting [generator](tilted-orbits.md) visits about half the original rows and builds their inverses at the same time.
+
 **Six large primes in the counting argument.** A tighter use of the primes near 307 lowers the two-list estimate by a further 4.12% at the same settings. [Where the saving comes from](six-large-primes-in-the-error-bound.md)
 
 **The two-list budget falls below one seventh of the previous bound.** Using both limits on the same error term brings the estimate under $2^{404}$ records. Lean checks the new inequality and the arithmetic on 17 rounded groups. A paper argument and integer computation supply the groups. [What the saving includes and what remains](one-seventh-of-the-folded-table-budget.md)
