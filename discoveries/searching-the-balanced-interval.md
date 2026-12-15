@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One initial discriminant root and six two-division updates split 33,221. The exact same Fermat midpoints are tested. For 2,048-bit inputs we can prove every update works from offset 2²⁰⁶ through the floor root, far beyond a practical prefix. [When two divisions replace a square root](when-two-divisions-replace-the-next-fermat-square-root.md)
+
 A failed square test can remove a whole interval of possible factors. Two divisions using the test remainder leave just 251 at 48,443 and reproduce the exact surviving set on 200 of 240 bounded prefixes. [What a missed test rules out](what-a-missed-square-test-removes-from-the-factor-interval.md)
 
 Only 23, 29 and 31 can win when we choose the smallest expected integer search in a long interval. Looking first at 31 gives a mean of 1.919 public lookups over uniform product residues. [How to choose from three primes](why-three-primes-suffice-to-choose-the-smallest-pascal-search.md)

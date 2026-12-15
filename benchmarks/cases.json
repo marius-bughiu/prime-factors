@@ -1,5 +1,15 @@
 [
   {
+    "id": "fermat-root-update-33221",
+    "description": "At 33,221, one initial discriminant root and six updates find 139 × 239 on the seventh midpoint.",
+    "n": "33221",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["139", "239"],
+    "remaining": [],
+    "fermat_steps": 7
+  },
+  {
     "id": "fermat-frontier-48443",
     "description": "At 48,443 the first missed midpoint excludes all integers through 250 after two divisions.",
     "n": "48443",

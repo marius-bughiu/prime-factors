@@ -2390,3 +2390,6 @@ import PrimeFactors.PascalIntervalStability
 import PrimeFactors.PascalWidthChoice
 import PrimeFactors.PascalThreeChoice
 import PrimeFactors.FermatFrontier
+import PrimeFactors.FermatJumpError
+import PrimeFactors.FermatJumpThreshold
+import PrimeFactors.FermatRootUpdate

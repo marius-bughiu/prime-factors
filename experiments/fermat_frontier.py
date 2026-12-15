@@ -9,12 +9,17 @@ from experiments.pascal_reading_curve import MENU, primes_through
 from experiments.pascal_survivor_choice import MODULUS
 
 
+def jump_size(root, remainder):
+    """Use a power-of-two bound and two divisions to estimate the root increment."""
+    power_bound = 1 << ((remainder.bit_length()+1)//2)
+    upper = min(power_bound, remainder//(2*root+1))
+    return remainder//(2*root+upper)
+
+
 def jump_cutoff(a, delta, root):
     """Reuse the last failed test at a, with delta = a² − N and root = floor(√delta)."""
     remainder = delta - root*root + 2*a
-    power_bound = 1 << ((remainder.bit_length()+1)//2)
-    upper = min(power_bound, remainder//(2*root+1))
-    jump = remainder//(2*root+upper)
+    jump = jump_size(root, remainder)
     assert jump*(2*root+jump) <= remainder
     return a + 1 + root + jump
 
