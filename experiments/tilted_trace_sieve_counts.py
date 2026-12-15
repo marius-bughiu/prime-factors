@@ -62,7 +62,8 @@ def hexagon_spans(b):
 
 
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
-             tight=False, clip=False, unordered=False, prefixes=8, hexagon=False):
+             tight=False, clip=False, unordered=False, prefixes=8, hexagon=False,
+             primitive=False, parity=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -77,6 +78,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     In this mode tails[0] includes the orbit bound and phi still counts
     ALL units. Set prefixes=0 to skip the extra sign argument.
     The hexagon uses Gauss reduction and decreasing bounds per slice.
+    For its primitive lattice vectors we can omit fixed points at failed
+    primes and optionally separate even from odd first weights.
     """
     primes = primes_through(endpoint)[2:]
     selected = [p for p in primes if p >= first]
@@ -93,6 +96,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     P = 2**1024
     if hexagon and not unordered:
         raise ValueError('hexagon requires unordered rows')
+    if (primitive or parity) and not (hexagon and compress and smooth):
+        raise ValueError('primitive estimates require smoothed, merged hexagon rows')
     if unordered:
         if extra != 1 or endpoint != 307 or not 0 <= prefixes <= len(primes):
             raise ValueError('use a prefix of the squarefree 307 primorial')
@@ -114,7 +119,13 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     if extra != 1:
         assert H <= 11*2**402
         H = 11*2**402
-    if hexagon:
+    if parity:
+        # In units of 1/48 the successive lengths are charged 4,2,4,2,...
+        # Their prefix excess above 3 per entry is at most one. After
+        # swapping the assigned divisors it costs one initial width / 48.
+        spans = hexagon_spans(slices)
+        Q = up(K*R*sum(spans), 16*63*slices**2)
+    elif hexagon:
         # Prefix domination on abscissae and decreasing slice widths.
         Q = up(K*R*sum(hexagon_spans(slices)), 12*63*slices**2)
     else:
@@ -123,8 +134,13 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('smoothing denominator must be a nonnegative integer')
     if smooth:
         Q = up(Q*(smooth+1)**2, smooth**2)
-        endpoint_bound = up(K*(smooth+1)**2, smooth**2)
-        C = 12*slices*(smooth+1)
+        if parity:
+            den = 48*63*slices
+            endpoint_bound = up((den*K+R*spans[0])*(smooth+1)**2, den*smooth**2)
+            C = 18*slices*(smooth+1)
+        else:
+            endpoint_bound = up(K*(smooth+1)**2, smooth**2)
+            C = 12*slices*(smooth+1)
     else:
         endpoint_bound = K
         C = 12*slices*66**2
@@ -134,6 +150,10 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     # polynomials. Round each coefficient times scale independently upwards.
     def local(p):
         a,b = ((p+1)//2,(p-3)//2) if compress and extra % p else (p-1,0)
+        if primitive:
+            # The fixed digits are impossible. Keep the full p-1
+            # allowance when either residual coefficient vanishes.
+            a = b = (p-1)//2
         weight = 128 if clip and p in primes[-6:] else p+1
         return (
             (scale, up(scale*(a*p+2*b), p*p*p)),

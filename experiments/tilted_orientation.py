@@ -21,6 +21,11 @@ from experiments.tilted_unordered import parameters
 def record_budget(prefixes=8, clip=True, *, hexagon=False):
     data = forecast(first=19, smooth=12, slices=28 if hexagon else 11, tight=True,
                     clip=clip, unordered=True, prefixes=prefixes, hexagon=hexagon)
+    return schedule(data, hexagon=hexagon)
+
+
+def schedule(data, *, hexagon):
+    """Use one schedule after bounding all tails for a fixed search."""
     ps = primes_through(307)[2:]
     setup = orbit_costs(ps)
     M, H = data['period'], data['H']

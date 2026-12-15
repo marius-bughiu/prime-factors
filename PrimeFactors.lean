@@ -2434,3 +2434,6 @@ import PrimeFactors.TiltedShears
 import PrimeFactors.TiltedOrientation
 import PrimeFactors.TiltedHexagon
 import PrimeFactors.TiltedSliceMass
+import PrimeFactors.TiltedParity
+import PrimeFactors.TiltedPrimitiveImages
+import PrimeFactors.TiltedPrimitive
