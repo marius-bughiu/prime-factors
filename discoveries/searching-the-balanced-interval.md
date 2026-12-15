@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A short table and a reflection rule generate every allowed remainder from a public Jacobi sign. A small control cut direct sign evaluations from 2,793 to 114. Listing the remainders still takes work proportional to the modulus. [Proof and complete costs](shorter-tables-for-divisor-signs.md)
+
 An 8,440-byte table checks 64 possible sums per lookup. Over 301,989,888 consecutive midpoints on each archived product, just one and three candidates reached an exact square test. Neither product split. [Why every real factor pair survives and what it costs](checking-64-prime-sums-at-once.md)
 
 The same 256 signs admit at least **$2^{726}$ distinct nonsquare composites** on each of the two 2,048-bit products. The current counting bound cannot skip even one nonempty block by proving it has no survivors. The constructed composites have small divisors, so these limitations apply before further sieving or primality tests. [False positives, block limits and a small example](how-many-composites-pass-all-256-tests.md)

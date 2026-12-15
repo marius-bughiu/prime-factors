@@ -155,6 +155,7 @@ CHECKS = (
     experiment('smoothed_character_limits', '--verify', lean=True, proof='smoothed-limits',
                data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('packed_fermat_streams', data=('benchmarks/reciprocal-anchors.json',)),
+    experiment('short_jacobi_tables', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

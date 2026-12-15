@@ -1,5 +1,31 @@
 [
   {
+    "id": "short-jacobi-tables",
+    "category": "gains",
+    "title": "Reusing signs builds the same list of possible remainders with fewer calculations",
+    "impact": "A worked example needs 114 direct Jacobi evaluations instead of 2,793. On the first modulus for each 2,048-bit input, Lean bounds direct evaluations below 2⁵¹¹, down from more than 2⁹⁸⁹.",
+    "scope": "This reduces the cost of computing signs. Listing all possible remainders still takes work proportional to the modulus, including repeated entries. The large lists were never built.",
+    "detail": "At 636,644,293,093 the shorter tables generated all 2,700 allowed remainders. They cost 74 gcds, 74 inverses and 5,476 lifts. After 256 continued-fraction steps and 11,337 trial divisions the search found 695,003 times 916,031.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/shorter-tables-for-divisor-signs.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/ShortJacobiTables.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/short_jacobi_tables.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/short-jacobi-tables-636644293093.lean"
+      }
+    ]
+  },
+  {
     "id": "packed-fermat-streams",
     "category": "gains",
     "title": "A small table leaves just one and three exact square tests in two long searches",
