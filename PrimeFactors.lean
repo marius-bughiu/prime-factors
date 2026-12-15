@@ -2389,3 +2389,4 @@ import PrimeFactors.PascalWidthFermatFloor
 import PrimeFactors.PascalIntervalStability
 import PrimeFactors.PascalWidthChoice
 import PrimeFactors.PascalThreeChoice
+import PrimeFactors.FermatFrontier

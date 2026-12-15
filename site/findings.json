@@ -1,5 +1,31 @@
 [
   {
+    "id": "fermat-frontier",
+    "category": "gains",
+    "title": "Two divisions after a failed square test cut 14 candidates to one",
+    "impact": "The last square root and its remainder give a new lower bound on the larger factor. In 200 of 240 bounded trials the shortcut left exactly the same integers as an additional square root.",
+    "scope": "Uses the product and a known width cap. The comparison counts each failed prefix separately on 204 small products. On a synthetic 2,048-bit input, 256 misses still left a 1,021-bit candidate count.",
+    "detail": "At 48,443 the first missed midpoint excludes all integers through 250 after two divisions. Of the 14 eligible integers in the eight-bit interval, only 251 survives. Division confirms 193 × 251. Ordinary Fermat succeeds at the next midpoint.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/what-a-missed-square-test-removes-from-the-factor-interval.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/FermatFrontier.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/fermat_frontier.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/fermat-frontier-48443.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-three-choice",
     "category": "gains",
     "title": "Three primes suffice to choose the smallest expected search",

@@ -1,5 +1,15 @@
 [
   {
+    "id": "fermat-frontier-48443",
+    "description": "At 48,443 the first missed midpoint excludes all integers through 250 after two divisions.",
+    "n": "48443",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["193", "251"],
+    "remaining": [],
+    "fermat_steps": 2
+  },
+  {
     "id": "pascal-three-choice-860259761767004057",
     "description": "At 860,259,761,767,004,057 the score picks 23 from 58,269,378 eligible integers.",
     "n": "860259761767004057",
