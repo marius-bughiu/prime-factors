@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+One fixed list of 128 signed readings would determine both 1,024-bit primes. The count assumes a suitable character and sufficiently accurate L-values. On 39,407 the calculation already encounters a factor while preparing the readings. [Two signed readings per scale](two-signed-euler-readings-per-scale.md)
+
 For every 2,048-bit input, the two-division shortcut always needs a square root anyway at offsets 1 through 2²⁰⁰. We can skip both divisions, but we must still test the next midpoint. [Why the early shortcut fails](when-to-skip-the-two-division-fermat-update.md)
 
 One initial discriminant root and six two-division updates split 33,221. The exact same Fermat midpoints are tested. For 2,048-bit inputs we can prove every update works from offset 2²⁰⁶ through the floor root, far beyond a practical prefix. [When two divisions replace a square root](when-two-divisions-replace-the-next-fermat-square-root.md)

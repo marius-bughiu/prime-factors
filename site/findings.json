@@ -1,5 +1,31 @@
 [
   {
+    "id": "signed-euler-samples",
+    "category": "formulas",
+    "title": "128 signed readings would determine both 1,024-bit primes",
+    "impact": "We can choose all the measurements in advance. Each pair cuts the uncertainty in a logarithm by a factor of 65,536, provided the normalized error is at most 2⁻¹⁹.",
+    "scope": "Conditional on a character with opposite signs at the two primes and accurate readings through height 2¹⁰⁰⁹. No cheap way to obtain them is known here. The theorem covers either ordering of the signs.",
+    "detail": "At 39,407, four readings isolate the prime 251 and division gives 157. Preparing them directly took 157,627 gcd tests, which already exposed a factor. Ordinary Fermat needed six square tests.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/two-signed-euler-readings-per-scale.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/SignedEulerSamples.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/signed_euler_samples.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/signed-euler-samples-39407.lean"
+      }
+    ]
+  },
+  {
     "id": "fermat-early",
     "category": "limits",
     "title": "The first 2²⁰⁰ Fermat updates always need the fallback at 2,048 bits",

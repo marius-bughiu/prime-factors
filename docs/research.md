@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+The opposite-sign character also gives a signed sine at every positive height after a rotation computed from the product. A fixed list of 128 readings through height 2¹⁰⁰⁹, each accurate to 2⁻¹⁹ after normalization, would determine both primes. The proof assumes the character and the readings. The direct evaluator encounters the factors while building its input mask. [Proof and two numerical examples](../discoveries/two-signed-euler-readings-per-scale.md)
+
 At a frequency determined by the product, the quotient of two Dirichlet L-functions gives a sine of the prime log gap. Opposite local signs give a sufficient error of $2^{-1033}$ at 2,048 bits. The quotient and precision proofs are unconditional once the character is specified. The least-prime interface controls the search for that character. Computing the reading is still expensive. [One public frequency and its acquisition cost](../discoveries/reading-a-factor-gap-at-one-public-frequency.md)
 
 Measuring the first two positive zero heights of the missing Euler factors gives the larger and smaller factor when $p<q<p^2$. The second observation increases tolerance to measurement error by less than 0.196% across competing 1,024-bit candidates with a fixed product. Arbitrarily long shared coefficient prefixes can accompany different first heights. [Precision theorem and limits on direct evaluation](../discoveries/how-much-a-second-euler-zero-improves-factor-precision.md)

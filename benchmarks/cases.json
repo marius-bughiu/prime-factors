@@ -1,5 +1,15 @@
 [
   {
+    "id": "signed-euler-samples-39407",
+    "description": "At 39,407, four readings isolate the prime 251 and division gives 157.",
+    "n": "39407",
+    "max_steps": 100,
+    "status": "complete",
+    "factors": ["157", "251"],
+    "remaining": [],
+    "fermat_steps": 6
+  },
+  {
     "id": "fermat-early-1000140020000980091",
     "description": "On the chosen 60-bit product 1,000,140,020,000,980,091 the shortcut fails just when the third midpoint reveals 1,000,000,007 × 1,000,140,013.",
     "n": "1000140020000980091",
