@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+Only 23, 29 and 31 can win when we choose the smallest expected integer search in a long interval. Looking first at 31 gives a mean of 1.919 public lookups over uniform product residues. [How to choose from three primes](why-three-primes-suffice-to-choose-the-smallest-pascal-search.md)
+
 On full-width products the exact best choice of a small-prime reading follows from five precomputed scores. When the first Fermat square test misses, all five rankings persist even after applying the known prime widths. [When the interval chooser agrees with the uniform rule](when-the-full-width-pascal-interval-chooser-agrees-with-the-uniform-rule.md).
 
 If just the first Fermat midpoint fails, one local reading still leaves at least 2⁵⁰⁵ odd candidates even after enforcing both 1,024-bit widths. Even all five exact factor residues leave 2⁴⁸⁸. [How a failed Fermat trial limits the width cap](how-a-failed-fermat-trial-limits-the-width-cap.md).

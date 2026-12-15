@@ -1,5 +1,31 @@
 [
   {
+    "id": "pascal-three-choice",
+    "category": "gains",
+    "title": "Three primes suffice to choose the smallest expected search",
+    "impact": "The worst score at 31 beats the best at 17 and 19. Checking 31, then 29, then 23 takes 1.919 public score lookups on average across uniform product residues.",
+    "scope": "For a uniform candidate in an interval with more than 16,934,400 odd integers coprime to all five primes. Selecting a prime uses the product alone. Applying the filter requires a binomial reading.",
+    "detail": "At 860,259,761,767,004,057 the score picks 23 from 58,269,378 eligible integers. We chose the example to exercise the rare third choice. The actual factor lands in a smaller group at 31, illustrating the difference between average and individual outcomes.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/why-three-primes-suffice-to-choose-the-smallest-pascal-search.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PascalThreeChoice.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/pascal_three_choice.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/pascal-three-choice-860259761767004057.lean"
+      }
+    ]
+  },
+  {
     "id": "pascal-full-width-stable-choice",
     "category": "gains",
     "title": "Five table lookups select the best reading even after enforcing both factor widths",
