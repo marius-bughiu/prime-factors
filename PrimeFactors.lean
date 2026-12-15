@@ -2398,3 +2398,4 @@ import PrimeFactors.SignedEulerSamples
 import PrimeFactors.FermatGeometry
 import PrimeFactors.PositiveFive
 import PrimeFactors.PositiveFivePopulation
+import PrimeFactors.PositiveNormRows

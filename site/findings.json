@@ -1,5 +1,31 @@
 [
   {
+    "id": "positive-norm-rows",
+    "category": "gains",
+    "title": "One sign selects half a row of possible factor sums",
+    "impact": "The product supplies a pair of square roots. One sign calculation then picks a whole group of candidate sums. On one 2,048-bit example eight such calculations reduced 19,968 square tests to 9,984 in the sampled sections.",
+    "scope": "Exact halving over complete periods for a qualifying pair of roots and a split modulus. Both full-width searches were partial. A complete pass on either would require more than 2⁹⁹² sign calculations with this generator.",
+    "detail": "At 137,649,271 the search used 21 square tests instead of 36 and found 9,203 × 14,957. The initial search for a suitable modulus cost 128 continued-fraction steps plus 50 replay steps. The test count alone does not measure overall speed.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/how-one-sign-selects-a-row-of-factor-sums.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PositiveNormRows.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/positive_norm_rows.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/positive-norm-rows-137649271.lean"
+      }
+    ]
+  },
+  {
     "id": "positive-five",
     "category": "cases",
     "title": "A square root of five cuts 141 square tests to 20 on a chosen product",

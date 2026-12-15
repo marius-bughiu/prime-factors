@@ -1,5 +1,15 @@
 [
   {
+    "id": "positive-norm-rows-137649271",
+    "description": "At 137,649,271 the search used 21 square tests instead of 36 and found 9,203 × 14,957.",
+    "n": "137649271",
+    "max_steps": 512,
+    "status": "complete",
+    "factors": ["9203", "14957"],
+    "remaining": [],
+    "fermat_steps": 348
+  },
+  {
     "id": "positive-five-2503851481",
     "description": "At 2,503,851,481, the next square above four times the product exceeds it by five.",
     "n": "2503851481",

@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+A clue computed from the product selects half of a small table of possible prime sums at once. The two 2,048-bit examples supplied the clue and halved the square tests in the sampled sections. Both full searches remain far too large. [How one sign selects a row of factor sums](how-one-sign-selects-a-row-of-factor-sums.md)
+
 When the product supplies a square root of five, one sign picks which possible sums to keep at every power of five. A chosen 32-bit example needs 20 square tests instead of 141. The simple way we found the root is rare at full width. [Which sums survive and how often the clue occurs](when-a-square-root-of-five-shrinks-the-sum-search.md)
 
 With six square tests per block we can settle 72 consecutive Fermat midpoints. After a miss the new cutoff removes over three times as many integers from the larger-factor interval as six consecutive tests do. On a synthetic 2,048-bit input the improvement still removes only a tiny fraction. [Proof and matched comparison](how-far-six-square-tests-can-move-the-factor-cutoff.md)
