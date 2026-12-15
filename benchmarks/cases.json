@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-sieve-counts-1198549307",
+    "description": "At 1,198,549,307 the 80 rows losing two local tests collapse to 20 distinct records.",
+    "n": "1198549307",
+    "max_steps": 400,
+    "status": "complete",
+    "factors": ["30011", "39937"],
+    "remaining": [],
+    "fermat_steps": 354
+  },
+  {
     "id": "tilted-residues-100000949779",
     "description": "At 100,000,949,779 the 48 possible remainders need only 42 distinct searches.",
     "n": "100000949779",

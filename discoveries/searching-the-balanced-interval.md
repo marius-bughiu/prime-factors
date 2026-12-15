@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Counting the difficult rows.** For the 307 primorial divided by six, the upper bound for rows losing at least eight small-prime tests falls from below $2^{398}$ to below $2^{390}$ after [merging duplicates](when-different-remainders-give-the-same-search.md). [How the estimate uses a published character bound](counting-exceptional-tilted-rows.md)
+
 **Merging repeated work.** Remainders 23 and 36 give the same weighted search on one product, even though neither prime has remainder 36. We can safely merge these rows before sieving. In 272 small searches that removed 54,912 of 496,848 comparisons. [Why the sieve survives the merge](when-different-remainders-give-the-same-search.md)
 
 **When changing weights cannot help.** On a constructed product of two 1,024-bit primes, all 32 prime tests from 19 to 167 can fail on the true row. Enlarging both weight limits by 46 still forces every divisor. At 47 a coprime pair exists. [The sharp threshold and a small replay](when-every-short-direction-has-common-factors.md)

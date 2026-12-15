@@ -1,0 +1,113 @@
+"""Finite conditional bounds for tilted rows with many degenerate primes.
+
+All upper bounds are rounded outward by integer arithmetic. The only analytic
+input is the explicit interval Pólya–Vinogradov inequality used in
+PrimeFactors.TwoCharacterWindow. Neither factors of N nor rows are inputs.
+"""
+from math import isqrt, prod
+
+from experiments.sieve_forecast import coefficients, primes_through
+
+
+def up(a, b):
+    return (a+b-1)//b
+
+
+def root_up(a, b, power):
+    """Least integer x with b*x^power >= a."""
+    if a == 0:
+        return 0
+    lo, hi = 0, 1 << up(up(a, b).bit_length(), power)
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if b*mid**power < a:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16):
+    """tails[j] bounds rows with at least j degeneracies after optional merging.
+
+    extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
+    repeated prime is still used just once in a character. We charge every
+    additional lift and omit image merging at those primes.
+    """
+    primes = primes_through(endpoint)[2:]
+    selected = [p for p in primes if p >= first]
+    if not selected or primes[-1] != endpoint or slices < 1:
+        raise ValueError('need an odd prime endpoint >=5, a nonempty selection and slices>=1')
+    radical = prod(primes)
+    if extra < 1 or radical % extra or (extra != 1 and (endpoint, extra) != (293, 1705)):
+        raise ValueError('use a squarefree modulus or the certified repeated-prime variant')
+    if radical > 2**406:
+        raise ValueError('the uniform character bound uses at most 406 bits in the exponent')
+    m, phi = extra*radical, extra*prod(p-1 for p in primes)
+    P = 2**1024
+    K = 21*2**203 if extra != 1 else isqrt(36000*m//293)
+    if not 0 < K < radical:
+        raise ValueError('the coefficient cap must be strictly below the radical')
+    D, E = P-(707*P//1000), 12*m*P//(K+1)
+    L = 24*m*m
+    W = (K*D+E)**2//(4*K*P*L)
+    H = (W+1)//2+1
+    if extra != 1:
+        assert H <= 11*2**402
+        H = 11*2**402
+    # Q = ceil(K*(K/slices + 24*m/(K+1))/12).
+    Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
+    C = 12*slices*66**2
+    R0 = prod(p+1 for p in primes if p < 128)
+    scale = 2**48
+    # Each row of the dynamic program is a product of local two-term
+    # polynomials. Round each coefficient times scale independently upwards.
+    def local(p):
+        a,b = ((p+1)//2,(p-3)//2) if compress and extra % p else (p-1,0)
+        return (
+            (scale, up(scale*(a*p+2*b), p*p*p)),
+            (root_up(scale**7*(p+1), 1, 7),
+             root_up((scale*a)**7, p**12, 7)+root_up((scale*2*b)**7, p**18, 7)),
+            (2*scale, up(scale*a, p)+root_up((scale*2*b)**2, p**3, 2)),
+            (2*scale, up(scale*(p*a+(p+1)*b), p*p)),
+        )
+    weights = {p: local(p) for p in primes}
+    factors = (2*Q, 4*root_up(C*Q**6, 1, 7), root_up(C*R0*Q, 1, 2), K)
+    cost = [0]*(len(selected)+1)
+    for i, factor in enumerate(factors):
+        counts = coefficients(primes, set(selected), lambda p: weights[p][i])
+        cost = [x+factor*y for x,y in zip(cost, counts)]
+    tails = {j: min(phi, up(extra*sum(cost[j:]), scale**len(primes)))
+             for j in range(len(selected)+1)}
+    return dict(m=m, phi=phi, K=K, H=H, period=prod(selected), selected=selected, tails=tails)
+
+
+
+def control():
+    """Compare actual lane counts before and after the content-five/eleven merge."""
+    from math import gcd
+    from experiments.tilted_trace_band import search
+
+    n, m = 1198549307, 385
+    factors, _, (_, _, _, lanes) = search(n, m, True)
+    assert factors == [30011, 39937]
+    full = list(lanes.values())
+    distinct = set(full)
+    assert (len(full), len(distinct)) == (240, 180)
+    for records, expected in ((full, 80), (distinct, 20)):
+        assert sum(gcd(a, m) == 55 for a, t, C in records) == expected
+        assert all(gcd(a, m) == gcd(t, m) for a, t, C in records)
+        assert all(gcd(a, m) in (1, 5, 55) for a, t, C in records)
+    print(n, 'rows losing two tests', 80, 'distinct records', 20)
+
+
+if __name__ == '__main__':
+    control()
+    from math import log2
+    for endpoint, first, extra in ((307, 19, 1), (307, 11, 1), (293, 19, 1705)):
+        for merge in (False, True):
+            data = forecast(endpoint, first, compress=merge, extra=extra)
+            print('endpoint', endpoint, 'first', first, 'extra', extra, 'merge', merge)
+            print('log2 H', log2(data['H']), 'log2 phi', log2(data['phi']))
+            print('log2 upper bounds by minimum number of degeneracies')
+            print({j: round(log2(data['tails'][j]), 5) for j in range(6, 14)})

@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-sieve-counts",
+    "category": "formulas",
+    "title": "How many rows can lose eight or more tests?",
+    "impact": "Fewer than 2^390 distinct records require this much fallback.",
+    "scope": "A worst-case count for a fixed 2,048-bit search using a published character-sum inequality. The final summation is a paper derivation.",
+    "detail": "At 1,198,549,307 the 80 rows losing two local tests collapse to 20 distinct records. At the target size the bound for eight or more failures drops from below 2^398 to below 2^390 after merging. Lean checks the character sum over each rectangle given the published inequality. The initial sweep still visits every unit remainder.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/counting-exceptional-tilted-rows.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedTraceSieveCounts.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_trace_sieve_counts.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-sieve-counts-1198549307.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-residues",
     "category": "gains",
     "title": "Two different remainders can give the same search",
