@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-direction",
+    "category": "limits",
+    "title": "Can better weights avoid every failed test?",
+    "impact": "All 32 divisors remain forced through a 46-fold enlargement.",
+    "scope": "A deliberately constructed 2,048-bit product using the 293 primorial modulus and the original weight limits.",
+    "detail": "At 2,471,519 all four original weight pairs in the true row share 19. On the constructed large input, Lean proves that even the best choice must share every prime from 19 to 167. The first integer scale admitting a coprime pair is 47. This gives no frequency estimate or lower bound for other factoring methods.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/when-every-short-direction-has-common-factors.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedDirection.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_direction.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-direction-2471519.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-deterministic",
     "category": "gains",
     "title": "A fixed list of 450 small primes removes random retries",

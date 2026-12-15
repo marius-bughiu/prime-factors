@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**When changing weights cannot help.** On a constructed product of two 1,024-bit primes, all 32 prime tests from 19 to 167 can fail on the true row. Enlarging both weight limits by 46 still forces every divisor. At 47 a coprime pair exists. [The sharp threshold and a small replay](when-every-short-direction-has-common-factors.md)
+
 The [450 fixed starting values](why-450-small-primes-suffice-for-the-weighted-search.md) remove the need for random retries. An early repeat yields an order that can be combined with earlier orders. The full weighted search is needed at most once. Its two lists can still contain about $2^{407}$ entries.
 
 The [batched weighted search](skipping-the-full-weighted-table-scan.md) removes the direct comparison of more than $2^{811}$ pairs. Repeating powers can expose a factor or shorten the ordinary sum search. Lean bounds the remaining retry probability below $2^{-106}$ for a uniform draw. The tables are still far too large to build at 2,048 bits.

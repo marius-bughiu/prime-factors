@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-direction-2471519",
+    "description": "At 2,471,519 all four original weight pairs in the true row share 19.",
+    "n": "2471519",
+    "max_steps": 50,
+    "status": "complete",
+    "factors": ["1229", "2011"],
+    "remaining": [],
+    "fermat_steps": 48
+  },
+  {
     "id": "tilted-deterministic-11645436241",
     "description": "At 11,645,436,241 a cycle previously discarded for being too short gave the exact sum 218,450 in one test.",
     "n": "11645436241",

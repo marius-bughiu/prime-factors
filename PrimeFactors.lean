@@ -2421,3 +2421,4 @@ import PrimeFactors.TiltedTrial
 import PrimeFactors.TiltedPrimes
 import PrimeFactors.TiltedBSGS
 import PrimeFactors.TiltedDeterministic
+import PrimeFactors.TiltedDirection
