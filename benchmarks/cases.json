@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-unordered-134870101",
+    "description": "At 134,870,101 the retained remainder belongs to the larger prime, 16,127.",
+    "n": "134870101",
+    "max_steps": 700,
+    "status": "complete",
+    "factors": ["8363", "16127"],
+    "remaining": [],
+    "fermat_steps": 632
+  },
+  {
     "id": "tilted-orbits-2296933",
     "description": "At 2,296,933 just 120 of 240 remainders were generated.",
     "n": "2296933",

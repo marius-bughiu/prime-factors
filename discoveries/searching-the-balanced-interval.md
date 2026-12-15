@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**What if the retained guess belongs to the larger prime?** A tilt of $39/40$ gives a [single interval for both possibilities](letting-either-factor-come-first.md). On 166 small inputs, keeping one representative per pair saved 5,658 direct gcd checks at this width.
+
 **Skip the second ordering from the start.** At the first small prime where the two remainders differ, generate only the smaller digit. The remaining digits can be anything. The resulting [generator](tilted-orbits.md) visits about half the original rows and builds their inverses at the same time.
 
 **Six large primes in the counting argument.** A tighter use of the primes near 307 lowers the two-list estimate by a further 4.12% at the same settings. [Where the saving comes from](six-large-primes-in-the-error-bound.md)

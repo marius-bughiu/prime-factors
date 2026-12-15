@@ -170,6 +170,7 @@ CHECKS = (
     experiment('tilted_prefix', data=('PrimeFactors/TiltedPrefix.lean',)),
     experiment('tilted_clipping', data=()),
     experiment('tilted_orbits', data=('benchmarks/tilted-orbits.json',)),
+    experiment('tilted_unordered', data=()),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
