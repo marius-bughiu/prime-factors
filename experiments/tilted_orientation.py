@@ -79,7 +79,7 @@ def public_rows(n, primes, P, work, *, hexagon=False):
     return L,H,records
 
 
-def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False):
+def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False, reflect=False):
     """Exercise all joins on a toy product. No preselected factor lane."""
     m, M = prod(primes), prod(selected)
     if len(selected) != 2 or len(set(selected)) != 2 or not set(selected).issubset(primes):
@@ -95,36 +95,48 @@ def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False):
         if gcd(pow(v,h,n)-1,n) != 1:
             raise ValueError('toy starting value failed its order check')
         work['order_gcds'] += 1
-    babies = {y:pow(v,y,n) for y in sparse_labels(images,widths)}
+    if reflect:
+        from experiments.tilted_pivot import orient, pivot_labels
+        labels = pivot_labels(images,widths)
+    else:
+        labels = sparse_labels(images,widths)
+    babies = {y:pow(v,y,n) for y in labels}
     work['babies'] = len(babies)
     found, matches = set(), []
     for (a,t,C),lanes in rows.items():
         D, rem = divmod(C*C-4*a*t*n,m*m)
         assert not rem
+        sign, h, pivot = (orient(a,C,2*H-2,images) if reflect else (1,0,None))
+        if reflect:
+            work['reflections'] += int(sign == -1)
+            work['pivot_'+str(pivot)] += 1
         shift = bad = 0
         for r in selected:
             if a%r == 0:
                 bad += 1
                 continue
-            inv = pow(48*C,-1,r)
-            move = (D*inv + int(inv not in images[r][0]))%r
+            inv = pow(sign*48*C,-1,r)
+            assert r != pivot or inv in images[r][0]
+            move = (D*inv-h + int(inv not in images[r][0]))%r
             shift += move*(M//r)*pow(M//r,-1,r)
         shift %= M
         for block in range(chunks[bad]):
             offset = M*widths[bad]*block
-            giant = pow(2,a+t*n-C+L*(shift-offset),n)
+            giant = pow(2,sign*(a+t*n-C)+L*(h+shift-offset),n)
             work['giants'] += 1
             for y,key in babies.items():
                 g = gcd(giant-key,n)
                 work['pairs'] += 1
-                if g > 1:
-                    # The last block can have padding. Incidental factors
-                    # from those positions are valid but do not witness coverage.
-                    matches.append((a,t,C,lanes,bad,block,offset+y-shift,g))
-                if 1 < g < n:
+                if g == 1:
+                    continue
+                # The last block can have padding. Incidental factors
+                # from those positions are valid but do not witness coverage.
+                i = sign*(offset+y-shift-h)
+                matches.append((a,t,C,lanes,bad,block,i,g))
+                if g < n:
                     found.add(g)
-                elif g == n:
-                    exact(n,a,t,C+L*(offset+y-shift),work,found)
+                elif not reflect or 0 <= i <= 2*H-2:
+                    exact(n,a,t,C+L*i,work,found)
     return sorted(found | {n//f for f in found}),work,matches
 
 

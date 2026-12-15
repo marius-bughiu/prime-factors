@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Let each row choose its direction.** When a prime test fails, a different prime can tell us whether to count from the left or the right. The combined table bound falls another 7.46%. Both directions together need one shared table. [The proof and 64 small comparisons](let-each-row-choose-its-direction.md)
+
 **Some weights are impossible.** The way the search constructs weights rules out half the possible second-weight classes when the first weight is even. It also excludes fixed digits at primes where the ordinary test fails. Together these lower the combined table estimate by another 5.08%. [What the search can actually return](which-weights-can-the-search-return.md)
 
 **Shorter intervals for both orders.** A six-sided region gives weights that shorten the guaranteed interval by 19.11%. After accounting for rows that lose local tests, the two-list budget falls by 4.96% to about $2^{403.34}$ entries. [Proofs, costs and 64 small searches](hexagonal-tilted-weights.md)

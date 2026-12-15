@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-pivot-2605801920100037",
+    "description": "At 2,605,801,920,100,037 the test at 11 fails, so the search uses 7 to choose the direction and recovers both factors.",
+    "n": "2605801920100037",
+    "max_steps": 3000,
+    "status": "complete",
+    "factors": ["50500001", "51600037"],
+    "remaining": [],
+    "fermat_steps": 2964
+  },
+  {
     "id": "tilted-primitive-2605804809702109",
     "description": "At 2,605,804,809,702,109 the weights are both 66, and two impossible digits can be removed at the prime 11.",
     "n": "2605804809702109",

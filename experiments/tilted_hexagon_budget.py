@@ -10,7 +10,7 @@ from experiments.tilted_orientation import certificate, control
 from experiments.tilted_trace_schedule import budget
 
 
-def grid():
+def grid(*, compare_reflection=False):
     """Compare every pair in a fixed sample. Keep order-check failures visible."""
     small = primes_through(isqrt(52_000_000))
     def sample(start):
@@ -23,12 +23,13 @@ def grid():
         raise AssertionError('missing sample')
     totals = [Counter(), Counter()]
     states = Counter()
+    modes = ((True,False),(True,True)) if compare_reflection else ((False,False),(True,False))
     for p in sample(50_500_000):
         for q in sample(51_600_000):
             checks = []
-            for mode in (False,True):
+            for hexagon, reflect in modes:
                 try:
-                    fs,work,_ = control(p*q,P=2**26,hexagon=mode)
+                    fs,work,_ = control(p*q,P=2**26,hexagon=hexagon,reflect=reflect)
                 except ValueError as exc:
                     if 'order check' not in str(exc):
                         raise

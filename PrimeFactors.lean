@@ -2437,3 +2437,7 @@ import PrimeFactors.TiltedSliceMass
 import PrimeFactors.TiltedParity
 import PrimeFactors.TiltedPrimitiveImages
 import PrimeFactors.TiltedPrimitive
+import PrimeFactors.TiltedPivot
+import PrimeFactors.TiltedPivotScores
+import PrimeFactors.TiltedPivotExchange
+import PrimeFactors.TiltedPivotBudget

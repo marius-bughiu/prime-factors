@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-pivot",
+    "category": "gains",
+    "title": "Choose which end of the interval to search from",
+    "impact": "Choosing the direction separately for each row cuts the two-list bound by 7.46%.",
+    "scope": "For a 2,048-bit product of two distinct 1,024-bit primes, the bound is about 2^403.15 entries. The direction uses only public data.",
+    "detail": "At 2,605,801,920,100,037 the test at 11 fails, so the search uses 7 to choose the direction and recovers both factors. On 64 small products, direct comparisons fell 14.16%. Lean checks coverage, the priority rule and shared table counts. A paper argument and integer calculation supply the bounds on difficult rows.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/let-each-row-choose-its-direction.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedPivotBudget.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_pivot_budget.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-pivot-2605801920100037.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-primitive",
     "category": "gains",
     "title": "Rule out weights the search can never choose",
