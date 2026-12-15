@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Six large primes in the counting argument.** A tighter use of the primes near 307 lowers the two-list estimate by a further 4.12% at the same settings. [Where the saving comes from](six-large-primes-in-the-error-bound.md)
+
 **The two-list budget falls below one seventh of the previous bound.** Using both limits on the same error term brings the estimate under $2^{404}$ records. Lean checks the new inequality and the arithmetic on 17 rounded groups. A paper argument and integer computation supply the groups. [What the saving includes and what remains](one-seventh-of-the-folded-table-budget.md)
 
 **Averaging instead of an external character estimate.** Lean now checks the [finite rectangle bound](smoothing-the-tilted-row-count.md) using only an elementary second moment. With the previous prefix calculation this saves 5.05% of the combined list budget. Varying just the two smoothing parameters cannot push that formula under $2^{404}$.

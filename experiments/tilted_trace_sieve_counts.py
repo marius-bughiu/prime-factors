@@ -28,7 +28,7 @@ def root_up(a, b, power):
 
 
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
-             tight=False):
+             tight=False, clip=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -38,6 +38,7 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     A positive integer smooth replaces the external interval estimate by
     a wider box convolution and the elementary Jacobi second moment.
     The tight variant uses both bounds on the omitted product at once.
+    Clipping replaces six prime-plus-one factors by 128 in that variant.
     """
     primes = primes_through(endpoint)[2:]
     selected = [p for p in primes if p >= first]
@@ -48,6 +49,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('use a squarefree modulus or the certified repeated-prime variant')
     if radical > 2**406:
         raise ValueError('the uniform character bound uses at most 406 bits in the exponent')
+    if clip and (not tight or endpoint != 307):
+        raise ValueError('clipping uses tight interpolation and the 307-prime cutoff')
     m, phi = extra*radical, extra*prod(p-1 for p in primes)
     P = 2**1024
     K = 21*2**203 if extra != 1 else isqrt(36000*m//293)
@@ -77,9 +80,10 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     # polynomials. Round each coefficient times scale independently upwards.
     def local(p):
         a,b = ((p+1)//2,(p-3)//2) if compress and extra % p else (p-1,0)
+        weight = 128 if clip and p in primes[-6:] else p+1
         return (
             (scale, up(scale*(a*p+2*b), p*p*p)),
-            (root_up(scale**7*(p+1), 1, 7),
+            (root_up(scale**7*weight, 1, 7),
              root_up((scale*a)**7, p**12, 7)+root_up((scale*2*b)**7, p**18, 7)),
             (2*scale, up(scale*a, p)+root_up((scale*2*b)**2, p**3, 2)),
             (2*scale, up(scale*(p*a+(p+1)*b), p*p)),
@@ -87,7 +91,7 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     weights = {p: local(p) for p in primes}
     prefix = (root_up(129**7*C*Q**6, 64**7, 7) if tight
               else 4*root_up(C*Q**6, 1, 7))
-    factors = (2*Q, prefix, root_up(C*R0*Q, 1, 2), endpoint_bound)
+    factors = ((16 if clip else 2)*Q, prefix, root_up(C*R0*Q, 1, 2), endpoint_bound)
     cost = [0]*(len(selected)+1)
     for i, factor in enumerate(factors):
         counts = coefficients(primes, set(selected), lambda p: weights[p][i])

@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-clipping-3237574400297",
+    "description": "At 3,237,574,400,297 an independent replay with 88 shared entries recovered both factors.",
+    "n": "3237574400297",
+    "max_steps": 700,
+    "status": "complete",
+    "factors": ["1750009", "1850033"],
+    "remaining": [],
+    "fermat_steps": 695
+  },
+  {
     "id": "tilted-prefix-3237567400261",
     "description": "At 3,237,567,400,261 a small replay tested 2,112 pairs and found both factors.",
     "n": "3237567400261",
