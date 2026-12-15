@@ -8,7 +8,9 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **Can we skip guesses before making the table?** Yes. The product tells us which two remainders go together. We can [generate one ordering per pair](discoveries/tilted-orbits.md) and let either prime come first. That skips nearly half the starting rows.
 
-At 2,048 bits, the [new two-list budget](discoveries/one-ordering-and-a-smaller-shared-table.md) is **under one tenth of the original folded bound**, about 31.6% below the [previous estimate](discoveries/one-seventh-of-the-folded-table-budget.md). It still allows about $2^{403.41}$ entries and starts with about $2^{402.56}$ rows. Lean checks the key inequalities and the rounded arithmetic. A paper argument and an integer calculation connect them. We have no timing result at this size.
+**How much does a shorter interval save?** A [six-sided region for choosing weights](discoveries/hexagonal-tilted-weights.md) cuts the interval by 19.11% in either order. The combined table bound drops by 4.96% from the [previous estimate](discoveries/one-ordering-and-a-smaller-shared-table.md). It is now about **10.84 times smaller than the original folded bound**.
+
+At 2,048 bits this still allows about $2^{403.34}$ entries and starts with about $2^{402.56}$ rows. Lean checks the key inequalities and the rounded arithmetic. A paper argument and an integer calculation connect them. We have no timing result at this size.
 
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 

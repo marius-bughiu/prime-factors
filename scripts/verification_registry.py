@@ -173,6 +173,7 @@ CHECKS = (
     experiment('tilted_unordered', data=()),
     experiment('tilted_shears', data=()),
     experiment('tilted_orientation', data=('PrimeFactors/TiltedOrientation.lean',)),
+    experiment('tilted_hexagon_budget', data=('PrimeFactors/TiltedSliceMass.lean',)),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

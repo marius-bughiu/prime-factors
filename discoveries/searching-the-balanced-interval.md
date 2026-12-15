@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Shorter intervals for both orders.** A six-sided region gives weights that shorten the guaranteed interval by 19.11%. After accounting for rows that lose local tests, the two-list budget falls by 4.96% to about $2^{403.34}$ entries. [Proofs, costs and 64 small searches](hexagonal-tilted-weights.md)
+
 **Skip nearly half the starting rows.** The product tells us which two remainders go together. Comparing their digits lets us skip a whole ordering before computing weights. After charging the wider search, the two lists fit below one tenth of the original folded budget. [The proof, remaining costs and a small replay](one-ordering-and-a-smaller-shared-table.md)
 
 **A separate way to handle difficult rows.** For the ordered search, a row that fails at least seven of the 56 tests either has unusually small weights or admits an alternative with at most four failures. [The price of trying ten replacements](ten-tilted-shears.md)

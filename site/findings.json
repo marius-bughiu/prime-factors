@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-hexagon",
+    "category": "gains",
+    "title": "Choose weights that shorten the search in either order",
+    "impact": "The guaranteed interval shrinks by 19.11%. The combined table bound falls by 4.96%.",
+    "scope": "For a 2,048-bit product of two 1,024-bit primes, the lists still allow about 2^403.34 entries. No extra clue is supplied.",
+    "detail": "At 2,605,826,160,100,517 the new weights locate the larger prime first. Both versions found the factors of all 64 small products tested. The new one used 2,987,268 direct comparisons, down from 3,795,780. Lean checks the geometry, the weighting of the slices and the arithmetic for 21 groups. A paper argument and integer calculation supply the group bounds.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/hexagonal-tilted-weights.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedSliceMass.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_hexagon_budget.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-hexagon-2605826160100517.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-orientation",
     "category": "gains",
     "title": "Skip half the starting rows and keep the smaller table",

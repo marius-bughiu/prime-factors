@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-hexagon-2605826160100517",
+    "description": "At 2,605,826,160,100,517 the new weights locate the larger prime first.",
+    "n": "2605826160100517",
+    "max_steps": 3000,
+    "status": "complete",
+    "factors": ["50500001", "51600517"],
+    "remaining": [],
+    "fermat_steps": 2966
+  },
+  {
     "id": "tilted-orientation-9346999600093",
     "description": "At 9,346,999,600,093 the larger factor wins a tie-break, and the search recovers both factors.",
     "n": "9346999600093",

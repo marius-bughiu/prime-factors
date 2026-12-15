@@ -18,9 +18,9 @@ from experiments.tilted_trace_sieve_counts import forecast, up
 from experiments.tilted_unordered import parameters
 
 
-def record_budget(prefixes=8, clip=True):
-    data = forecast(first=19, smooth=12, slices=11, tight=True, clip=clip,
-                    unordered=True, prefixes=prefixes)
+def record_budget(prefixes=8, clip=True, *, hexagon=False):
+    data = forecast(first=19, smooth=12, slices=28 if hexagon else 11, tight=True,
+                    clip=clip, unordered=True, prefixes=prefixes, hexagon=hexagon)
     ps = primes_through(307)[2:]
     setup = orbit_costs(ps)
     M, H = data['period'], data['H']
@@ -29,17 +29,22 @@ def record_budget(prefixes=8, clip=True):
     tails = list(data['tails'].values())
     assert tails[0] == setup['outputs'] and sum(A) == M
     assert tails == sorted(tails, reverse=True)
-    assert 2*H+M-2 <= T*M < 7*2**409 and T == 6284644
+    assert 2*H+M-2 <= T*M < 7*2**409
+    assert T == (5083610 if hexagon else 6284644)
     chosen = best_schedule(T, A, tails)
     return dict(period=M, periods=T, setup=setup, cells=A, tails=tails, **chosen)
 
 
-def public_rows(n, primes, P, work):
+def public_rows(n, primes, P, work, *, hexagon=False):
     """Both the tilt and the CRT label use public values before any gcd hit."""
     m = prod(primes)
-    if not P*P <= 2*n < 2*P*P or gcd(n,12*m) != 1 or gcd(m,24) != 1:
+    if P <= 0 or not P*P <= 2*n < 2*P*P or gcd(n,12*m) != 1 or gcd(m,24) != 1:
         raise ValueError('check the public size and unit conditions first')
-    K, L, H = parameters(m,P)
+    if hexagon:
+        from experiments.tilted_hexagon import direction, parameters as hex_parameters
+        _, L, H = hex_parameters(m,P)
+    else:
+        K, L, H = parameters(m,P)
     inv12, inv24, invn = pow(12,-1,m), pow(24,-1,m*m), pow(n,-1,12*m)
     work['setup_inverses'] = 3
     cache, records = {}, {}
@@ -47,12 +52,16 @@ def public_rows(n, primes, P, work):
         key = j*j % m
         if key not in cache:
             s = (12*((key+1)*inv12 % m)-1)*invn % (12*m)
-            (a,e), _, steps = bracketing_rows(40*s-39, 480*m, K)
-            t, rem = divmod(e+39*a,40)
-            assert not rem and 0 < a <= K and (K+1)*abs(e) <= 480*m
+            if hexagon:
+                a,t,steps = direction(m,s)
+                work['gauss_steps'] += steps
+            else:
+                (a,e), _, steps = bracketing_rows(40*s-39, 480*m, K)
+                t, rem = divmod(e+39*a,40)
+                assert not rem and 0 < a <= K and (K+1)*abs(e) <= 480*m
+                work['cf_steps'] += steps
             assert (t*n-a*key)%m == 0 and (a+t*n)%12 == 0
             cache[key] = a,t,max(a*n+t*P*P, a*P*P+t*n)//P
-            work['cf_steps'] += steps
         a,t,top = cache[key]
         b = a+t*n
         r = (b+24*((a*J+t*n*B-b)*inv24 % (m*m))) % L
@@ -65,12 +74,13 @@ def public_rows(n, primes, P, work):
     return L,H,records
 
 
-def control(n, P=2**22, primes=(11,7,5), selected=(11,7)):
+def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False):
     """Exercise all joins on a toy product. No preselected factor lane."""
     m, M = prod(primes), prod(selected)
-    assert set(selected).issubset(primes) and len(selected)==2
+    if len(selected) != 2 or len(set(selected)) != 2 or not set(selected).issubset(primes):
+        raise ValueError('select two distinct primes dividing the modulus')
     work = Counter()
-    L,H,rows = public_rows(n, primes, P, work)
+    L,H,rows = public_rows(n, primes, P, work, hexagon=hexagon)
     T = up(2*H+M-2,M)
     chunks = [1,min(2,T),T]
     widths = [up(T,c) for c in chunks]
@@ -103,6 +113,8 @@ def control(n, P=2**22, primes=(11,7,5), selected=(11,7)):
                 g = gcd(giant-key,n)
                 work['pairs'] += 1
                 if g > 1:
+                    # The last block can have padding. Incidental factors
+                    # from those positions are valid but do not witness coverage.
                     matches.append((a,t,C,lanes,bad,block,offset+y-shift,g))
                 if 1 < g < n:
                     found.add(g)
@@ -110,8 +122,9 @@ def control(n, P=2**22, primes=(11,7,5), selected=(11,7)):
                     exact(n,a,t,C+L*(offset+y-shift),work,found)
     return sorted(found | {n//f for f in found}),work,matches
 
-def certificate():
-    report = record_budget()
+
+def certificate(*, hexagon=False):
+    report = record_budget(hexagon=hexagon)
     blocks, total = group_bounds(report['periods'], report['cells'],
                                  report['tails'], report['chunks'])
     return blocks, total, report

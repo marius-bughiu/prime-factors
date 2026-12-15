@@ -2432,3 +2432,5 @@ import PrimeFactors.TiltedOrbits
 import PrimeFactors.TiltedUnordered
 import PrimeFactors.TiltedShears
 import PrimeFactors.TiltedOrientation
+import PrimeFactors.TiltedHexagon
+import PrimeFactors.TiltedSliceMass

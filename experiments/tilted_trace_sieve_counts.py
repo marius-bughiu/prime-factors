@@ -55,8 +55,14 @@ def _oriented_tails(primes, selected, weights, factors, full, denominator, phi, 
     return dict(enumerate(bounds))
 
 
+def hexagon_spans(b):
+    """Widths in t, scaled by 63*b/R. Integer slices are open on the left."""
+    return [1512 + min(252*b, 336*(b-i-1)) + min(252*b, 432*(b-i))
+            for i in range(b)]
+
+
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
-             tight=False, clip=False, unordered=False, prefixes=8):
+             tight=False, clip=False, unordered=False, prefixes=8, hexagon=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -70,6 +76,7 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     Unordered rows use the two-sided envelope and descending CRT order.
     In this mode tails[0] includes the orbit bound and phi still counts
     ALL units. Set prefixes=0 to skip the extra sign argument.
+    The hexagon uses Gauss reduction and decreasing bounds per slice.
     """
     primes = primes_through(endpoint)[2:]
     selected = [p for p in primes if p >= first]
@@ -84,23 +91,34 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('clipping uses tight interpolation and the 307-prime cutoff')
     m, phi = extra*radical, extra*prod(p-1 for p in primes)
     P = 2**1024
-    K = 21*2**203 if extra != 1 else isqrt(36000*m//293)
-    if not 0 < K < radical:
-        raise ValueError('the coefficient cap must be strictly below the radical')
-    D, E = P-(707*P//1000), 12*m*P//(K+1)
-    L = 24*m*m
-    W = (K*D+E)**2//(4*K*P*L)
-    H = (W+1)//2+1
+    if hexagon and not unordered:
+        raise ValueError('hexagon requires unordered rows')
     if unordered:
         if extra != 1 or endpoint != 307 or not 0 <= prefixes <= len(primes):
             raise ValueError('use a prefix of the squarefree 307 primorial')
-        from experiments.tilted_unordered import parameters
-        K, L, H = parameters(m, P)
+        if hexagon:
+            from experiments.tilted_hexagon import parameters
+            R, _, H = parameters(m, P)
+            K = 24*R
+        else:
+            from experiments.tilted_unordered import parameters
+            K, _, H = parameters(m, P)
+    else:
+        K = 21*2**203 if extra != 1 else isqrt(36000*m//293)
+        D, E = P-(707*P//1000), 12*m*P//(K+1)
+        L = 24*m*m
+        W = (K*D+E)**2//(4*K*P*L)
+        H = (W+1)//2+1
+    if not 0 < K < radical:
+        raise ValueError('the coefficient cap must be strictly below the radical')
     if extra != 1:
         assert H <= 11*2**402
         H = 11*2**402
-    # Q = ceil(K*(K/slices + 24*m/(K+1))/12).
-    Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
+    if hexagon:
+        # Prefix domination on abscissae and decreasing slice widths.
+        Q = up(K*R*sum(hexagon_spans(slices)), 12*63*slices**2)
+    else:
+        Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
     if not isinstance(smooth, int) or smooth < 0:
         raise ValueError('smoothing denominator must be a nonnegative integer')
     if smooth:
