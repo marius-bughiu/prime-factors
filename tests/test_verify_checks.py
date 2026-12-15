@@ -370,13 +370,19 @@ class VerifyChecksTests(unittest.TestCase):
                     path.unlink()
                     assert_broad(check)
                     path.write_bytes(contents)
-                receipt = self.root/check.data[0]
-                original = receipt.read_bytes()
-                data = json.loads(original)
-                data['proof_sha256'] = '0' * 64
-                receipt.write_text(json.dumps(data))
-                assert_broad(check)
-                receipt.write_bytes(original)
+                if check.data:
+                    receipt = self.root/check.data[0]
+                    original = receipt.read_bytes()
+                    data = json.loads(original)
+                    data['proof_sha256'] = '0' * 64
+                    receipt.write_text(json.dumps(data))
+                    assert_broad(check)
+                    receipt.write_bytes(original)
+                else:
+                    # A deterministic cohort has no receipt fixture to mutate.
+                    # Adding a new input must invalidate the reviewed contract.
+                    self.assertEqual(verify_checks.REVIEWED_GENERATORS[check]['fixtures'], {})
+                    assert_broad(replace(check, data=('research/unreviewed.json',)))
                 imported = self.root/verify_checks.REVIEWED_GENERATORS[check]['roots'][0]
                 source = imported.read_text()
                 imported.unlink()
