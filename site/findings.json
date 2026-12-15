@@ -1,5 +1,35 @@
 [
   {
+    "id": "positive-five",
+    "category": "cases",
+    "title": "A square root of five cuts 141 square tests to 20 on a chosen product",
+    "impact": "When the product is one modulo five and supplies the root, only 22 of 147 otherwise possible sums modulo 625 survive. The calculation goes directly to those sums.",
+    "scope": "A specially selected 32-bit input. Fewer than one in 2⁹⁹⁶ eligible prime pairs passes the first upper-square test at 2,048 bits. Other methods of finding the root are outside this bound.",
+    "detail": "At 2,503,851,481, the next square above four times the product exceeds it by five. That supplies the restriction leading to 38,239 × 65,479. At product residue four the higher powers save no further tests after the first restriction.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/when-a-square-root-of-five-shrinks-the-sum-search.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PositiveFive.lean"
+      },
+      {
+        "label": "Frequency proof",
+        "href": "PrimeFactors/PositiveFivePopulation.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/positive_five.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/positive-five-2503851481.lean"
+      }
+    ]
+  },
+  {
     "id": "fermat-geometry",
     "category": "gains",
     "title": "Six square tests cover 72 midpoints and more than triple the exclusion count",

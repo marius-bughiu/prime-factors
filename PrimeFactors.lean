@@ -2396,3 +2396,5 @@ import PrimeFactors.FermatRootUpdate
 import PrimeFactors.FermatEarly
 import PrimeFactors.SignedEulerSamples
 import PrimeFactors.FermatGeometry
+import PrimeFactors.PositiveFive
+import PrimeFactors.PositiveFivePopulation
