@@ -1,5 +1,39 @@
 [
   {
+    "id": "prime-sign-lanes",
+    "category": "limits",
+    "title": "Even 232 known bits would leave many wrong primes passing all 256 tests",
+    "impact": "Under an explicit prime-counting estimate, every complete group fixing 104 leading and 128 trailing bits still contains at least 2⁵²⁶ wrong primes on each 2,048-bit example. The bound also covers 227 other ways to split the 232 bits.",
+    "scope": "The last bit must be odd. Lean checks the finite implications and the two inputs. The Chebotarev estimate under Dirichlet GRH is an external assumption. Partial groups at the ends of the interval are excluded.",
+    "detail": "At 630,001,600,001 an unconditional check found 403 primes passing five signs. After removing the factor 700,001, all 206 complete groups across five smaller splits still contained a prime. Division identified the cofactor 900,001.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/which-high-and-low-bits-survive-256-tests.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/PrimeSignLanes.lean"
+      },
+      {
+        "label": "Fresh bound",
+        "href": "proofs/prime-sign-lanes-fresh-2048.lean"
+      },
+      {
+        "label": "Crossed bound",
+        "href": "proofs/prime-sign-lanes-crossed-2048.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/prime_sign_lanes.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/prime-sign-lanes-630001600001.lean"
+      }
+    ]
+  },
+  {
     "id": "short-jacobi-tables",
     "category": "gains",
     "title": "Reusing signs builds the same list of possible remainders with fewer calculations",

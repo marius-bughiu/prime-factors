@@ -156,6 +156,8 @@ CHECKS = (
                data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('packed_fermat_streams', data=('benchmarks/reciprocal-anchors.json',)),
     experiment('short_jacobi_tables', data=()),
+    experiment('prime_sign_lanes', '--verify', lean=True, proof='prime-sign-lanes',
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),
@@ -331,6 +333,19 @@ _CONTROL_IMPORTS = ('PrimeFactors/Certificate.lean', 'PrimeFactors/FixedBaseSign
 # Keep the reviewed Check independent of the live CHECKS entry so a changed
 # command, input specification or output contract needs a new review.
 REVIEWED_GENERATORS = {
+    experiment('prime_sign_lanes', '--verify', lean=True, proof='prime-sign-lanes',
+               data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
+        'driver_sha256': '87dd165de683faa50b017afe0dc8803bc4066facffbda11783b2a05ac8c5cf9f',
+        'fixtures': {
+            'benchmarks/reciprocal-anchors.json': '221ccdc41e625582bce02b184b63a94cdd9f975a4f11b86aa9ad0761f3a9c1ee',
+            'benchmarks/smoothed-character-witnesses.json': 'c7396d1e2ca346653b91d78397d04685a4150478efdeebd5e3eff99fb4b7f083',
+        },
+        'output_sha256': {
+            'prime-sign-lanes-fresh-2048.lean': 'd5be09f675fbb31bf893bb077e19ae1e05673004dce26572a8e1c95162f6ba59',
+            'prime-sign-lanes-crossed-2048.lean': '037c3cc694459c8a33776d713e2484cec33042d513ae8368f8b3c923be3a2d98',
+        },
+        'roots': ('PrimeFactors/PrimeSignLanes.lean',),
+    },
     experiment('smoothed_character_limits', '--verify', lean=True, proof='smoothed-limits',
                data=('benchmarks/smoothed-character-witnesses.json', 'benchmarks/reciprocal-anchors.json')): {
         'driver_sha256': '0287c67b398c77b8d9cdc63aec1566114e32f59a0e65b2047bb285276a10079f',

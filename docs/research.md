@@ -1,5 +1,7 @@
 # What the Riemann hypothesis gives a factor search
 
+On both archived 2,048-bit inputs, the [mixed high and low bit calculation](../discoveries/which-high-and-low-bits-survive-256-tests.md) uses the explicit Chebotarev bound of Grenié and Molteni for an abelian extension. With this estimate, even specifying 232 bits leaves at least $2^{526}$ wrong primes passing all 256 signs per complete group, for the 228 indicated splits. Lean checks the finite inequalities and the two sets of inputs. The analytic estimate and its field-theoretic justification remain external.
+
 The first two signed readings cannot both reach the required accuracy by matching weighted sums on indices coprime to the product. This holds even if each reading can switch between the direct series and its Fourier reflection. For indices from 1 through $N-1$, a successful choice would contain one whose gcd with $N$ reveals a factor. The proof uses no zero-location assumption. [Error bound and acquisition cost](../discoveries/when-two-signed-euler-readings-require-a-factor.md)
 
 The opposite-sign character also gives a signed sine at every positive height after a rotation computed from the product. A fixed list of 128 readings through height 2¹⁰⁰⁹, each accurate to 2⁻¹⁹ after normalization, would determine both primes. The proof assumes the character and the readings. The direct evaluator encounters the factors while building its input mask. [Proof and two numerical examples](../discoveries/two-signed-euler-readings-per-scale.md)

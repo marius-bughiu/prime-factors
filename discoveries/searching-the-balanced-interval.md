@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+An explicit Chebotarev estimate under Dirichlet GRH implies that every complete group fixing 232 combined high and low bits, including oddness, still admits at least $2^{526}$ wrong primes on both archived examples. Lean checks the implication for 228 splits of the bit budget. [Hypotheses and finite checks](which-high-and-low-bits-survive-256-tests.md)
+
 A short table and a reflection rule generate every allowed remainder from a public Jacobi sign. A small control cut direct sign evaluations from 2,793 to 114. Listing the remainders still takes work proportional to the modulus. [Proof and complete costs](shorter-tables-for-divisor-signs.md)
 
 An 8,440-byte table checks 64 possible sums per lookup. Over 301,989,888 consecutive midpoints on each archived product, just one and three candidates reached an exact square test. Neither product split. [Why every real factor pair survives and what it costs](checking-64-prime-sums-at-once.md)

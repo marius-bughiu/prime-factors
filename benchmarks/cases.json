@@ -1,5 +1,15 @@
 [
   {
+    "id": "prime-sign-lanes-630001600001",
+    "description": "At 630,001,600,001 an unconditional check found 403 primes passing five signs.",
+    "n": "630001600001",
+    "max_steps": 10000,
+    "status": "complete",
+    "factors": ["700001", "900001"],
+    "remaining": [],
+    "fermat_steps": 6275
+  },
+  {
     "id": "short-jacobi-tables-636644293093",
     "description": "At 636,644,293,093 the shorter tables generated all 2,700 allowed remainders.",
     "n": "636644293093",

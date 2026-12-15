@@ -2411,3 +2411,4 @@ import PrimeFactors.SmoothedSquareSurvivors
 import PrimeFactors.SmoothedCompositeSurvivors
 import PrimeFactors.PackedFermatStreams
 import PrimeFactors.ShortJacobiTables
+import PrimeFactors.PrimeSignLanes
