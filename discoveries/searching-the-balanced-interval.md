@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Skip nearly half the starting rows.** The product tells us which two remainders go together. Comparing their digits lets us skip a whole ordering before computing weights. After charging the wider search, the two lists fit below one tenth of the original folded budget. [The proof, remaining costs and a small replay](one-ordering-and-a-smaller-shared-table.md)
+
 **A separate way to handle difficult rows.** For the ordered search, a row that fails at least seven of the 56 tests either has unusually small weights or admits an alternative with at most four failures. [The price of trying ten replacements](ten-tilted-shears.md)
 
 **What if the retained guess belongs to the larger prime?** A tilt of $39/40$ gives a [single interval for both possibilities](letting-either-factor-come-first.md). On 166 small inputs, keeping one representative per pair saved 5,658 direct gcd checks at this width.

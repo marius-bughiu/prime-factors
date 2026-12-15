@@ -2431,3 +2431,4 @@ import PrimeFactors.TiltedClipping
 import PrimeFactors.TiltedOrbits
 import PrimeFactors.TiltedUnordered
 import PrimeFactors.TiltedShears
+import PrimeFactors.TiltedOrientation

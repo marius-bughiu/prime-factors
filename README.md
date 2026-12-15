@@ -6,7 +6,9 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **What changed in the search?** Two guesses about the smaller prime can lead to [exactly the same calculation](discoveries/when-different-remainders-give-the-same-search.md). We can merge those guesses and [reuse part of the search table](discoveries/shorter-prefixes-for-rare-rows.md) for the difficult cases. On 272 small products, merging alone saved 11.05% of the comparisons and recovered every pair of primes.
 
-At 2,048 bits, the [new two-list budget](discoveries/one-seventh-of-the-folded-table-budget.md) is **under one seventh of our previous bound**. It still allows about $2^{404}$ entries. Generating the original guesses alone takes about $2^{403.56}$ iterations. Lean checks the key inequalities and the rounded arithmetic. A paper argument and an integer calculation connect them. We have no timing result at this size.
+**Can we skip guesses before making the table?** Yes. The product tells us which two remainders go together. We can [generate one ordering per pair](discoveries/tilted-orbits.md) and let either prime come first. That skips nearly half the starting rows.
+
+At 2,048 bits, the [new two-list budget](discoveries/one-ordering-and-a-smaller-shared-table.md) is **under one tenth of the original folded bound**, about 31.6% below the [previous estimate](discoveries/one-seventh-of-the-folded-table-budget.md). It still allows about $2^{403.41}$ entries and starts with about $2^{402.56}$ rows. Lean checks the key inequalities and the rounded arithmetic. A paper argument and an integer calculation connect them. We have no timing result at this size.
 
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 

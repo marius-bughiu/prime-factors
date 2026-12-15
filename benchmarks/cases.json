@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-orientation-9346999600093",
+    "description": "At 9,346,999,600,093 the larger factor wins a tie-break, and the search recovers both factors.",
+    "n": "9346999600093",
+    "max_steps": 2800,
+    "status": "complete",
+    "factors": ["2930093", "3190001"],
+    "remaining": [],
+    "fermat_steps": 2761
+  },
+  {
     "id": "tilted-shears-2119867",
     "description": "At 2,119,867 the true row switches from weights (57, 57) to (79, −13).",
     "n": "2119867",

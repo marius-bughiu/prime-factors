@@ -27,8 +27,36 @@ def root_up(a, b, power):
     return hi
 
 
+def _oriented_tails(primes, selected, weights, factors, full, denominator, phi, prefixes):
+    """Split the SAME rounded expansion into clean and exceptional terms.
+
+    At a strict comparison on a clean prefix, negating labels loses one
+    of the two signs. Include all lifts of ties. Minimize over proofs of
+    the bound, never changing the descending order used by the search.
+    """
+    cap = (phi + 2**len(primes))//2
+    bounds = [min(cap, up(sum(full[j:]), denominator)) for j in range(len(full))]
+    for n in range(1, prefixes+1):
+        test = set(primes[-n:])
+        ties = 2**n * prod(p-1 for p in primes[:-n])
+        clean = [0]*len(full)
+        for i, factor in enumerate(factors):
+            def local(p):
+                keep, failed = weights[p][i]
+                return keep, 0 if p in test else failed
+            counts = coefficients(primes, set(selected), local)
+            clean = [x+factor*y for x,y in zip(clean,counts)]
+        # full-clean is exactly the sum of terms with a bad prefix prime.
+        # Subtracting separately rounded upper bounds would be unsafe.
+        assert all(0 <= c <= f for c,f in zip(clean,full))
+        doubled = [2*f-c for f,c in zip(full,clean)]
+        bounds = [min(b, ties + up(sum(doubled[j:]), 2*denominator))
+                  for j,b in enumerate(bounds)]
+    return dict(enumerate(bounds))
+
+
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
-             tight=False, clip=False):
+             tight=False, clip=False, unordered=False, prefixes=8):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -39,6 +67,9 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     a wider box convolution and the elementary Jacobi second moment.
     The tight variant uses both bounds on the omitted product at once.
     Clipping replaces six prime-plus-one factors by 128 in that variant.
+    Unordered rows use the two-sided envelope and descending CRT order.
+    In this mode tails[0] includes the orbit bound and phi still counts
+    ALL units. Set prefixes=0 to skip the extra sign argument.
     """
     primes = primes_through(endpoint)[2:]
     selected = [p for p in primes if p >= first]
@@ -60,6 +91,11 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     L = 24*m*m
     W = (K*D+E)**2//(4*K*P*L)
     H = (W+1)//2+1
+    if unordered:
+        if extra != 1 or endpoint != 307 or not 0 <= prefixes <= len(primes):
+            raise ValueError('use a prefix of the squarefree 307 primorial')
+        from experiments.tilted_unordered import parameters
+        K, L, H = parameters(m, P)
     if extra != 1:
         assert H <= 11*2**402
         H = 11*2**402
@@ -98,6 +134,9 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         cost = [x+factor*y for x,y in zip(cost, counts)]
     tails = {j: min(phi, up(extra*sum(cost[j:]), scale**len(primes)))
              for j in range(len(selected)+1)}
+    if unordered:
+        tails = _oriented_tails(primes, selected, weights, factors, cost,
+                                scale**len(primes), phi, prefixes)
     return dict(m=m, phi=phi, K=K, H=H, period=prod(selected), selected=selected, tails=tails)
 
 

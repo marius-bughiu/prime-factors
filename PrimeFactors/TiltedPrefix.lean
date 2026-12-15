@@ -80,18 +80,22 @@ noncomputable def groups : List Block :=
    (56, 1, 1, 2410320)]
   -- END GROUPS
 
-noncomputable def width (c : ℕ) := (periods+c-1)/c
+noncomputable def widthAt (T c : ℕ) := (T+c-1)/c
 
 /-- Only the increment over the previous chunk count is charged to a tail. -/
-noncomputable def charge (prior : ℕ) : List Block → ℕ
+noncomputable def chargeAt (T prior : ℕ) : List Block → ℕ
   | [] => 0
-  | (_,A,G,c)::rest => A*width c + G*(c-prior) + charge c rest
+  | (_,A,G,c)::rest => A*widthAt T c + G*(c-prior) + chargeAt T c rest
 
-noncomputable def valid (start prior : ℕ) : List Block → Bool
+noncomputable def validAt (T start prior : ℕ) : List Block → Bool
   | [] => start == 57
   | (last,_,_,c)::rest =>
-    decide (start ≤ last ∧ prior < c ∧ c ≤ periods ∧
-      periods ≤ c*width c ∧ width c ≤ periods) && valid (last+1) c rest
+    decide (start ≤ last ∧ prior < c ∧ c ≤ T ∧
+      T ≤ c*widthAt T c ∧ widthAt T c ≤ T) && validAt T (last+1) c rest
+
+noncomputable abbrev width := widthAt periods
+noncomputable abbrev charge := chargeAt periods
+noncomputable abbrev valid := validAt periods
 
 /-- Finite arithmetic on the displayed group bounds. The derivation of the
 inputs from all public rows is separate from this numerical certificate. -/

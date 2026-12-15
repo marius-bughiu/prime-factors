@@ -17,18 +17,25 @@ def certificate():
     tails = [data['phi']] + list(data['tails'].values())[1:]
     assert sum(A) == M and T == 2410320 and len(A) == len(tails) == 57
     choice = best_schedule(T, A, tails)
+    blocks, charge = group_bounds(T, A, tails, choice['chunks'])
+    return blocks, choice, charge
+
+
+def group_bounds(T, A, tails, counts):
+    """Round shell and tail bounds up for a fixed 57-level schedule."""
+    assert len(A) == len(tails) == len(counts) == 57
     # Collapse consecutive equal chunk counts. Only the first tail matters
     # because later increments in this group are zero. Round both counts up.
     scale = 2**360
     blocks, previous, charge = [], 0, 0
-    for chunks, group in groupby(range(len(A)), choice['chunks'].__getitem__):
+    for chunks, group in groupby(range(len(A)), counts.__getitem__):
         indices = list(group)
         cells = up(sum(A[i] for i in indices), scale)
         records = up(tails[indices[0]], scale)
         blocks.append((indices[-1], cells, records, chunks))
         charge += cells*up(T, chunks) + records*(chunks-previous)
         previous = chunks
-    return blocks, choice, scale*charge
+    return blocks, scale*charge
 
 
 def verify():

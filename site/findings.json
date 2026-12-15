@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-orientation",
+    "category": "gains",
+    "title": "Skip half the starting rows and keep the smaller table",
+    "impact": "The two-list bound falls below one tenth of the earlier folded budget.",
+    "scope": "A product-only estimate for 2,048-bit products of two distinct 1,024-bit primes. It still allows about 2^403.41 entries.",
+    "detail": "At 9,346,999,600,093 the larger factor wins a tie-break, and the search recovers both factors. At full size the new count is about 31.6% below the previous sevenfold result. Lean checks the sign and tie arguments and the rounded arithmetic. A paper derivation and integer calculation supply the count inputs. No full-size search was run.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/one-ordering-and-a-smaller-shared-table.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedOrientation.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_orientation.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-orientation-9346999600093.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-shears",
     "category": "formulas",
     "title": "Ten alternative weights can rescue a difficult row",
