@@ -65,6 +65,9 @@ def narrower(left, right, i, j):
 def plan(n, count, at, d, k):
     """Two discriminants and two byte lookups per choice. No full roots."""
     assert 0 <= k < count
+    if count == k+1:
+        # Exactly one midpoint remains. Its two endpoints coincide for every split.
+        return 0, [], 0
     choices = range(min(k+1, d))
     left = [endpoint(n, at(k-t)) for t in choices]
     right = [endpoint(n, at(count-1-t)) for t in choices]
@@ -89,14 +92,16 @@ def plan(n, count, at, d, k):
 
 
 def search(n, count, at, k, t):
-    """Try k candidates, then bound the remaining interval with two more roots.
+    """Try k candidates, then bound the remaining interval with up to two more roots.
 
     An exact square at either boundary can itself reveal a factor. We return a
     hit immediately, including when a boundary test rather than a budgeted test
     found it. The example uses separate endpoints and all probes miss.
     """
     assert 0 <= t <= k < count
-    indices = [*range(k-t), *range(count-t, count), k-t, count-1-t]
+    indices = [*range(k-t), *range(count-t, count), k-t]
+    if count > k+1:
+        indices.append(count-1-t)
     bounds = []
     for cost, i in enumerate(indices, start=1):
         h = at(i)
@@ -106,7 +111,7 @@ def search(n, count, at, k, t):
             return (h-root, h+root), cost, None
         if cost > k:
             bounds.append(h+root)
-    return None, cost, (bounds[0]+1, bounds[1])
+    return None, cost, (bounds[0]+1, bounds[-1])
 
 
 def grid(lo, hi, r, m):
@@ -157,7 +162,7 @@ def example():
 def census():
     """All full 24-bit products of distinct 12-bit primes, when k=5 leaves a row."""
     primes = [p for p in primes_through(4095) if p.bit_length() == 12]
-    eligible = certified = saved = first_pass = work = 0
+    eligible = certified = saved = first_pass = work = singleton = 0
     for i, p in enumerate(primes):
         for q in primes[i+1:]:
             n = p*q
@@ -168,19 +173,25 @@ def census():
             if k >= count:
                 continue
             assert all(at(j+d) == at(j)+72 for j in range(count-d))
-            t, _, comparisons = plan(n, count, at, d, k)
+            t, bounds, comparisons = plan(n, count, at, d, k)
+            if count == k+1:
+                singleton += 1
+                assert (t, bounds, comparisons) == (0, [], 0)
+                pair, cost, _ = search(n, count, at, k, t)
+                assert pair == (p, q) and cost <= k+1
             eligible += 1
-            first_pass += comparisons == 0
+            first_pass += comparisons == 0 and count > k+1
             work += comparisons
             certified += t is not None
-            saved += k+1-min(k+1, d)
+            saved += k+1-len(bounds)
             for r, m in [(0, 1), (1, 2), (3, 7)]:
                 raw = prices(n, count, at, k, r, m)
                 assert all(raw[j % d] <= raw[j]+1 for j in range(k+1))
                 if t is not None:
                     assert raw[t] <= min(raw)+1
-    assert (eligible, first_pass, certified, work, saved) == (10385, 86, 7045, 48936, 8536)
-    print(f"{eligible} eligible products, {first_pass} certified on first pass, "
+    assert (eligible, first_pass, certified, work, saved, singleton) == (
+        10385, 86, 8792, 40464, 17008, 1747)
+    print(f"{eligible} eligible products, {singleton} singletons, {first_pass} certified on first pass, "
           f"{certified} total certified, {work} rational comparisons, "
           f"{saved} of {eligible*6} hypothetical allocations omitted")
 

@@ -47,7 +47,7 @@ The selected enclosure is 7,321 through 7,933, containing 7,451. Both the select
 
 ## Checks beyond the example
 
-* We tested every pair of distinct 12-bit primes whose product has 24 bits and leaves at least six possible midpoints. Out of 10,385 products the byte bounds certified 86 choices immediately. With 48,936 additional rational comparisons, 7,045 products in all had a certified choice. The period rule removed 8,536 of the 62,310 hypothetical plans. We checked the count guarantee on all integers, odd integers and integers equal to 3 modulo 7.
+* We tested every pair of distinct 12-bit primes whose product has 24 bits and leaves at least six possible midpoints. For 1,747 of the 10,385 products, five misses would leave a single midpoint. Every plan then has width zero. We skip the planner and probe that endpoint just once. The byte bounds settled 86 more products immediately. With 40,464 additional rational comparisons, 8,792 products in all had a certified choice. The period rule and single-midpoint shortcut together removed 17,008 of the 62,310 hypothetical plans from comparison. We checked the count guarantee on all integers, odd integers and integers equal to 3 modulo 7.
 * On the [synthetic 2,048-bit control](../benchmarks/sparse-product-positions.json), eight byte lookups and three rational comparisons certified the all-ascending plan. Separately, computing all 253 exact enclosures confirmed it minimized the integer count.
 
 Run `python3 -m experiments.fermat_allocation` for the planner, searches and independent comparisons. The exhaustive comparisons are validation work outside the planner's cost.
