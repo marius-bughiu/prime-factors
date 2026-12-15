@@ -61,9 +61,27 @@ def hexagon_spans(b):
             for i in range(b)]
 
 
+def family_factors(K, R, slices, smooth, R0):
+    """Price the primitive classes gcd(a,6) separately before orientation."""
+    b, h = slices, smooth
+    spans = hexagon_spans(b)
+    area = prefix = small = 0
+    for g in (1, 2, 3, 6):
+        Q = up(K*R*sum(spans), 36*g*63*b*b)
+        Q = up(Q*(h+1)**2, h*h)
+        C = 4*g*b*(h+1)
+        area += 16*Q
+        prefix += root_up(129**7*C*Q**6, 64**7, 7)
+        small += root_up(C*R0*Q, 1, 2)
+    # Count the four prefix excesses once each, at the widest slice.
+    # After swapping c1,c2 the combined allowance is 4*K/3 + Y0/9.
+    endpoint = up((12*K*63*b+R*spans[0])*(h+1)**2, 9*63*b*h*h)
+    return area, prefix, small, endpoint
+
+
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
              tight=False, clip=False, unordered=False, prefixes=8, hexagon=False,
-             primitive=False, parity=False, omit=()):
+             primitive=False, parity=False, omit=(), families=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -80,6 +98,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     The hexagon uses Gauss reduction and decreasing bounds per slice.
     For its primitive lattice vectors we can omit fixed points at failed
     primes and optionally separate even from odd first weights.
+    The families variant groups primitive weights by their gcd with 6,
+    with tight interpolation and clipping, instead of using parity.
     For the 311 cutoff remove two interior primes before any calculations.
     """
     primes = primes_through(endpoint)[2:]
@@ -104,6 +124,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('hexagon requires unordered rows')
     if (primitive or parity) and not (hexagon and compress and smooth):
         raise ValueError('primitive estimates require smoothed, merged hexagon rows')
+    if families and not (primitive and clip and not parity):
+        raise ValueError('four families require clipped primitive rows without parity splitting')
     if unordered:
         if extra != 1 or endpoint not in (307,311) or not 0 <= prefixes <= len(primes):
             raise ValueError('use a comparison prefix of a supported squarefree modulus')
@@ -125,32 +147,38 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     if extra != 1:
         assert H <= 11*2**402
         H = 11*2**402
-    if parity:
-        # In units of 1/48 the successive lengths are charged 4,2,4,2,...
-        # Their prefix excess above 3 per entry is at most one. After
-        # swapping the assigned divisors it costs one initial width / 48.
-        spans = hexagon_spans(slices)
-        Q = up(K*R*sum(spans), 16*63*slices**2)
-    elif hexagon:
-        # Prefix domination on abscissae and decreasing slice widths.
-        Q = up(K*R*sum(hexagon_spans(slices)), 12*63*slices**2)
-    else:
-        Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
     if not isinstance(smooth, int) or smooth < 0:
         raise ValueError('smoothing denominator must be a nonnegative integer')
-    if smooth:
-        Q = up(Q*(smooth+1)**2, smooth**2)
-        if parity:
-            den = 48*63*slices
-            endpoint_bound = up((den*K+R*spans[0])*(smooth+1)**2, den*smooth**2)
-            C = 18*slices*(smooth+1)
-        else:
-            endpoint_bound = up(K*(smooth+1)**2, smooth**2)
-            C = 12*slices*(smooth+1)
-    else:
-        endpoint_bound = K
-        C = 12*slices*66**2
     R0 = prod(p+1 for p in primes if p < 128)
+    if families:
+        factors = family_factors(K, R, slices, smooth, R0)
+    else:
+        if parity:
+            # In units of 1/48 the successive lengths are charged 4,2,4,2,...
+            # Their prefix excess above 3 per entry is at most one. After
+            # swapping the assigned divisors it costs one initial width / 48.
+            spans = hexagon_spans(slices)
+            Q = up(K*R*sum(spans), 16*63*slices**2)
+        elif hexagon:
+            # Prefix domination on abscissae and decreasing slice widths.
+            Q = up(K*R*sum(hexagon_spans(slices)), 12*63*slices**2)
+        else:
+            Q = up(K*(K*(K+1)+24*m*slices), 12*slices*(K+1))
+        if smooth:
+            Q = up(Q*(smooth+1)**2, smooth**2)
+            if parity:
+                den = 48*63*slices
+                endpoint_bound = up((den*K+R*spans[0])*(smooth+1)**2, den*smooth**2)
+                C = 18*slices*(smooth+1)
+            else:
+                endpoint_bound = up(K*(smooth+1)**2, smooth**2)
+                C = 12*slices*(smooth+1)
+        else:
+            endpoint_bound = K
+            C = 12*slices*66**2
+        prefix = (root_up(129**7*C*Q**6, 64**7, 7) if tight
+                  else 4*root_up(C*Q**6, 1, 7))
+        factors = ((16 if clip else 2)*Q, prefix, root_up(C*R0*Q, 1, 2), endpoint_bound)
     scale = 2**48
     # Each row of the dynamic program is a product of local two-term
     # polynomials. Round each coefficient times scale independently upwards.
@@ -169,9 +197,6 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
             (2*scale, up(scale*(p*a+(p+1)*b), p*p)),
         )
     weights = {p: local(p) for p in primes}
-    prefix = (root_up(129**7*C*Q**6, 64**7, 7) if tight
-              else 4*root_up(C*Q**6, 1, 7))
-    factors = ((16 if clip else 2)*Q, prefix, root_up(C*R0*Q, 1, 2), endpoint_bound)
     cost = [0]*(len(selected)+1)
     for i, factor in enumerate(factors):
         counts = coefficients(primes, set(selected), lambda p: weights[p][i])

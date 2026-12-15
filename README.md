@@ -16,7 +16,9 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **Do we have to construct the duplicates?** We can [group guesses before generating the rows](discoveries/tilted-direct.md). A five-prime test reproduced 18,840 distinct rows without first generating 23,040 guesses. After preparing each group, moving to the next row in a walk takes one modular multiplication.
 
-At 2,048 bits the two-list bound is about **14.48 times smaller than the original folded estimate**. It still allows about $2^{402.92}$ entries. Grouping the starting guesses requires more than $2^{342}$ combinations of squares before any of the distinct rows are generated. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
+**Which weights can occur together?** Divisibility by 2 and 3 puts the weights into [four families](discoveries/four-families-of-tilted-weights.md). Counting each family separately lowers the table bound by another 1.36% without any extra information about the primes.
+
+At 2,048 bits the two-list bound is about **14.68 times smaller than the original folded estimate**. It still allows about $2^{402.90}$ entries. Grouping the starting guesses requires more than $2^{342}$ combinations of squares before any of the distinct rows are generated. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
 
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 

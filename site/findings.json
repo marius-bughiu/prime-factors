@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-radix",
+    "category": "gains",
+    "title": "Which weights can occur together?",
+    "impact": "Grouping the weights by divisibility by 2 and 3 lowers the combined table bound by 1.36%.",
+    "scope": "For two distinct 1,024-bit primes with a 2,048-bit product. The search is unchanged and the estimate still allows about 2^402.90 entries.",
+    "detail": "At 2,605,808,485,100,167 the search found weights 96 and 108 and recovered the factors at index 195. Dividing the weights by six leaves two possible remainders out of twelve in this family. Lean verifies the restrictions and the rounded arithmetic. A written argument and an integer calculation connect them.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/four-families-of-tilted-weights.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedRadix.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_radix.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-radix-2605808485100167.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-sign-cube",
     "category": "limits",
     "title": "How many different exponents can give the same power?",

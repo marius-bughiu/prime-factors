@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-radix-2605808485100167",
+    "description": "At 2,605,808,485,100,167 the search found weights 96 and 108 and recovered the factors at index 195.",
+    "n": "2605808485100167",
+    "max_steps": 3000,
+    "status": "complete",
+    "factors": ["50500001", "51600167"],
+    "remaining": [],
+    "fermat_steps": 2964
+  },
+  {
     "id": "tilted-sign-cube-772202781313",
     "description": "At 772,202,781,313 two of the 832 unequal-exponent pairs gave equal powers modulo one factor in a separate audit after recovery.",
     "n": "772202781313",

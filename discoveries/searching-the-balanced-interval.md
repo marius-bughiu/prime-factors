@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Which weights can occur together?** Divisibility by 2 and 3 restricts the pairs of weights the search can produce. Counting four families separately lowers the combined table bound by 1.36%. [The proof and a small case with only two possible remainders](four-families-of-tilted-weights.md)
+
 **How far can equal powers take us?** At a fixed slope the normal order check limits each unshifted value to at most 46 distinct exponents. A regular class with a strict comparison at 311 still has more than $2^{54}$ different values. [The proof, qualifications and a real collision](tilted-sign-cube.md)
 
 **Generate distinct rows directly.** A five-prime comparison reproduced every one of 18,840 distinct rows without first scanning 23,040 guesses. After setup, each step changes only one sign and uses one modular multiplication. [How to group guesses and walk through them](tilted-direct.md)
