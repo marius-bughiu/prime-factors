@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-prefix-dp",
+    "category": "gains",
+    "title": "Which primes can we still use to count the hard rows?",
+    "impact": "The same search now has a 6.25% tighter upper bound. We can rule out more worst-case combinations without adding a test to the search.",
+    "scope": "This improves the count for a fixed schedule. The budget of about 2^402.69 entries remains impractical for a 2,048-bit product.",
+    "detail": "At 2,675,005,564,502,867 a row that lost one test still gave the exact sum of the two primes. The count keeps track of which primes remain available and what it costs to omit them.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-prefix-dp.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedPrefixDP.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_prefix_dp.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-prefix-dp-2675005564502867.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-moments",
     "category": "gains",
     "title": "Can we test the same positions with fewer multiplications?",

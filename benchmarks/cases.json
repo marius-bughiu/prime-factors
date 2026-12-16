@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-prefix-dp-2675005564502867",
+    "description": "At 2,675,005,564,502,867 a row that lost one test still gave the exact sum of the two primes.",
+    "n": "2675005564502867",
+    "max_steps": 30000,
+    "status": "complete",
+    "factors": ["50000047", "53500061"],
+    "remaining": [],
+    "fermat_steps": 29599
+  },
+  {
     "id": "tilted-moments-11433005050000273",
     "description": "At 11,433,005,050,000,273 one shared series inverse suffices for all 537 positions.",
     "n": "11433005050000273",

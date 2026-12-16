@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Count rows by the primes they can still use.** Allowing the counting argument to omit different usable primes in different cases trims 6.25% from the bound for the same search. [How the proof accounts for every omission](tilted-prefix-dp.md)
+
 **Test the same positions with fewer multiplications.** Reusing one series inverse gave identical values at 537 positions with 551 packed multiplications instead of 3,100. [What changes in the evaluation tree](tilted-moments.md)
 
 **Let the product set the interval.** If the first three bits are 111, a change of weights and modulus saves at least 48% of the uniform table bound. The exact size helps even when the weights stay fixed. [Six plans chosen from the product and a 64-case comparison](tilted-extent.md)
