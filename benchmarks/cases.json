@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-lifted-2699549536116269",
+    "description": "At 2,699,549,536,116,269 the reflected row reached the one allowed lift above a special digit modulo 7.",
+    "n": "2699549536116269",
+    "max_steps": 55000,
+    "status": "complete",
+    "factors": ["49660561", "54360029"],
+    "remaining": [],
+    "fermat_steps": 53106
+  },
+  {
     "id": "tilted-outside-2675009059502771",
     "description": "At 2,675,009,059,502,771 the correct index would have been lost by skipping zero modulo 17 without first shifting the row.",
     "n": "2675009059502771",

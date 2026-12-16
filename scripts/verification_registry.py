@@ -183,6 +183,7 @@ CHECKS = (
     experiment('tilted_phases', data=('PrimeFactors/TiltedPhases.lean',)),
     experiment('tilted_periods', data=()),
     experiment('tilted_outside', data=('PrimeFactors/TiltedOutside.lean',)),
+    experiment('tilted_lifted', data=('PrimeFactors/TiltedLifted.lean', 'benchmarks/tilted-lifted.json')),
     experiment('pascal_prefix_population', data=()),
     Check('pascal-opposite-endings', ('python3', '-m', 'experiments.pascal_opposite_endings', '--check'),
           ('research/certified-control.json',), True, ('pascal-opposite-endings-2048.lean',)),

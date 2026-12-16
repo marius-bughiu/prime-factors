@@ -18,7 +18,9 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 **Which weights can occur together?** Divisibility by 2 and 3 puts the weights into [four families](discoveries/four-families-of-tilted-weights.md). Counting each family separately lowers the table bound by another 1.36% without any extra information about the primes. A [repeating pattern within each family](discoveries/tilted-phases.md) improves that bound by another 3.58%.
 
-At 2,048 bits the two-list bound is about **15.23 times smaller than the original folded estimate**. It still allows about $2^{402.85}$ entries. Grouping the starting guesses requires more than $2^{342}$ combinations of squares before any of the distinct rows are generated. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
+**Can we use more digits without adding starting guesses?** A [missing digit modulo 17](discoveries/tilted-outside.md) cuts the table bound by 1.45%. Testing [a second digit at 19 and 23](discoveries/tilted-lifted.md) where it pays saves another 2.94%. The search can also [reuse polynomial products](discoveries/tilted-periods.md) when a table repeats the same pattern many times.
+
+At 2,048 bits the two-list bound is about **15.92 times smaller than the original folded estimate**. It still allows about $2^{402.79}$ entries. Grouping the starting guesses requires more than $2^{342}$ combinations of squares before any of the distinct rows are generated. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
 
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 

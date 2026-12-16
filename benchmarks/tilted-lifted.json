@@ -1,0 +1,21 @@
+[
+  {
+    "id": "tilted-lifted-52",
+    "description": "Chosen for a reflected trace at the single retained lift above the translated center at 7",
+    "n": "2699549536116269",
+    "factors": ["49660561", "54360029"],
+    "remaining": [],
+    "status": "complete",
+    "outputs": 32,
+    "walks": 16,
+    "power_products": 16,
+    "words": 3361,
+    "baby_edges": 3495,
+    "baby_products": 7434,
+    "skipped_leading": 854,
+    "babies": 6580,
+    "giants": 56,
+    "order_gcds": 18326,
+    "pair_gcds": 368480
+  }
+]

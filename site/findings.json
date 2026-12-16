@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-lifted",
+    "category": "gains",
+    "title": "Use a second digit only where it saves work",
+    "impact": "Testing a second digit at 19 and 23 on longer sections lowers the combined table bound by 2.94% beyond the filter at 17.",
+    "scope": "For a 2,048-bit product of two distinct 1,024-bit primes. The count includes partial periods and still allows about 2^402.79 entries. No extra factor residues are supplied.",
+    "detail": "At 2,699,549,536,116,269 the reflected row reached the one allowed lift above a special digit modulo 7. We chose the example to exercise this case. The search found both factors, including four proper gcds from positions in the padding.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-lifted.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedLifted.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_lifted.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-lifted-2699549536116269.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-outside",
     "category": "gains",
     "title": "Use a prime that was left out of the starting guesses",

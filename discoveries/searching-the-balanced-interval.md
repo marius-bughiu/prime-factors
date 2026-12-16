@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Use a second digit where it pays.** We can inspect residues modulo 19² and 23² on the longer sections of a shared table. After charging for the partial periods the combined bound improves another 2.94% beyond the filter at 17. [The proof and a small case that needs the exceptional digit](tilted-lifted.md)
+
 **An omitted prime can still eliminate candidates.** We can shift every row so that the correct position is never zero modulo 17. Keeping the same starting guesses saves another 1.45% of the combined table bound. [The proof and a case where skipping zero too early loses the answer](tilted-outside.md)
 
 **Build a repeated part of the table once.** Reusing one period reduced polynomial multiplications from 536 to 84 on a small search. It took eight additional powers and 2,240 coefficient multiplications. [Why the same polynomial still works and what it costs](tilted-periods.md)
