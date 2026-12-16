@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-phases",
+    "category": "gains",
+    "title": "Which points can we skip when counting weight pairs?",
+    "impact": "Short repeating patterns lower the combined table bound by another 3.58%.",
+    "scope": "For a 2,048-bit product of two distinct 1,024-bit primes. The estimate still allows about 2^402.85 entries. This refines the count without changing the search.",
+    "detail": "At 2,605,803,132,100,061 the search found weights 57 and 87 at index 158. This example illustrates a pattern that accepts two of every six consecutive quotients. Lean checks the patterns, character bounds and final arithmetic. A written argument and integer calculation supply the group inputs.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-phases.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedPhases.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_phases.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-phases-2605803132100061.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-radix",
     "category": "gains",
     "title": "Which weights can occur together?",

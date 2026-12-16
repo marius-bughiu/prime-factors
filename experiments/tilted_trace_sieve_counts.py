@@ -61,15 +61,19 @@ def hexagon_spans(b):
             for i in range(b)]
 
 
-def family_factors(K, R, slices, smooth, R0):
+def family_factors(K, R, slices, smooth, R0, *, phases=False):
     """Price the primitive classes gcd(a,6) separately before orientation."""
     b, h = slices, smooth
+    if phases and h < 3:
+        raise ValueError('the mixed sixth-root bound needs smoothing denominator >= 3')
     spans = hexagon_spans(b)
     area = prefix = small = 0
     for g in (1, 2, 3, 6):
         Q = up(K*R*sum(spans), 36*g*63*b*b)
         Q = up(Q*(h+1)**2, h*h)
-        C = 4*g*b*(h+1)
+        # With phases the four error coefficients are 2, 2, 3/2 and 3.
+        C = (up({1: 4, 2: 4, 3: 3, 6: 6}[g]*b*(h+1), 2) if phases
+             else 4*g*b*(h+1))
         area += 16*Q
         prefix += root_up(129**7*C*Q**6, 64**7, 7)
         small += root_up(C*R0*Q, 1, 2)
@@ -81,7 +85,7 @@ def family_factors(K, R, slices, smooth, R0):
 
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
              tight=False, clip=False, unordered=False, prefixes=8, hexagon=False,
-             primitive=False, parity=False, omit=(), families=False):
+             primitive=False, parity=False, omit=(), families=False, phases=False):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -100,6 +104,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
     primes and optionally separate even from odd first weights.
     The families variant groups primitive weights by their gcd with 6,
     with tight interpolation and clipping, instead of using parity.
+    With phases we evaluate the quotient restriction on the original
+    coordinates by fourth and sixth roots of unity.
     For the 311 cutoff remove two interior primes before any calculations.
     """
     primes = primes_through(endpoint)[2:]
@@ -124,6 +130,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('hexagon requires unordered rows')
     if (primitive or parity) and not (hexagon and compress and smooth):
         raise ValueError('primitive estimates require smoothed, merged hexagon rows')
+    if phases and not families:
+        raise ValueError('phase bounds require the four primitive families')
     if families and not (primitive and clip and not parity):
         raise ValueError('four families require clipped primitive rows without parity splitting')
     if unordered:
@@ -151,7 +159,7 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('smoothing denominator must be a nonnegative integer')
     R0 = prod(p+1 for p in primes if p < 128)
     if families:
-        factors = family_factors(K, R, slices, smooth, R0)
+        factors = family_factors(K, R, slices, smooth, R0, phases=phases)
     else:
         if parity:
             # In units of 1/48 the successive lengths are charged 4,2,4,2,...

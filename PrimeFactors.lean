@@ -2445,3 +2445,10 @@ import PrimeFactors.TiltedSwap
 import PrimeFactors.TiltedDirect
 import PrimeFactors.TiltedSignCube
 import PrimeFactors.TiltedRadix
+import PrimeFactors.TiltedPhaseEnergy
+import PrimeFactors.TiltedSixPhase
+import PrimeFactors.TiltedFourPhase
+import PrimeFactors.TiltedSixthMask
+import PrimeFactors.TiltedHybridMask
+import PrimeFactors.TiltedPhaseBoxes
+import PrimeFactors.TiltedPhases
