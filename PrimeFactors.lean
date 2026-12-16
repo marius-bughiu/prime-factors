@@ -2455,3 +2455,5 @@ import PrimeFactors.TiltedPhases
 import PrimeFactors.TiltedPeriods
 import PrimeFactors.TiltedOutside
 import PrimeFactors.TiltedLifted
+import PrimeFactors.TiltedExtent
+import PrimeFactors.TiltedExtentPrice

@@ -20,6 +20,21 @@ def parameters(m,P):
     return R,L,H
 
 
+def extent(m, P, n, stretch=1):
+    """Use the exact public shortfall and a vertical scale fixed before search."""
+    if (P < 1 or not isinstance(stretch, int) or stretch < 1
+            or not 0 < 2*stretch*(P*P-n) <= P*P):
+        raise ValueError('stretch must be supported by the product and prime size bound')
+    R, L = radius(m*stretch), 24*m*m
+    if 4*R >= 12*m:
+        raise ValueError('scaled hexagon is too wide for this small modulus')
+    W = 103*R*(P*P-n)//(25*stretch*P*L)
+    H = (W+1)//2+1
+    assert 6*m*stretch < R*(32*R+2)
+    assert 103*R*(P*P-n) < 25*stretch*P*L*(2*H-1)
+    return R, L, H
+
+
 def _dot(x,y):
     return x[0]*y[0]+64*x[1]*y[1]
 
@@ -28,10 +43,11 @@ def _subtract(x, k, y):
     return x[0]-k*y[0],x[1]-k*y[1]
 
 
-def _reduce(m,s):
+def _reduce(m,s,stretch=1):
     # In (half sum, half difference) the two basis vectors correspond
     # to (a,t)=(1,s) and (0,12m). Each update is unimodular.
-    x,y = ((1+s)//2,(1-s)//2),(6*m,-6*m)
+    # Scale the difference coordinate before reducing the basis.
+    x,y = ((1+s)//2,stretch*((1-s)//2)),(6*m,-6*m*stretch)
     if _dot(y,y) < _dot(x,x):
         x,y = y,x
     start = _dot(x,x)
@@ -45,22 +61,28 @@ def _reduce(m,s):
         if _dot(y,y) >= u:
             break
         x,y = y,x
-    assert abs(x[0]*y[1]-x[1]*y[0]) == 6*m
+    assert abs(x[0]*y[1]-x[1]*y[0]) == 6*m*stretch
     # Except for a possible final swap, each swap at least halves the
     # squared first norm. Count the last quotient even without a swap.
     assert steps <= start.bit_length()+1
     return x,y,steps
 
 
-def direction(m,s):
+def direction(m,s,*,stretch=1):
     """Return a,t,number of Gauss quotients. The public slope must be odd."""
-    R = radius(m)
+    if not isinstance(stretch, int) or stretch < 1:
+        raise ValueError('positive integral stretch required')
+    R = radius(m*stretch)
+    if 4*R >= 12*m:
+        raise ValueError('scaled hexagon is too wide for this small modulus')
     if s%2 == 0:
         raise ValueError('the congruence at 12 requires an odd slope')
-    x,y,steps = _reduce(m,s%(12*m))
+    x,y,steps = _reduce(m,s%(12*m),stretch)
     for c,d in (x,y,_subtract(x,1,y),_subtract(x,-1,y)):
         if abs(d)>2*R or abs(c)+8*abs(d)>24*R:
             continue
+        d, rem = divmod(d, stretch)
+        assert rem == 0
         a,t = c+d,c-d
         if a<0:
             a,t = -a,-t

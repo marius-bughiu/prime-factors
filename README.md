@@ -22,6 +22,8 @@ What information about two unknown primes can be recovered cheaply from their pr
 
 At 2,048 bits the two-list bound is about **15.92 times smaller than the original folded estimate**. It still allows about $2^{402.79}$ entries. Grouping the starting guesses requires more than $2^{342}$ combinations of squares before any of the distinct rows are generated. Lean checks the key inequalities, shared table counts and rounded arithmetic. A paper argument and an integer calculation supply the bounds on difficult rows. We have no timing result at this size.
 
+**Does the size of the product help?** Yes. We can [shorten the search using the visible product alone](discoveries/tilted-extent.md). For a 2,048-bit product that starts with 111 in binary, the table bound falls at least 48% below the uniform estimate. On 64 small products the new rules recovered every pair with 44.30% fewer pairwise gcds overall.
+
 The [earlier weighted search](discoveries/tilting-the-factor-sum.md) used the product and the size limit on each prime to choose weights. At 2,048 bits its two lists together had a budget of about $2^{407}$ entries. A direct comparison of all pairs would exceed $2^{811}$ checks.
 
 We can [skip that full comparison](discoveries/skipping-the-full-weighted-table-scan.md) by testing a polynomial at many points together. For any product in the target class with distinct prime factors, a uniformly random starting value has less than a $2^{-106}$ chance of requiring another draw. This bounds retries. It does not make the huge tables practical.

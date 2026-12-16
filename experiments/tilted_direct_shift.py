@@ -4,7 +4,7 @@ from math import gcd, prod
 from operator import itemgetter
 
 from experiments.tilted_direct import _basis, _descriptors, _ordered, _plan
-from experiments.tilted_hexagon import parameters
+from experiments.tilted_hexagon import extent, parameters
 
 
 def missing_table(r):
@@ -157,7 +157,7 @@ def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work,e
             yield a,t,bad,sign,F,initial
 
 
-def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None):
+def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None,stretch=None):
     """Emit (a,t,bad,σ,F,u^(σ(a+tN)−F) mod n) for each distinct original row.
 
     Decode the original trace as σ(F+L(offset+y)). Base selection and
@@ -172,7 +172,7 @@ def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None):
         raise ValueError('check the public size and unit conditions first')
     if not set(selected).issubset(ps) or len(set(selected))!=len(selected) or gcd(base,n)!=1:
         raise ValueError('select distinct primes dividing m and use a unit base')
-    _,L,H = parameters(m,P)
+    _,L,H = parameters(m,P) if stretch is None else extent(m,P,n,stretch)
     radices,negative = _precisions(selected,outside,levels)
     prepared = {}
     seen = {}
@@ -194,7 +194,7 @@ def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None):
     work['base_inverses'] += 1
     def power(e):
         return pow(base,e,n) if e>=0 else pow(inverse,-e,n)
-    descriptors = sorted(_descriptors(n,ps,m,work),key=itemgetter(0))
+    descriptors = sorted(_descriptors(n,ps,m,work,stretch=stretch),key=itemgetter(0))
     for key,group in groupby(descriptors,key=itemgetter(0)):
         bad = sum(key[0]%r==0 for r in selected)
         modulus,basis,tables,external = prepared[radices[bad]]
@@ -202,7 +202,7 @@ def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None):
                                  (req for _,req in group),power,work,external)
 
 
-def control(n,P,primes,selected,base=2,*,outside=(),levels=None):
+def control(n,P,primes,selected,base=2,*,outside=(),levels=None,stretch=None):
     """Reconstruct each unshifted row and check the sign, CRT shifts and power."""
     from collections import Counter
     from experiments.tilted_orientation import public_rows
@@ -213,10 +213,10 @@ def control(n,P,primes,selected,base=2,*,outside=(),levels=None):
     if m>100000:
         raise ValueError('small controls only')
     work = Counter()
-    L,H,rows = public_rows(n,primes,P,Counter(),hexagon=True)
+    L,H,rows = public_rows(n,primes,P,Counter(),hexagon=True,stretch=stretch)
     images = local_images(selected)
     D = 2*H-2
-    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work,outside=outside,levels=levels):
+    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work,outside=outside,levels=levels,stretch=stretch):
         lifted,extras = radices[bad]
         M = prod(selected)*prod(lifted)*prod(extras)
         upper = max(a*n+t*P*P,a*P*P+t*n)//P - L*D

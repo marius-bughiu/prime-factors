@@ -10,7 +10,7 @@ from math import gcd, log2, prod
 from operator import itemgetter
 
 from experiments.sieve_forecast import primes_through
-from experiments.tilted_hexagon import direction, parameters
+from experiments.tilted_hexagon import direction, extent, parameters
 from experiments.tilted_orbits import _ordered
 
 
@@ -19,7 +19,7 @@ def _basis(modulus, factor):
     return co*pow(co,-1,factor)
 
 
-def _descriptors(n, ps, m, work):
+def _descriptors(n, ps, m, work, *, stretch=None):
     """One unsigned key and one optional orientation requirement per slope."""
     inv12, invn = pow(12,-1,m), pow(n,-1,12*m)
     work['slope_inverses'] += 2
@@ -37,7 +37,7 @@ def _descriptors(n, ps, m, work):
     for digits in product(*choices):
         key = sum(e for _,_,e in digits) % m
         s = (12*((key+1)*inv12 % m)-1)*invn % (12*m)
-        a,t,steps = direction(m,s)
+        a,t,steps = direction(m,s,stretch=1 if stretch is None else stretch)
         work['slopes'] += 1
         work['gauss_steps'] += steps
         unsigned, tied, required = [], True, None
@@ -119,28 +119,28 @@ def _group(n,P,L,H,crt,key,literals,work):
         yield a,t,label
 
 
-def direct_rows(n, primes, P, work):
+def direct_rows(n, primes, P, work, *, stretch=None):
     """Generate each (a,t,C) of the hexagon search exactly once."""
     ps = _ordered(primes)
     m = prod(ps)
     if P<=0 or not (P*P<=2*n<2*P*P) or gcd(n,12*m)!=1 or gcd(m,24)!=1:
         raise ValueError('check the public size and unit conditions first')
-    _,L,H = parameters(m,P)
+    _,L,H = parameters(m,P) if stretch is None else extent(m,P,n,stretch)
     crt = [_basis(L,r*r) for r in ps]+[_basis(L,24)]
     work['label_inverses'] += len(crt)
-    descriptors = sorted(_descriptors(n,ps,m,work),key=itemgetter(0))
+    descriptors = sorted(_descriptors(n,ps,m,work,stretch=stretch),key=itemgetter(0))
     for key,group in groupby(descriptors,key=itemgetter(0)):
         yield from _group(n,P,L,H,crt,key,(literal for _,literal in group),work)
 
 
-def control(n,P,primes):
+def control(n,P,primes,*,stretch=None):
     """Compare every generated triple with direct lane enumeration on small m."""
     from experiments.tilted_orientation import public_rows
     if prod(primes)>100000:
         raise ValueError('small controls only')
     old, work = Counter(), Counter()
-    _,_,expected = public_rows(n,primes,P,old,hexagon=True)
-    got = list(direct_rows(n,primes,P,work))
+    _,_,expected = public_rows(n,primes,P,old,hexagon=True,stretch=stretch)
+    got = list(direct_rows(n,primes,P,work,stretch=stretch))
     assert len(got)==len(expected) and set(got)==expected.keys()
     assert work['slopes']==prod((p-1)//2 for p in primes)
     assert work['outputs']==work['gray_steps']+work['groups']==len(got)

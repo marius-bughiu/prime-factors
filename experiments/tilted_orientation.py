@@ -40,14 +40,16 @@ def schedule(data, *, hexagon):
     return dict(period=M, periods=T, setup=setup, cells=A, tails=tails, **chosen)
 
 
-def public_rows(n, primes, P, work, *, hexagon=False):
+def public_rows(n, primes, P, work, *, hexagon=False, stretch=None):
     """Both the tilt and the CRT label use public values before any gcd hit."""
     m = prod(primes)
     if P <= 0 or not P*P <= 2*n < 2*P*P or gcd(n,12*m) != 1 or gcd(m,24) != 1:
         raise ValueError('check the public size and unit conditions first')
+    if stretch is not None and not hexagon:
+        raise ValueError('a public stretch needs hexagon directions')
     if hexagon:
-        from experiments.tilted_hexagon import direction, parameters as hex_parameters
-        _, L, H = hex_parameters(m,P)
+        from experiments.tilted_hexagon import direction, extent, parameters as hex_parameters
+        _, L, H = hex_parameters(m,P) if stretch is None else extent(m,P,n,stretch)
     else:
         K, L, H = parameters(m,P)
     inv12, inv24, invn = pow(12,-1,m), pow(24,-1,m*m), pow(n,-1,12*m)
@@ -58,7 +60,7 @@ def public_rows(n, primes, P, work, *, hexagon=False):
         if key not in cache:
             s = (12*((key+1)*inv12 % m)-1)*invn % (12*m)
             if hexagon:
-                a,t,steps = direction(m,s)
+                a,t,steps = direction(m,s,stretch=1 if stretch is None else stretch)
                 work['gauss_steps'] += steps
             else:
                 (a,e), _, steps = bracketing_rows(40*s-39, 480*m, K)
@@ -79,13 +81,13 @@ def public_rows(n, primes, P, work, *, hexagon=False):
     return L,H,records
 
 
-def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False, reflect=False):
+def control(n, P=2**22, primes=(11,7,5), selected=(11,7), *, hexagon=False, reflect=False, stretch=None):
     """Exercise all joins on a toy product. No preselected factor lane."""
     m, M = prod(primes), prod(selected)
     if len(selected) != 2 or len(set(selected)) != 2 or not set(selected).issubset(primes):
         raise ValueError('select two distinct primes dividing the modulus')
     work = Counter()
-    L,H,rows = public_rows(n, primes, P, work, hexagon=hexagon)
+    L,H,rows = public_rows(n, primes, P, work, hexagon=hexagon, stretch=stretch)
     T = up(2*H+M-2,M)
     chunks = [1,min(2,T),T]
     widths = [up(T,c) for c in chunks]
