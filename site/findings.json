@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-outside",
+    "category": "gains",
+    "title": "Use a prime that was left out of the starting guesses",
+    "impact": "The prime 17 rules out one digit in every row. The combined table bound drops 1.45% after allowing for the longer period.",
+    "scope": "For a 2,048-bit product of two distinct 1,024-bit primes. A lookup made from 256 evaluations suffices. No new guesses about the factors are needed.",
+    "detail": "At 2,675,009,059,502,771 the correct index would have been lost by skipping zero modulo 17 without first shifting the row. This example was chosen to expose that risk. The shifted search recovered both factors and used 120,960 pairwise gcds, down from 127,890.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-outside.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedOutside.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_outside.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-outside-2675009059502771.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-periods",
     "category": "gains",
     "title": "Can we build the repeated part of a search table once?",

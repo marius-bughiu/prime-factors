@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**An omitted prime can still eliminate candidates.** We can shift every row so that the correct position is never zero modulo 17. Keeping the same starting guesses saves another 1.45% of the combined table bound. [The proof and a case where skipping zero too early loses the answer](tilted-outside.md)
+
 **Build a repeated part of the table once.** Reusing one period reduced polynomial multiplications from 536 to 84 on a small search. It took eight additional powers and 2,240 coefficient multiplications. [Why the same polynomial still works and what it costs](tilted-periods.md)
 
 **Count allowed points in larger rectangles.** A pattern repeating every two, four or six steps lets us count pairs of weights more tightly. The combined table bound falls by another 3.58%, to about $2^{402.85}$ entries. [The repeating patterns and a small example](tilted-phases.md)

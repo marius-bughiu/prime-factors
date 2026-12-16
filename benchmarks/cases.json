@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-outside-2675009059502771",
+    "description": "At 2,675,009,059,502,771 the correct index would have been lost by skipping zero modulo 17 without first shifting the row.",
+    "n": "2675009059502771",
+    "max_steps": 30000,
+    "status": "complete",
+    "factors": ["50000017", "53500163"],
+    "remaining": [],
+    "fermat_steps": 29601
+  },
+  {
     "id": "tilted-periods-12826000439000003",
     "description": "At 12,826,000,439,000,003 the search recovered both factors and matched the original polynomial and all 537 evaluations.",
     "n": "12826000439000003",

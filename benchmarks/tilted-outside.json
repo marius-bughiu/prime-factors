@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tilted-outside-52",
+    "description": "Chosen so the true index is zero modulo 17 before the external translation",
+    "n": "2675009059502771",
+    "factors": ["50000017", "53500163"],
+    "remaining": [],
+    "status": "complete",
+    "groups": 4,
+    "walks": 4,
+    "outputs": 9,
+    "outside_visits": 256,
+    "outside_lookups": 4,
+    "power_products": 5,
+    "order_gcds": 14280,
+    "babies": 448,
+    "giants": 270,
+    "pair_gcds": 120960
+  }
+]

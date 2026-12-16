@@ -7,6 +7,27 @@ from experiments.tilted_direct import _basis, _descriptors, _ordered, _plan
 from experiments.tilted_hexagon import parameters
 
 
+def missing_table(r):
+    """Lookup by the product of two nonzero weights.
+
+    Substitute y=a*x in a*x+b/x. For zero product a separate rule
+    handles the case of one or both coefficients vanishing.
+    """
+    units = [(y, pow(y,-1,r)) for y in range(1,r)]
+    table = [0]
+    for c in range(1,r):
+        seen = {(y+c*inv)%r for y,inv in units}
+        table.append(next(w for w in range(r) if w not in seen))
+    return table
+
+
+def missing_value(table, a, b):
+    r = len(table)
+    if a%r==0 and b%r==0:
+        return 1
+    return table[a*b%r]
+
+
 def _setup(ps, selected, m, modulus, work):
     basis, tables = [], {}
     for r in ps:
@@ -39,7 +60,7 @@ def _sides(unsigned, requirements, pivot, flip_at_zero, work):
             yield int(bit ^ flip_at_zero), _plan(reduced,allowed,work)
 
 
-def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work):
+def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work,external=()):
     a,t,unsigned = key
     work['groups'] += 1
     work['zero_digits'] += unsigned.count(0)
@@ -48,6 +69,11 @@ def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work):
     top = max(a*n+t*P*P,a*P*P+t*n)//P
     upper = top-L*(2*H-2), L-1-top
     weight = a+t*n
+    # Each new digit depends on the public weights only. All Gray
+    # steps are zero there because their CRT basis includes these primes.
+    fixed = sum(basis_r*missing_value(table,a,t*n) for basis_r,table in external)
+    if external:
+        work['outside_lookups'] += len(external)
     values,steps = {},{}
     flip_at_zero = False
     for i,c in enumerate(unsigned):
@@ -86,7 +112,7 @@ def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work):
         signs = mask ^ start ^ (start>>1)
         if flip:
             signs ^= (1<<len(order))-1
-        value = basis[-1]*(sign*weight%24)
+        value = basis[-1]*(sign*weight%24) + sign*fixed
         if pivot is not None:
             value += values[pivot][flip_at_zero]
         value += sum(values[i][(signs>>j)&1] for j,i in enumerate(order))
@@ -112,11 +138,12 @@ def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work):
             yield a,t,bad,sign,F,initial
 
 
-def shifted_rows(n,primes,P,selected,base,work):
+def shifted_rows(n,primes,P,selected,base,work,*,outside=()):
     """Emit (a,t,bad,σ,F,u^(σ(a+tN)−F) mod n) for each distinct original row.
 
     Decode the original trace as σ(F+L(offset+y)). Base selection and
     certification, table construction and all extra chunks are separate.
+    Each optional outside prime adds a nonzero digit to the baby table.
     """
     ps = _ordered(primes)
     m = prod(ps)
@@ -125,8 +152,16 @@ def shifted_rows(n,primes,P,selected,base,work):
     if not set(selected).issubset(ps) or len(set(selected))!=len(selected) or gcd(base,n)!=1:
         raise ValueError('select distinct primes dividing m and use a unit base')
     _,L,H = parameters(m,P)
-    modulus = L*prod(selected)
+    extras = _ordered(outside) if outside else ()
+    if gcd(prod(extras),L*n)!=1:
+        raise ValueError('outside primes must be coprime to the stride and product')
+    modulus = L*prod(selected)*prod(extras)
     basis,tables = _setup(ps,selected,m,modulus,work)
+    external = [(_basis(modulus,r),missing_table(r)) for r in extras]
+    if external:
+        work['label_inverses'] += len(external)
+        work['outside_inverses'] += sum(r-1 for r in extras)
+        work['outside_visits'] += sum((r-1)**2 for r in extras)
     inverse = pow(base,-1,n)
     work['base_inverses'] += 1
     def power(e):
@@ -134,23 +169,23 @@ def shifted_rows(n,primes,P,selected,base,work):
     descriptors = sorted(_descriptors(n,ps,m,work),key=itemgetter(0))
     for key,group in groupby(descriptors,key=itemgetter(0)):
         yield from _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,
-                                 (req for _,req in group),power,work)
+                                 (req for _,req in group),power,work,external)
 
 
-def control(n,P,primes,selected,base=2):
+def control(n,P,primes,selected,base=2,*,outside=()):
     """Reconstruct each unshifted row and check the sign, CRT shifts and power."""
     from collections import Counter
     from experiments.tilted_orientation import public_rows
     from experiments.tilted_pivot import orient
     from experiments.tilted_trace_schedule import local_images
-    m, M = prod(primes),prod(selected)
+    m, M = prod(primes),prod(selected)*prod(outside)
     if m>100000:
         raise ValueError('small controls only')
     work = Counter()
     L,H,rows = public_rows(n,primes,P,Counter(),hexagon=True)
     images = local_images(selected)
     D = 2*H-2
-    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work):
+    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work,outside=outside):
         upper = max(a*n+t*P*P,a*P*P+t*n)//P - L*D
         C = upper-(upper-sign*F)%L
         assert rows.pop((a,t,C))
@@ -165,6 +200,8 @@ def control(n,P,primes,selected,base=2):
             if a%r:
                 g = pow(sign*48*C,-1,r)
                 assert Z%r==(diff*g-h+int(g not in images[r][0]))%r
+        for r in outside:
+            assert all((sign*F-a*j-t*n*pow(j,-1,r))%r for j in range(1,r))
         assert power==pow(base,sign*(a+t*n-C)+L*(h+Z),n)
     assert not rows and work['power_products']==work['outputs']-work['walks']
     return work
