@@ -151,7 +151,7 @@ def evaluate(f, root, n, work):
     yield from visit(monic_remainder(f,root.poly,n),root,0)
 
 
-def control(n=12826000439000003, P=2**27, base=2):
+def control(n=12826000439000003, P=2**27, base=2, *, evaluator=evaluate):
     """A complete bounded search. Expanded-tree comparisons are outside the charges."""
     primes, selected, m, M = (11,7,5), (11,7), 385, 77
     _, L, H = parameters(m,P)
@@ -206,7 +206,7 @@ def control(n=12826000439000003, P=2**27, base=2):
     work['giant_roots'] += len(points)
     poly = product_tree(points,n)[-1][0] if points else [1]
     dag = build(first,q,M,n,work)
-    values = dict(evaluate(poly,dag,n,work))
+    values = dict(evaluator(poly,dag,n,work))
     assert len(values)==len(babies)
     hits = []
     for y,key in sorted((i,x) for x,i in babies.items()):

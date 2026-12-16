@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Test the same positions with fewer multiplications.** Reusing one series inverse gave identical values at 537 positions with 551 packed multiplications instead of 3,100. [What changes in the evaluation tree](tilted-moments.md)
+
 **Let the product set the interval.** If the first three bits are 111, a change of weights and modulus saves at least 48% of the uniform table bound. The exact size helps even when the weights stay fixed. [Six plans chosen from the product and a 64-case comparison](tilted-extent.md)
 
 **Use a second digit where it pays.** We can inspect residues modulo 19² and 23² on the longer sections of a shared table. After charging for the partial periods the combined bound improves another 2.94% beyond the filter at 17. [The proof and a small case that needs the exceptional digit](tilted-lifted.md)

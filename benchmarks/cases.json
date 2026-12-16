@@ -1,5 +1,15 @@
 [
   {
+    "id": "tilted-moments-11433005050000273",
+    "description": "At 11,433,005,050,000,273 one shared series inverse suffices for all 537 positions.",
+    "n": "11433005050000273",
+    "max_steps": 75000,
+    "status": "complete",
+    "factors": ["103000039", "111000007"],
+    "remaining": [],
+    "fermat_steps": 74792
+  },
+  {
     "id": "tilted-extent-4032004321001147",
     "description": "At 4,032,004,321,001,147 the product alone reduced the interval from 989 positions to 105 with adjusted weights.",
     "n": "4032004321001147",

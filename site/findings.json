@@ -1,5 +1,31 @@
 [
   {
+    "id": "tilted-moments",
+    "category": "gains",
+    "title": "Can we test the same positions with fewer multiplications?",
+    "impact": "One series inverse cut packed multiplications from 3,100 to 551 on the 537-position example. Both methods gave the same answer at every position.",
+    "scope": "This changes the cost of evaluating the collision polynomial. The search space and the number of gcd tests stay the same.",
+    "detail": "At 11,433,005,050,000,273 one shared series inverse suffices for all 537 positions. The evaluator extracted 15,322 coefficients, down from 28,331. The comparison counts operations of different sizes and gives no runtime guarantee.",
+    "sources": [
+      {
+        "label": "Research note",
+        "href": "discoveries/tilted-moments.md"
+      },
+      {
+        "label": "Lean proof",
+        "href": "PrimeFactors/TiltedMoments.lean"
+      },
+      {
+        "label": "Reproducible calculation",
+        "href": "experiments/tilted_moments.py"
+      },
+      {
+        "label": "Factor certificate",
+        "href": "proofs/tilted-moments-11433005050000273.lean"
+      }
+    ]
+  },
+  {
     "id": "tilted-extent",
     "category": "gains",
     "title": "How much do the leading bits of the product tell us?",
