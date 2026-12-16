@@ -1,5 +1,7 @@
 # Searching the balanced interval
 
+**Build a repeated part of the table once.** Reusing one period reduced polynomial multiplications from 536 to 84 on a small search. It took eight additional powers and 2,240 coefficient multiplications. [Why the same polynomial still works and what it costs](tilted-periods.md)
+
 **Count allowed points in larger rectangles.** A pattern repeating every two, four or six steps lets us count pairs of weights more tightly. The combined table bound falls by another 3.58%, to about $2^{402.85}$ entries. [The repeating patterns and a small example](tilted-phases.md)
 
 **Which weights can occur together?** Divisibility by 2 and 3 restricts the pairs of weights the search can produce. Counting four families separately lowers the combined table bound by 1.36%. [The proof and a small case with only two possible remainders](four-families-of-tilted-weights.md)
