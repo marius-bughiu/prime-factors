@@ -35,6 +35,16 @@ def extent(m, P, n, stretch=1):
     return R, L, H
 
 
+def row_span(a, t, R, H, stretch=1, bins=1):
+    """Return the nested hexagon number and the last usable offset in this row."""
+    weight = max(12*stretch*abs(a-t), abs(a+t)+8*stretch*abs(a-t))
+    if (not isinstance(bins, int) or bins < 1 or a <= 0 or H < 1
+            or stretch < 1 or not 0 < weight <= 48*R):
+        raise ValueError('require positive bins and a valid pair in the weight hexagon')
+    level = (bins*weight-1)//(48*R)+1
+    return level, (level*(2*H-1)-1)//bins
+
+
 def _dot(x,y):
     return x[0]*y[0]+64*x[1]*y[1]
 

@@ -61,35 +61,72 @@ def hexagon_spans(b):
             for i in range(b)]
 
 
-def family_factors(K, R, slices, smooth, R0, *, phases=False, stretch=1):
+def outer_spans(b, k, j, bins):
+    """Cover gauge > 48*j*R/bins in b slices. Heights in R/(den*b)."""
+    if not (b > 0 and k > 0 and 0 <= j < bins):
+        raise ValueError('invalid outer shell')
+    d = k*(8*k-1)*(8*k+1)
+    den = d*bins
+
+    def edge(i, level, sign):
+        return 24*i*den + sign*min(4*b*level*(d//k),
+                                    48*(b*level-i*bins)*(d//(8*k+sign)))
+
+    spans, boxes = [], 0
+    for i in range(b):
+        lo, hi = edge(i,bins,-1), edge(i+1,bins,1)
+        left, right = edge(i+1,j,-1), edge(i,j,1)
+        assert lo <= left and right <= hi
+        spans.append(hi-lo-max(0,right-left))
+        boxes += 1+(left < right)
+    return spans, den, boxes
+
+
+def family_terms(K, R, slices, smooth, *, phases=False, stretch=1, outer=None):
     """Price the primitive classes gcd(a,6) separately before orientation."""
     b, h = slices, smooth
     if phases and h < 3:
         raise ValueError('the mixed sixth-root bound needs smoothing denominator >= 3')
-    if stretch == 1:
+    boxes = b
+    if outer is not None:
+        if not phases:
+            raise ValueError('shells require phase bounds')
+        spans, den, boxes = outer_spans(b, stretch, *outer)
+    elif stretch == 1:
         spans, den = hexagon_spans(b), 63
     else:
         # Every slice has vertical width R*(24/b+8/stretch).
         spans, den = [24*stretch+8*b]*b, stretch
-    area = prefix = small = 0
+    terms = []
     for g in (1, 2, 3, 6):
         Q = up(K*R*sum(spans), 36*g*den*b*b)
         Q = up(Q*(h+1)**2, h*h)
         # With phases the four error coefficients are 2, 2, 3/2 and 3.
-        C = (up({1: 4, 2: 4, 3: 3, 6: 6}[g]*b*(h+1), 2) if phases
+        C = (up({1: 4, 2: 4, 3: 3, 6: 6}[g]*boxes*(h+1), 2) if phases
              else 4*g*b*(h+1))
+        terms.append((Q,C))
+    if outer is None:
+        # Count prefix excesses once each, at the widest slice.
+        endpoint = up((12*K*den*b+R*spans[0])*(h+1)**2, 9*den*b*h*h)
+    else:
+        # Charge both y endpoints and a separate x excess in each slice.
+        endpoint = up((32*K*den*b+5*R*sum(spans))*(h+1)**2, 12*den*b*h*h)
+    return tuple(terms), endpoint
+
+
+def family_factors(K, R, slices, smooth, R0, *, phases=False, stretch=1, outer=None):
+    terms, endpoint = family_terms(K, R, slices, smooth, phases=phases, stretch=stretch, outer=outer)
+    area = prefix = small = 0
+    for Q,C in terms:
         area += 16*Q
         prefix += root_up(129**7*C*Q**6, 64**7, 7)
         small += root_up(C*R0*Q, 1, 2)
-    # Count the four prefix excesses once each, at the widest slice.
-    # After swapping c1,c2 the combined allowance is 4*K/3 + Y0/9.
-    endpoint = up((12*K*den*b+R*spans[0])*(h+1)**2, 9*den*b*h*h)
     return area, prefix, small, endpoint
 
 
 def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smooth=0,
              tight=False, clip=False, unordered=False, prefixes=8, hexagon=False,
-             primitive=False, parity=False, omit=(), families=False, phases=False, stretch=1):
+             primitive=False, parity=False, omit=(), families=False, phases=False, stretch=1, outer=None):
     """tails[j] bounds rows with at least j degeneracies after optional merging.
 
     extra=1705 with endpoint=293 reproduces the older tilted modulus. Each
@@ -138,6 +175,8 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('primitive estimates require smoothed, merged hexagon rows')
     if not isinstance(stretch, int) or stretch < 1 or (stretch > 1 and not phases):
         raise ValueError('stretch > 1 requires phase bounds')
+    if outer is not None and not phases:
+        raise ValueError('shells require phase bounds')
     if phases and not families:
         raise ValueError('phase bounds require the four primitive families')
     if families and not (primitive and clip and not parity):
@@ -170,7 +209,7 @@ def forecast(endpoint=307, first=19, *, compress=True, extra=1, slices=16, smoot
         raise ValueError('smoothing denominator must be a nonnegative integer')
     R0 = prod(p+1 for p in primes if p < 128)
     if families:
-        factors = family_factors(K, R, slices, smooth, R0, phases=phases, stretch=stretch)
+        factors = family_factors(K, R, slices, smooth, R0, phases=phases, stretch=stretch, outer=outer)
     else:
         if parity:
             # In units of 1/48 the successive lengths are charged 4,2,4,2,...

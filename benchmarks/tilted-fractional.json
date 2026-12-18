@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tilted-fractional-52",
+    "description": "Chosen for a reflected full-modulus collision with the second block when two coordinates have failed",
+    "n": "2700447597701393",
+    "factors": ["49660561", "54378113"],
+    "remaining": [],
+    "status": "complete",
+    "phase": 1,
+    "prefixes": 8624,
+    "budget": 15091,
+    "rows": 96,
+    "free_extras": 48,
+    "order_gcds": 9625,
+    "babies": 6461,
+    "giants": 120,
+    "pair_gcds": 775320,
+    "quadratics": 2
+  }
+]

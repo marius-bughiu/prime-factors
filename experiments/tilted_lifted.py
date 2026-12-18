@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 from experiments.tilted_direct_shift import shifted_rows
-from experiments.tilted_hexagon import parameters
+from experiments.tilted_hexagon import extent, parameters, row_span
 from experiments.tilted_outside import certificate as outside_price
 from experiments.tilted_phases import certificate as previous
 from experiments.tilted_swap import PRIMES, SELECTED
@@ -162,10 +162,15 @@ def table(n,v,selected,extra,rows,work):
 def replay(n):
     """A bounded mixed-period run. All factors are unknown at entry."""
     P, primes, selected, extra, base = 2**26,(11,7),(11,7),(7,17),2
-    M = prod(selected)
-    _,L,H = parameters(prod(primes),P)
-    D = 2*H-2
     plan = [(0,119,1,238),(1,7,3,21),(2,1,9,6)]
+    return run(n,P,primes,selected,extra,base,plan)
+
+
+def run(n,P,primes,selected,extra,base,plan,*,bins=1,stretch=None):
+    """Compare schedules with the same join, including all padding and order checks."""
+    M, m = prod(selected), prod(primes)
+    R,L,H = parameters(m,P) if stretch is None else extent(m,P,n,stretch)
+    D = 2*H-2
     rows = list(bands(selected,extra,plan,D))
     levels,counts,widths = [],[],[]
     for last,digits,c,w,*_ in rows:
@@ -184,10 +189,17 @@ def replay(n):
     assert len(babies)+work['skipped_leading']==sum(row[-1] for row in rows)
     steps = [pow(v,-width,n) for width in widths]
     work['chunk_setup_powers'] += len(steps)
-    for a,t,d,sign,F,initial in shifted_rows(n,primes,P,selected,base,work,levels=levels):
+    for a,t,d,sign,F,initial in shifted_rows(n,primes,P,selected,base,work,levels=levels,
+                                             stretch=stretch,bins=bins):
         work['rows_'+str(d)] += 1
+        span,count = D,counts[d]
+        if bins != 1:
+            _,span = row_span(a,t,R,H,stretch or 1,bins)
+            count = (span+M*prod(levels[d])-1)//widths[d]+1
+            assert 0 < count <= counts[d]
+            work['row_counts'] += 1
         giant = initial
-        for b in range(counts[d]):
+        for b in range(count):
             if b:
                 giant = giant*steps[d]%n
                 work['extra_products'] += 1
@@ -200,7 +212,7 @@ def replay(n):
                 x = b*widths[d]+y
                 trace = sign*(F+L*x)
                 top = max(a*n+t*P*P,a*P*P+t*n)//P
-                valid = top-L*(D+1)<trace<=top
+                valid = top-L*(span+1)<trace<=top
                 hits.append((a,t,d,sign,F,x,trace,g,valid))
                 if g<n:
                     found.add(g)

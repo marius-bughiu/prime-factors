@@ -4,7 +4,7 @@ from math import gcd, prod
 from operator import itemgetter
 
 from experiments.tilted_direct import _basis, _descriptors, _ordered, _plan
-from experiments.tilted_hexagon import extent, parameters
+from experiments.tilted_hexagon import extent, parameters, row_span
 
 
 def missing_table(r):
@@ -79,14 +79,14 @@ def _sides(unsigned, requirements, pivot, flip_at_zero, work):
             yield int(bit ^ flip_at_zero), _plan(reduced,allowed,work)
 
 
-def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work,external=()):
+def _shifted_group(n,P,L,D,modulus,ps,basis,tables,key,requirements,power,work,external=()):
     a,t,unsigned = key
     work['groups'] += 1
     work['zero_digits'] += unsigned.count(0)
     pivot = next((i for i,r in enumerate(ps) if r in tables and r%4==3 and a%r),None)
     bad = sum(a%r==0 for r in tables)
     top = max(a*n+t*P*P,a*P*P+t*n)//P
-    upper = top-L*(2*H-2), L-1-top
+    upper = top-L*D, L-1-top
     weight = a+t*n
     # Each new digit depends on the public weights only. All Gray
     # steps are zero there because their CRT basis includes these primes.
@@ -157,12 +157,13 @@ def _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,requirements,power,work,e
             yield a,t,bad,sign,F,initial
 
 
-def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None,stretch=None):
+def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None,stretch=None,bins=1):
     """Emit (a,t,bad,σ,F,u^(σ(a+tN)−F) mod n) for each distinct original row.
 
     Decode the original trace as σ(F+L(offset+y)). Base selection and
     certification, table construction and all extra chunks are separate.
     Each optional outside prime adds a nonzero digit to the baby table.
+    bins>1 shortens each interval before reflection and translation.
     levels[d] selects the extra prime digits on rows with d failures.
     A selected prime in any level uses the −1 alternate shift at every level.
     """
@@ -172,7 +173,7 @@ def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None,stretch=
         raise ValueError('check the public size and unit conditions first')
     if not set(selected).issubset(ps) or len(set(selected))!=len(selected) or gcd(base,n)!=1:
         raise ValueError('select distinct primes dividing m and use a unit base')
-    _,L,H = parameters(m,P) if stretch is None else extent(m,P,n,stretch)
+    R,L,H = parameters(m,P) if stretch is None else extent(m,P,n,stretch)
     radices,negative = _precisions(selected,outside,levels)
     prepared = {}
     seen = {}
@@ -198,11 +199,15 @@ def shifted_rows(n,primes,P,selected,base,work,*,outside=(),levels=None,stretch=
     for key,group in groupby(descriptors,key=itemgetter(0)):
         bad = sum(key[0]%r==0 for r in selected)
         modulus,basis,tables,external = prepared[radices[bad]]
-        yield from _shifted_group(n,P,L,H,modulus,ps,basis,tables,key,
+        D = 2*H-2
+        if bins != 1:
+            _,D = row_span(*key[:2],R,H,stretch or 1,bins)
+            work['radius_checks'] += 1
+        yield from _shifted_group(n,P,L,D,modulus,ps,basis,tables,key,
                                  (req for _,req in group),power,work,external)
 
 
-def control(n,P,primes,selected,base=2,*,outside=(),levels=None,stretch=None):
+def control(n,P,primes,selected,base=2,*,outside=(),levels=None,stretch=None,bins=1):
     """Reconstruct each unshifted row and check the sign, CRT shifts and power."""
     from collections import Counter
     from experiments.tilted_orientation import public_rows
@@ -215,13 +220,15 @@ def control(n,P,primes,selected,base=2,*,outside=(),levels=None,stretch=None):
     work = Counter()
     L,H,rows = public_rows(n,primes,P,Counter(),hexagon=True,stretch=stretch)
     images = local_images(selected)
-    D = 2*H-2
-    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work,outside=outside,levels=levels,stretch=stretch):
+    R = (parameters(m,P) if stretch is None else extent(m,P,n,stretch))[0]
+    for a,t,bad,sign,F,power in shifted_rows(n,primes,P,selected,base,work,outside=outside,
+                                             levels=levels,stretch=stretch,bins=bins):
+        _,D = row_span(a,t,R,H,stretch or 1,bins)
         lifted,extras = radices[bad]
         M = prod(selected)*prod(lifted)*prod(extras)
         upper = max(a*n+t*P*P,a*P*P+t*n)//P - L*D
         C = upper-(upper-sign*F)%L
-        assert rows.pop((a,t,C))
+        assert rows.pop((a,t,C-L*(2*H-2-D)))
         sigma,h,_ = orient(a,C,D,images)
         assert sigma==sign and bad==sum(a%r==0 for r in selected)
         Z,rem = divmod(sign*C-F,L)
